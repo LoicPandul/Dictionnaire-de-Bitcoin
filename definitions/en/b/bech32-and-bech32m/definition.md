@@ -1,4 +1,4 @@
-`Bech32` and `Bech32m` are two address encoding formats for receiving bitcoin. They are built on a slightly modified base 32. They embed a checksum based on an error-correcting algorithm called BCH (Bose-Chaudhuri-Hocquenghem). Compared with Legacy addresses, encoded in `Base58check`, `Bech32` and `Bech32m` addresses have a more effective checksum, which can detect and potentially locate typos. Their format is also more readable, with only lowercase characters. Here is the addition table of this format from base 10:
+`Bech32` and `Bech32m` are two address encoding formats for receiving bitcoin. They are built on a slightly modified base 32. They embed a checksum based on an error-correcting algorithm called BCH (Bose-Chaudhuri-Hocquenghem). Compared with Legacy addresses, encoded in `Base58Check`, `Bech32` and `Bech32m` addresses have a more effective checksum, which can detect and potentially locate typos. Their format is also more readable, with only lowercase characters. Here is the addition table of this format from base 10:
 
 | +   | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
