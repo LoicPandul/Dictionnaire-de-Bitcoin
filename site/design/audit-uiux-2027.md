@@ -68,6 +68,7 @@ Phase 1 : gêne l'usage. Phase 2 : sous le niveau voulu. Phase 3 : finition.
 | --- | --- | --- | --- |
 | 1440 | Les 33 catégories forment sept rangées de pastilles aux bords irréguliers, effectif collé au nom : on ne parcourt pas la liste d'un coup d'œil. | 1 | **Corrigé** : d'abord en colonnes égales (commit `2d4200bb`), puis remplacé par l'index ci-dessous. |
 | 390 | Les mêmes pastilles occupent environ 1 800 px avant le premier mot ; page de 124 653 px (1 060 mots, tous les mots de la partie). | 1 | **Corrigé** (décision de Loïc) : la page d'une partie devient l'index de ses catégories (le composant `.index` de l'accueil : pictogramme, nom, effectif), chacune menant à sa page `/categorie/<slug>/`, qui existait déjà avec toutes ses définitions. La page technique passe de 46 020 à 1 403 px à 1 440, et de 124 653 à 2 391 px à 390 ; de même en anglais et pour les deux autres parties. |
+| 1440 et 390 | Revu le 27 novembre 2026 : l'énoncé français de la partie reprend l'intro du livre (`templates/parts.yaml`), « classés par ordre alphabétique. Chaque entrée indique sa catégorie… », qui décrit la liste de mots disparue. | 2 | **Corrigé** : intros propres au site dans `lib/i18n.mjs` (comme l'anglais l'avait déjà), sans ordre alphabétique ; le texte du livre ne change pas. |
 
 ### Chronologie
 

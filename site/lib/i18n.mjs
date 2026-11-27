@@ -76,6 +76,13 @@ const PARTIES_EN = {
   personnes: { title: 'People', intro: 'The people whose work, ideas or actions shaped the history of Bitcoin: cypherpunks, cryptographers, economists, developers and figures of the ecosystem.' },
   specifications: { title: 'Specifications', intro: 'The documents that specify Bitcoin and the protocols built on it.' },
 };
+// Intro d'une partie sur le site, où sa page est l'index de ses catégories : le texte du livre
+// (templates/parts.yaml) parle d'entrées « classées par ordre alphabétique », vrai dans le livre seulement.
+const PARTIES_FR_SITE = {
+  technique: 'Les termes de Bitcoin et des protocoles qui s’appuient sur lui, rangés par catégorie. Chaque catégorie, repérable à son pictogramme, mène à ses définitions.',
+  ecosysteme: 'Les entreprises, associations, logiciels, portefeuilles, matériels et services qui forment l’écosystème de Bitcoin. Les mécanismes qu’ils mettent en œuvre sont définis dans le dictionnaire technique.',
+  personnes: 'Les figures historiques de Bitcoin et du mouvement cypherpunk, ainsi que les personnalités principales de l’écosystème. Chaque fiche commence par le rôle de la personne, puis le relie à Bitcoin.',
+};
 
 const KEEP_UPPER = new Set(['BIP', 'RGB', 'BOLT', 'NIP']);
 // Noms affichés du livre (templates/parts.yaml, champ display), donnés par le build.
@@ -595,4 +602,4 @@ export const partieSlug = (id, L = t) => (L.code === 'en' ? PARTIE_SLUG_EN[id] |
 const NOM_SERIE = { bip: 'BIP', bolt: 'BOLT', blip: 'bLIP', nip: 'NIP' };
 export const nomsSeries = (ids, L = t) => new Intl.ListFormat(L.locale, { type: 'conjunction' }).format(ids.map((id) => (NOM_SERIE[id] || id.toUpperCase()) + (L.code === 'en' ? 's' : '')));
 export const partieTitre = (p, L = t) => (L.code === 'en' && PARTIES_EN[p.id] ? PARTIES_EN[p.id].title : p.title);
-export const partieIntro = (p, L = t) => (L.code === 'en' && PARTIES_EN[p.id] ? PARTIES_EN[p.id].intro : p.intro || '');
+export const partieIntro = (p, L = t) => (L.code === 'en' && PARTIES_EN[p.id] ? PARTIES_EN[p.id].intro : PARTIES_FR_SITE[p.id] || p.intro || '');
