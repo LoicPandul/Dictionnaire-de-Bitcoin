@@ -8,8 +8,8 @@
 # `superseded_by` reprend Proposed-Replacement.
 
 source: "https://github.com/bitcoin/bips"
-source_commit: "100ba872c808946155b1eeb8c4568058f2eea0a7"
-updated: "2026-10-25"
+source_commit: "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39"
+updated: "2026-11-28"
 
 entries:
   - number: 1
@@ -913,7 +913,7 @@ entries:
   - number: 95
     id: "BIP-0095"
     title: "Testnet 5"
-    status: "Draft"
+    status: "Deployed"
     type: "Specification"
     layer: "Applications"
     authors:
@@ -921,7 +921,7 @@ entries:
       - "Fabian Jahr"
     created: "2026-06-22"
     replaces: [94]
-    summary: "Testnet 5, réseau de test destiné à remplacer le Testnet 4. Il supprime l'exception qui autorisait la difficulté minimale après 20 minutes sans bloc, exploitée au point de gêner les tests, relève la difficulté minimale et applique dès le bloc 1 les règles du Consensus Cleanup (BIP-0054)."
+    summary: "Testnet 5, réseau de test lancé en novembre 2026 pour remplacer le Testnet 4. Il supprime l'exception qui autorisait la difficulté minimale après 20 minutes sans bloc, exploitée au point de gêner les tests, relève la difficulté minimale et applique dès le bloc 1 les règles du Consensus Cleanup (BIP-0054)."
     url: "https://github.com/bitcoin/bips/blob/master/bip-0095.md"
   - number: 98
     id: "BIP-0098"
@@ -1926,7 +1926,7 @@ entries:
   - number: 325
     id: "BIP-0325"
     title: "Signet"
-    status: "Complete"
+    status: "Deployed"
     type: "Specification"
     layer: "Applications"
     authors:
@@ -2023,6 +2023,17 @@ entries:
     created: "2026-08-21"
     summary: "Ajoute le message P2P facultatif `staletip`, par lequel un nœud annonce à ses pairs les blocs récents restés hors de la chaîne active (*stale blocks*), avec leurs en-têtes, et indique s'il peut fournir ces blocs. Leur fréquence renseigne sur l'état du relais des blocs : propagation lente, partition du réseau ou *selfish mining*."
     url: "https://github.com/bitcoin/bips/blob/master/bip-0332.md"
+  - number: 333
+    id: "BIP-0333"
+    title: "BIP324 One-Byte Message Type ID Alias Assignment"
+    status: "Draft"
+    type: "Specification"
+    layer: "Peer Services"
+    authors:
+      - "Anthony Towns"
+    created: "2026-10-28"
+    summary: "Ajoute le message P2P `set324alias`, par lequel un nœud qui utilise le transport chiffré du BIP-0324 attribue lui-même des identifiants d'un octet aux types de message qu'il envoie, à la place de leur nom de 12 octets. Les pairs économisent ainsi de la bande passante sans avoir à coordonner une table commune d'identifiants."
+    url: "https://github.com/bitcoin/bips/blob/master/bip-0333.md"
   - number: 337
     id: "BIP-0337"
     title: "Compressed Transactions"
@@ -2352,7 +2363,7 @@ entries:
   - number: 379
     id: "BIP-0379"
     title: "Miniscript"
-    status: "Draft"
+    status: "Deployed"
     type: "Specification"
     layer: "Applications"
     authors:
@@ -2539,6 +2550,17 @@ entries:
     created: "2026-03-17"
     summary: "Ajoute aux *descriptors* une syntaxe facultative d'annotations : des paires clé-valeur écrites comme les paramètres d'une URL (`?`, `&`, `=`). Elles transmettent des informations utiles à la restauration, comme la hauteur de bloc où commencer l'analyse de la blockchain ou la *gap limit*, sans changer les scripts produits."
     url: "https://github.com/bitcoin/bips/blob/master/bip-0393.mediawiki"
+  - number: 394
+    id: "BIP-0394"
+    title: "rawtr() Output Script Descriptors"
+    status: "Draft"
+    type: "Specification"
+    layer: "Applications"
+    authors:
+      - "jeanpablojp"
+    created: "2026-09-09"
+    summary: "Spécifie le *descriptor* `rawtr()`, qui décrit une sortie Taproot (P2TR) directement par sa clé de sortie, sans indiquer la clé interne ni l'arbre de scripts. Il sert quand la structure de la sortie est inconnue ou doit rester cachée, par exemple pour une clé reçue d'un tiers ; rien n'y prouve alors l'absence d'un chemin de script."
+    url: "https://github.com/bitcoin/bips/blob/master/bip-0394.mediawiki"
   - number: 431
     id: "BIP-0431"
     title: "Topology Restrictions for Pinning"
@@ -2684,6 +2706,41 @@ entries:
     created: "2026-04-28"
     summary: "Définit un protocole pour se débarrasser des UTXO de poussière (*dust*) reçus lors d'une attaque : le portefeuille les dépense vers une sortie `OP_RETURN` en laissant toute leur valeur en frais, sans les mélanger à ses autres pièces. Une signature `ALL|ANYONECANPAY` permet à un tiers de regrouper plusieurs de ces dépenses dans une même transaction."
     url: "https://github.com/bitcoin/bips/blob/master/bip-0451.md"
+  - number: 458
+    id: "BIP-0458"
+    title: "Half-Aggregation of BIP 340 Signatures"
+    status: "Draft"
+    type: "Specification"
+    layer: "Applications"
+    authors:
+      - "Tim Ruffing"
+      - "Jonas Nick"
+      - "Fabian Jahr"
+    created: "2026-07-02"
+    summary: "Décrit la demi-agrégation (*half-aggregation*) des signatures de Schnorr du BIP-0340 : n'importe qui peut fusionner plusieurs signatures en une seule, sans la coopération des signataires, et le résultat pèse environ la moitié des signatures d'origine. La signature agrégée se vérifie avec les clés publiques et les messages de chacune."
+    url: "https://github.com/bitcoin/bips/blob/master/bip-0458.mediawiki"
+  - number: 459
+    id: "BIP-0459"
+    title: "DahLIAS fully aggregated signatures for secp256k1"
+    status: "Draft"
+    type: "Specification"
+    layer: "Applications"
+    authors:
+      - "Fabian Jahr"
+    created: "2026-07-10"
+    summary: "Décrit l'agrégation complète (*full-aggregation*) de signatures, fondée sur le schéma DahLIAS : un groupe de signataires produit ensemble, en 2 tours d'échanges, une seule signature de 64 octets, la taille d'une signature du BIP-0340, quel que soit leur nombre. Chacun signe son propre message avec sa propre clé, sans clé agrégée comme dans MuSig2."
+    url: "https://github.com/bitcoin/bips/blob/master/bip-0459.mediawiki"
+  - number: 460
+    id: "BIP-0460"
+    title: "CISA for Taproot Key Path Spends in SegWit v2"
+    status: "Draft"
+    type: "Specification"
+    layer: "Consensus (soft fork)"
+    authors:
+      - "Fabian Jahr"
+    created: "2026-07-28"
+    summary: "Propose l'agrégation des signatures entre les entrées d'une transaction (CISA) par une nouvelle version de témoin, SegWit v2, qui reprend les règles de Taproot. Les signatures des dépenses par la clé se regroupent par demi-agrégation (BIP-0458) ou par agrégation complète (BIP-0459), ce qui réduit la taille et les frais ; une entrée peut aussi garder une signature ordinaire."
+    url: "https://github.com/bitcoin/bips/blob/master/bip-0460.mediawiki"
   - number: 461
     id: "BIP-0461"
     title: "Deterministic ECDSA Signatures"

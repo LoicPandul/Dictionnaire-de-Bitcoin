@@ -30,7 +30,7 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 > - les entreprises, applications et logiciels de l'écosystème, 208 entrées ;
 > - 48 personnes qui ont fait Bitcoin et ses précurseurs : cypherpunks, cryptographes, économistes, développeurs ;
 > - une chronologie de 160 événements, de la cryptographie à clé publique de 1976 à aujourd'hui ;
-> - les spécifications : 214 BIP, 13 BOLT et 15 bLIP, avec leur statut et un résumé en français.
+> - les spécifications : 219 BIP, 13 BOLT et 15 bLIP, avec leur statut et un résumé en français.
 >
 > Les définitions s'appuient sur les sources primaires : le code de Bitcoin Core, les BIP, les spécifications des protocoles et les discussions des développeurs.
 >

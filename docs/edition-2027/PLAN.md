@@ -79,7 +79,7 @@ Ces choix conditionnent tout le reste. Chacun est réversible, mais il faut le c
 - [x] Fusion dans `chronologie/fr/` (715 événements de 1976 à 2026), validation, commit ; écartés faute de recoupement : `docs/edition-2027/chronologie-ecartes.md`.
 
 ### BIP, BOLT, bLIP, NIP
-- [x] `specifications/fr/bip.yaml` (214 BIP, dépôt `bitcoin/bips` au commit `100ba872`).
+- [x] `specifications/fr/bip.yaml` (219 BIP, dépôt `bitcoin/bips` au commit `9f3d3bc6`).
 - [x] `specifications/fr/bolt.yaml` (13) et `specifications/fr/blip.yaml` (15).
 - [x] ~~`specifications/fr/nip.yaml` (100 NIP)~~ : retiré le 27/10, Nostr n'étant pas Bitcoin.
 - [x] 33 écarts entre des définitions de BIP, BOLT et bLIP et leurs spécifications (`docs/edition-2027/ecarts-specifications.md`) : vérifiés et corrigés avec la passe de corrections.
