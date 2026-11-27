@@ -1142,7 +1142,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [VPRV](definitions/fr/v/vprv/definition.md) | CLÉS ET DÉRIVATION | `cb1d6f65-174e-4427-8af6-b9d0dc839512` |
 | [VPUB](definitions/fr/v/vpub/definition.md) | CLÉS ET DÉRIVATION | `9f1cad71-54ab-4199-b5fd-a13bee7865b6` |
 | [VTXO](definitions/fr/v/vtxo/definition.md) | ARK | `e56889fa-5c23-4b94-b01b-9ba46a528cdf` |
-| [VULNERABILITE DE MURCH-ZAWY](definitions/fr/v/vulnerabilite-de-murch-zawy/definition.md) | ATTAQUE | `a9c74e21-3f8b-4d5a-b1e6-7c2d9f0a5b83` |
+| [VULNÉRABILITÉ DE MURCH-ZAWY](definitions/fr/v/vulnerabilite-de-murch-zawy/definition.md) | ATTAQUE | `a9c74e21-3f8b-4d5a-b1e6-7c2d9f0a5b83` |
 
 ### Dictionnaire technique : W
 

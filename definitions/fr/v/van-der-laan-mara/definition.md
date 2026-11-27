@@ -1,4 +1,4 @@
-Responsable de la maintenance principale de Bitcoin Core de 2014 à 2022 (sa clé de fusion est retirée en février 2023), connu sous l'identifiant GitHub laanwj. Ancien nom de signature: Wladimir J. van der Laan. Depuis décembre 2025, son profil GitHub et son dernier commit dans Bitcoin Core (7 décembre 2025) portent le nom « Mara van der Laan ».
+Responsable de la maintenance principale de Bitcoin Core de 2014 à 2022 (sa clé de fusion est retirée en février 2023), connu sous l'identifiant GitHub laanwj. Ancien nom de signature : Wladimir J. van der Laan. Depuis décembre 2025, son profil GitHub et son dernier commit dans Bitcoin Core (7 décembre 2025) portent le nom « Mara van der Laan ».
 
 Le 7 mai 2011, Van der Laan écrit le premier commit de l'interface graphique de Bitcoin-Qt, puis fusionne des contributions dans Bitcoin Core jusqu'en juillet 2022.
 
