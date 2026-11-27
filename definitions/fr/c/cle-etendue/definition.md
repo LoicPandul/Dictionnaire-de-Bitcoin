@@ -4,7 +4,7 @@ Suite de caractères qui combine une clé (publique ou privée), son code de cha
 * L'empreinte du parent. Cela représente les 4 premiers octets du `HASH160` de la clé publique parent ;
 * L'index. C'est le numéro de la paire parmi ses sœurs dont est issue la clé étendue ;
 * Le code de chaîne ;
-* Un octet de rembourrage si c'est une clé privée `0x00` ;
+* Un octet de rembourrage `0x00` si c'est une clé privée ;
 * La clé privée ou la clé publique ;
 * Une somme de contrôle. Elle représente les 4 premiers octets du `HASH256` de tout le reste de la clé étendue.
 

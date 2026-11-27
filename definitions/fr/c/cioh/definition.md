@@ -4,6 +4,6 @@ Cette heuristique d'analyse a été découverte par Satoshi Nakamoto lui-même, 
 
 > « *Toutefois, la liaison est inévitable avec les transactions multi-entrées, qui révèlent nécessairement que leurs entrées étaient détenues par un même propriétaire. Le risque est que si le propriétaire d'une clef est révélé, les liaisons peuvent révéler d'autres transactions qui ont appartenu au même propriétaire.* » - Nakamoto, S. (2008). « Bitcoin: A Peer-to-Peer Electronic Cash System ». Consulté à l'adresse https://bitcoin.org/bitcoin.pdf.
 
-Encore aujourd'hui, le CIOH demeure la principale heuristique employée par les sociétés d'analyse de chaîne, avec la réutilisation d'adresse.
+Encore aujourd'hui, la CIOH demeure la principale heuristique employée par les sociétés d'analyse de chaîne, avec la réutilisation d'adresse.
 
 ![Trois sorties de transactions différentes, regroupées comme entrées d'une même transaction, sont attribuées à un seul propriétaire.](./assets/image-1.png)

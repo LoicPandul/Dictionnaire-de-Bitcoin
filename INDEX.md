@@ -28,7 +28,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [AGORISME](definitions/fr/a/agorisme/definition.md) | ÉCONOMIE ET RÉGULATION | `8edc2ca4-ee02-42e0-bb0e-1685ca749da2` |
 | [AIR COOLING](definitions/fr/a/air-cooling/definition.md) | MINAGE | `43712217-e80b-4c66-a512-adaae753612c` |
 | [AIR-GAPPED](definitions/fr/a/air-gapped/definition.md) | PORTEFEUILLE | `600be69c-5a75-4f1d-88b2-e5b836e15d00` |
-| [AJUSTEMENT DE LA DIFFICULTE](definitions/fr/a/ajustement-de-la-difficulte/definition.md) | PROTOCOLE | `eb4746cd-64d5-45b2-a766-35ba7e8da9e2` |
+| [AJUSTEMENT DE LA DIFFICULTÉ](definitions/fr/a/ajustement-de-la-difficulte/definition.md) | PROTOCOLE | `eb4746cd-64d5-45b2-a766-35ba7e8da9e2` |
 | [ALERT SYSTEM](definitions/fr/a/alert-system/definition.md) | HISTOIRE ET CULTURE | `2ca91b48-9ed2-484a-b270-36bcf7ad5892` |
 | [ALGORITHME](definitions/fr/a/algorithme/definition.md) | INFORMATIQUE | `f103ee23-7a82-495c-a348-cd457a104a86` |
 | [ALGORITHME DE GROVER](definitions/fr/g/grover-algorithme/definition.md) | INFORMATIQUE QUANTIQUE | `4a028d39-d5f2-4647-ad80-e22c86f2a7c3` |
