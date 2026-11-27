@@ -4,4 +4,4 @@ First, temporal analysis sometimes identifies the nature of the traced entity. I
 
 Beyond the nature of the observed entity, the temporal pattern can also indicate the user's approximate location through time zones. Other transactions can then be linked, and their timestamps used as an additional heuristic in a chain analysis.
 
-In a different vein, a temporal analysis of this kind also made it possible to formulate the hypothesis that Satoshi Nakamoto was not operating from Japan but from the United States: [_The Time Zones of Satoshi Nakamoto_](https://medium.com/@insearchofsatoshi/the-time-zones-of-satoshi-nakamoto-aa40f035178f).
+In a different vein, a temporal analysis of this kind also made it possible to formulate the hypothesis that Satoshi Nakamoto was not operating from Japan but from the United States: [*The Time Zones of Satoshi Nakamoto*](https://medium.com/@insearchofsatoshi/the-time-zones-of-satoshi-nakamoto-aa40f035178f).

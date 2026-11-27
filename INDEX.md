@@ -578,7 +578,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [MASTER FINGERPRINT](definitions/fr/m/master-fingerprint/definition.md) | CLÉS ET DÉRIVATION | `79df701d-97e0-46b7-99a6-b8408247d0cb` |
 | [MATT](definitions/fr/m/matt/definition.md) | COVENANTS | `e458a1a2-0bb9-4ce0-9d01-7f32dc344577` |
 | [MAXIMALISTE](definitions/fr/m/maximaliste/definition.md) | HISTOIRE ET CULTURE | `45afa1a7-e1a1-473e-8324-8fed218de006` |
-| [MAX_BLOC_SIZE](definitions/fr/m/max-bloc-size/definition.md) | PROTOCOLE | `dee6a89c-9d71-492c-9905-c652cd8efcc3` |
+| [MAX_BLOCK_SIZE](definitions/fr/m/max-bloc-size/definition.md) | PROTOCOLE | `dee6a89c-9d71-492c-9905-c652cd8efcc3` |
 | [MÉLANGEUR](definitions/fr/m/melangeur/definition.md) | CONFIDENTIALITÉ | `99894503-f02b-4426-9501-f5937bed0094` |
 | [MEMPOOL](definitions/fr/m/mempool/definition.md) | MEMPOOL ET FRAIS | `ea4e33b9-b048-49e3-ae58-43da0cb71446` |
 | [MEMPOOL.DAT](definitions/fr/m/mempool-dat/definition.md) | FONCTIONNEMENT DU NŒUD | `3013e901-385b-4e6d-b17a-ef7953fee38d` |
