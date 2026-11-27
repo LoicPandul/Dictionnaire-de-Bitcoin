@@ -13,7 +13,7 @@ Prenons un exemple. Alice aime une note de Bob et veut lui envoyer 1 sat.
 
 Contrairement au zap, le destinataire n'émet aucune facture Lightning et aucun serveur LNURL n'intervient de son côté : le zap de NIP-57 passe par une requête LNURL-pay et par un reçu que ce serveur publie. Le nutzap tient entièrement dans l'événement `9321`, dont les preuves sont à la fois le paiement et le reçu.
 
-Tout observateur peut donc contrôler l'authenticité d'un nutzap sans interroger personne, mais seul le mint dit si le jeton est déjà dépensé : il contrôle que le destinataire a bien publié un kind `10019` qui liste ce mint, que le jeton est verrouillé sur la clé annoncée, que le tag `u` correspond à l'un de ses mints et que la preuve DLEQ est valide. Ces contrôles se font hors ligne, à condition de connaître les clés du mint et le kind `10019`.
+Tout observateur peut donc contrôler l'authenticité d'un nutzap sans interroger personne, mais seul le mint dit si le jeton est déjà dépensé. L'observateur contrôle que le destinataire a bien publié un kind `10019` qui liste ce mint, que le jeton est verrouillé sur la clé annoncée, que le tag `u` correspond à l'un des mints du destinataire et que la preuve DLEQ est valide. Ces contrôles se font hors ligne, à condition de connaître les clés du mint et le kind `10019`.
 
 Le système a ses pièges. L'expéditeur doit se limiter aux mints que le destinataire a listés : un jeton émis ailleurs peut ne jamais être vu ou dépensé, et NIP-61 prévient qu'il risque de brûler son argent. Le destinataire devrait lui aussi choisir des mints qui gèrent P2PK (NUT-11), faute de quoi il recevrait des nutzaps que n'importe qui peut dépenser, et les preuves DLEQ (NUT-12), qui permettent la vérification hors ligne.
 

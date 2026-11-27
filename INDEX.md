@@ -638,11 +638,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [NIP](definitions/fr/n/nip/definition.md) | NOSTR | `5cb70b76-85fd-4db6-b48f-fcd610e7fef8` |
 | [NLOCKTIME](definitions/fr/n/nlocktime/definition.md) | TRANSACTIONS | `176da554-3dd4-41c2-bc3e-5b7f7a2bf34a` |
 | [NO2X](definitions/fr/n/no2x/definition.md) | HISTOIRE ET CULTURE | `d6599e15-5ee2-4069-9cef-913159ac2b90` |
-| [NOEUD](definitions/fr/n/noeud/definition.md) | FONCTIONNEMENT DU NŒUD | `8eb4d5df-2d8e-48ff-80f8-680a6a110d5d` |
-| [NOEUD COMPLET](definitions/fr/n/noeud-complet/definition.md) | FONCTIONNEMENT DU NŒUD | `146fdc41-242e-48c1-be63-eb310574fae3` |
-| [NOEUD ÉLAGUÉ](definitions/fr/n/noeud-elague/definition.md) | FONCTIONNEMENT DU NŒUD | `9bb36b3d-8ba5-4ff0-bd58-b0c33384d5da` |
-| [NOEUD LIGHTNING](definitions/fr/n/noeud-lightning/definition.md) | LIGHTNING NETWORK | `0fcbfac3-9b1a-44e1-8ced-f13d59e8bf5b` |
-| [NOEUD SPV - NOEUD LÉGER](definitions/fr/n/noeud-spv-noeud-leger/definition.md) | FONCTIONNEMENT DU NŒUD | `14959673-c92d-4892-8e22-d30e0c3313a9` |
 | [NOISE](definitions/fr/n/noise/definition.md) | LIGHTNING NETWORK | `70c5818e-8783-406d-9bee-b6aea486e260` |
 | [NONCE](definitions/fr/n/nonce/definition.md) | CRYPTOGRAPHIE | `01676c23-17d9-48c4-8817-bf7be488b5e0` |
 | [NOSTR](definitions/fr/n/nostr/definition.md) | NOSTR | `02b92c71-1e90-4093-bb95-e26cba03d2e6` |
@@ -657,7 +652,12 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [NVERSION](definitions/fr/n/nversion/definition.md) | TRANSACTIONS | `a0570a67-2fb2-4cf7-8311-9e940fa93414` |
 | [NWC - NOSTR WALLET CONNECT](definitions/fr/n/nwc-nostr-wallet-connect/definition.md) | NOSTR | `762aca44-1acb-4dc6-b612-c334577ae902` |
 | [NYA - NEW YORK AGREEMENT](definitions/fr/n/nya-new-york-agreement/definition.md) | HISTOIRE ET CULTURE | `522111d1-498f-428c-a329-c9470e0d70e8` |
+| [NŒUD](definitions/fr/n/noeud/definition.md) | FONCTIONNEMENT DU NŒUD | `8eb4d5df-2d8e-48ff-80f8-680a6a110d5d` |
+| [NŒUD COMPLET](definitions/fr/n/noeud-complet/definition.md) | FONCTIONNEMENT DU NŒUD | `146fdc41-242e-48c1-be63-eb310574fae3` |
 | [NŒUD DE ROUTAGE](definitions/fr/n/noeud-de-routage/definition.md) | PAIEMENTS LIGHTNING | `0078e884-b7a8-4727-83cd-7f1945cca8a0` |
+| [NŒUD ÉLAGUÉ](definitions/fr/n/noeud-elague/definition.md) | FONCTIONNEMENT DU NŒUD | `9bb36b3d-8ba5-4ff0-bd58-b0c33384d5da` |
+| [NŒUD LIGHTNING](definitions/fr/n/noeud-lightning/definition.md) | LIGHTNING NETWORK | `0fcbfac3-9b1a-44e1-8ced-f13d59e8bf5b` |
+| [NŒUD SPV - NŒUD LÉGER](definitions/fr/n/noeud-spv-noeud-leger/definition.md) | FONCTIONNEMENT DU NŒUD | `14959673-c92d-4892-8e22-d30e0c3313a9` |
 
 ### Dictionnaire technique : O
 
