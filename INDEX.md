@@ -35,7 +35,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ALTCOIN](definitions/fr/a/altcoin/definition.md) | ALTCOINS ET FORKS | `831efe16-f1a1-444a-b6bf-00f3dc0945a1` |
 | [ALUVM](definitions/fr/a/aluvm/definition.md) | RGB | `858d0831-1f1e-4336-acb4-022fa80f3da9` |
 | [AML - ANTI-MONEY LAUNDERING](definitions/fr/a/aml-anti-money-laundering/definition.md) | ÉCONOMIE ET RÉGULATION | `dd41eeea-1a18-4795-87e5-bd2cbbdcfff2` |
-| [ANALYSE DE CHAINE](definitions/fr/a/analyse-de-chaine/definition.md) | ANALYSE DE CHAÎNE | `b8d328dd-a9bc-4aaf-b87e-32f736585c20` |
+| [ANALYSE DE CHAÎNE](definitions/fr/a/analyse-de-chaine/definition.md) | ANALYSE DE CHAÎNE | `b8d328dd-a9bc-4aaf-b87e-32f736585c20` |
 | [ANCESTOR MINING](definitions/fr/a/ancestor-mining/definition.md) | MEMPOOL ET FRAIS | `54fa63b4-37b6-4c42-a565-67457e66f08f` |
 | [ANCHOR](definitions/fr/a/anchor/definition.md) | RGB | `131cc280-fddf-48bf-b1c6-3e4a1fefabc2` |
 | [ANCHOR OUTPUTS](definitions/fr/a/anchor-outputs/definition.md) | LIGHTNING NETWORK | `4fa3adb9-bcc7-4060-8651-92087845e167` |
@@ -169,8 +169,8 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CENSORSHIP RESISTANCE](definitions/fr/c/censorship-resistance/definition.md) | PROTOCOLE | `5aa92039-7e65-4b9b-bae6-c0a28e894208` |
 | [CET](definitions/fr/c/cet/definition.md) | COUCHE SUPÉRIEURE | `85c1539c-1704-4fcc-9cbb-51a322916743` |
 | [CHACHA20-POLY1305](definitions/fr/c/chacha20-poly1305/definition.md) | CRYPTOGRAPHIE | `8bca8bc5-c1b7-4c8c-9fa1-913ce3c086c3` |
-| [CHAINE EXTERNE](definitions/fr/c/chaine-externe/definition.md) | CLÉS ET DÉRIVATION | `fef1d427-6445-4d2b-a07e-dd52edfb0954` |
-| [CHAINE INTERNE](definitions/fr/c/chaine-interne/definition.md) | CLÉS ET DÉRIVATION | `3d4aa1bc-8aed-4176-92ab-10874f164f00` |
+| [CHAÎNE EXTERNE](definitions/fr/c/chaine-externe/definition.md) | CLÉS ET DÉRIVATION | `fef1d427-6445-4d2b-a07e-dd52edfb0954` |
+| [CHAÎNE INTERNE](definitions/fr/c/chaine-interne/definition.md) | CLÉS ET DÉRIVATION | `3d4aa1bc-8aed-4176-92ab-10874f164f00` |
 | [CHAINSPLIT](definitions/fr/c/chainsplit/definition.md) | PROTOCOLE | `be0e6dd6-cc83-4f02-9fb6-8b1a1d4d4006` |
 | [CHAINSTATE/](definitions/fr/c/chainstate/definition.md) | FONCTIONNEMENT DU NŒUD | `ea182fcd-4e40-4951-acf3-46e1c2d52cd7` |
 | [CHAINWORK](definitions/fr/c/chainwork/definition.md) | PROTOCOLE | `fab44652-c698-4407-bb2c-9cfeb780a6c8` |
@@ -202,7 +202,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CLARK - COVENANTLESS ARK](definitions/fr/c/clark-covenantless-ark/definition.md) | ARK | `ac6fe449-7feb-42a7-9956-647c4797b14c` |
 | [CLÉ DE RÉVOCATION](definitions/fr/c/cle-de-revocation/definition.md) | LIGHTNING NETWORK | `f8e4e565-f041-45d1-a058-ae9441283d79` |
 | [CLÉ ÉTENDUE](definitions/fr/c/cle-etendue/definition.md) | CLÉS ET DÉRIVATION | `3b1dd060-9cee-4c26-8c25-5d8150cf77ab` |
-| [CLÉ MAITRESSE](definitions/fr/c/cle-maitresse/definition.md) | CLÉS ET DÉRIVATION | `83b0060e-baa1-4096-9c79-f9c84f33268a` |
+| [CLÉ MAÎTRESSE](definitions/fr/c/cle-maitresse/definition.md) | CLÉS ET DÉRIVATION | `83b0060e-baa1-4096-9c79-f9c84f33268a` |
 | [CLÉ PRIVÉE](definitions/fr/c/cle-privee/definition.md) | CLÉS ET DÉRIVATION | `b89d1435-f776-4305-a743-c2d95ebcdf91` |
 | [CLÉ PUBLIQUE](definitions/fr/c/cle-publique/definition.md) | CLÉS ET DÉRIVATION | `aa1fee82-5009-41ce-9821-614fb59dfef3` |
 | [CLÉ PUBLIQUE COMPRESSÉE](definitions/fr/c/cle-publique-compressee/definition.md) | CLÉS ET DÉRIVATION | `22fa77ad-309c-4eb1-91ae-d710b9ae9a6d` |
@@ -215,8 +215,8 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CLONE](definitions/fr/c/clone/definition.md) | INFORMATIQUE | `f642e13b-424f-415f-9e2f-39a0065a629d` |
 | [CLUSTER](definitions/fr/c/cluster/definition.md) | ANALYSE DE CHAÎNE | `fe3088e7-4183-4b62-8f88-da30dec601e3` |
 | [CLUSTER MEMPOOL](definitions/fr/c/cluster-mempool/definition.md) | MEMPOOL ET FRAIS | `ae922c94-0926-40a0-af0f-817dd7b4f88e` |
-| [CODE DE CHAINE](definitions/fr/c/code-de-chaine/definition.md) | CLÉS ET DÉRIVATION | `54025d93-966c-474f-b652-cb8c5d13e2fc` |
-| [CODE DE CHAINE MAITRE](definitions/fr/c/code-de-chaine-maitre/definition.md) | CLÉS ET DÉRIVATION | `a2e10cda-5549-48a2-8b05-010a04b6ed0a` |
+| [CODE DE CHAÎNE](definitions/fr/c/code-de-chaine/definition.md) | CLÉS ET DÉRIVATION | `54025d93-966c-474f-b652-cb8c5d13e2fc` |
+| [CODE DE CHAÎNE MAÎTRE](definitions/fr/c/code-de-chaine-maitre/definition.md) | CLÉS ET DÉRIVATION | `a2e10cda-5549-48a2-8b05-010a04b6ed0a` |
 | [CODE DE PAIEMENT RÉUTILISABLE](definitions/fr/c/code-de-paiment-reutilisable/definition.md) | CONFIDENTIALITÉ | `8e8c8156-ba4a-44c5-8f56-ffe6f72f28fd` |
 | [CODEX32](definitions/fr/c/codex32/definition.md) | CLÉS ET DÉRIVATION | `01b2a7ec-2c60-4ba1-bd45-468f64757cdb` |
 | [COIN CONTROL](definitions/fr/c/coin-control/definition.md) | PORTEFEUILLE | `d4100bb7-ead9-4d95-8ddb-2412719325f3` |
@@ -356,7 +356,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ENDIANNESS](definitions/fr/e/endianness/definition.md) | INFORMATIQUE | `57e051f1-5374-4016-ac85-0b73780a4af2` |
 | [ENGRAVING](definitions/fr/e/engraving/definition.md) | RGB | `404a66ec-fad7-45c6-8b32-58857e09b057` |
 | [ENTROPIE](definitions/fr/e/entropie/definition.md) | CRYPTOGRAPHIE | `4eeab84e-7cb7-4de4-a3c4-ca35565fed65` |
-| [ENTROPIE - ANALYSE DE CHAINE](definitions/fr/e/entropie-analyse/definition.md) | ANALYSE DE CHAÎNE | `dd4ce526-2e6f-4af4-a64b-1ba6a27ff6f9` |
+| [ENTROPIE - ANALYSE DE CHAÎNE](definitions/fr/e/entropie-analyse/definition.md) | ANALYSE DE CHAÎNE | `dd4ce526-2e6f-4af4-a64b-1ba6a27ff6f9` |
 | [EPHEMERAL ANCHORS](definitions/fr/e/ephemeral-anchors/definition.md) | MEMPOOL ET FRAIS | `9aaf4d4e-a573-4126-91b5-81b99162de3e` |
 | [EREBUS](definitions/fr/e/erebus/definition.md) | ATTAQUE | `15517b75-d562-4a34-961d-2842fb96a1ff` |
 | [ERLAY](definitions/fr/e/erlay/definition.md) | RÉSEAU | `937d8f64-c3f4-4ca3-879b-3ef56b543fe8` |

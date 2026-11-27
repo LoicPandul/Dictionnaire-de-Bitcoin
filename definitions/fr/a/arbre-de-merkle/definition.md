@@ -11,6 +11,6 @@ Grâce à ces quelques informations, je suis en capacité de calculer les nœuds
 
 ![Preuve de Merkle de la TX 7 : avec TX 7, HASH 8, HASH 5-6 et HASH 1-2-3-4, on recalcule HASH 7, HASH 7-8, HASH 5-6-7-8 puis la racine de Merkle, sans aucune des autres transactions.](./assets/image-2.png)
 
-Les arbres de Merkle sont notamment utilisés pour les nœuds légers (dits « SPV ») qui ne conservent que les entêtes de blocs, mais pas les transactions. On retrouve également cette structure dans le protocole UTREEXO, un protocole permettant de condenser l'UTXO set des nœuds, et dans le MAST Taproot.
+Les arbres de Merkle sont notamment utilisés pour les nœuds légers (dits « SPV ») qui ne conservent que les en-têtes de blocs, mais pas les transactions. On retrouve également cette structure dans le protocole UTREEXO, un protocole permettant de condenser l'UTXO set des nœuds, et dans le MAST Taproot.
 
 *L'arbre de Merkle porte le nom de Ralph Merkle, un cryptographe qui a conçu cette structure en 1979. Un arbre de Merkle peut également être nommé « arbre de hachage ». En anglais, on dit « Merkle Tree » ou « Hash Tree ».*

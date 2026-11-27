@@ -6,6 +6,6 @@ Les plateformes utilisent souvent des arbres de Merkle qui incluent toutes les b
 
 Cependant, ces méthodes présentent des limites importantes, car la preuve de possession des fonds ne prouve pas pour autant la solvabilité de l'entreprise. L'exchange pourrait, par exemple, lever des dettes en secret en contractant des prêts lombards garantis par les mêmes bitcoins utilisés dans la preuve de réserve. Il pourrait également afficher un solde en bitcoins empruntés, tout en restant insolvable. Le problème de la preuve de réserve est qu'elle se concentre uniquement sur la vérification des actifs de la plateforme, sans prendre en compte les passifs. 
 
-Traditionnellement sur Bitcoin, pour célébrer l'anniversaire de la publication du bloc de Genèse, chaque 3 janvier représente le « *Proof-of-Keys Day* ». Les détenteurs de bitcoins sont invités à tous retirer leurs fonds des exchanges pour les stocker dans des portefeuilles en self-custody, afin de tester la solvabilité de ces plateformes.
+Traditionnellement sur Bitcoin, pour célébrer l'anniversaire de la publication du bloc de Genèse, chaque 3 janvier représente le « *Proof-of-Key Day* ». Les détenteurs de bitcoins sont invités à tous retirer leurs fonds des exchanges pour les stocker dans des portefeuilles en self-custody, afin de tester la solvabilité de ces plateformes.
 
 Mais finalement, la seule vraie protection face au risque de faillite des plateformes d'échange est de conserver ses bitcoins en self-custody.

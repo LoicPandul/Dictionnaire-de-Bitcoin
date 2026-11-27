@@ -1,4 +1,4 @@
-Format de phrase de récupération spécifique à LND, utilisé pour générer et sauvegarder les clés privées du portefeuille *onchain* associé à un nœud Lightning. Comme le BIP-0039, l'aezeed produit une phrase mnémonique de 24 mots, mais corrige deux limitations majeures de ce standard : l'absence de versionnage et l'absence de date de création du portefeuille.
+Format de phrase de récupération spécifique à LND, utilisé pour générer et sauvegarder les clés privées du portefeuille *on-chain* associé à un nœud Lightning. Comme le BIP-0039, l'aezeed produit une phrase mnémonique de 24 mots, mais corrige deux limitations majeures de ce standard : l'absence de versionnage et l'absence de date de création du portefeuille.
 
 La base d'une phrase aezeed mesure 19 octets avec : 1 octet de version (permettant au portefeuille de savoir comment re-dériver les adresses), 2 octets d'horodatage exprimé en jours depuis le bloc genesis de Bitcoin (ce qui couvre les dates jusqu'en 2188), et 16 octets d'entropie servant à dériver la *seed*. L'horodatage indique au logiciel à partir de quand scanner la blockchain.
 
