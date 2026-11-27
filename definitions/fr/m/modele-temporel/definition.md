@@ -4,4 +4,4 @@ Tout d'abord, une analyse temporelle permet parfois d'identifier la nature de l'
 
 Au-delà de la nature de l'entité observée, le *pattern* temporel peut également nous indiquer approximativement la localisation de l'utilisateur grâce aux fuseaux horaires. On pourra ainsi rapprocher d'autres transactions, et utiliser l'horodatage de celles-ci comme une heuristique supplémentaire pouvant s'ajouter dans une analyse de chaîne.
 
-Dans un registre différent, c'est également une analyse temporelle de ce type qui a permis de formuler l'hypothèse selon laquelle Satoshi Nakamoto n'opérait pas depuis le Japon, mais bien depuis les États-Unis : [_The Time Zones of Satoshi Nakamoto_](https://medium.com/@insearchofsatoshi/the-time-zones-of-satoshi-nakamoto-aa40f035178f).
+Dans un registre différent, c'est également une analyse temporelle de ce type qui a permis de formuler l'hypothèse selon laquelle Satoshi Nakamoto n'opérait pas depuis le Japon, mais bien depuis les États-Unis : [*The Time Zones of Satoshi Nakamoto*](https://medium.com/@insearchofsatoshi/the-time-zones-of-satoshi-nakamoto-aa40f035178f).
