@@ -11,7 +11,7 @@ The standard provides for 2 levels:
 * FN-DSA-512: public key of 897 bytes, signature of about 666 bytes;
 * FN-DSA-1024: public key of 1,793 bytes, signature of about 1,280 bytes.
 
-According to the Chaincode Labs report (May 2025), a Falcon-512 signature weighs 10 times a Schnorr signature and its public key 28 times a Schnorr key; with Falcon-512, signing costs about 24 times more than with ECDSA, and verifying costs about 0.6 times as much. The same draft specifies that FN-DSA and Falcon are not compatible.
+According to the Chaincode Labs report (May 2025), a Falcon-512 signature weighs 10 times a Schnorr signature and its public key 28 times a Schnorr key; with Falcon-512, signing costs about 24 times more than with ECDSA, and verifying costs about 0.6 times as much. The IETF draft also specifies that FN-DSA and Falcon are not compatible.
 
 On Bitcoin, FN-DSA was first the favorite, then set aside. In January 2025, BIP-0360 provided for introducing Falcon signatures first, noting that they weigh about 20 times a Schnorr signature. In July 2025 (version 0.8.0), the proposal already deferred post-quantum signatures to a future BIP, which would select ML-DSA as the main signature and SLH-DSA as a backup, and would set aside FN-DSA because, also based on lattices, it would bring little diversity of assumptions compared with ML-DSA, while acknowledging that the 2 schemes rely on different lattice assumptions. The December 2025 rewrite then removed the details of these signatures from the text of BIP-0360.
 

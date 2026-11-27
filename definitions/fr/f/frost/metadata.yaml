@@ -2,7 +2,7 @@ uuid: "b3ffca6f-478c-4cb2-bbd7-bc5d47a7a6d6"
 title: "FROST"
 slug: "frost"
 category: "CRYPTOGRAPHIE"
-french_term: "SIGNATURES SCHNORR A SEUIL"
+french_term: "SIGNATURES SCHNORR À SEUIL"
 assets:
   - filename: "image-1.png"
 version: "1"
