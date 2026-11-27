@@ -10,10 +10,10 @@ $$B\ =\ B_{scan}\ \Vert\ B_1$$
 On commence seulement à partir du label $1$, car le label $0$ est réservé pour le change. Alice, qui souhaite envoyer des bitcoins sur l'adresse statique labellisée transmise par Bob, va dériver l'adresse de paiement unique $P_0$ en utilisant la nouvelle $B_1$ à la place de $B_{spend}$ :
 $$P_0\ =\ B_1\ +\ hash(inputHash \cdot a \cdot B_{scan}\ \Vert\ 0) \cdot G$$
 
-En réalité, Alice ne sait même pas forcément que Bob dispose d'une adresse labelisée, car elle utilise simplement la seconde partie de l'adresse statique qu'il lui a fourni, et en l'occurrence, c'est la valeur $B_1$ plutôt que $B_{spend}$. Pour scanner les paiements, Bob va toujours utiliser la valeur de son adresse statique initiale avec $B_{spend}$ de cette manière :
+En réalité, Alice ne sait même pas forcément que Bob dispose d'une adresse labellisée, car elle utilise simplement la seconde partie de l'adresse statique qu'il lui a fournie, et en l'occurrence, c'est la valeur $B_1$ plutôt que $B_{spend}$. Pour scanner les paiements, Bob va toujours utiliser la valeur de son adresse statique initiale avec $B_{spend}$ de cette manière :
 $$P_0\ =\ B_{spend}\ +\ hash(inputHash \cdot b_{scan} \cdot A\ \Vert\ 0) \cdot G$$
 
-Puis, il va simplement soustraire la valeur qu'il trouve pour $P_0$ de chaque output un à un. Il vérifie ensuite si un des résultats de ces soustractions correspond à la valeur d'un des labels qu'il utilise sur son portefeuille. Si ça matche, par exemple, pour l'output #4 avec le label $1$, cela veut dire que cet output est un Silent Payment associé à son adresse statique labelisée $B_1$ :
+Puis, il va simplement soustraire la valeur qu'il trouve pour $P_0$ de chaque output un à un. Il vérifie ensuite si un des résultats de ces soustractions correspond à la valeur d'un des labels qu'il utilise sur son portefeuille. Si ça matche, par exemple, pour l'output #4 avec le label $1$, cela veut dire que cet output est un Silent Payment associé à son adresse statique labellisée $B_1$ :
 $$Out_4\ -\ P_0\ =\ hash(b_{scan}\ \Vert\ 1) \cdot G$$
 
 Cela fonctionne, car :
