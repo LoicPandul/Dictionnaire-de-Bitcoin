@@ -14,7 +14,7 @@ Par exemple, un descriptor pour un portefeuille P2WPKH pourrait ressembler à :
 wpkh([cdeab12f/84h/0h/0h]xpub6CUGRUonZSQ4TWtTMmzXdrXDtyPWKiKbERr4d5qkSmh5h17C1TjvMt7DJ9Qve4dRxm91CDv6cNfKsq2mK1rMsJKhtRUPZz7MQtp3y6atC1U/<0;1>/*)#jy0l7nr4
 ```
 
-Dans ce descriptor, la fonction de dérivation `wpkh` indique un type de script Pay-to-Witness-Public-Key-Hash. Elle est suivie par le chemin de dérivation qui contient :
+Dans ce descriptor, la fonction de script `wpkh` indique un type de script Pay-to-Witness-Public-Key-Hash. Elle est suivie par le chemin de dérivation qui contient :
 * `cdeab12f` : l'empreinte de la clé maîtresse ;
 * `84h` : qui signifie l'utilisation d'un objectif BIP-0084, destiné aux adresses SegWit v0 ;
 * `0h` : qui indique qu'il s'agit d'une devise BTC sur le mainnet ;
