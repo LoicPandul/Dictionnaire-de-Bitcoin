@@ -2,4 +2,4 @@ File in which Bitcoin Core serializes the tables of the `addrman` module: the "n
 
 On first launch, the file does not exist and the tables are empty: the node queries the DNS seeds to obtain an initial list of peers. As connections are made, addresses are inserted into the tables and `peers.dat` is updated periodically. Addresses can also be added manually with the `-addnode` option or the `addnode` RPC command.
 
-This file replaced `addr.dat` as of Bitcoin Core 0.7.0 (2012), when Pieter Wuille introduced `addrman` with its deterministic bucketing system.
+This file replaced `addr.dat` as of Bitcoin Core 0.7.0 (2012). The `addrman` module, with its deterministic bucketing system, had been introduced by Pieter Wuille in version 0.6.0.

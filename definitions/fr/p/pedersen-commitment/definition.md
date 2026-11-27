@@ -10,4 +10,4 @@ $$
 C_3\ =\ C_1 \cdot C_2\ =\ commit(m_1\ +\ m_2,\ r_1\ +\ r_2)
 $$
 
-Cette propriété devient utile, par exemple, pour dissimuler les montants de *tokens* échangés dans des systèmes de cryptomonnaies, comme par exemple RGB, tout en pouvant vérifier les totaux.
+Cette propriété devient utile, par exemple, pour dissimuler les montants de *tokens* échangés dans des systèmes de cryptomonnaies, comme RGB, tout en pouvant vérifier les totaux.
