@@ -4,4 +4,4 @@ Le splicing crée une nouvelle transaction multisignature 2-de-2 qui dépense l'
 
 ![Une transaction de splice dépense l'ancien UTXO de financement 2-de-2 du canal et une entrée ajoutée par Alice (splice-in), puis crée un nouvel UTXO de financement de capacité ajustée et une sortie retirée par Bob (splice-out).](./assets/image-1.png)
 
-Le splicing réduit de deux à une seule le nombre de transactions on-chain nécessaires pour ajuster la capacité d'un canal. Il rend aussi possible les portefeuilles à solde unique qui unifient les fonds on-chain et Lightning en une seule balance pour l'utilisateur.
+Le splicing réduit de deux à une seule le nombre de transactions on-chain nécessaires pour ajuster la capacité d'un canal. Il rend aussi possibles les portefeuilles à solde unique qui unifient les fonds on-chain et Lightning en une seule balance pour l'utilisateur.

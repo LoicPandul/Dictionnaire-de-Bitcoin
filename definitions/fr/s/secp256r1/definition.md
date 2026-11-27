@@ -1,4 +1,4 @@
-Nom donné à une courbe elliptique définie par le standard NIST pour la cryptographie à clé publique. Elle utilise un champ premier de 256 bits et une équation de courbe elliptique $y^2 = x^3 + ax + b$ avec les constantes :
+Nom donné à une courbe elliptique définie par le standard NIST pour la cryptographie à clé publique. Elle utilise un corps premier de 256 bits et une équation de courbe elliptique $y^2 = x^3 + ax + b$ avec les constantes :
 
 ```text
 a=-3

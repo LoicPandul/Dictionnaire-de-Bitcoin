@@ -4,6 +4,6 @@ Le spread prospectif est calculé en tant que ratio entre l'anonset prospectif d
 
 Le spread rétrospectif, quant à lui, est le ratio entre l'anonset rétrospectif de la pièce et le nombre total de Tx0 créées avant le dernier mix de la pièce. Ainsi, si l'anonset rétrospectif de la pièce est de 95 et qu'il y a eu 100 Tx0 avant le dernier mix, alors le spread rétrospectif de la pièce est de 95 %.
 
-Ces deux indicateurs permettent d'évaluer l'efficacité du mixage de la pièce par rapport au potentiel offert par la pool. Un spread prospectif faible, comme 5 % par exemple, indique une importante marge d'amélioration possible par des mixages supplémentaires. Inversement, un spread prospectif élevé, comme par exemple 97 %, signifie que peu d'anonset supplémentaire peut être gagné avec des coinjoins supplémentaires.
+Ces deux indicateurs permettent d'évaluer l'efficacité du mixage de la pièce par rapport au potentiel offert par la pool. Un spread prospectif faible, comme 5 % par exemple, indique une importante marge d'amélioration possible par des mixages supplémentaires. Inversement, un spread prospectif élevé, par exemple 97 %, signifie que peu d'anonset supplémentaire peut être gagné avec des coinjoins supplémentaires.
 
 *Samourai Wallet a cessé ses activités le 24 avril 2024, avec l'arrestation de ses fondateurs et la saisie de ses serveurs : ces indicateurs ne s'appliquent plus qu'aux mixages réalisés avant cette date.*

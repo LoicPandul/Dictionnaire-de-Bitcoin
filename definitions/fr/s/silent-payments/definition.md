@@ -45,4 +45,4 @@ Avec :
 * $b_{spend}$ : La clé privée de dépense de Bob ;
 * $n$ : l'ordre de la courbe elliptique `secp256k1`.
 
-En plus de cette version de base, on peut également utiliser des labels qui permettent de générer plusieurs adresses statiques différentes à partir d'une même adresse statique de base, dans le but de séparer plusieurs utilisations, sans pour autant multiplier irraisonnablement le travail requis lors du scanning.
+En plus de cette version de base, on peut également utiliser des labels qui permettent de générer plusieurs adresses statiques différentes à partir d'une même adresse statique de base, dans le but de séparer plusieurs utilisations, sans pour autant multiplier déraisonnablement le travail requis lors du scanning.
