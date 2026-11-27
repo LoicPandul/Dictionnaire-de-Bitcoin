@@ -1,4 +1,4 @@
-Historical Bitcoin mechanism that made it possible to broadcast emergency messages to all the nodes of the network. Introduced by Satoshi Nakamoto in version v0.3.10, shortly after the value overflow incident of August 2010, this system was used to warn node operators of a critical bug or network problem.
+Historical Bitcoin mechanism that made it possible to broadcast emergency messages to all the nodes of the network. Introduced by Satoshi Nakamoto in version v0.3.11, shortly after the value overflow incident of August 2010, this system was used to warn node operators of a critical bug or network problem.
 
 Alerts were relayed over Bitcoin's peer-to-peer network, in the same way as transactions and blocks. Only messages signed with a specific ECDSA private key were considered valid. This key was initially held by Satoshi alone, then shared with a few developers such as Gavin Andresen. In the early versions (up to v0.3.20), a valid alert triggered a "safe mode" that automatically disabled the RPC commands related to transactions, which gave its holders considerable power over the network.
 
