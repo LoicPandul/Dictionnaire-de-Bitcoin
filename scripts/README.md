@@ -40,6 +40,11 @@ couleurs, intervalles, en-têtes) sont dans `templates/livre/preambule.tex` pour
 - **Seuils KDP** : la marge intérieure est relevée si le nombre de pages le demande (19,1 mm de 501
   à 700 pages, 22,3 mm de 701 à 828), et `build` signale un livre hors des 24 à 828 pages acceptées.
   Le papier couleur standard, moins cher que le premium, s'arrête à 600 pages.
+- **Marges** : `build` mesure chaque PDF page par page et échoue, sans livrer le fichier, si un texte,
+  une image ou un trait se trouve à moins de 0,375 po (27 pt) de la coupe. Seuls passent les aplats à
+  fond perdu, la couverture et, dans le PDF à lire à l'écran, la navigation de la marge. Le même
+  contrôle se lance sur un PDF déjà construit :
+  `python3 -m scripts.generators.marges build/complete/dictionnaire-de-bitcoin.pdf`.
 
 Dans `templates/<langue>/introduction.md`, un passage placé entre `<!-- pour: … -->` et
 `<!-- fin -->` ne sort que dans l'édition (`complete`, `essentiel`) et le support (`pdf`, `epub`)
