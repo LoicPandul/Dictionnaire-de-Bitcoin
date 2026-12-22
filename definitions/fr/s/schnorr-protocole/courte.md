@@ -1,1 +1,1 @@
-Algorithme de signature numérique sur courbe elliptique, utilisé sur Bitcoin avec la courbe `secp256k1` pour signer les transactions. Il est disponible sur Bitcoin depuis l'activation de Taproot en novembre 2021.
+Algorithme de signature numérique établi sur le problème du logarithme discret, utilisé sur Bitcoin avec la courbe elliptique `secp256k1` pour signer les transactions. Il est disponible sur Bitcoin depuis l'activation de Taproot en novembre 2021.

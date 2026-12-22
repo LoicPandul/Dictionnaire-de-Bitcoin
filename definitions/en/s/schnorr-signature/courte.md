@@ -1,1 +1,1 @@
-Elliptic-curve digital signature algorithm, used on Bitcoin with the `secp256k1` curve to sign transactions. It has been available on Bitcoin since the Taproot activation in November 2021.
+Digital signature algorithm based on the discrete logarithm problem, used on Bitcoin with the `secp256k1` elliptic curve to sign transactions. It has been available on Bitcoin since the Taproot activation in November 2021.

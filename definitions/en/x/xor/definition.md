@@ -23,6 +23,6 @@ The XOR operation is used in many areas of computing, notably in cryptography, f
 * It has an identity element $0$: an operand XORed with $0$ is always equal to the operand. For a given variable $A$: $A \oplus 0 = A$;
 * Each element is its own inverse. For a given variable $A$: $A \oplus A = 0$.
 
-In Bitcoin, the XOR operation is used in many places. For example, XOR is used extensively in the SHA256 function, itself widely used in the Bitcoin protocol. Some protocols, such as Coldcard's SeedXOR, also use this primitive for other applications. It is also found in BIP-0047, to encrypt the reusable payment code when it is transmitted.
+In Bitcoin, the XOR operation is used in many places. For example, XOR is used extensively in the `SHA256` function, itself widely used in the Bitcoin protocol. Some protocols, such as Coldcard's SeedXOR, also use this primitive for other applications. It is also found in BIP-0047, to encrypt the reusable payment code when it is transmitted.
 
-In the more general field of cryptography, XOR can be used as is as a symmetric encryption algorithm. This algorithm is called the "one-time pad" or the "Vernam cipher," after its inventor. Although useless in practice because of the key length, this algorithm is one of the only encryption algorithms recognized as unconditionally secure.
+In the more general field of cryptography, XOR can be used as is as a symmetric encryption algorithm. With a random key that is as long as the message and never reused, this algorithm is called the "one-time pad" or the "Vernam cipher," after its inventor. Although impractical because of the key length, this algorithm is one of the only encryption algorithms recognized as unconditionally secure.

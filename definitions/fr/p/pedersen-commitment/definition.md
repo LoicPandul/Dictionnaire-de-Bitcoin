@@ -1,4 +1,4 @@
-Un Pedersen commitment est un type d'engagement cryptographique présentant la propriété d'être homomorphique vis-à-vis de l'opération d'addition. Cela signifie qu'il est possible de valider la somme de deux engagements sans dévoiler les valeurs individuelles.
+Un *Pedersen commitment* est un type d'engagement cryptographique présentant la propriété d'être homomorphique vis-à-vis de l'opération d'addition. Cela signifie qu'il est possible de valider la somme de deux engagements sans dévoiler les valeurs individuelles.
 
 Formellement, si :
 $$
