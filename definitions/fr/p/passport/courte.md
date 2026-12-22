@@ -1,1 +1,1 @@
-*Hardware wallet* dédié à Bitcoin, fabriqué par l'entreprise américaine Foundation Devices. Entièrement *air-gapped*, il signe les transactions en échangeant des QR codes avec le logiciel de portefeuille, comme Envoy ou Sparrow Wallet.
+Gamme de *hardware wallets* de l'entreprise américaine Foundation Devices. Le Passport Core, dédié à Bitcoin et entièrement *air-gapped*, signe les transactions en échangeant des QR codes avec le logiciel de portefeuille ; le Passport Prime, à écran tactile, communique aussi par Bluetooth, NFC et USB-C.

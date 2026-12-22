@@ -1,1 +1,1 @@
-Protocole de coinjoin chaumien fondé sur ZeroLink et développé par l'équipe de Samourai Wallet, qui était disponible dans Samourai Wallet, Sparrow Wallet et Bitcoin Keeper.
+Protocole de coinjoin chaumien fondé sur ZeroLink et développé par l'équipe de Samourai Wallet. Arrêté avec la saisie des serveurs de Samourai en avril 2024, il est de nouveau proposé depuis juin 2025 par Ashigaru.

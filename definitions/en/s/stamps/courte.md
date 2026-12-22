@@ -1,1 +1,1 @@
-Protocol that inscribes images directly in the Bitcoin blockchain by encoding them in fake public keys of P2MS outputs. These outputs are never spent and bloat the nodes' UTXO set.
+Protocol that inscribes images directly in the Bitcoin blockchain by encoding them in fake public keys of P2MS outputs or, since 2024, in P2WSH outputs. These outputs, most often impossible to spend, bloat the nodes' UTXO set.

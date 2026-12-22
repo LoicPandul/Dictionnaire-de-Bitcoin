@@ -1,1 +1,1 @@
-Name sometimes given to a natural fork, that is, a temporary split of the blockchain resulting from the near-simultaneous broadcast of several blocks by different miners at the same height.
+Name sometimes given to a natural fork, that is, a temporary split of the blockchain resulting from the near-simultaneous broadcast of several blocks by different miners at the same height. The term also refers to the lasting split that occurs when nodes enforce different consensus rules, as when Bitcoin Cash was created in August 2017.

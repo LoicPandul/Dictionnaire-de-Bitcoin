@@ -20,7 +20,7 @@ events:
       - "https://www.theguardian.com/technology/2016/may/02/craig-wright-bitcoin-founder-satoshi-nakamoto-claim"
   - date: "2016-06-24"
     title: "SegWit fusionné dans Bitcoin Core"
-    text: "Wladimir van der Laan fusionne la *pull request* 8149 de Pieter Wuille : le code de SegWit entre dans la branche principale de Bitcoin Core. Ses paramètres d'activation sur le réseau principal restent à définir."
+    text: "Mara van der Laan (alors Wladimir J. van der Laan) fusionne la *pull request* 8149 de Pieter Wuille : le code de SegWit entre dans la branche principale de Bitcoin Core. Ses paramètres d'activation sur le réseau principal restent à définir."
     related: ["segwit", "bip-0141", "bitcoin-core"]
     sources:
       - "https://github.com/bitcoin/bitcoin/pull/8149"

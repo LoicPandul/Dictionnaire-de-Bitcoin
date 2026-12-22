@@ -1,4 +1,4 @@
-Informaticien américain, spécialiste des systèmes distribués, prix Turing 2013, chez Microsoft Research depuis 2001. Deux de ses travaux touchent à Bitcoin : un schéma de signature à usage unique et le problème des généraux byzantins.
+Informaticien américain, spécialiste des systèmes distribués, prix Turing 2013, chez Microsoft Research de 2001 à sa retraite en janvier 2025. Deux de ses travaux touchent à Bitcoin : un schéma de signature à usage unique et le problème des généraux byzantins.
 
 Vers 1975, à Berkeley, Whitfield Diffie lui expose le problème d'une signature numérique de document. Lamport propose aussitôt une solution, que Diffie et Hellman signalent en 1976 dans « New Directions in Cryptography ». Il la décrit en octobre 1979 dans un rapport technique de SRI International, « Constructing Digital Signatures from a One Way Function ». C'est l'origine de la signature de Lamport, qui ne repose que sur une fonction à sens unique, en pratique une fonction de hachage.
 

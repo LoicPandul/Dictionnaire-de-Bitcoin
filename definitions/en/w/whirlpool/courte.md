@@ -1,1 +1,1 @@
-Chaumian coinjoin protocol based on ZeroLink and developed by the Samourai Wallet team, which was available in Samourai Wallet, Sparrow Wallet, and Bitcoin Keeper.
+Chaumian coinjoin protocol based on ZeroLink and developed by the Samourai Wallet team. Shut down when Samourai's servers were seized in April 2024, it has been offered again by Ashigaru since June 2025.

@@ -1,1 +1,1 @@
-Set of declarations in the RGB protocol that establish the mapping between an interface and a schema. It performs the semantic translation of a contract's binary data, so that users and applications such as wallets interpret it correctly.
+Set of declarations in the RGB protocol that establish the mapping between an interface and a schema. It performs the semantic translation of a contract's binary data, so that users and applications such as wallets interpret it correctly. Like the interface, it was removed from RGB in 2025, with versions 0.11.1 and 0.12.

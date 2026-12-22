@@ -1,4 +1,4 @@
-Element of a transaction that refers to the UTXOs (unspent transaction outputs) used as the source of funds to satisfy the outputs. Each input contains references to previous UTXOs, which are then consumed by the transaction. These inputs are used to fund new UTXOs that will be created as outputs of the transaction, and that can then be spent in future transactions.
+Element of a transaction that refers to the UTXOs (unspent transaction outputs) used as the source of funds to satisfy the outputs. Each input contains a reference to one previous UTXO, which is then consumed by the transaction. These inputs are used to fund new UTXOs that will be created as outputs of the transaction, and that can then be spent in future transactions.
 
 The role of a Bitcoin transaction is therefore to consume UTXOs as inputs and to create new UTXOs as outputs. The difference between the two corresponds to the transaction fees, which can be collected by the miner who mines the block.
 

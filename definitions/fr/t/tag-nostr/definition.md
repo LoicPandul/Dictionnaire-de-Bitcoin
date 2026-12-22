@@ -14,6 +14,6 @@ Au-delà de ces 3 tags, le sens d'un tag dépend du kind et du NIP qui le défin
 
 Ce que les relais indexent reste une convention de NIP-01, et chaque relais choisit ce qu'il accepte de chercher. Un tag dont le nom compte plusieurs lettres, comme `title`, n'est pas couvert par cette convention : NIP-01 ne prévoit pas de filtre `#` pour lui, et un relais comme strfry rejette la requête. De même, seule la première valeur d'un tag est indexée : le relais recommandé ou le marqueur d'un tag `e` ne se cherchent pas.
 
-Le NIP-01 tel qu'il est versé en mai 2022 dans le dépôt des NIP ne connaissait que les tags `e` et `p`, et annonçait que d'autres tags viendraient plus tard. Le tag `a` est apparu en février 2023, dans NIP-33 et NIP-23, pour désigner ce qu'on appelait alors les événements remplaçables paramétrés (aujourd'hui adressables) ; NIP-01 ne l'a repris qu'en août 2023, quand il a absorbé NIP-33 ; dans la proposition alors en discussion, il s'appelait encore `i` quelques jours plus tôt.
+Le NIP-01 tel qu'il est versé en mai 2022 dans le dépôt des NIP ne connaissait que les tags `e` et `p`, et annonçait que d'autres tags viendraient plus tard. Le tag `a` est apparu en février 2023, dans NIP-33 et NIP-23, d'abord sous le nom `i` pendant une semaine, pour désigner ce qu'on appelait alors les événements remplaçables paramétrés (aujourd'hui adressables) ; NIP-01 ne l'a repris qu'en août 2023, quand il a absorbé NIP-33.
 
 *Le terme anglais* tag *s'emploie tel quel. On désigne un tag par son nom : « un tag `e` », « un tag `p` ».*

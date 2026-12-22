@@ -1,4 +1,4 @@
-Pièces physiques qui contiennent des bitcoins, créées à partir de 2011 par Mike Caldwell. Chaque pièce Casascius intègre une clé privée dissimulée sous un hologramme inviolable, qui permet à son détenteur d'accéder aux bitcoins associés.
+Pièces physiques qui contiennent des bitcoins, créées à partir de 2011 par Mike Caldwell. Chaque pièce Casascius intègre une clé privée dissimulée sous un hologramme qui garde la trace de toute ouverture. Cette clé permet à son détenteur d'accéder aux bitcoins associés.
 
 Les pièces étaient disponibles en plusieurs dénominations (1 BTC, 10 BTC, 25 BTC, 100 BTC...) et arborent un design avec un « B » doré. Elles permettaient de transférer physiquement des bitcoins sans passer par le réseau, en remettant simplement la pièce au destinataire.
 

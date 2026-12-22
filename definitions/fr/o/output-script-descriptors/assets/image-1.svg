@@ -93,7 +93,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="accolade" d="M846.5 240 V256 H1000.3 V240 M923.4 256 V288"/>
     <path class="accolade" d="M1028.5 240 V256 H1202.5 V240 M1115.5 256 V408"/>
     <text class="etiquette" x="377.4" y="328" text-anchor="middle">Empreinte et chemin</text>
-    <text class="secondaire" x="377.4" y="368" text-anchor="middle">clé maîtresse, BIP-84, compte 0</text>
+    <text class="secondaire" x="377.4" y="368" text-anchor="middle">clé maîtresse, BIP-0084, compte 0</text>
     <text class="etiquette" x="923.4" y="328" text-anchor="middle">Chaînes et index</text>
     <text class="secondaire" x="923.4" y="368" text-anchor="middle">0 externe, 1 interne</text>
     <text class="etiquette" x="711.1" y="448" text-anchor="middle">Clé publique étendue</text>

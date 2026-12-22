@@ -4,4 +4,4 @@ This script is similar to P2SH (*Pay to Script Hash*), since it also locks bitco
 
 With P2WSH, the signature script information (the `scriptWitness`, the equivalent of the `scriptSig`) is moved out of the traditional structure of the transaction into a separate section called the `Witness`. This move is a feature of the SegWit (*Segregated Witness*) upgrade that prevents signature-related malleability. P2WSH transactions are generally cheaper in fees than Legacy transactions, because the witness portion costs less.
 
-P2WSH addresses are written using the `Bech32` encoding, with a checksum in the form of a BCH code. These addresses always begin with `bc1q`. P2WSH is a SegWit version 0 output.
+P2WSH addresses are written using the `Bech32` encoding, with a checksum in the form of a BCH code. These addresses begin with `bc1q` on mainnet. P2WSH is a SegWit version 0 output.

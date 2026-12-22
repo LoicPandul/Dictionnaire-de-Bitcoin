@@ -1,1 +1,1 @@
-Name of the data file used by the Bitcoin Core software to store the current state of the mempool, which is the set of unconfirmed transactions waiting to be added to a block.
+Name of the data file in which Bitcoin Core saves, when the node shuts down, the contents of the mempool, which is the set of unconfirmed transactions waiting to be added to a block. It is reloaded at the next startup.

@@ -46,7 +46,7 @@ entries:
     authors:
       - "Carla Kirk-Cohen"
     created: "2024-01-12"
-    summary: "Expérience de signalement d'endossement des HTLC, pour préparer une défense contre le *channel jamming*. Chaque HTLC porte un champ TLV `endorsed` d'un octet (7 s'il est endossé, 0 sinon) que les nœuds relaient sans s'en servir pour décider, afin de collecter des données pour des algorithmes de réputation. La fin de l'expérience est fixée au 1er janvier 2026."
+    summary: "Expérience de signalement d'endossement des HTLC, pour préparer une défense contre le *channel jamming*. Chaque HTLC porte un champ TLV `endorsed` d'un octet (7 s'il est endossé, 0 sinon) que les nœuds relaient sans s'en servir pour décider, afin de collecter des données pour des algorithmes de réputation. L'expérience a pris fin le 1er janvier 2026."
     definition: "blip-0004"
     url: "https://github.com/lightning/blips/blob/master/blip-0004.md"
   - number: 10

@@ -2,4 +2,4 @@ Nœud individuel au sein de la *Spark Entity* (SE), participant au protocole de 
 
 Les SO jouent également un rôle de *watchtower* : ils surveillent la blockchain Bitcoin pour détecter d'éventuelles tentatives d'exit frauduleuses par d'anciens propriétaires.
 
-Si un SO est indisponible, les transferts peuvent être temporairement bloqués, mais les utilisateurs conservent la possibilité de sortir unilatéralement vers la couche principale. Au lancement de Spark, deux opérateurs (Lightspark et Flashnet) composent la SE, avec l'objectif d'élargir le nombre d'opérateurs à des juridictions diverses pour diffuser le risque.
+Si un SO est indisponible, les transferts peuvent être temporairement bloqués, mais les utilisateurs conservent la possibilité de sortir unilatéralement vers la couche principale. Au lancement de Spark, deux opérateurs (Lightspark et Flashnet) composent la SE, avec l'objectif d'élargir le nombre d'opérateurs à des juridictions diverses pour diffuser le risque. En décembre 2026, ils sont trois, avec Breez.

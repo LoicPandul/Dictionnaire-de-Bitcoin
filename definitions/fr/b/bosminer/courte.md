@@ -1,1 +1,1 @@
-Logiciel de minage *open source* écrit en Rust par Braiins pour les ASIC, intégré à Braiins OS et compatible avec Stratum V2.
+Logiciel de minage écrit en Rust par Braiins pour les ASIC, publié à l'origine en *open source*, intégré à Braiins OS et compatible avec Stratum V2.

@@ -26,9 +26,9 @@ Avec :
 * $A$ : La somme des clés publiques des inputs éligibles (P2TR, P2WPKH, P2SH-P2WPKH et P2PKH), c'est-à-dire $a \cdot G$ ;
 * $a$ : La somme des clés privées des inputs éligibles de la transaction d'Alice, les autres inputs étant ignorés ;
 * $outpoint_L$ : Le plus petit outpoint (lexicographiquement) utilisé en input de la transaction d'Alice ;
-* $\Vert$ : La concaténation (opération qui consiste à mettre bout-à-bout les opérandes) ;
+* $\Vert$ : La concaténation (opération qui consiste à mettre bout à bout les opérandes) ;
 * $G$ : Le point générateur de la courbe elliptique `secp256k1` ;
-* $hash$ : La fonction de hachage SHA256 taguée : étiquette `BIP0352/Inputs` pour $inputHash$, `BIP0352/SharedSecret` pour le calcul de $P_0$ ;
+* $hash$ : La fonction de hachage `SHA256` taguée : étiquette `BIP0352/Inputs` pour $inputHash$, `BIP0352/SharedSecret` pour le calcul de $P_0$ ;
 * $P_0$ : La première clé publique / adresse unique pour le paiement vers Bob ;
 * $0$ : Un entier permettant de générer plusieurs adresses de paiement uniques.
 
@@ -38,7 +38,7 @@ $$P_0\ =\ B_{spend}\ +\ hash(inputHash \cdot b_{scan} \cdot A\ \Vert\ 0) \cdot G
 Avec :
 * $b_{scan}$ : La clé privée de scan de Bob.
 
-S'il trouve $P_0$ comme une adresse qui contient un Silent Payment lui étant adressé, il calcule $p_0$, la clé privée permettant de dépenser les fonds envoyés par Alice sur $P_0$ :
+Si $P_0$ figure parmi les outputs d'une transaction, celle-ci contient un Silent Payment qui lui est adressé. Il calcule alors $p_0$, la clé privée permettant de dépenser les fonds envoyés par Alice sur $P_0$ :
 $$p_0\ =\ (b_{spend}\ +\ hash(inputHash \cdot b_{scan} \cdot A\ \Vert\ 0)) \mod n$$
 
 Avec :

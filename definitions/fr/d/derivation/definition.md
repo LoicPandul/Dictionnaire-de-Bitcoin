@@ -2,6 +2,6 @@ Désigne le processus de génération de paires de clés enfants à partir d'une
 * La dérivation normale (index de 0 à $2^{31} - 1$), qui place la clé publique parent compressée de 33 octets dans les données de `HMAC-SHA512`, suivie de l'index ;
 * La dérivation endurcie (index à partir de $2^{31}$), qui place `0x00` suivi de la clé privée parent de 32 octets dans les données de `HMAC-SHA512`, suivi de l'index.
 
-Le résultat de HMAC-SHA512 est divisé en deux : les premiers 256 bits sont additionnés à la clé parent pour produire la clé enfant (privée, ou publique après multiplication par le point générateur sur la courbe elliptique), et les 256 bits restants deviennent le code de chaîne enfant.
+Le résultat de `HMAC-SHA512` est divisé en deux : les premiers 256 bits sont additionnés à la clé parent pour produire la clé enfant (privée, ou publique après multiplication par le point générateur sur la courbe elliptique), et les 256 bits restants deviennent le code de chaîne enfant.
 
 ![Dérivation d'une clé enfant : la clé parent, l'index de 32 bits et le code de chaîne parent entrent dans HMAC-SHA512, dont les 512 bits se coupent en deux moitiés de 256 bits, la gauche s'ajoutant à la clé parent modulo n pour donner la clé enfant, la droite devenant le code de chaîne enfant.](./assets/image-1.png)

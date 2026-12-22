@@ -1,4 +1,4 @@
-Dans le BIP-0047, un code de paiement réutilisable est un identifiant statique généré à partir d'un portefeuille Bitcoin permettant d'engager une transaction de notification et de dériver des adresses uniques. Cela permet de ne pas faire de réutilisation d'adresses, qui mènent à une perte de la confidentialité, sans pour autant devoir dériver et transmettre manuellement de nouvelles adresses vierges à chaque paiement. Dans le BIP-0047, les codes de paiement réutilisables sont construits de la manière suivante :
+Dans le BIP-0047, un code de paiement réutilisable est un identifiant statique généré à partir d'un portefeuille Bitcoin permettant d'engager une transaction de notification et de dériver des adresses uniques. Cela permet de ne pas faire de réutilisation d'adresses, qui mène à une perte de la confidentialité, sans pour autant devoir dériver et transmettre manuellement de nouvelles adresses vierges à chaque paiement. Dans le BIP-0047, les codes de paiement réutilisables sont construits de la manière suivante :
 * L'octet 0 correspond à la version ;
 * L'octet 1 est un champ de bits permettant d'ajouter des informations en cas d'utilisation spécifique ;
 * L'octet 2 permet d'indiquer la parité du `y` de la clé publique ;
@@ -12,7 +12,7 @@ On ajoute généralement un octet de version (`0x47`) au départ du code de paie
 PM8TJSBiQmNQDwTogMAbyqJe2PE2kQXjtgh88MRTxsrnHC8zpEtJ8j7Aj628oUFk8X6P5rJ7P5qDudE4Hwq9JXSRzGcZJbdJAjM9oVQ1UKU5j2nr7VR5
 ```
 
-Dans l'implémentation PayNym du BIP-0047, les codes de paiement peuvent également être exprimés sous la forme d'identifiants associés à l'image d'un robot. Voici mon ancien par exemple : 
+Dans l'implémentation PayNym du BIP-0047, les codes de paiement peuvent également être exprimés sous la forme d'identifiants associés à une image, à l'origine celle d'un robot. Voici mon ancien par exemple : 
 
 ```text
 +throbbingpond8B1

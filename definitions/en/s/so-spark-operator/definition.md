@@ -2,4 +2,4 @@ Individual node within the Spark Entity (SE), participating in the threshold sig
 
 SOs also play a watchtower role: they monitor the Bitcoin blockchain to detect possible fraudulent exit attempts by former owners.
 
-If an SO is unavailable, transfers may be temporarily blocked, but users keep the ability to exit unilaterally to the base layer. At the launch of Spark, two operators (Lightspark and Flashnet) make up the SE, with the aim of expanding the number of operators across diverse jurisdictions to spread the risk.
+If an SO is unavailable, transfers may be temporarily blocked, but users keep the ability to exit unilaterally to the base layer. At the launch of Spark, two operators (Lightspark and Flashnet) make up the SE, with the aim of expanding the number of operators across diverse jurisdictions to spread the risk. In December 2026, there are three of them, with Breez.

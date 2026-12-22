@@ -9,6 +9,6 @@ Notons que la majorité des nœuds laissent les configurations par défaut telle
 
 ![Une transaction conforme au consensus mais non standard est refusée par les nœuds du réseau pair à pair, puis envoyée directement à un mineur qui l'inclut dans un bloc valide.](./assets/image-1.png)
 
-Par exemple, une transaction qui n'alloue aucuns frais est à la fois valide selon les règles de consensus et non standard, car la politique par défaut de Bitcoin Core pour le paramètre `minRelayTxFee` est de `0.000001` (en BTC/kvB).
+Par exemple, une transaction de 500 000 unités de poids peut être valide selon les règles de consensus, mais elle est non standard, car Bitcoin Core limite à 400 000 unités de poids les transactions qu'il relaie (`MAX_STANDARD_TX_WEIGHT`).
 
 *Les règles de standardisation constituent un sous-ensemble de la politique de mempool, elle-même sous-ensemble de la politique de relais des transactions, qui fait partie de la politique de relais au sens large. Il ne faut donc pas confondre les règles de standardisation avec la politique de mempool, qui est un concept plus englobant.*

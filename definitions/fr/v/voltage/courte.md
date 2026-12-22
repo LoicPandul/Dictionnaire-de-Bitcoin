@@ -1,1 +1,1 @@
-Plateforme d'hébergement de nœuds Lightning dans le *cloud*, qui permet aux entreprises et aux développeurs de faire tourner des nœuds LND sans administrer l'infrastructure, tout en gardant le contrôle de leurs clés.
+Plateforme d'infrastructure Lightning dans le *cloud*, qui permet aux entreprises d'envoyer et de recevoir des paiements sans administrer l'infrastructure. Son offre de nœuds LND en libre-service, ouverte aux développeurs, s'est arrêtée en août 2026.

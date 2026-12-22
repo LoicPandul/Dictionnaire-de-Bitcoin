@@ -3,4 +3,4 @@ In Samourai Wallet and other wallet software that implements it, a Cahoot is any
 * Stonewall x2 transactions;
 * Joinbot transactions.
 
-Samourai Wallet's servers were seized after the arrest of its two cofounders on April 24, 2024, and the service has been unavailable since.
+Samourai Wallet's servers were seized after the arrest of its two cofounders on April 24, 2024, and the service has been unavailable since. Ashigaru, a fork of this wallet, still offers Stowaway and Stonewall x2 transactions as of December 2026.

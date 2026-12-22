@@ -1,1 +1,1 @@
-Protocole qui inscrit des images directement dans la blockchain Bitcoin en les encodant dans de fausses clés publiques de sorties P2MS. Ces sorties ne sont jamais dépensées et alourdissent l'UTXO set des nœuds.
+Protocole qui inscrit des images directement dans la blockchain Bitcoin, en les encodant dans de fausses clés publiques de sorties P2MS ou, depuis 2024, dans des sorties P2WSH. Ces sorties, le plus souvent impossibles à dépenser, alourdissent l'UTXO set des nœuds.

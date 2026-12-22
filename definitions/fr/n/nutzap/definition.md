@@ -17,6 +17,6 @@ Tout observateur peut donc contrôler l'authenticité d'un nutzap sans interroge
 
 Le système a ses pièges. L'expéditeur doit se limiter aux mints que le destinataire a listés : un jeton émis ailleurs peut ne jamais être vu ou dépensé, et NIP-61 prévient qu'il risque de brûler son argent. Le destinataire devrait lui aussi choisir des mints qui gèrent P2PK (NUT-11), faute de quoi il recevrait des nutzaps que n'importe qui peut dépenser, et les preuves DLEQ (NUT-12), qui permettent la vérification hors ligne.
 
-NIP-61 est ajouté au dépôt des NIP le 25 octobre 2024, avec NIP-60, dans un commit de Pablo Fernandez, et porte aujourd'hui le statut `draft`.
+NIP-61 est ajouté au dépôt des NIP le 25 octobre 2024, avec NIP-60, dans un commit de Pablo Fernandez, et reste au statut `draft` en décembre 2026.
 
 *NIP-61 emploie aussi l'expression « Cashu zap ».*

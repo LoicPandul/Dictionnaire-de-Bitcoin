@@ -38,7 +38,7 @@ events:
 
   - date: "2017-07-21"
     title: "Verrouillage de BIP-0091"
-    text: "Plus de 80 % des blocs d'une fenêtre de 336 signalent le bit 4 : BIP-0091, proposé par James Hilliard, se verrouille. Il s'active le 23 juillet au bloc 477 120. Dès lors, les nœuds qui l'appliquent rejettent tout bloc qui ne signale pas SegWit, ce qui garantit son verrouillage."
+    text: "Plus de 80 % des blocs d'une fenêtre de 336 signalent le bit 4 : BIP-0091, proposé par James Hilliard, se verrouille. Il s'active le 23 juillet au bloc 477 120. Dès lors, les nœuds qui l'appliquent rejettent tout bloc qui ne signale pas SegWit, verrouillé le 9 août."
     related: ["bip-0091", "segwit", "segwit2x", "bip-0009"]
     sources:
       - "https://bitcoinmagazine.com/technical/bip-91-has-activated-heres-what-means-and-what-it-does-not"
@@ -72,7 +72,7 @@ events:
 
   - date: "2017-11-08"
     title: "Abandon de SegWit2x"
-    text: "Mike Belshe, Wences Casares, Jihan Wu, Jeff Garzik, Peter Smith et Erik Voorhees suspendent le hard fork vers des blocs de 2 Mo prévu par l'accord de New York, faute de consensus. Le cours du bitcoin atteint un record le lendemain."
+    text: "Mike Belshe, Wences Casares, Jihan Wu, Jeff Garzik, Peter Smith et Erik Voorhees suspendent le hard fork vers des blocs de 2 Mo prévu par l'accord de New York, faute de consensus. Dans les 20 minutes qui suivent, le cours du bitcoin atteint un record de 7 888 dollars."
     related: ["segwit2x", "nya-new-york-agreement", "hard-fork", "blocksize-war"]
     sources:
       - "https://web.archive.org/web/2018/https://lists.linuxfoundation.org/pipermail/bitcoin-segwit2x/2017-November/000685.html"
@@ -88,7 +88,7 @@ events:
       - "https://bitcoinmagazine.com/technical/developers-release-lightning-protocol-10-perform-successful-interoperability-tests"
 
   - date: "2017-12-10"
-    title: "Cboe lance les premiers contrats à terme sur le bitcoin"
+    title: "Cboe lance les premiers contrats à terme américains sur le bitcoin"
     text: "À 17 h, heure de Chicago, Cboe ouvre la cotation de ses contrats à terme sur le bitcoin, sous le symbole XBT. La demande fait tomber le site de la Bourse et une hausse de 25 % déclenche une pause de cotation."
     sources:
       - "https://ir.cboe.com/news/news-details/2017/Cboe-Bitcoin-Futures-Open-for-Trading-12-11-2017"

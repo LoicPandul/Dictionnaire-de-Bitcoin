@@ -1,1 +1,1 @@
-Fichier de Bitcoin Core qui conserve les statistiques de frais tirées des transactions récentes, pour aider l'utilisateur à choisir des frais adaptés au délai de confirmation voulu.
+Fichier où Bitcoin Core conservait les statistiques de frais tirées des transactions récentes, pour aider l'utilisateur à choisir des frais adaptés au délai de confirmation voulu. Depuis la version 32.1, il est remplacé par `fees/block_policy_estimates.dat`.

@@ -95,7 +95,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <rect class="sujet" x="480" y="144" width="280" height="400"/>
     <text class="nom-sujet" x="620" y="330" text-anchor="middle">Fonction</text>
     <text class="nom-sujet" x="620" y="374" text-anchor="middle">de hachage</text>
-    <text class="secondaire sur-sujet" x="620" y="426" text-anchor="middle">SHA-256</text>
+    <text class="secondaire sur-sujet" x="620" y="426" text-anchor="middle">SHA256</text>
 
     <path class="flux" d="M760 196 H846"/>
     <path class="flux" d="M760 492 H846"/>

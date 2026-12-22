@@ -7,6 +7,7 @@ This structure makes it possible to quickly verify whether a specific transactio
 * `HASH 8`;
 * `HASH 5-6`;
 * `HASH 1-2-3-4`.
+
 With these few pieces of information, the intermediate nodes can be computed all the way up to the Merkle root.
 
 ![Merkle proof of TX 7: with TX 7, HASH 8, HASH 5-6, and HASH 1-2-3-4, it is possible to recompute HASH 7, HASH 7-8, HASH 5-6-7-8, and then the Merkle root, without any of the other transactions.](../../../fr/a/arbre-de-merkle/assets/image-2.png)

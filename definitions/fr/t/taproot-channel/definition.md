@@ -1,3 +1,5 @@
 Canal Lightning ancré dans une sortie Taproot (P2TR), plutôt que dans une sortie SegWit classique (P2WSH). Les *Taproot channels* tirent parti des améliorations apportées par le soft fork Taproot activé en novembre 2021 sur Bitcoin.
 
 En cas de fermeture coopérative, un *Taproot channel* est plus efficace et plus confidentiel qu'un canal SegWit traditionnel : la transaction de fermeture ressemble à une dépense Taproot ordinaire via le *key path spend*, indiscernable d'un paiement simple on-chain. Cette propriété renforce la confidentialité des utilisateurs du Lightning Network.
+
+La spécification de ces canaux a été fusionnée dans le dépôt des BOLT en mai 2026, et LND prend en charge leur version définitive depuis la 0.21.0. Ils doivent toutefois rester privés : en décembre 2026, le protocole de *gossip* ne permet pas encore de les annoncer au réseau.

@@ -1,1 +1,1 @@
-Jeton que génère l'acheteur d'un *sidecar channel* sur Lightning Pool et que le bénéficiaire présente au vendeur pour obtenir l'ouverture du canal vers lui, et donc de la liquidité entrante.
+Jeton que génère l'acheteur d'un *sidecar channel* sur Lightning Pool et que le bénéficiaire enregistre sur son nœud pour que le vendeur ouvre le canal vers lui, et obtenir ainsi de la liquidité entrante.

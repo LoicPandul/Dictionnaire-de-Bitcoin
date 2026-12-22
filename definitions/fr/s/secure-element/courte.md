@@ -1,1 +1,1 @@
-Puce électronique résistante aux attaques physiques, qui stocke des données sensibles et exécute des opérations cryptographiques dans un environnement isolé. Dans un *hardware wallet*, elle génère et garde la clé privée, et signe sans jamais l'exposer.
+Puce électronique résistante aux attaques physiques, qui stocke des données sensibles et exécute des opérations cryptographiques dans un environnement isolé. Dans un *hardware wallet*, elle protège les clés privées contre l'extraction, même en cas d'accès physique à l'appareil.

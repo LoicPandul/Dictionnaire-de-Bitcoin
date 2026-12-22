@@ -1,1 +1,1 @@
-Bitcoin Core file that records the state of the mempool, that is, the set of unconfirmed transactions waiting to be included in a block.
+File in which Bitcoin Core saves, when the node shuts down, the contents of the mempool, that is, the set of unconfirmed transactions waiting to be included in a block, and reloads them at the next startup.

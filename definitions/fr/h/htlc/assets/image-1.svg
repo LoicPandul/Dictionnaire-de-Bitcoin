@@ -82,7 +82,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <circle class="acteur" cx="1088" cy="96" r="56"/><text class="etiquette" x="1088" y="107" text-anchor="middle">David</text>
     <!-- facture -->
     <rect class="reserve" x="424" y="184" width="416" height="48"/>
-    <text x="632" y="220" text-anchor="middle"><tspan class="etiquette">Facture</tspan><tspan class="mono" dx="16">h = SHA-256(s)</tspan></text>
+    <text x="632" y="220" text-anchor="middle"><tspan class="etiquette">Facture</tspan><tspan class="mono" dx="16">h = SHA256(s)</tspan></text>
     <path class="hors-chaine" d="M1088 240 H180" marker-end="url(#tete-lien)"/>
     <!-- HTLC posés vers David -->
     <path class="flux tirete" d="M176 336 H478"/>

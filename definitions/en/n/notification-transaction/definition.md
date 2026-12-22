@@ -4,4 +4,4 @@ In practice, when Alice wants to send payments to Bob using his payment code, sh
 
 ![Alice first sends Bob a single notification transaction, which carries her blinded payment code in an OP_RETURN output, then pays him at a new address for each payment.](../../../fr/t/transaction-de-notification/assets/image-1.png)
 
-The notification transaction needs to be sent only once for each pair of users. Subsequent payments between Alice and Bob no longer require this step.
+The notification transaction needs to be sent only once: subsequent payments from Alice to Bob no longer require this step. However, if Bob wants to pay Alice in turn, he must first send her his own notification transaction.

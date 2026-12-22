@@ -4,29 +4,29 @@
 
 events:
   - date: "2014-02-10"
-    title: "Mt.Gox accuse la malléabilité des transactions"
-    text: "Mt.Gox prolonge sans date de fin la suspension des retraits et accuse la malléabilité des transactions, qui permet de modifier l'identifiant d'une transaction sans invalider sa signature. Sur sa plateforme, le bitcoin tombe à 500 USD, contre 692 USD trois jours plus tôt."
+    title: "Mt. Gox accuse la malléabilité des transactions"
+    text: "Mt. Gox prolonge sans date de fin la suspension des retraits et accuse la malléabilité des transactions, qui permet de modifier l'identifiant d'une transaction sans invalider sa signature. Sur sa plateforme, le bitcoin tombe à 500 USD, contre 692 USD trois jours plus tôt."
     related: ["mtgox", "malleabilite-transaction"]
     sources:
       - "https://web.archive.org/web/20140210122955/https://www.mtgox.com/press_release_20140210.html"
       - "https://proof.csmonitor.com/Business/Latest-News-Wires/2014/0210/Bitcoin-crash-Prices-fall-after-withdrawals-are-frozen"
   - date: "2014-02-28"
-    title: "Faillite de Mt.Gox"
-    text: "Mt.Gox se place à Tokyo sous la protection de la loi sur les faillites. Mark Karpelès annonce la disparition de 850 000 BTC : 750 000 appartenant aux clients et 100 000 à la société. Les dettes dépassent 6,5 milliards de yens."
+    title: "Effondrement de Mt. Gox"
+    text: "Mt. Gox demande son redressement au tribunal de Tokyo. Mark Karpelès annonce la disparition de 850 000 BTC : 750 000 appartenant aux clients et 100 000 à la société. Les dettes dépassent 6,5 milliards de yens, et la procédure de faillite s'ouvre en avril."
     related: ["mtgox"]
     sources:
       - "https://csmonitor.com/layout/set/amphtml/Business/Latest-News-Wires/2014/0228/Mt.-Gox-bitcoin-exchange-files-for-bankruptcy-in-Japan"
       - "https://www.mprnews.org/story/2014/02/28/bitcoin-exchange-mtgox-files-for-bankruptcy"
   - date: "2014-04-07"
-    title: "Wladimir van der Laan prend la tête de Bitcoin Core"
-    text: "Gavin Andresen quitte son rôle de développeur principal de Bitcoin Core pour se consacrer à son poste de Chief Scientist de la Bitcoin Foundation. Wladimir van der Laan, que la fondation paie déjà à plein temps pour travailler sur le logiciel, lui succède comme mainteneur."
-    related: ["bitcoin-core", "mainteneur-principal-core"]
+    title: "Mara van der Laan prend la tête de Bitcoin Core"
+    text: "Gavin Andresen quitte son rôle de développeur principal de Bitcoin Core pour se consacrer à son poste de Chief Scientist de la Bitcoin Foundation. Mara van der Laan (alors Wladimir J. van der Laan), que la fondation paie déjà à plein temps pour travailler sur le logiciel, lui succède."
+    related: ["bitcoin-core", "mainteneur-principal-core", "van-der-laan-mara"]
     sources:
       - "https://web.archive.org/web/20140409000000/https://bitcoinfoundation.org/blog/?p=677"
       - "https://web.archive.org/web/2014/http://www.coindesk.com/gavin-andresen-steps-bitcoins-lead-developer/"
   - date: "2014-06"
     title: "GHash.io dépasse 51 % de la puissance de calcul"
-    text: "Le pool GHash.io fournit à plusieurs reprises plus de 51 % de la puissance de calcul du réseau, jusqu'à 12 heures d'affilée. Pour réduire sa part, BitFury retire 1,5 PH/s du pool le 13 juin."
+    text: "La pool GHash.io fournit à plusieurs reprises plus de 51 % de la puissance de calcul du réseau, jusqu'à 12 heures d'affilée. Pour réduire sa part, BitFury retire 1,5 PH/s de la pool le 13 juin."
     related: ["ghash-io", "attaque-des-51-pour-cent", "mining-pool"]
     sources:
       - "https://arstechnica.com/information-technology/2014/06/bitcoin-security-guarantee-shattered-by-anonymous-miner-with-51-network-power/"

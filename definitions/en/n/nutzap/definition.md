@@ -17,6 +17,6 @@ Any observer can therefore check the authenticity of a nutzap without asking any
 
 The system has its pitfalls. The sender must stick to the mints that the recipient has listed: a token issued elsewhere may never be seen or spent, and NIP-61 warns that the sender risks burning their money. The recipient should likewise choose mints that support P2PK (NUT-11), otherwise they would receive nutzaps that anyone can spend, and DLEQ proofs (NUT-12), which allow offline verification.
 
-NIP-61 was added to the NIP repository on October 25, 2024, along with NIP-60, in a commit by Pablo Fernandez, and has the status `draft`.
+NIP-61 was added to the NIP repository on October 25, 2024, along with NIP-60, in a commit by Pablo Fernandez, and remains at `draft` status in December 2026.
 
 *NIP-61 also uses the expression "Cashu zap".*

@@ -1,1 +1,1 @@
-Method of paying miners in a mining pool, derived from SMPPS, that gives more value to recently submitted shares in order to favor miners who stay active.
+Method of paying miners in a mining pool, derived from SMPPS, that pays the most recent shares first in order to favor miners who stay active.

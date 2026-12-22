@@ -1,4 +1,4 @@
-Short-lived outbound connection that Bitcoin Core opens every two minutes, once the 10 permanent outbound connections are filled (8 full-relay and 2 block-relay-only). It is limited to the `VERSION`/`VERACK` handshake, to verify that an address corresponds to a reachable Bitcoin node, and then closes.
+Short-lived outbound connection that Bitcoin Core opens every two minutes, once the 10 permanent outbound connections are filled (8 full-relay and 2 block-relay-only). It serves to verify that an address corresponds to a reachable Bitcoin node: it closes as soon as the peer sends its `version` message, without completing the handshake.
 
 The feeler connection alternates between two behaviors. If the eviction buffer contains addresses (the case of a collision when inserting into the "tried" table), it tests one: if the existing address responds, the new one is ignored; otherwise, the old one is replaced. This mechanism is called *test-before-evict*. If the buffer is empty, the feeler picks a random address from the "new" table and attempts to connect to it: on success, the address is promoted to "tried".
 

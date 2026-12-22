@@ -6,4 +6,4 @@ En novembre 1979, *Communications of the ACM* publie son article « How to Share
 
 En avril 1996, il présente avec Rivest PayWord et MicroMint, deux systèmes de micropaiement antérieurs à Bitcoin. En 2002, il partage avec Rivest et Adleman le prix Turing.
 
-Sur Bitcoin, son nom désigne le procédé qui fractionne une graine en plusieurs parts : le SLIP-39 de SatoshiLabs et le BIP-0093 (Codex32) l'emploient tous deux. Perdre quelques parts ne coûte alors pas la graine, et en voler quelques-unes ne la dévoile pas, tant que le seuil n'est pas atteint.
+Sur Bitcoin, son nom désigne le procédé qui fractionne une graine en plusieurs parts : le SLIP-0039 de SatoshiLabs et le BIP-0093 (Codex32) l'emploient tous deux. Perdre quelques parts ne coûte alors pas la graine, et en voler quelques-unes ne la dévoile pas, tant que le seuil n'est pas atteint.

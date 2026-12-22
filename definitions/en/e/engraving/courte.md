@@ -1,1 +1,1 @@
-Optional data string that successive holders of an RGB contract can inscribe in the history of its transitions, adding commemorative or descriptive information without affecting the validity of the operations.
+Optional data string that successive holders of an RGB contract could inscribe in the history of its transitions, adding commemorative or descriptive information without affecting the validity of the operations. It disappeared from RGB in 2025.

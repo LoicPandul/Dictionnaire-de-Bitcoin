@@ -22,7 +22,7 @@ events:
 
   - date: "2009-01-09"
     title: "Minage du bloc 1"
-    text: "Le bloc 1 est horodaté à 2 h 54 UTC, près de 6 jours après le bloc genèse. La chaîne de blocs commence à s'allonger avec la sortie du logiciel."
+    text: "Le bloc 1 est horodaté à 2 h 54 UTC, un peu plus de 5 jours après le bloc genèse. La chaîne de blocs commence à s'allonger avec la sortie du logiciel."
     related: ["genese"]
     sources:
       - "https://mempool.space/block/00000000839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048"

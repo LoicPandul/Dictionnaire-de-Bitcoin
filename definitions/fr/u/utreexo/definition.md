@@ -2,7 +2,7 @@ Protocole conçu par Tadge Dryja pour compacter l'UTXO set des nœuds Bitcoin à
 
 ![Preuve d'inclusion Utreexo : avec l'UTXO 3, le hash 4 et le hash 1-2 reçus avec la transaction, le nœud recalcule le hash 3, le hash 3-4 puis la racine, et la compare à la seule racine qu'il garde en RAM.](./assets/image-1.png)
 
-Dans cet exemple, j'ai intentionnellement réduit l'UTXO set à 4 UTXO pour faciliter la compréhension. En réalité, il faut imaginer qu'il existe environ 166 millions d'UTXO sur Bitcoin (chiffre du 26 octobre 2026). Sur ce schéma, le nœud Utreexo compact devrait uniquement conserver en RAM la Racine de Merkle. S'il reçoit une transaction dépensant l'UTXO n° 3 (la pilule pleine), la preuve consisterait en les éléments suivants :
+Dans cet exemple, l'UTXO set est intentionnellement réduit à 4 UTXO pour faciliter la compréhension. En réalité, il faut imaginer qu'il existe environ 166 millions d'UTXO sur Bitcoin (chiffre du 26 octobre 2026). Sur ce schéma, le nœud Utreexo compact devrait uniquement conserver en RAM la Racine de Merkle. S'il reçoit une transaction dépensant l'UTXO n° 3 (la pilule pleine), la preuve consisterait en les éléments suivants :
 * L'UTXO 3 ;
 * Le HASH 4 ;
 * Le HASH 1-2.

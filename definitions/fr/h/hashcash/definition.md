@@ -2,9 +2,9 @@ Système de preuve de travail conçu par Adam Back en 1997 pour lutter contre le
 
 ![Hashcash : l'expéditeur essaie environ un million de hachages pour trouver une empreinte commençant par 20 bits nuls, le destinataire la vérifie en un seul hachage.](./assets/image-1.png)
 
-HashCash a rapidement été adopté par des cypherpunks qui cherchaient à développer un système de monnaie électronique anonyme sans intermédiaire. En effet, l'innovation d'Adam Back a introduit pour la première fois la notion de rareté dans le monde numérique. On retrouve alors le concept de preuve de travail dans plusieurs systèmes de monnaies électroniques antérieurs à Bitcoin, dont :
+L'idée d'exiger un calcul pour freiner le spam avait déjà été décrite en 1992 par Cynthia Dwork et Moni Naor, dont Adam Back ne connaissait pas le travail. Hashcash a rapidement été adopté par des cypherpunks qui cherchaient à développer un système de monnaie électronique anonyme sans intermédiaire. En effet, un jeton coûteux à produire introduit une forme de rareté dans le monde numérique. On retrouve alors le concept de preuve de travail dans plusieurs systèmes de monnaies électroniques antérieurs à Bitcoin, dont :
 * b-money de Wei Dai publié en 1998 ;
 * RPOW de Hal Finney publié en 2004 ;
 * Bit Gold de Nick Szabo publié en 2005.
 
-Le principe de HashCash se retrouve également au sein du protocole Bitcoin, où il est utilisé comme mécanisme de protection face aux attaques Sybil.
+Le principe de Hashcash se retrouve également au sein du protocole Bitcoin, où il est utilisé comme mécanisme de protection face aux attaques Sybil.

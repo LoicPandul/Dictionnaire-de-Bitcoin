@@ -2,7 +2,7 @@ Amélioration du protocole de relais de Bitcoin qui permet aux nœuds de transme
 
 Ce problème est particulièrement critique pour les protocoles à contrainte temporelle comme le Lightning Network, où les transactions sont signées bien avant leur diffusion. Le taux de frais minimal accepté par un nœud dépend du contenu de sa mempool à un instant donné ; une transaction parente auparavant éligible au CPFP peut donc ne plus l'être au moment de sa diffusion.
 
-Le *package relay* résout ce problème en évaluant le taux de frais combiné d'un ensemble parent-enfant. L'implémentation actuelle dans Bitcoin Core se concentre sur une variante limitée à un parent et un enfant (1p1c), qui ne nécessite pas de modification du protocole P2P. Le BIP-0331 formalise la spécification plus générale du relais de paquets ancestraux. Le principal défi de développement réside dans la prévention des vulnérabilités de déni de service.
+Le *package relay* résout ce problème en évaluant le taux de frais combiné d'un ensemble parent-enfant. L'implémentation de Bitcoin Core (depuis la version 28.0) se concentre sur une variante limitée à un parent et un enfant (1p1c), qui ne nécessite pas de modification du protocole P2P. Le BIP-0331 formalise la spécification plus générale du relais de paquets ancestraux. Le principal défi de développement réside dans la prévention des vulnérabilités de déni de service.
 
 ![Une transaction parente à 1 sat/vB, seule sous le seuil de 5 sat/vB de la mempool, est rejetée ; évaluée en paquet 1p1c avec son enfant à 13 sat/vB, elle atteint un taux combiné de 7 sat/vB et entre dans la mempool.](./assets/image-1.png)
 

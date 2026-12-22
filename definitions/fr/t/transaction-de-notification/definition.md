@@ -4,4 +4,4 @@ Concrètement, lorsque Alice souhaite envoyer des paiements à Bob en utilisant 
 
 ![Alice envoie d'abord à Bob une seule transaction de notification, qui porte son code de paiement masqué dans un output OP_RETURN, puis le paie sur une nouvelle adresse à chaque paiement.](./assets/image-1.png)
 
-La transaction de notification n'a besoin d'être envoyée qu'une seule fois pour chaque paire d'utilisateurs. Les paiements suivants entre Alice et Bob ne nécessitent plus cette étape.
+La transaction de notification n'a besoin d'être envoyée qu'une seule fois : les paiements suivants d'Alice à Bob ne nécessitent plus cette étape. En revanche, si Bob veut payer Alice à son tour, il doit d'abord lui envoyer sa propre transaction de notification.

@@ -1,1 +1,1 @@
-Entreprise qui développe des solutions autour de Bitcoin, comme la sidechain Liquid, l'implémentation Lightning Core Lightning et les portefeuilles Jade et Green.
+Entreprise qui développe des solutions autour de Bitcoin, comme la sidechain Liquid, l'implémentation Lightning Core Lightning, le portefeuille matériel Jade et l'application Blockstream App (anciennement Green).

@@ -4,4 +4,4 @@ Ce script est similaire à P2PKH (*Pay to Public Key Hash*), puisqu'il verrouill
 
 ![En P2PKH, la signature et la clé publique sont placées dans le scriptSig de l'entrée ; en P2WPKH, le scriptSig reste vide et ces deux données passent dans le témoin, exclu du txid et pesé moins lourd.](./assets/image-1.png)
 
-Les adresses P2WPKH sont écrites en utilisant l'encodage `Bech32` avec une somme de contrôle sous forme de code BCH. Ces adresses commencent toujours par `bc1q`. P2WPKH est une sortie SegWit de version 0.
+Les adresses P2WPKH sont écrites en utilisant l'encodage `Bech32` avec une somme de contrôle sous forme de code BCH. Ces adresses commencent par `bc1q` sur le réseau principal. P2WPKH est une sortie SegWit de version 0.

@@ -11,4 +11,4 @@ OP_IF
 OP_ENDIF
 ```
 
-Ces artefacts numériques, comme des NFTs, peuvent être échangés et conservés.
+Ces artefacts numériques, comme des NFT, peuvent être échangés et conservés.

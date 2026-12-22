@@ -14,7 +14,7 @@ events:
 
   - date: "2018-01-23"
     title: "Gregory Maxwell propose Taproot"
-    text: "Gregory Maxwell décrit Taproot sur la liste bitcoin-dev. Une sortie engage une clé publique qui peut dépenser seule, ou révéler un script caché si les participants ne coopèrent pas. Une dépense coopérative ressemble alors à un simple paiement à une clé."
+    text: "Gregory Maxwell décrit Taproot sur la liste bitcoin-dev. Une sortie contient une clé publique : les participants signent ensemble pour la dépenser ou, s'ils ne coopèrent pas, révèlent un script caché dans cette clé. Une dépense coopérative ressemble alors à un simple paiement à une clé."
     related: ["taproot", "mast"]
     sources:
       - "https://web.archive.org/web/20200501222330/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-January/015614.html"
@@ -65,7 +65,7 @@ events:
 
   - date: "2018-11-15"
     title: "Scission de Bitcoin Cash entre ABC et SV"
-    text: "À 18 h 02 UTC, un hard fork divise Bitcoin Cash en deux chaînes : Bitcoin ABC et Bitcoin SV, développé par nChain, la société de Craig Wright. Une guerre de puissance de calcul s'engage entre les mineurs des deux camps."
+    text: "À 18 h 02 UTC, après le bloc 556 766, un hard fork divise Bitcoin Cash en deux chaînes : Bitcoin ABC et Bitcoin SV, développé par nChain, la société de Craig Wright. Une guerre de puissance de calcul s'engage entre les mineurs des deux camps."
     related: ["bch-bitcoin-cash", "bsv-bitcoin-satoshi-vision", "hard-fork"]
     sources:
       - "https://forklog.com/en/bitcoin-cash-forked-splitting-into-two-blockchains/"

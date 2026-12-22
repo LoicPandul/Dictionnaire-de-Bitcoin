@@ -106,13 +106,13 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="flux" d="M184 712 V568 H328"/>
     <text class="etiquette" x="384" y="798" text-anchor="middle" style="font-size:64px">+</text>
     <rect class="structure" x="432" y="712" width="240" height="128"/>
-    <text class="etiquette" x="552" y="764" text-anchor="middle">Clé M</text>
+    <text class="etiquette" x="552" y="764" text-anchor="middle">Point</text>
     <text class="mono" x="552" y="812" text-anchor="middle">t·G</text>
     <text class="etiquette" x="720" y="798" text-anchor="middle" style="font-size:64px">=</text>
     <rect class="sujet" x="768" y="712" width="480" height="128"/>
-    <text class="nom-sujet" x="1008" y="764" text-anchor="middle">Clé de sortie K</text>
+    <text class="nom-sujet" x="1008" y="764" text-anchor="middle">Clé de sortie Q</text>
     <text class="secondaire sur-sujet" x="996" y="812" text-anchor="end">sortie :</text>
-    <text class="mono sur-sujet" x="1012" y="812">OP_1 K</text>
+    <text class="mono sur-sujet" x="1012" y="812">OP_1 Q</text>
 
     <!-- Signature du chemin de clé -->
     <rect class="secret" x="848" y="504" width="320" height="80" rx="8"/>

@@ -1,1 +1,1 @@
-Ancien dossier contenant des bases de données pour le portefeuille Bitcoin Core. Depuis la version 0.16, cette base de données a été déplacée dans le dossier `wallets/`.
+Ancien dossier où Berkeley DB gardait ses fichiers journaux pour le portefeuille Bitcoin Core. Depuis la version 0.16, les nouvelles installations le plaçaient dans le dossier `wallets/`. Il a disparu avec la version 30.0, qui ne crée ni ne charge plus de portefeuilles Berkeley DB.

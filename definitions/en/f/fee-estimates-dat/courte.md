@@ -1,1 +1,1 @@
-Bitcoin Core file that keeps fee statistics drawn from recent transactions, to help the user choose fees suited to the desired confirmation time.
+File where Bitcoin Core kept fee statistics drawn from recent transactions, to help the user choose fees suited to the desired confirmation time. Since version 32.1, it has been replaced by `fees/block_policy_estimates.dat`.

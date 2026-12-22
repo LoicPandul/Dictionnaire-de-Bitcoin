@@ -1,1 +1,1 @@
-Former directory containing databases for the Bitcoin Core wallet. Since version 0.16, this database has been moved to the `wallets/` directory.
+Former directory where Berkeley DB kept its log files for the Bitcoin Core wallet. Starting with version 0.16, new installations placed it in the `wallets/` directory. It disappeared with version 30.0, which no longer creates or loads Berkeley DB wallets.

@@ -6,4 +6,4 @@ Le spread rétrospectif, quant à lui, est le ratio entre l'anonset rétrospecti
 
 Ces deux indicateurs permettent d'évaluer l'efficacité du mixage de la pièce par rapport au potentiel offert par la pool. Un spread prospectif faible, comme 5 % par exemple, indique une importante marge d'amélioration possible par des mixages supplémentaires. Inversement, un spread prospectif élevé, par exemple 97 %, signifie que peu d'anonset supplémentaire peut être gagné avec des coinjoins supplémentaires.
 
-*Samourai Wallet a cessé ses activités le 24 avril 2024, avec l'arrestation de ses fondateurs et la saisie de ses serveurs : ces indicateurs ne s'appliquent plus qu'aux mixages réalisés avant cette date.*
+*Samourai Wallet a cessé ses activités le 24 avril 2024, avec l'arrestation de ses fondateurs et la saisie de ses serveurs. La plateforme OXT, dont Whirlpool Stat Tool tirait ses données, est hors ligne depuis.*

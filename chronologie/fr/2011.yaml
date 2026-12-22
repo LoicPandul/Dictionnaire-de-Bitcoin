@@ -51,7 +51,7 @@ events:
 
   - date: "2011-10-18"
     title: "Gavin Andresen rédige BIP-0011, BIP-0012 et BIP-0013"
-    text: "Gavin Andresen rédige trois propositions pour les transactions multisignatures : BIP-0011 rend standard les transactions M-de-N, BIP-0012 crée l'opcode `OP_EVAL` et BIP-0013 définit un format d'adresse pour payer vers le *hash* d'un script."
+    text: "Gavin Andresen rédige trois propositions pour les transactions multisignatures : BIP-0011 rend standard les transactions M-de-N, BIP-0012 propose l'opcode `OP_EVAL`, jamais activé, et BIP-0013 définit un format d'adresse pour payer vers le *hash* d'un script."
     related: ["bip-0011", "bip-0012", "bip-0013", "op-eval", "multisig"]
     sources:
       - "https://github.com/bitcoin/bips/blob/master/bip-0011.mediawiki"

@@ -1,1 +1,1 @@
-Séparation temporaire de la blockchain, aussi appelée embranchement naturel, qui survient quand plusieurs mineurs diffusent presque en même temps un bloc à la même hauteur.
+Séparation de la blockchain, temporaire quand plusieurs mineurs diffusent presque en même temps un bloc à la même hauteur (embranchement naturel), ou durable quand des nœuds appliquent des règles de consensus différentes.

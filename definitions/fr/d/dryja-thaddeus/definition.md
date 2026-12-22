@@ -6,4 +6,4 @@ En 2017, Dryja travaille au MIT Digital Currency Initiative sur lit, un logiciel
 
 Le 3 juin 2019, il dépose seul sur ePrint l'article « Utreexo: A dynamic hash-based accumulator optimized for the Bitcoin UTXO set ». Un nœud ne conserve plus l'UTXO set complet, mais un accumulateur à base de hachages dont la taille croît de façon logarithmique, et chaque transaction apporte la preuve d'inclusion de ses entrées.
 
-En 2025, il cosigne avec Calvin Kim et Davidson Souza trois brouillons de BIP sur Utreexo, numérotés de 181 à 183, dont BIP-0181 pour l'accumulateur.
+En 2025, il cosigne avec Calvin Kim et Davidson Souza trois brouillons de BIP sur Utreexo, numérotés de 181 à 183, dont BIP-0181 pour l'accumulateur. En décembre 2026, ils ne sont pas encore fusionnés dans le dépôt des BIP.

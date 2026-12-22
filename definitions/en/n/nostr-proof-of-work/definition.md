@@ -8,4 +8,4 @@ Let's take an example. A relay announces in its NIP-11 information document a `m
 
 The difference from Bitcoin is large. No chain links the proofs together, no block is rewarded, and the difficulty is not adjusted: each relay that requires one sets its own threshold, and the author redoes the work for each of their events. Because the ID does not depend on the signature, the computation can be outsourced to a provider, possibly a paid one, which spares a phone from computing it itself. NIP-17 private messages go through random keys, so relays cannot apply anti-spam based on a key's reputation to them: NIP-59 recommends NIP-42 authentication instead, and leaves clients free to add a proof of work to the envelope.
 
-NIP-13, written by William Casarin, was added to the NIPs repository by fiatjaf on May 6, 2022, and remains at `draft` status. A section on searching by proof-of-work prefix was removed from it in August 2024.
+NIP-13, written by William Casarin and Cameri, was added to the NIPs repository by fiatjaf on May 6, 2022, and remains at `draft` status. A section on searching by proof-of-work prefix was removed from it in August 2024.

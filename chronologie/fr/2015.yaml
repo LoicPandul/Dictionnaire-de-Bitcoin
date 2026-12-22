@@ -58,7 +58,7 @@ events:
       - "https://www.lexgo.be/en/news-and-articles/3381-european-court-of-justice-considers-the-exchange-of-traditional-currencies-for-bitcoins-exempt-from-vat"
   - date: "2015-11-27"
     title: "Bitcoin Core intègre le RBF optionnel"
-    text: "Wladimir van der Laan fusionne dans Bitcoin Core le *Replace-by-Fee* optionnel de Peter Todd. Une transaction qui le signale par son champ `nSequence` peut être remplacée dans la *mempool* par une version qui paie plus de frais. La fonction sort avec la version 0.12.0."
+    text: "Mara van der Laan (alors Wladimir J. van der Laan) fusionne dans Bitcoin Core le *Replace-by-Fee* optionnel de Peter Todd. Une transaction qui le signale par son champ `nSequence` peut être remplacée dans la *mempool* par une version qui paie plus de frais. La fonction sort avec la version 0.12.0."
     related: ["rbf-replace-by-fee", "bip-0125", "bitcoin-core"]
     sources:
       - "https://github.com/bitcoin/bitcoin/pull/6871"
