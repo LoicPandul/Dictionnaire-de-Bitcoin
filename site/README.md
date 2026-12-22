@@ -76,6 +76,8 @@ Elles reprennent celles de pandul.fr sans le préfixe `/dictionnaire`, pour que 
 | Spécifications | `/specifications/` et `/specifications/<série>/` | `/en/specifications/…` |
 | Recherche | `/recherche/?q=…` | `/en/search/?q=…` |
 
+Les BIP numérotés ne sont pas listés à la lettre B : ils ont leur page, `/categorie/bip/`, où mènent une ligne en tête de `/lettre/b/` et la case « BIP » qui ferme chaque alphabet. Aucune adresse ne change, et le rang d'une entrée dans le livre (« Entrée 120 sur 1 536 ») compte toujours les BIP.
+
 Les catégories de pandul.fr renommées en 2027 (`histoire`, `organisation`, `communaute`, `outil`) sont redirigées dans `_redirects` vers leur remplaçante, calculée depuis `docs/edition-2027/reclassement.tsv`.
 
 ## Contenus de l'édition 2027
@@ -84,8 +86,8 @@ Tout est lu dans les fichiers présents, sans liste écrite dans le code : une c
 
 - **Parties et catégories** : `templates/parts.yaml` range chaque catégorie dans une partie (technique, écosystème, personnes, spécifications), avec son nom affiché et son pictogramme. Une catégorie absente de ce fichier rejoint la partie technique.
 - **Chronologie** : `chronologie/<langue>/*.yaml`, une section par fichier (« avant-2009 » en tête). Chaque date liée à une définition (`related`) apparaît aussi sur la page de cette définition ; un slug qui n'existe plus n'est simplement pas lié.
-- **Spécifications** : `specifications/fr/*.yaml`, regroupées comme dans le livre (`templates/editions.yaml` : BOLT et bLIP ensemble). La définition consacrée à un document (`definition`) affiche sa fiche (statut, auteurs, date). En anglais, le résumé vient de `specifications/en/<série>.yaml` (même `id`) ou d'un champ `summary_en` quand ils existeront ; d'ici là la page anglaise montre le français, signalé.
-- **Versions courtes** : `courte.md` sert de résumé dans les listes, les cartes d'aperçu et la recherche.
+- **Spécifications** : `specifications/fr/*.yaml`, regroupées comme dans le livre (`templates/editions.yaml` : BOLT et bLIP ensemble). La définition consacrée à un document (`definition`) affiche sa fiche (statut, auteurs, date). En anglais, le résumé vient de `specifications/en/<série>.yaml` (même `id`) ou d'un champ `summary_en` quand ils existeront ; d'ici là la page anglaise montre le français, signalé. Une série de plus de 40 documents (les BIP) reçoit un champ pour la filtrer par numéro ou par mot ; sans JavaScript, le champ reste caché et la liste entière se lit.
+- **Versions courtes** : `courte.md` ouvre la page du mot, avant le texte long (« En détail »), et sert de résumé dans les listes, les cartes d'aperçu et la recherche. `lib/tete.mjs` évite la redite à l'affichage : une phrase d'ouverture du texte long dont tous les mots de sens sont déjà dans la version courte n'est pas répétée, et un texte long à peine plus long que la version courte s'affiche seul, en grand. Les fichiers des définitions ne changent pas. Une entrée sans `courte.md` montre son texte long seul.
 - **Schémas** : le SVG du dossier `assets/` quand il existe (format préféré de la charte), sinon le PNG ; sous 640 px, l'image garde 640 px dans un cadre qui défile.
 - **Images de tiers** (logos, avatars) : leur crédit vient du champ `credit` de l'image dans `metadata.yaml` (`assets: - filename: … credit: "…"`). Il s'affiche sous l'image, en français et en anglais, et dans la vue agrandie ; une image créditée suit la largeur de l'écran au lieu du cadre de 640 px des schémas. `npm run check` vérifie que chaque crédit est bien affiché.
 
@@ -106,10 +108,11 @@ La chronologie suit la même règle avec `chronologie/en/`.
 ## Fichiers
 
 - `build.mjs` : le générateur. `lib/content.mjs` lit les définitions (même calcul des slugs, catégories, descriptions et voisins que pandul.fr) ; `lib/markdown.mjs` rend le Markdown et compose les formules avec KaTeX au build ; `lib/templates.mjs` écrit les pages ; `lib/seo.mjs` le JSON-LD, le sitemap et robots.txt ; `lib/cloudflare.mjs` `_headers` et `_redirects`.
+- `lib/tete.mjs` : la tête d'une page de définition, version courte puis texte long sans redite.
 - `lib/i18n.mjs` : langues, chemins et textes de l'interface. `lib/edition.mjs` : parties, chronologie et spécifications.
 - `lib/archivo-advances.json` : chasses d'Archivo Titre, pour calculer au build la taille de chaque vedette (deux lignes au plus à toutes les largeurs) ; `lib/allee.json` : l'Allée des baobabs de la couverture.
 - `static/css/site.css` : toute la mise en forme, jetons en tête. `static/js/site.js` : thème, barre, transitions entre pages, recherche, 404. `static/js/accueil.js` : le mot du jour et la tranche. Le build retire les commentaires du CSS et des scripts.
-- Dans `static/js/site.js`, `VISES` associe ce qu'un lecteur tape au terme qu'il cherche (« l2 » → SURCOUCHE, « 24 mots » → PHRASE DE RÉCUPÉRATION) et `SYNONYMES` traduit mot à mot de l'anglais : c'est là qu'on ajoute une requête qui ne trouve pas son terme. Les valeurs sont des noms français du dictionnaire ; elles servent aussi aux pages anglaises.
+- Dans `static/js/site.js`, `VISES` associe ce qu'un lecteur tape au terme qu'il cherche (« l2 » → SURCOUCHE, « 24 mots » → PHRASE DE RÉCUPÉRATION) et `SYNONYMES` traduit mot à mot de l'anglais : c'est là qu'on ajoute une requête qui ne trouve pas son terme. Les valeurs sont des noms français du dictionnaire ; elles servent aussi aux pages anglaises. `SYNONYMES` et la tolérance aux fautes servent aussi au filtre des BIP.
 - `static/fonts/` : Archivo et Atkinson Hyperlegible Mono, sous licence OFL (textes joints).
 - `tools/allee.py` : l'Allée des baobabs. `tools/prepare-assets.py` : pages et vidéo du livre imprimé (voir l'en-tête du script).
 

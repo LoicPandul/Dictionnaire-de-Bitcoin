@@ -163,10 +163,7 @@ Nouvel audit à 390, 768 et 1 440 px, en français et en anglais, en clair et en
 
 ### À décider
 
-1. La définition courte en tête de page, avant le texte long.
-2. Un champ pour filtrer les BIP par numéro ou par mot sur `/specifications/bip/` : au téléphone, 219 pastilles à faire défiler.
-3. Un lien « Lettres » dans la barre sur ordinateur, où l'alphabet n'est qu'en pied de page.
-4. `/categorie/bip/` (194 définitions) et `/specifications/bip/` (219 documents) : deux pages « BIP » à distinguer par leur titre.
+Les quatre points laissés ouverts sont traités dans la section suivante.
 
 ### Contrôles
 
@@ -174,3 +171,24 @@ Nouvel audit à 390, 768 et 1 440 px, en français et en anglais, en clair et en
 - Clavier : `/` et `Ctrl K`, flèches, Entrée, Échap, retour du focus, contour visible à chaque arrêt.
 - `npm run check` : « Tout est conforme », 0 lien cassé. Il contrôle aussi l'index de recherche (une page par terme, autant de résumés que de termes).
 - Poids compressé : CSS et `site.js` 30,6 → 30,0 Ko, `accueil.js` 5,9 → 4,8 Ko, index complet 135,6 → 132,7 Ko, `/utxo/` 10,3 → 10,4 Ko, `/lettre/b/` 33,2 → 35,0 Ko (le nom de 197 BIP).
+
+## Cinq ajouts du 22 décembre 2026
+
+En français et en anglais, à 390, 768 et 1 440 px, en clair et en sombre. La direction ne change pas ; les règles nouvelles sont dans la section 19 de `direction.md`.
+
+| Ajout | Constat de départ | Ce qui est en place |
+| --- | --- | --- |
+| Version courte en tête | Le lecteur entrait dans un texte de plusieurs écrans sans réponse immédiate. | `courte.md` ouvre la page au corps de l'énoncé, le texte long suit sous « En détail » (« In detail »). En anglais : la version traduite, ou la française avec « In French ». |
+| Redites | Le texte long commence souvent par la même phrase que la version courte. | Réglé à l'affichage, sans toucher aux définitions : une phrase d'ouverture que la version courte dit déjà n'est pas répétée (78 pages en français, 114 en anglais) ; un texte long qui n'ajoute presque rien se lit seul, dans le style de la version courte (73 et 88 pages). |
+| Filtre des BIP | Au téléphone, 219 pastilles à faire défiler pour atteindre un numéro. | Un champ, par numéro ou par mot, avec la tolérance de la recherche ; compte annoncé, faute corrigée et dite, état vide avec trois issues. Sans JavaScript, le champ est absent et la liste entière se lit. |
+| « Lettres » dans la barre | Sur ordinateur, l'alphabet n'était qu'en pied de page. | Premier lien de la barre, vers la page A ; il est marqué sur les 26 pages de lettre. |
+| BIP hors de la lettre B | 194 lignes de BIP sur les 338 de la page B. | Une ligne bien visible en tête de la page B et une case « BIP » au bout de chaque alphabet mènent à `/categorie/bip/`. Les compteurs, « précédent » et « suivant » suivent ; aucune adresse ne change. |
+| Deux pages « BIP » | `/categorie/bip/` et `/specifications/bip/` portaient le même titre. | `/specifications/bip/` devient « Résumés des BIP » (« BIP summaries »), et chaque page renvoie à l'autre. La page des BOLT et des bLIP suit la même forme. |
+
+### Contrôles des cinq ajouts
+
+- Débordement : 0 sur 18 pages × 9 largeurs. La barre tient sur une ligne à 49 largeurs, dans les deux langues.
+- axe (WCAG 2.2 AA et bonnes pratiques) : 0 règle en défaut, en clair et en sombre.
+- Recherche : 198 requêtes sur 198. Filtre des BIP : 61 contrôles sur 61 (numéro, mot, faute, statut, état vide, clavier, adresse partagée, sans JavaScript).
+- `npm run check` : « Tout est conforme », 0 lien cassé. Il contrôle aussi la version courte en tête de page et les BIP hors de la lettre B.
+- Poids compressé : `/utxo/` 10,4 → 10,7 Ko, `/lettre/b/` 35,0 → 21,2 Ko, `/specifications/bip/` 61,5 → 62,0 Ko ; CSS et `site.js` 30,0 → 32,1 Ko (le filtre). Index de recherche inchangé.
