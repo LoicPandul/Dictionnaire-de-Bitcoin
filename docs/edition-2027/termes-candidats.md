@@ -165,6 +165,39 @@ Total : 150 candidats (A : 18, B : 89, C : 43).
 | C | Zawy's alternating timestamp attack | `alternating-timestamp-attack` | ATTAQUE | [Delving Bitcoin](https://delvingbitcoin.org/t/zawys-alternating-timestamp-attack/1062) | Variante d'attaque sur les horodatages étudiée avec le *time warp*. |
 | C | ZKCP (Zero-Knowledge Contingent Payment) | `zkcp-zero-knowledge-contingent-payment` | CRYPTOGRAPHIE | [Optech, sujet](https://bitcoinops.org/en/topics/acc/) ; [Optech, 28/02/2024](https://bitcoinops.org/en/newsletters/2024/02/28/) | Paiement conditionné à une preuve à divulgation nulle, cité avec BitVM et l'ecash. |
 
+## Rédigés en décembre 2026
+
+Candidats de cette liste qui ont désormais leur entrée :
+
+| Terme | Entrée |
+|---|---|
+| Accumulateur cryptographique | `accumulateur-cryptographique` |
+| Agrégation de signatures | `agregation-de-signatures` |
+| Attaque par canal auxiliaire | `attaque-par-canal-auxiliaire` |
+| Bridge | `bridge` |
+| Clé interne | `cle-interne` |
+| Clé NUMS | `nums-nothing-up-my-sleeve` |
+| CVE-2018-17144 | `cve-2018-17144` |
+| dbcache | `dbcache` |
+| Great Script Restoration | `great-script-restoration` |
+| Hashlock | `hashlock` |
+| Introspection | `introspection` |
+| MEV | `mev-miner-extractable-value` |
+| OP_CHECKCONTRACTVERIFY | `op-checkcontractverify-0xbb` |
+| OP_TEMPLATEHASH | `op-templatehash-0xce` |
+| Preuve de paiement | `preuve-de-paiement` |
+| Private broadcast | `private-broadcast` |
+| Reproducible builds | `reproducible-builds` |
+| Réutilisation de nonce | `reutilisation-de-nonce` |
+| Signature à seuil | `signature-a-seuil` |
+| Taptree | `taptree` |
+| Transaction pré-signée | `transaction-pre-signee` |
+| Zero-fee commitments | `zero-fee-commitments` |
+
+Le canal zero-conf n'a pas d'entrée propre : `turbo-channel` le décrit déjà.
+
+18 autres termes, absents de cette liste, ont été rédigés en même temps : `bitcoin-org`, `crypto-anarchisme`, `cryptographie-asymetrique`, `firmware`, `gpu-graphics-processing-unit`, `handshake`, `hashprice`, `marche-des-frais`, `mica-markets-in-crypto-assets`, `mpc-multi-party-computation`, `not-your-keys-not-your-coins`, `pgp-pretty-good-privacy`, `plateforme-d-echange`, `reserve-de-valeur`, `rsa`, `signalement-obligatoire`, `sortie-unilaterale` et `testnet5`.
+
 ## Déjà couverts sous un autre nom
 
 Sujets de l'index Optech (et quelques synonymes croisés dans les fils) qui ont déjà une entrée. Ne pas les recréer ; au besoin, ajouter le synonyme dans l'entrée existante.
