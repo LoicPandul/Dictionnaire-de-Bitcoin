@@ -73,7 +73,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   <g id="schema">
     <circle class="acteur" cx="96" cy="112" r="60"/><text class="etiquette" x="96" y="124" text-anchor="middle">Alice</text>
     <circle class="acteur" cx="96" cy="320" r="60"/><text class="etiquette" x="96" y="332" text-anchor="middle">Bob</text>
-    <circle class="acteur" cx="96" cy="528" r="60"/><text class="etiquette" x="96" y="540" text-anchor="middle">Carole</text>
+    <circle class="acteur" cx="96" cy="528" r="60"/><text class="etiquette" x="96" y="540" text-anchor="middle">Carol</text>
     <rect class="secret" x="184" y="80" width="160" height="64" rx="8"/><text class="etiquette" x="264" y="123" text-anchor="middle">Clé 1</text>
     <rect class="secret" x="184" y="288" width="160" height="64" rx="8"/><text class="etiquette" x="264" y="331" text-anchor="middle">Clé 2</text>
     <rect class="secret" x="184" y="496" width="160" height="64" rx="8"/><text class="etiquette" x="264" y="539" text-anchor="middle">Clé 3</text>

@@ -89,7 +89,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 <path class="hors-chaine lien" d="M808 476 H856 V416 H900"/>
 <rect class="valeur" x="904" y="384" width="144" height="64" rx="32"/><text class="etiquette" x="976" y="427" text-anchor="middle">VTXO</text>
 <path class="lien" d="M1048 416 H1112"/>
-<circle class="acteur" cx="1180" cy="416" r="56"/><text class="secondaire" x="1180" y="426" text-anchor="middle">Carole</text>
+<circle class="acteur" cx="1180" cy="416" r="56"/><text class="secondaire" x="1180" y="426" text-anchor="middle">Carol</text>
 <path class="hors-chaine lien" d="M808 476 H856 V552 H900"/>
 <rect class="valeur" x="904" y="520" width="144" height="64" rx="32"/><text class="etiquette" x="976" y="563" text-anchor="middle">VTXO</text>
 <path class="lien" d="M1048 552 H1112"/>
