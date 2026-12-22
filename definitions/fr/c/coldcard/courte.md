@@ -1,1 +1,1 @@
-Famille de *hardware wallets* fabriqués par Coinkite, conçus exclusivement pour Bitcoin. Ils peuvent fonctionner sans jamais être connectés à un ordinateur, en échangeant les transactions par carte microSD, NFC ou QR code, et proposent de nombreuses options de sécurité comme le *Duress PIN*.
+Famille de *hardware wallets* de Coinkite, réservés à Bitcoin, qui peuvent signer sans être connectés à un ordinateur, par carte microSD, NFC ou QR code. Une faille dans la génération des graines, corrigée en 2026, a permis des vols de bitcoins.

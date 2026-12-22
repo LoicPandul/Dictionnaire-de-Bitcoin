@@ -1,1 +1,1 @@
-Electronic chip resistant to physical attacks, which stores sensitive data and performs cryptographic operations in an isolated environment. In a hardware wallet, it generates and holds the private key and signs without ever exposing it.
+Electronic chip resistant to physical attacks, which stores sensitive data and performs cryptographic operations in an isolated environment. In a hardware wallet, it protects the private keys against extraction, even if someone gains physical access to the device.
