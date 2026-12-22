@@ -1,1 +1,1 @@
-Actifs qu'un expéditeur conserve dans son arbre d'actifs lors d'un transfert Taproot Assets, par opposition aux actifs envoyés. Ils doivent être ré-ancrés dans une nouvelle racine de Merkle après la transaction.
+Actifs Taproot Assets qui partagent la sortie Bitcoin d'un actif transféré, sans être concernés par le transfert. Cette sortie étant dépensée, ils doivent être ré-ancrés dans une nouvelle sortie pour continuer d'exister.

@@ -1,1 +1,1 @@
-Assets that a sender keeps in their asset tree during a Taproot Assets transfer, as opposed to the assets sent. They must be re-anchored in a new Merkle root after the transaction.
+Taproot Assets that share the Bitcoin output of an asset being transferred, without being involved in the transfer. Since this output is spent, they must be re-anchored in a new output to continue to exist.

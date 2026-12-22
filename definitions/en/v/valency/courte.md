@@ -1,1 +1,1 @@
-Public right declared in advance in an RGB contract, which stores no explicit state and can be exercised later through a state extension to evolve the contract state.
+Public right declared in advance in an RGB contract, which stored no explicit state and could be exercised later through a state extension to evolve the contract state. It was removed from RGB in 2025.

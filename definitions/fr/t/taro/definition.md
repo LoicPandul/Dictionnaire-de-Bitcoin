@@ -1,1 +1,1 @@
-Ancien nom du protocole Taproot Assets Protocol. 
+Ancien nom du Taproot Assets Protocol. 
