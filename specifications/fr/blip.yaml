@@ -118,6 +118,7 @@ entries:
       - "Bastien Teinturier"
     created: "2024-07-19"
     summary: "Extension qui ajoute des informations de contact à un paiement BOLT-12, dans des champs TLV de l'`invoice_request`. Le destinataire reconnaît un contact connu ou ajoute le payeur à ses contacts, et peut le payer en retour sans autre échange grâce à l'offre ou au nom BIP-0353 que le payeur révèle."
+    definition: "blip-0042"
     url: "https://github.com/lightning/blips/blob/master/blip-0042.md"
   - number: 50
     id: "bLIP-0050"

@@ -1293,6 +1293,7 @@ entries:
       - "Oren Z"
     created: "2026-02-05"
     summary: "Format JSON des plans de récupération à verrou temporel, en cas de perte de la graine ou de succession. Un plan contient 2 transactions présignées : une transaction d'alerte qui consolide les fonds, puis une transaction de récupération, bloquée par un verrou relatif, qui les envoie vers des portefeuilles de secours et laisse au propriétaire le temps d'annuler."
+    definition: "bip-0128"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0128.mediawiki"
   - number: 129
     id: "BIP-0129"
@@ -1417,6 +1418,7 @@ entries:
       - "Pyth"
     created: "2026-05-11"
     summary: "Définit un chiffrement compact pour sauvegarder des *descriptors*, des politiques de portefeuille (BIP-0388) ou d'autres métadonnées, sans aucune clé privée. La clé de chiffrement découle des clés publiques du *descriptor* : chaque détenteur d'une clé peut déchiffrer la sauvegarde, alors que le service qui la stocke ne voit ni les adresses ni la structure des scripts."
+    definition: "bip-0138"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0138.md"
   - number: 139
     id: "BIP-0139"
@@ -1428,6 +1430,7 @@ entries:
       - "Pyth"
     created: "2026-05-11"
     summary: "Définit un format d'export commun pour les métadonnées d'un portefeuille : comptes, *descriptors*, signataires, étiquettes, transactions, pièces et PSBT. Un logiciel peut ainsi relire ce qu'un autre a écrit. Un registre de champs, annexé au BIP, permet aux développeurs de déclarer les champs qu'ils utilisent."
+    definition: "bip-0139"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0139.md"
   - number: 140
     id: "BIP-0140"
@@ -1906,6 +1909,7 @@ entries:
     created: "2026-04-22"
     replaces: [320]
     summary: "Réserve 24 bits du champ `nVersion` de l'en-tête de bloc comme espace de *nonce* supplémentaire pour les mineurs, au lieu des 16 bits du BIP-0320 qu'il remplace. Certains appareils de minage manquaient déjà de place et commençaient à prendre des bits du champ `nTime`."
+    definition: "bip-0323"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0323.mediawiki"
   - number: 324
     id: "BIP-0324"
@@ -2022,6 +2026,7 @@ entries:
       - "Ram"
     created: "2026-08-21"
     summary: "Ajoute le message P2P facultatif `staletip`, par lequel un nœud annonce à ses pairs les blocs récents restés hors de la chaîne active (*stale blocks*), avec leurs en-têtes, et indique s'il peut fournir ces blocs. Leur fréquence renseigne sur l'état du relais des blocs : propagation lente, partition du réseau ou *selfish mining*."
+    definition: "bip-0332"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0332.md"
   - number: 333
     id: "BIP-0333"
@@ -2033,6 +2038,7 @@ entries:
       - "Anthony Towns"
     created: "2026-10-28"
     summary: "Ajoute le message P2P `set324alias`, par lequel un nœud qui utilise le transport chiffré du BIP-0324 attribue lui-même des identifiants d'un octet aux types de message qu'il envoie, à la place de leur nom de 12 octets. Les pairs économisent ainsi de la bande passante sans avoir à coordonner une table commune d'identifiants."
+    definition: "bip-0333"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0333.md"
   - number: 337
     id: "BIP-0337"
@@ -2272,6 +2278,7 @@ entries:
       - "Pierre-Luc Dallaire-Demers"
     created: "2026-02-11"
     summary: "Prévoit, une fois un type de sortie post-quantique adopté, l'abandon programmé des signatures ECDSA et Schnorr en deux phases. La première interdit d'envoyer des fonds vers des adresses vulnérables aux ordinateurs quantiques ; la seconde, à une date annoncée, cinq ans après l'activation, n'autorise plus la dépense de ces pièces que par un protocole de sauvetage résistant au quantique."
+    definition: "bip-0361"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
   - number: 370
     id: "BIP-0370"
@@ -2359,6 +2366,7 @@ entries:
       - "nymius"
     created: "2026-02-05"
     summary: "Ajoute au PSBT version 2 des champs par entrée qui transportent l'ajustement (*tweak*) des sorties *Silent Payments* reçues. Le signataire peut ainsi dépenser ces sorties, ce que les BIP-0374 et BIP-0375, consacrés à l'envoi, ne prévoient pas."
+    definition: "bip-0376"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0376.mediawiki"
   - number: 379
     id: "BIP-0379"
@@ -2538,6 +2546,7 @@ entries:
       - "Craig Raw"
     created: "2026-02-06"
     summary: "Spécifie le *descriptor* `sp()` pour les *Silent Payments* (BIP-0352), avec deux nouvelles expressions de clé, `spscan` et `spspend`. Un portefeuille peut ainsi sauvegarder et restaurer des sorties *Silent Payments* avec les outils existants des *descriptors*."
+    definition: "bip-0392"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0392.mediawiki"
   - number: 393
     id: "BIP-0393"
@@ -2549,6 +2558,7 @@ entries:
       - "Craig Raw"
     created: "2026-03-17"
     summary: "Ajoute aux *descriptors* une syntaxe facultative d'annotations : des paires clé-valeur écrites comme les paramètres d'une URL (`?`, `&`, `=`). Elles transmettent des informations utiles à la restauration, comme la hauteur de bloc où commencer l'analyse de la blockchain ou la *gap limit*, sans changer les scripts produits."
+    definition: "bip-0393"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0393.mediawiki"
   - number: 394
     id: "BIP-0394"
@@ -2560,6 +2570,7 @@ entries:
       - "jeanpablojp"
     created: "2026-09-09"
     summary: "Spécifie le *descriptor* `rawtr()`, qui décrit une sortie Taproot (P2TR) directement par sa clé de sortie, sans indiquer la clé interne ni l'arbre de scripts. Il sert quand la structure de la sortie est inconnue ou doit rester cachée, par exemple pour une clé reçue d'un tiers ; rien n'y prouve alors l'absence d'un chemin de script."
+    definition: "bip-0394"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0394.mediawiki"
   - number: 431
     id: "BIP-0431"
@@ -2632,6 +2643,7 @@ entries:
       - "Brandon Black"
     created: "2024-12-09"
     summary: "Propose l'opcode Tapscript `OP_PAIRCOMMIT`, qui remplace les deux éléments du haut de la pile par un hash étiqueté de la paire. Un script peut ainsi s'engager sur plusieurs éléments avec un seul hash, par exemple sur un arbre de Merkle de préimages, et faire signer cet engagement avec `OP_CHECKSIGFROMSTACK`."
+    definition: "bip-0442"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0442.md"
   - number: 443
     id: "BIP-0443"
@@ -2645,6 +2657,17 @@ entries:
     summary: "Propose l'opcode Tapscript `OP_CHECKCONTRACTVERIFY` (`OP_CCV`), qui engage des données dans la clé Taproot d'une sortie et peut contraindre la clé interne, l'arbre de scripts et les données des sorties de la transaction de dépense. Il permet des *covenants* comme les coffres (*vaults*) ou le partage d'un UTXO entre plusieurs utilisateurs, comme dans Ark."
     definition: "bip-0443"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0443.mediawiki"
+  - number: 445
+    id: "BIP-0445"
+    title: "FROST Signing Protocol for BIP340 Signatures"
+    status: "Draft"
+    type: "Specification"
+    authors:
+      - "Sivaram Dhakshinamoorthy"
+    created: "2026-01-30"
+    summary: "Spécifie le protocole de signature à seuil FROST pour les clés et les signatures Schnorr de BIP-0340 : au moins t participants sur n produisent ensemble une signature ordinaire. Il prend en charge le *tweaking*, nécessaire à la dérivation de clés selon BIP-0032 et aux sorties Taproot. La génération des clés n'en fait pas partie."
+    definition: "bip-0445"
+    url: "https://github.com/bitcoin/bips/blob/master/bip-0445.md"
   - number: 446
     id: "BIP-0446"
     title: "OP_TEMPLATEHASH"
@@ -2670,6 +2693,7 @@ entries:
       - "Steven Roose"
     created: "2026-03-11"
     summary: "Propose de déployer ensemble trois opcodes Tapscript : `OP_TEMPLATEHASH` (BIP-0446), `OP_CHECKSIGFROMSTACK` (BIP-0348) et `OP_INTERNALKEY` (BIP-0349). Combinés, ils permettent des transactions « réattachables » (*rebindable*), qui améliorent des protocoles de seconde couche existants, comme LN-Symmetry, et en rendent d'autres possibles."
+    definition: "bip-0448"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0448.md"
   - number: 449
     id: "BIP-0449"
@@ -2681,6 +2705,7 @@ entries:
       - "Jeremy Rubin"
     created: "2026-03-05"
     summary: "Propose l'opcode Tapscript `OP_TWEAKADD`, qui prend une clé publique *x-only* $P$ et un entier $t$, et place sur la pile la clé $P + tG$. Un script peut ainsi reproduire l'ajustement de clé utilisé par Taproot et en vérifier le résultat, sans révéler de clé privée ni recourir à des verrous de hash."
+    definition: "bip-0449"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0449.md"
   - number: 450
     id: "BIP-0450"
@@ -2693,6 +2718,7 @@ entries:
       - "André Fidencio Gonçalves"
     created: "2026-05-15"
     summary: "Décrit Formosa, une extension du BIP-0039 : chaque bloc de 33 bits d'entropie devient une courte phrase sur un thème, construite à partir de petites listes de mots typés, au lieu de trois mots sans lien. La phrase de récupération devient plus facile à mémoriser et reste compatible avec le BIP-0039, qui est lui-même un thème Formosa."
+    definition: "bip-0450"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0450.mediawiki"
   - number: 451
     id: "BIP-0451"
@@ -2705,6 +2731,7 @@ entries:
       - "haris"
     created: "2026-04-28"
     summary: "Définit un protocole pour se débarrasser des UTXO de poussière (*dust*) reçus lors d'une attaque : le portefeuille les dépense vers une sortie `OP_RETURN` en laissant toute leur valeur en frais, sans les mélanger à ses autres pièces. Une signature `ALL|ANYONECANPAY` permet à un tiers de regrouper plusieurs de ces dépenses dans une même transaction."
+    definition: "bip-0451"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0451.md"
   - number: 458
     id: "BIP-0458"
@@ -2740,6 +2767,7 @@ entries:
       - "Fabian Jahr"
     created: "2026-07-28"
     summary: "Propose l'agrégation des signatures entre les entrées d'une transaction (CISA) par une nouvelle version de témoin, SegWit v2, qui reprend les règles de Taproot. Les signatures des dépenses par la clé se regroupent par demi-agrégation (BIP-0458) ou par agrégation complète (BIP-0459), ce qui réduit la taille et les frais ; une entrée peut aussi garder une signature ordinaire."
+    definition: "bip-0460"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0460.mediawiki"
   - number: 461
     id: "BIP-0461"
@@ -2751,4 +2779,5 @@ entries:
       - "Liam Gilligan"
     created: "2026-08-12"
     summary: "Spécifie un algorithme de signature ECDSA dont le résultat dépend uniquement de la clé secrète et du message, avec une signature d'au plus 70 octets en DER. Un signataire, par exemple un *hardware wallet*, n'a plus aucune liberté pour cacher des fragments de sa clé dans ses signatures. Bitcoin Core produit ce type de signatures depuis la version 0.17.0."
+    definition: "bip-0461"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0461.md"
