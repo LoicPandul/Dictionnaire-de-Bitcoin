@@ -1,0 +1,1 @@
+Spécification qui chiffre les descripteurs et d'autres données de portefeuille absentes de la phrase mnémonique, pour les stocker sur un support non fiable. Une seule des clés publiques du descripteur suffit à déchiffrer la sauvegarde.

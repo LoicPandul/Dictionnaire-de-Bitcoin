@@ -1,0 +1,1 @@
+Proposition d'un format de fichier pour les plans de récupération à verrou temporel, faits de deux transactions pré-signées qui envoient les fonds vers un portefeuille de secours après un délai d'annulation.

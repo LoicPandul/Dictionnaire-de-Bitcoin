@@ -1,0 +1,1 @@
+Proposition d'un protocole pour éliminer les UTXO de poussière d'une *dusting attack* : une dépense vers une sortie `OP_RETURN` laisse toute leur valeur en frais, sans relier entre elles les adresses visées.
