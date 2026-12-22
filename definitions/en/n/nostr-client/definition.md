@@ -10,6 +10,6 @@ The main difficulty for a client is knowing which relays to search for the event
 
 The private key does not need to reside in the client. The client can delegate signing to a Nostr signer: a browser extension that exposes `window.nostr` (NIP-07), an Android signing app (NIP-55), or a remote signer reached through relays (NIP-46). The client passes it the event to sign (with NIP-07 and NIP-46, without `id`, `pubkey`, or `sig`), and the signer returns it signed.
 
-Many clients exist. They share the same identity and find the same data as soon as they query the same relays, since the data lives in the relays and not in the application. Damus is a client for iPhone, iPad, and Mac, Amethyst is a client for Android that also exists as a desktop version, and Gossip is a desktop client written in Rust. A user can switch clients or use several at once, with the same key.
+Many clients exist. They share the same identity and find the same data as soon as they query the same relays, since the data lives in the relays and not in the application. Damus is a client for iPhone, iPad, and Mac, Amethyst is a client for Android that also exists as a desktop version, and Gossip is a desktop client written in Rust, whose repository is idle as of 2026. A user can switch clients or use several at once, with the same key.
 
 *The term designates the application. It should not be confused with the signer, which keeps the key and performs the operations that use it: signing, encrypting, decrypting, and providing the public key.*
