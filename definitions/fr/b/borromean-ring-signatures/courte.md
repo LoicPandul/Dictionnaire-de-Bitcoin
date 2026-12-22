@@ -1,1 +1,1 @@
-Schéma de signatures en anneau qui prouve la détention d'une clé privée parmi plusieurs sans révéler laquelle. Liquid les utilise en 2026 pour les *rangeproofs* de ses *Confidential Transactions*.
+Schéma de signatures en anneau qui prouve, en une seule signature, la détention d'une clé privée dans chacun de plusieurs ensembles de clés, sans révéler lesquelles. Liquid l'utilise en 2026 pour les *rangeproofs* de ses *Confidential Transactions*.

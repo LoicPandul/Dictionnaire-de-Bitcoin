@@ -2,4 +2,4 @@ Quantitative measure of the uncertainty or unpredictability associated with a da
 
 In the context of Bitcoin, entropy is used to generate private keys or seeds. When a hierarchical deterministic wallet is created, the mnemonic phrase is built from a random number, itself drawn from an entropy source. The phrase is then used to generate several private keys, deterministically and hierarchically, in order to create spending conditions on UTXOs.
 
-Having a good entropy source is essential to guarantee the security of cryptographic systems. Entropy sources can be physical processes, such as electronic noise or thermal variations, or software processes, such as pseudorandom number generators.
+Having a good entropy source is essential to guarantee the security of cryptographic systems. Entropy sources can be physical processes, such as electronic noise or thermal variations, or events measured by the system, such as the precise timing of keystrokes or disk accesses. A pseudorandom number generator is not one: being deterministic, it adds nothing to the entropy of its seed.
