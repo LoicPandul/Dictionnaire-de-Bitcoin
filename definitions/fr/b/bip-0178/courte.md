@@ -1,1 +1,1 @@
-Proposition qui étend le format WIF (*Wallet Import Format*) avec un octet de version indiquant le type de script associé à la clé privée, pour éviter les erreurs lors de l'importation d'une clé dans un autre portefeuille.
+Proposition qui étend le format WIF (*Wallet Import Format*) pour que son octet final indique aussi le type de script associé à la clé privée, ce qui éviterait les erreurs lors de l'importation d'une clé dans un autre portefeuille.
