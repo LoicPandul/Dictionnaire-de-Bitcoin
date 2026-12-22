@@ -33,7 +33,7 @@ from ..core.book import Book, Section
 from . import reperes
 from .latex import MONTANT_RE
 from .pdf_generator import cover_file, for_edition, load_legal
-from .typographie import FINE, INSECABLE, lier_nombres, titre
+from .typographie import FINE, INSECABLE, lier_nombres, ordinaux, titre
 
 FILE_CHARS = 60_000      # source au plus par fichier : une liseuse à encre ouvre vite un petit fichier
 PICTO_GRAY = "#7C8A83"    # contraste de 3,6 sur blanc et de 5,8 sur noir
@@ -107,7 +107,7 @@ class _Converter:
             if not src or not src.exists():
                 return ""
             file = self.images.setdefault(str(src), f"{slug}-{m.group(2)}".replace("/", "-"))
-            legend = _text(E(m.group(1).strip(), quote=False))
+            legend = ordinaux(_text(E(m.group(1).strip(), quote=False)), "<sup>{}</sup>".format)
             credit = (credits or {}).get(m.group(2))
             caption = (f"<p>{legend}</p>" if legend else "") + (
                 f'<p class="credit">{_text(E(credit))}</p>' if credit else "")
@@ -132,7 +132,7 @@ class _Converter:
         if own is not None:
             content = self.mentions.lier(content, own, mention)
 
-        content = _text(content)
+        content = ordinaux(_text(content), lambda e: keep(f"<sup>{e}</sup>"))
         # Python-Markdown exige une ligne vide avant une liste ; le dictionnaire ne la met pas toujours.
         content = re.sub(r"(?m)^(?![ \t]*(?:[*\-]|\d+\.)[ \t])(\S.*)\n(?=[ \t]*(?:[*\-]|\d+\.)[ \t])", r"\1\n\n", content)
         out = restore(md.markdown(content, extensions=["tables"], output_format="xhtml"))
@@ -292,7 +292,7 @@ class EpubBuilder:
         parts.append(f'<h3 class="vedette"{f" id={chr(34)}{doc.definition}{chr(34)}" if own else ""}>{E(doc.id)}</h3>')
         if doc.title:
             parts.append(f'<p class="titre-doc" xml:lang="en" lang="en">{E(doc.title)}</p>')
-        parts.append(f'<p class="meta">{" · ".join(E(x) for x in reperes.meta_spec(doc))}</p>')
+        parts.append(f'<p class="meta">{" · ".join(ordinaux(E(x), "<sup>{}</sup>".format) for x in reperes.meta_spec(doc))}</p>')
         if doc.summary:
             parts.append(self.convert(doc.summary, own=doc.definition or ""))
         linked = self.book.definition_for(doc)
@@ -304,7 +304,7 @@ class EpubBuilder:
 
     def _event(self, ev) -> str:
         day = re.sub(rf"\s*{ev.year}$", "", ev.date_fr())   # l'année est déjà dans l'intertitre
-        date = f'<span class="jour">{E(day[:1].upper() + day[1:])}</span> ' if day else ""
+        date = f'<span class="jour">{ordinaux(E(day[:1].upper() + day[1:]), "<sup>{}</sup>".format)}</span> ' if day else ""
         heading = re.sub(r"^<p>|</p>$", "", self.convert(ev.title))
         return "\n".join(p for p in (f'<section class="evenement" id="{self._event_anchor(ev)}">',
                                      f"<h3>{date}{heading}</h3>", self.convert(ev.text, own=""),

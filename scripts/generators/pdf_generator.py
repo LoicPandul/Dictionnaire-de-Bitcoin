@@ -33,6 +33,7 @@ from ..core.book import Book, Edition, Section
 from ..core.chronology import MOIS_FR
 from . import images, reperes
 from .latex import SCHEMA_RE, bookmark, clean_content, escape, inline, lien, markdown_to_latex, title
+from .typographie import ordinaux
 
 # Marge intérieure minimale d'un broché KDP selon le nombre de pages (marge extérieure, haute et
 # basse : 6,4 mm au moins depuis la coupe ; avec fond perdu, la page livrée gagne 3,2 mm en largeur
@@ -670,7 +671,7 @@ def _specs_section(book: Book, section: Section, fmt: PdfFormat) -> str:
                 out.append(rf"\ancre{{{doc.definition}}}\label{{def:{doc.definition}}}\nopagebreak")
             if doc.title:
                 out.append(rf"{{\raggedright\noindent\textenglish{{\textbf{{{inline(doc.title)}}}}}\par}}\nopagebreak")
-            out.append(_meta([escape(x) for x in reperes.meta_spec(doc)]))
+            out.append(_meta([ordinaux(escape(x), r"\textsuperscript{{{}}}".format) for x in reperes.meta_spec(doc)]))
             see_also = _see_also(book.related(doc.related), "Voir")
             linked = book.definition_for(doc) if section.detail else None
             summary = inline(clean_content(doc.summary)) + r"\par" if doc.summary else ""

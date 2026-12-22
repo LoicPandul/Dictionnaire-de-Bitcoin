@@ -59,6 +59,7 @@ table { border-collapse: collapse; width: 100%; margin: 0.9em 0; font-size: 0.85
 th, td { border-top: 1px solid #8E9C93; border-bottom: 1px solid #8E9C93; padding: 0.35em 0.6em 0.35em 0; text-align: left;
   vertical-align: top; overflow-wrap: anywhere; }
 span.lie { white-space: nowrap; }
+sup { font-size: 0.7em; line-height: 0; }
 span.math-bloc { display: block; text-align: center; margin: 0.6em 0; max-width: 100%; overflow-x: auto; }
 
 /* Schémas : dessinés sur fond blanc, ils le gardent en mode sombre */

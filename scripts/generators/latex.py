@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import images
-from .typographie import FINE, INSECABLE, lier_nombres, par_morceaux, titre
+from .typographie import FINE, INSECABLE, lier_nombres, ordinaux, par_morceaux, titre
 
 URL_TRAILING = ".,;:!?"
 # Un schéma, entre deux commentaires LaTeX : l'assemblage le retrouve pour placer les renvois.
@@ -239,7 +239,7 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_char
             return ""
         # Version couleur ou noir et blanc du schéma, vectorielle si possible (images.py).
         path = images.for_print(assets_dir / m.group(2), color, cmyk).as_posix()
-        caption = _insecables(_emphasis(escape(m.group(1).strip())))
+        caption = _insecables(_emphasis(ordinaux(escape(m.group(1).strip()), r"\textsuperscript{{{}}}".format)))
         credit = (credits or {}).get(m.group(2))
         if credit:
             # Un logo reste dans la colonne, sous le texte qu'il accompagne.
@@ -281,7 +281,7 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_char
     if mentions:
         content = mentions.lier(content, slug, lambda target, text, first: keep(
             rf"\mention{'' if first else 'suite'}{{{target}}}{{{_capitales(title(text))}}}"))
-    content = _capitales(escape(content))
+    content = ordinaux(_capitales(escape(content)), lambda e: keep(rf"\textsuperscript{{{e}}}"))
 
     # 10. Emphase
     content = _emphasis(content)

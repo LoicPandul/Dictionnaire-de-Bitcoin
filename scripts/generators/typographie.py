@@ -39,6 +39,19 @@ def lier_nombres(content: str) -> str:
     return par_morceaux(content, _lier)
 
 
+# Même règle que le site : « 1er », « 1re », « 445e bloc », « XVIIIe siècle ».
+_ORDINAL = re.compile(rf"(?<![\w./‑-])(?:(1)(ers?|res?)|(\d{{1,3}}(?:[{_ESPACES}]\d{{3}})*)(es?))(?!\w)"
+                      rf"|(?<!\w)([IVXL]{{2,}}|[IVX])(es?)(?=[{_ESPACES}]siècles?\b)")
+
+
+def ordinaux(text: str, exposant) -> str:
+    """Met la terminaison des ordinaux en exposant ; `exposant` rend son balisage."""
+    def one(m) -> str:
+        number, ending = (g for g in m.groups() if g)
+        return number + exposant(ending)
+    return _ORDINAL.sub(one, text)
+
+
 def titre(text: str) -> str:
     """Titre d'entrée imprimé : apostrophe et guillemets courbes, tiret demi-cadratin entre un sigle
     et son nom, « 0xCB » plutôt que « 0XCB »."""
