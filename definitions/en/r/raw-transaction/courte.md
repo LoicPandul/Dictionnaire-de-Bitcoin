@@ -1,1 +1,1 @@
-Constructed and signed Bitcoin transaction, in its serialized binary form, ready to be broadcast on the network. This data is also used to compute its txid.
+Bitcoin transaction in its serialized binary form, signed or not: the sequence of bytes that nodes exchange once the transaction is signed. This data is also used to compute its txid.

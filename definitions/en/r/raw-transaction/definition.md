@@ -1,4 +1,4 @@
-Constructed and signed Bitcoin transaction, in its binary form. A raw transaction (raw TX) is the final representation of a transaction, just before it is broadcast on the network. This transaction contains all the information needed for its inclusion in a block:
+Bitcoin transaction in its serialized binary form, whether or not it has been signed yet. A raw transaction (raw TX) is the sequence of bytes that nodes exchange, often displayed in hexadecimal. In Bitcoin Core, the `createrawtransaction` command builds one without signatures, which must then be signed before it can be broadcast on the network. Once signed, this transaction contains all the information needed for its inclusion in a block:
 * The version;
 * The marker and the flag (for SegWit transactions);
 * The inputs;

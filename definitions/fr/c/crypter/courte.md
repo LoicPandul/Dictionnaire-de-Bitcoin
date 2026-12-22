@@ -1,1 +1,1 @@
-Verbe inexistant en français, employé à tort à la place de « chiffrer ».
+Verbe à éviter en cryptographie, employé à tort à la place de « chiffrer ».

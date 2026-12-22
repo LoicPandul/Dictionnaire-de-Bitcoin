@@ -1,4 +1,4 @@
-Transaction Bitcoin construite et signée, qui se trouve dans sa forme binaire. Une transaction brute (*raw TX*) est la représentation finale d'une transaction, juste avant qu'elle ne soit diffusée sur le réseau. Cette transaction contient toutes les informations nécessaires à son inclusion dans un bloc :
+Transaction Bitcoin dans sa forme binaire sérialisée, qu'elle soit déjà signée ou non. Une transaction brute (*raw TX*) est la suite d'octets que les nœuds s'échangent, souvent affichée en hexadécimal. Dans Bitcoin Core, la commande `createrawtransaction` en construit une sans signature, qu'il faut ensuite signer avant de pouvoir la diffuser sur le réseau. Une fois signée, cette transaction contient toutes les informations nécessaires à son inclusion dans un bloc :
 * La version ;
 * Le *marker* et le *flag* (pour les transactions SegWit) ;
 * Les inputs ;

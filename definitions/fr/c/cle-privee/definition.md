@@ -4,4 +4,4 @@ Dans le système Bitcoin, la clé privée est liée à une clé publique par une
 
 ![La graine donne la clé privée par HMAC-SHA512, la clé privée donne la clé publique par multiplication par le point générateur G, puis la clé publique donne l'adresse par HASH160, et aucun de ces calculs ne se remonte.](./assets/image-1.png)
 
-*En anglais, une clé privée se dit « private key ». Ce terme est parfois abrégé avec « privkey », ou « PV ».*
+*En anglais, une clé privée se dit « private key ». Ce terme est parfois abrégé avec « privkey ».*

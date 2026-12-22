@@ -32,4 +32,4 @@ fabfb5da
 
 Sur un signet personnalisé, la valeur est dérivée du défi (*challenge*) du réseau, ce qui donne à chaque signet son propre identifiant.
 
-*Ces 4 octets sont parfois également nommés « Magic Number », « Magic Bytes » ou encore « Start String ».*
+*Ces 4 octets sont parfois également nommés « Network Magic », « Magic Number », « Magic Bytes » ou encore « Start String ».*

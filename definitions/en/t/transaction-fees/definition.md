@@ -16,6 +16,6 @@ At the protocol level, nothing prevents users from including transactions with n
 fd456524104a6674693c29946543f8a0befccce5a352bda55ec8559fc630f5f3
 ```
 
-In this particular case, the transaction was initiated by the head of the F2Pool mining pool. For an ordinary user, the lower limit is therefore `0.1 sat/vB` by default since Bitcoin Core 29.1.
+In this particular case, the transaction was a donation sent in December 2021 by Chun Wang, cofounder of the F2Pool mining pool, and mined by that same pool. For an ordinary user, the lower limit is therefore `0.1 sat/vB` by default since Bitcoin Core 29.1.
 
 Eviction limits also have to be taken into account. During periods of heavy congestion, nodes' mempools evict their pending transactions below a certain threshold, to stay within their allocated RAM limit. Users are free to choose this limit, but many keep the Bitcoin Core default of 300 MB. It can be changed in the `bitcoin.conf` file with the `maxmempool` parameter.

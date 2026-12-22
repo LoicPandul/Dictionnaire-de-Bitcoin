@@ -16,6 +16,6 @@ Au niveau protocolaire, rien n'empêche les utilisateurs d'inclure des transacti
 fd456524104a6674693c29946543f8a0befccce5a352bda55ec8559fc630f5f3
 ```
 
-Dans cet exemple précis, c'était une transaction initiée par le directeur de la pool de minage F2Pool. En tant qu'utilisateur normal, la limite inférieure est donc, depuis Bitcoin Core 29.1, de `0,1 sat/vB` par défaut.
+Dans cet exemple précis, il s'agit d'un don envoyé en décembre 2021 par Chun Wang, cofondateur de la pool de minage F2Pool, et miné par sa propre pool. En tant qu'utilisateur normal, la limite inférieure est donc, depuis Bitcoin Core 29.1, de `0,1 sat/vB` par défaut.
 
 Il faut aussi tenir compte des limites de purge. En période de forte congestion, les mempools des nœuds purgent leurs transactions en attente en dessous d'un certain seuil, afin de respecter leur limite de RAM attribuée. Cette limite est librement choisie par l'utilisateur, mais beaucoup laissent la valeur de Bitcoin Core par défaut à 300 Mo. Elle peut être modifiée dans le fichier `bitcoin.conf` avec le paramètre `maxmempool`.

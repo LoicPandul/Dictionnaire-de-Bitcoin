@@ -65,7 +65,7 @@ events:
 
   - date: "2018-11-15"
     title: "Scission de Bitcoin Cash entre ABC et SV"
-    text: "À 18 h 02 UTC, après le bloc 556 766, un hard fork divise Bitcoin Cash en deux chaînes : Bitcoin ABC et Bitcoin SV, développé par nChain, la société de Craig Wright. Une guerre de puissance de calcul s'engage entre les mineurs des deux camps."
+    text: "À 18 h 02 UTC, après le bloc 556 766, un hard fork divise Bitcoin Cash en deux chaînes : Bitcoin ABC et Bitcoin SV, développé par nChain, l'entreprise de recherche associée à Craig Wright. Une guerre de puissance de calcul s'engage entre les mineurs des deux camps."
     related: ["bch-bitcoin-cash", "bsv-bitcoin-satoshi-vision", "hard-fork"]
     sources:
       - "https://forklog.com/en/bitcoin-cash-forked-splitting-into-two-blockchains/"

@@ -1,1 +1,1 @@
-Person convinced that Bitcoin is the only cryptocurrency with fundamental value and that altcoins are superfluous or even harmful. The term, popularized by Vitalik Buterin in 2014, was later claimed by those it targeted.
+Bitcoin supporter who sees no fundamental value in any other cryptocurrency and considers altcoins useless or even harmful. The term, popularized by Vitalik Buterin in 2014, was later claimed by those it targeted.

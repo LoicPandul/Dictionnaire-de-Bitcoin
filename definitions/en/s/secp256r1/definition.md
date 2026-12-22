@@ -10,6 +10,6 @@ and
 b=41058363725152142129326129780047268409114441015993725554835256314039467401291
 ```
 
-The `secp256r1` curve is widely used in many protocols, but it is not used in Bitcoin. Satoshi Nakamoto opted for the `secp256k1` curve, which was little known in 2009. Asked about it in January 2011, he replied that he had found nothing to recommend a curve type and had simply picked one. The parameters of the $k1$ curve are much simpler than those of the $r1$ curve, in particular the constant $b$, which leaves less room for a possible backdoor.
+The `secp256r1` curve is widely used in many protocols, but it is not used in Bitcoin. Satoshi Nakamoto opted for the `secp256k1` curve, which was little used at the time. Asked about it in January 2011, he replied that he had found nothing to recommend a curve type and had simply picked one. The parameters of the $k1$ curve are much simpler than those of the $r1$ curve, in particular the constant $b$, which leaves less room for a possible backdoor.
 
 *This curve is sometimes also called "P-256".*

@@ -1,1 +1,1 @@
-Ce terme n'existe pas. On dit « chiffrer ».
+Verbe courant, présent dans certains dictionnaires, mais impropre en cryptographie. L'Académie française conseille de l'éviter et l'ANSSI juge incorrect le nom « cryptage ». On dit « chiffrer » et « chiffrement ».
