@@ -1,0 +1,1 @@
+Système qui immobilise des bitcoins sur la blockchain principale pour émettre un actif équivalent sur un autre réseau. Sa sécurité dépend de ceux qui peuvent débloquer les fonds : dépositaire, fédération ou protocole contestable comme BitVM.

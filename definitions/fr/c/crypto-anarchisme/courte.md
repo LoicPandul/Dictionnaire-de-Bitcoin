@@ -1,0 +1,1 @@
+Courant de pensée selon lequel la cryptographie permettra aux individus d'échanger et de contracter sur les réseaux hors de portée de l'État, sans révéler leur identité légale. Timothy May l'a formulé dans un manifeste rédigé en 1988.
