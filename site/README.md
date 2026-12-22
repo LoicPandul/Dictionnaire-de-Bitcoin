@@ -38,6 +38,7 @@ Cloudflare installe les dépendances (`npm ci`, grâce à `package-lock.json`) a
 Le build écrit lui-même dans `dist/` :
 
 - `_headers` : politique de sécurité du contenu (avec l'empreinte du seul script en ligne), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` ; cache d'un an pour le CSS et les scripts (leur nom contient une empreinte), les polices et KaTeX ; une semaine pour les images, la vidéo et les schémas ; une heure pour les index de recherche.
+- `recherche.json` et `js/resumes.<langue>.<empreinte>.json` (un couple par langue) : l'index de recherche, en deux temps. Les noms, les catégories et les autres noms d'abord (environ 25 Ko compressés, assez pour afficher les premiers résultats), puis les résumés (environ 105 Ko). `recherche.json` donne le nom du fichier de résumés qui va avec lui, et `check.mjs` vérifie qu'ils ont le même nombre de lignes.
 - `_redirects` : les anciennes adresses en `/dictionnaire/…` (forme de pandul.fr) vers les nouvelles.
 - `404.html` : Cloudflare Pages la sert automatiquement, avec le code 404, pour toute adresse inconnue.
 
@@ -107,7 +108,8 @@ La chronologie suit la même règle avec `chronologie/en/`.
 - `build.mjs` : le générateur. `lib/content.mjs` lit les définitions (même calcul des slugs, catégories, descriptions et voisins que pandul.fr) ; `lib/markdown.mjs` rend le Markdown et compose les formules avec KaTeX au build ; `lib/templates.mjs` écrit les pages ; `lib/seo.mjs` le JSON-LD, le sitemap et robots.txt ; `lib/cloudflare.mjs` `_headers` et `_redirects`.
 - `lib/i18n.mjs` : langues, chemins et textes de l'interface. `lib/edition.mjs` : parties, chronologie et spécifications.
 - `lib/archivo-advances.json` : chasses d'Archivo Titre, pour calculer au build la taille de chaque vedette (deux lignes au plus à toutes les largeurs) ; `lib/allee.json` : l'Allée des baobabs de la couverture.
-- `static/css/site.css` : toute la mise en forme, jetons en tête. `static/js/site.js` : thème, barre, transitions entre pages, recherche, 404. `static/js/accueil.js` : le mot du jour et la tranche.
+- `static/css/site.css` : toute la mise en forme, jetons en tête. `static/js/site.js` : thème, barre, transitions entre pages, recherche, 404. `static/js/accueil.js` : le mot du jour et la tranche. Le build retire les commentaires du CSS et des scripts.
+- Dans `static/js/site.js`, `VISES` associe ce qu'un lecteur tape au terme qu'il cherche (« l2 » → SURCOUCHE, « 24 mots » → PHRASE DE RÉCUPÉRATION) et `SYNONYMES` traduit mot à mot de l'anglais : c'est là qu'on ajoute une requête qui ne trouve pas son terme. Les valeurs sont des noms français du dictionnaire ; elles servent aussi aux pages anglaises.
 - `static/fonts/` : Archivo et Atkinson Hyperlegible Mono, sous licence OFL (textes joints).
 - `tools/allee.py` : l'Allée des baobabs. `tools/prepare-assets.py` : pages et vidéo du livre imprimé (voir l'en-tête du script).
 
