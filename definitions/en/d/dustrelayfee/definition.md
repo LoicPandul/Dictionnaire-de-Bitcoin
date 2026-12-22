@@ -12,4 +12,4 @@ Because the fee rate required for a transaction to be included in a Bitcoin bloc
 limit (sats) = (148 + 34) * 3000 / 1000 = 546 sats
 ```
 
-This means that the node in question will not relay transactions that include a P2PKH UTXO whose value is below 546 sats.
+This means that the node in question will not relay transactions that create a P2PKH output below 546 sats, except in the case of ephemeral dust (since Bitcoin Core 29.0).

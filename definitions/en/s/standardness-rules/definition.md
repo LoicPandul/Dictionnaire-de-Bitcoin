@@ -9,6 +9,6 @@ Note that most nodes keep the default settings as pre-established in Bitcoin Cor
 
 ![A transaction that complies with consensus but is non-standard is rejected by the nodes of the peer-to-peer network, then sent directly to a miner who includes it in a valid block.](../../../fr/r/regles-de-standardisation/assets/image-1.png)
 
-For example, a transaction that allocates no fees at all is both valid under the consensus rules and non-standard, because Bitcoin Core's default policy for the `minRelayTxFee` parameter is `0.000001` (in BTC/kvB).
+For example, a transaction of 500,000 weight units can be valid under the consensus rules but is non-standard, because Bitcoin Core limits the transactions it relays to 400,000 weight units (`MAX_STANDARD_TX_WEIGHT`).
 
 *Standardness rules are a subset of mempool policy, itself a subset of transaction relay policy, which is part of relay policy in the broad sense. Standardness rules should therefore not be confused with mempool policy, which is a more encompassing concept.*
