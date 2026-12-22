@@ -1,1 +1,1 @@
-Service *open source* qui réalise des *submarine swaps* et des *atomic swaps* *non-custodial* entre Bitcoin *on-chain*, Lightning et Liquid, grâce à des HTLC.
+Service *open source* qui réalise des *submarine swaps* et des *atomic swaps* *non-custodial* entre Bitcoin *on-chain*, Lightning et Liquid, grâce à des HTLC. Ses swaps sont suspendus depuis le 3 août 2026.

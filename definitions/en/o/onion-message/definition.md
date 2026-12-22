@@ -2,4 +2,4 @@ Lightweight and flexible messages passed between peers on the Lightning Network 
 
 Onion messages are the communication building block of the BOLT-12 protocol (offers). They allow a payer to contact a recipient to ask for an invoice, even with no direct channel between them. Thanks to blinded paths, the recipient can receive these messages without revealing their identity or their position in the network: they build an encrypted route to themselves from a popular node, which dilutes their identity among many possible candidates.
 
-Beyond offers, onion messages pave the way for asynchronous payments: an LSP can hold a payment and use an onion message to signal that the recipient is online, which removes the requirement for the receiver to be permanently connected.
+Beyond offers, onion messages pave the way for asynchronous payments: an LSP can hold a payment, which the recipient has released through an onion message as soon as they are back online. This removes the requirement for the receiver to be permanently connected.

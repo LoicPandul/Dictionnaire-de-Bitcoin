@@ -2,4 +2,4 @@ Messages légers et flexibles transmis entre pairs sur le Lightning Network en u
 
 Les onion messages constituent la brique de communication du protocole BOLT-12 (*offers*). Ils permettent à un payeur de contacter un destinataire pour demander une invoice, même sans canal direct entre eux. Grâce aux *blinded paths*, le destinataire peut recevoir ces messages sans révéler son identité ni sa position dans le réseau : il construit une route chiffrée vers lui-même depuis un nœud populaire, ce qui dilue son identité parmi de nombreux candidats possibles.
 
-Au-delà des *offers*, les onion messages ouvrent la voie aux paiements asynchrones : un LSP peut retenir un paiement et utiliser un onion message pour signaler que le destinataire est en ligne, éliminant ainsi l'obligation pour le receveur d'être connecté en permanence.
+Au-delà des *offers*, les onion messages ouvrent la voie aux paiements asynchrones : un LSP peut retenir un paiement, que le destinataire fait libérer par un onion message dès qu'il est de nouveau en ligne, éliminant ainsi l'obligation pour le receveur d'être connecté en permanence.
