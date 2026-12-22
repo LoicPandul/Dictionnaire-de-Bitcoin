@@ -10,4 +10,4 @@ The `note` identifier has 2 limits. It contains only the 32 bytes of the ID: a c
 
 The text note has existed since the first text of the protocol: the version of NIP-01 that fiatjaf published on November 15, 2020 already defines kind `1`, then called `text_note`, as the text of a note, "anything the user wants to say". The `note` prefix arrived with NIP-19, added to the NIP repository on December 16, 2022. On January 13, 2025, a change proposed by Vitor Pamplona moved the definition of kind `1` from NIP-01 to NIP-10, which deals with notes and discussion threads. It cleared up a confusion: since NIP-01 is marked `mandatory`, some developers inferred that a client had to support notes.
 
-*The list of kinds in the NIP repository calls it "Short Text Note". Not to be confused with the article of kind `30023` (NOSTR LONG-FORM CONTENT), written in Markdown and editable.*
+*The registry of kinds calls it "Short Text Note". Not to be confused with the article of kind `30023` (NOSTR LONG-FORM CONTENT), written in Markdown and editable.*

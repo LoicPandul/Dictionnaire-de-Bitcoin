@@ -10,4 +10,4 @@ L'identifiant `note` a 2 limites. Il ne contient que les 32 octets de l'identifi
 
 La note de texte existe depuis le premier texte du protocole : la version de NIP-01 que fiatjaf publie le 15 novembre 2020 définit déjà le kind `1`, alors appelé `text_note`, comme le texte d'une note, « tout ce que l'utilisateur veut dire ». Le préfixe `note` arrive avec NIP-19, ajouté au dépôt des NIP le 16 décembre 2022. Le 13 janvier 2025, une modification proposée par Vitor Pamplona déplace la définition du kind `1` de NIP-01 vers NIP-10, qui traite des notes et des fils de discussion. Elle lève une confusion : NIP-01 étant marqué obligatoire (`mandatory`), des développeurs en déduisaient qu'un client devait obligatoirement prendre en charge les notes.
 
-*En anglais, on parle de text note, et la liste des kinds du dépôt des NIP l'appelle Short Text Note. À ne pas confondre avec l'article de kind `30023` (CONTENU LONG NOSTR), rédigé en Markdown et modifiable.*
+*En anglais, on parle de text note, et le registre des kinds l'appelle Short Text Note. À ne pas confondre avec l'article de kind `30023` (CONTENU LONG NOSTR), rédigé en Markdown et modifiable.*
