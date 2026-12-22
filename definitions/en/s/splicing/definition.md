@@ -1,4 +1,4 @@
-Lightning Network mechanism that lets a payment channel be resized without closing it, either by adding funds to it (splice-in) or by withdrawing funds to an on-chain output (splice-out). The channel remains fully operational throughout the operation.
+Lightning Network mechanism that lets a payment channel be resized without closing it, either by adding funds to it (splice-in) or by withdrawing funds to an on-chain output (splice-out). After a short pause to negotiate the transaction, the channel remains fully operational while it confirms.
 
 Splicing creates a new 2-of-2 multisig transaction that spends the existing funding UTXO into a new UTXO with the adjusted capacity. The channel first enters a "quiescence" mode (STFU) to freeze its state, then the two parties negotiate the transaction through the interactive-tx protocol, in which each can add inputs and outputs. Third parties can also join their own operations to the same transaction, which lets on-chain fees be shared. During confirmation, the old and the new channel state coexist, so payments can keep being routed without interruption.
 
