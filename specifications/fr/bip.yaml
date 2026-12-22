@@ -8,8 +8,8 @@
 # `superseded_by` reprend Proposed-Replacement.
 
 source: "https://github.com/bitcoin/bips"
-source_commit: "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39"
-updated: "2026-11-28"
+source_commit: "0920e60638546bbb982dd5f2b7ad21a9f4617ea6"
+updated: "2026-12-18"
 
 entries:
   - number: 1
@@ -46,7 +46,7 @@ entries:
       - "Murch"
     created: "2025-01-09"
     replaces: [2]
-    summary: "Processus actuel des BIP, rédigé par Murch et en vigueur depuis janvier 2026 à la place du BIP-0002. Il réduit les statuts à 4 (*Draft*, *Complete*, *Deployed*, *Closed*), remplace le type *Standards Track* par *Specification*, limite les décisions laissées à l'appréciation des éditeurs et accepte le format Markdown."
+    summary: "Processus actuel des BIP, rédigé par Murch et en vigueur depuis janvier 2026 à la place du BIP-0002. Il réduit les statuts à 4 (*Draft*, *Complete*, *Deployed*, *Closed*), remplace le type *Standards Track* par *Specification* et limite les décisions laissées à l'appréciation des éditeurs."
     definition: "bip-0003"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0003.md"
   - number: 8
@@ -370,7 +370,7 @@ entries:
       - "Aaron Voisine"
       - "Sean Bowe"
     created: "2013-09-10"
-    summary: "Standard de la phrase mnémonique : l'entropie du portefeuille, de 128 à 256 bits, reçoit une somme de contrôle puis se découpe en groupes de 11 bits qui renvoient chacun à un mot d'une liste de 2048. La phrase, avec une *passphrase* optionnelle, se convertit ensuite en graine binaire pour un portefeuille HD du BIP-0032."
+    summary: "Standard de la phrase mnémonique : l'entropie du portefeuille, de 128 à 256 bits, reçoit une somme de contrôle puis se découpe en groupes de 11 bits qui renvoient chacun à un mot d'une liste de 2 048. La phrase, avec une *passphrase* optionnelle, se convertit ensuite en graine binaire pour un portefeuille HD du BIP-0032."
     definition: "bip-0039"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
   - number: 42
@@ -382,7 +382,7 @@ entries:
     authors:
       - "Pieter Wuille"
     created: "2014-04-01"
-    summary: "BIP humoristique publié le 1er avril 2014 par Pieter Wuille, qui corrige un vrai défaut : le décalage binaire qui divise la récompense de bloc devient un comportement non défini en C++ après 64 *halvings*, ce qui aurait relancé l'émission. Le correctif fixe la récompense à zéro au-delà, et plafonne ainsi l'offre totale à 21 millions de bitcoins."
+    summary: "BIP humoristique publié le 1er avril 2014 par Pieter Wuille, qui corrige un vrai défaut : le décalage binaire qui divise la subvention de bloc devient un comportement non défini en C++ après 64 *halvings*, ce qui aurait relancé l'émission. Le correctif fixe la subvention à zéro au-delà, et plafonne ainsi l'offre totale à 21 millions de bitcoins."
     definition: "bip-0042"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0042.mediawiki"
   - number: 43
@@ -832,7 +832,7 @@ entries:
     layer: "Applications"
     authors:
       - "Robert Spigler"
-    created: "2020-03-11"
+    created: "2021-05-14"
     summary: "Hiérarchie de dérivation pour les portefeuilles multisignatures, `m / 87' / coin_type' / account' / change / address_index`, qui ne fixe aucun type de script dans le chemin. Les descripteurs (*output script descriptors*) qui accompagnent la sauvegarde donnent déjà le type de script et les clés publiques de tous les cosignataires."
     definition: "bip-0087"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0087.mediawiki"
@@ -1392,7 +1392,7 @@ entries:
       - "Jonas Schnelli"
       - "Daniel Pape"
     created: "2017-07-09"
-    summary: "Définit TxRef, un encodage `Bech32` court qui désigne une transaction confirmée par sa position dans la blockchain (hauteur du bloc et rang dans le bloc), et en option une de ses sorties. Contrairement au TXID, ce lien n'est pas cryptographique : une réorganisation peut changer la transaction pointée."
+    summary: "Définit TxRef, un encodage `Bech32m` court qui désigne une transaction confirmée par sa position dans la blockchain (hauteur du bloc et rang dans le bloc), et en option une de ses sorties. Contrairement au TXID, ce lien n'est pas cryptographique : une réorganisation peut changer la transaction pointée."
     definition: "bip-0136"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0136.mediawiki"
   - number: 137
@@ -2254,7 +2254,7 @@ entries:
       - "Ethan Heilman"
       - "Isabel Foxen Duke"
     created: "2024-12-18"
-    summary: "Propose, par soft fork, un nouveau type de sortie, P2MR (*Pay-to-Merkle-Root*) : un équivalent de Taproot sans chemin de dépense par clé, qui ne s'engage que sur la racine d'un arbre de scripts. Aucune clé publique n'apparaît dans la sortie, ce qui la protège des attaques quantiques à long terme contre la cryptographie à courbe elliptique."
+    summary: "Propose, par soft fork, un nouveau type de sortie, P2MR (*Pay-to-Merkle-Root*) : un équivalent de Taproot sans chemin de dépense par clé, qui ne s'engage que sur la racine d'un arbre de scripts. Aucune clé publique n'apparaît dans la sortie, ce qui la protège des attaques quantiques à exposition longue contre la cryptographie à courbe elliptique."
     definition: "bip-0360"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
   - number: 361
@@ -2495,7 +2495,7 @@ entries:
   - number: 389
     id: "BIP-0389"
     title: "Multipath Descriptor Key Expressions"
-    status: "Draft"
+    status: "Deployed"
     type: "Specification"
     layer: "Applications"
     authors:
@@ -2553,7 +2553,7 @@ entries:
   - number: 394
     id: "BIP-0394"
     title: "rawtr() Output Script Descriptors"
-    status: "Draft"
+    status: "Deployed"
     type: "Specification"
     layer: "Applications"
     authors:
@@ -2576,7 +2576,7 @@ entries:
   - number: 433
     id: "BIP-0433"
     title: "Pay to Anchor (P2A)"
-    status: "Draft"
+    status: "Deployed"
     type: "Informational"
     layer: "Applications"
     authors:
@@ -2619,7 +2619,7 @@ entries:
       - "Rusty Russell"
       - "Julian Moik"
     created: "2026-03-25"
-    summary: "Introduit une nouvelle version de feuille Taproot (`0xc2`) qui rend à Script ses capacités d'avant la version 0.3.1 : opcodes désactivés réactivés, éléments de pile jusqu'à 4 000 000 octets, nombres sans limite de 32 bits. Le budget d'opérations du BIP-0440 empêche les calculs excessifs à l'origine de la faille CVE-2010-5137."
+    summary: "Introduit une nouvelle version de feuille Taproot (`0xc2`) qui rend à Script ses capacités d'avant la version 0.3.10 : opcodes désactivés réactivés, éléments de pile jusqu'à 4 000 000 octets, nombres sans limite de 32 bits. Le budget d'opérations du BIP-0440 empêche les calculs excessifs à l'origine de la faille CVE-2010-5137."
     url: "https://github.com/bitcoin/bips/blob/master/bip-0441.mediawiki"
   - number: 442
     id: "BIP-0442"
@@ -2744,7 +2744,7 @@ entries:
   - number: 461
     id: "BIP-0461"
     title: "Deterministic ECDSA Signatures"
-    status: "Draft"
+    status: "Complete"
     type: "Specification"
     layer: "Applications"
     authors:
