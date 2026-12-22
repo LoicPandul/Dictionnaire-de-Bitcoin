@@ -6,7 +6,7 @@ events:
   - date: "2026-02-11"
     title: "BIP-0360 (P2MR) entre dans le dépôt des BIP"
     text: "BIP-0360 spécifie P2MR (*Pay-to-Merkle-Root*), un type de sortie proche de P2TR mais sans dépense par la clé : il ne s'engage que sur la racine de l'arbre de scripts. C'est le premier type de sortie conçu contre les attaques quantiques publié comme BIP, sans paramètre d'activation."
-    related: ["bip-0360", "p2tr", "qubit", "shor-algorithme"]
+    related: ["bip-0360", "p2mr", "p2tr", "qubit", "shor-algorithme"]
     sources:
       - "https://github.com/bitcoin/bips/pull/1670"
       - "https://bitcoinmagazine.com/news/bitcoin-advances-toward-quantum-resistance"

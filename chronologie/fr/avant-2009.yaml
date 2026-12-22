@@ -32,7 +32,7 @@ events:
   - date: "1982"
     title: "David Chaum invente la signature aveugle"
     text: "À la conférence Crypto 82, David Chaum présente « Blind Signatures for Untraceable Payments ». La signature aveugle permet à une banque de signer une pièce numérique sans en voir le contenu, ce qui rend le paiement électronique intraçable."
-    related: ["signature-aveugle", "ecash-david-chaum"]
+    related: ["signature-aveugle", "chaum-david", "ecash-david-chaum"]
     sources:
       - "https://chaum.com/publications/"
       - "https://nakamotoinstitute.org/library/"
@@ -76,6 +76,7 @@ events:
   - date: "1991-06-05"
     title: "Sortie de PGP 1.0"
     text: "Phil Zimmermann envoie à des amis la première version de PGP, un logiciel de chiffrement à clé publique, pour qu'ils la mettent en ligne. Il écrira dix ans plus tard ne plus savoir si les premières publications sur Internet datent du 5 ou du 6 juin."
+    related: ["zimmermann-phil"]
     sources:
       - "https://www.philzimmermann.com/text/PGP_10thAnniversary.txt"
       - "https://static.lwn.net/2001/0607/a/pgp.php3"

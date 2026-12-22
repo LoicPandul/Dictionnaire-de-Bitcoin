@@ -20,7 +20,7 @@ events:
   - date: "2014-04-07"
     title: "Mara van der Laan prend la tête de Bitcoin Core"
     text: "Gavin Andresen quitte son rôle de développeur principal de Bitcoin Core pour se consacrer à son poste de Chief Scientist de la Bitcoin Foundation. Mara van der Laan (alors Wladimir J. van der Laan), que la fondation paie déjà à plein temps pour travailler sur le logiciel, lui succède."
-    related: ["bitcoin-core", "mainteneur-principal-core"]
+    related: ["bitcoin-core", "mainteneur-principal-core", "van-der-laan-mara"]
     sources:
       - "https://web.archive.org/web/20140409000000/https://bitcoinfoundation.org/blog/?p=677"
       - "https://web.archive.org/web/2014/http://www.coindesk.com/gavin-andresen-steps-bitcoins-lead-developer/"
