@@ -1,0 +1,1 @@
+Capacité d'un script à examiner la transaction qui dépense les fonds qu'il protège, par exemple ses sorties, pour poser des conditions sur elle. Script ne le permet que très partiellement, et plusieurs propositions de covenants visent à l'étendre.

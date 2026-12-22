@@ -1,0 +1,1 @@
+Qualifie une valeur tirée d'un procédé public et vérifiable, que son auteur n'a pas pu choisir pour se ménager un secret. Avec Taproot, un point NUMS, dont personne ne connaît la clé privée, sert à désactiver le chemin de clé.

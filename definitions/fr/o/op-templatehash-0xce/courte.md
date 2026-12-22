@@ -1,0 +1,1 @@
+Opcode proposé pour Tapscript par BIP-0446, qui pousse sur la pile un haché de la transaction de dépense. Il permettrait de fixer d'avance cette transaction et, avec `OP_CHECKSIGFROMSTACK`, de créer des signatures réattachables.

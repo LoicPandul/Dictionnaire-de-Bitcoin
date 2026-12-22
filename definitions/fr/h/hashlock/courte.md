@@ -1,0 +1,1 @@
+Condition de dépense qui exige de révéler la préimage d'un haché inscrit dans le script. Associé à un remboursement après délai, le hashlock forme un HTLC, utilisé sur Lightning et dans les *atomic swaps*.

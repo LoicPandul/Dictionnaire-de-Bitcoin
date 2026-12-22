@@ -1,0 +1,1 @@
+Clé publique à partir de laquelle se calcule la clé de sortie d'une sortie Taproot (P2TR), par un *tweak* qui y engage l'arbre de scripts. Elle reste hors de la blockchain tant que la dépense passe par le chemin de clé.

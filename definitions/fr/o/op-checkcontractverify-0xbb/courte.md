@@ -1,0 +1,1 @@
+Opcode proposé pour Tapscript par BIP-0443, qui vérifie qu'une entrée ou une sortie Taproot correspond à un script et à des données attendus. Il permettrait de construire des coffres et d'autres contrats à plusieurs étapes.
