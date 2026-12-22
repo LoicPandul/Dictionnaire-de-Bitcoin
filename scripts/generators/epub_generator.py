@@ -2,10 +2,16 @@
 """
 Génération de l'EPUB 3 d'une édition (livre numérique, Amazon Kindle compris).
 
-Un fichier XHTML par lettre de chaque partie du dictionnaire, par année de la chronologie
-et par tranche de 25 documents de spécification. Les formules LaTeX deviennent du MathML
-(latex2mathml), les images des définitions sont copiées dans OEBPS/images/. Le fichier
-produit doit passer epubcheck sans erreur (`python3 scripts/main.py build --format epub`).
+  - Navigation à trois niveaux : partie, lettre (année, centaine de BIP), entrée. Un sommaire et
+    un alphabet cliquable en tête de chaque lettre, un index général et un index par catégorie.
+  - Renvois dans les deux sens : « Voir aussi » mène à une entrée, « Cité par » en revient. Un terme
+    cité dans le texte (« voir PACKAGE RELAY ») est un lien.
+  - Aucune couleur de texte ni de fond imposée : le livre suit le mode clair, sépia ou sombre et la
+    taille de police de la liseuse. Seuls les filets portent la mandarine de la charte.
+  - Formules en MathML (latex2mathml) avec leur source en texte de remplacement, images copiées
+    dans OEBPS/images/, fichiers XHTML limités à quelques dizaines de Ko.
+
+Le fichier produit doit passer epubcheck sans erreur (`python3 scripts/main.py build --format epub`).
 """
 
 import html
@@ -13,384 +19,539 @@ import re
 import shutil
 import uuid
 import zipfile
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from math import pi, sin
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import markdown as md
 from latex2mathml.converter import convert as latex_to_mathml
 
-from ..config import BUILD_DIR, TEXTS_DIR
+from ..config import BUILD_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR, TEXTS_DIR
 from ..core.book import Book, Section
-from .pdf_generator import STATUS_FR, load_legal
+from . import reperes
+from .latex import MONTANT_RE
+from .pdf_generator import cover_file, for_edition, load_legal
+from .typographie import FINE, INSECABLE, lier_nombres, titre
 
-NBSP = " "
-SPEC_CHUNK = 25
+FILE_CHARS = 60_000      # source au plus par fichier : une liseuse à encre ouvre vite un petit fichier
+PICTO_GRAY = "#7C8A83"    # contraste de 3,6 sur blanc et de 5,8 sur noir
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(\./assets/([^)\s]+)\)")
-
-CSS = """
-body { font-family: serif; line-height: 1.45; margin: 0 4%; }
-h1 { text-align: center; font-size: 1.8em; margin: 2em 0 1em; }
-h1.partie { margin-top: 30%; }
-h2 { text-align: center; font-size: 1.5em; margin: 1.5em 0 0.8em; page-break-after: avoid; }
-h3.vedette { font-family: sans-serif; font-size: 1em; letter-spacing: 0.08em; margin: 1.6em 0 0.2em;
-  page-break-after: avoid; }
-p { margin: 0.4em 0; text-align: justify; }
-p.meta { font-family: sans-serif; font-size: 0.75em; color: #444; margin: 0 0 0.6em; text-align: left; }
-p.titre-doc { font-style: italic; margin-bottom: 0.4em; text-align: left; }
-p.renvois { font-family: sans-serif; font-size: 0.75em; text-align: right; margin: 0.4em 0 1em; }
-p.date { font-family: sans-serif; font-weight: bold; margin: 1.2em 0 0.2em; text-align: left; }
-p.intro { font-style: italic; text-align: center; margin: 1em 8%; }
-p.centre { text-align: center; }
-code { font-family: monospace; font-size: 0.9em; background: #eff1f3; }
-pre { font-family: monospace; font-size: 0.8em; background: #eff1f3; padding: 0.5em; white-space: pre-wrap;
-  word-wrap: break-word; }
-blockquote { margin: 0.6em 1.5em; font-size: 0.95em; }
-img { max-width: 100%; }
-span.figure { display: block; text-align: center; margin: 0.8em 0; }
-span.legende { display: block; font-size: 0.8em; font-style: italic; margin-top: 0.3em; }
-span.credit { display: block; font-size: 0.7em; color: #4F5F58; margin-top: 0.2em; }
-span.math-bloc { display: block; text-align: center; margin: 0.4em 0; }
-table { border-collapse: collapse; margin: 0.6em auto; font-size: 0.85em; }
-th, td { border: 1px solid #000; padding: 0.2em 0.4em; }
-nav ol { list-style: none; }
-"""
+URL_RE = re.compile(r"https?://(?:\\_|[^\s<>()\[\]{}\\\"«»*\u0007])+")
+FONTS = {"ArchivoVedette-Regular.ttf": "font/ttf", "AtkinsonHyperlegibleMono-Regular.ttf": "font/ttf"}
+MIME = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif",
+        "svg": "image/svg+xml", "webp": "image/webp"}
+E = html.escape          # texte et attributs XHTML
 
 
-def _xml(text: str) -> str:
-    return html.escape(text, quote=True)
+def _text(text: str) -> str:
+    """Texte brut composé : apostrophes, espaces insécables. L'espace fine manque à des polices de
+    liseuse : l'insécable ordinaire la remplace."""
+    text = re.sub(r"(?<=\w)'(?=[\w«(*`\u0007])", "’", text)
+    text = re.sub(r"[ \u00a0\u202f]+([:;!?»])", INSECABLE + r"\1", text)
+    text = re.sub(r"«[ \u00a0\u202f]+", "«" + INSECABLE, text)
+    return lier_nombres(text).replace(FINE, INSECABLE)
 
 
-def _french_spaces(text: str) -> str:
-    """Espaces insécables de la typographie française (texte hors code)."""
-    text = re.sub(r"[   ]+([:;!?»])", NBSP + r"\1", text)
-    text = re.sub(r"«[   ]+", "«" + NBSP, text)
-    return text
+def _title(text: str) -> str:
+    return titre(text).replace(FINE, INSECABLE)
 
 
 class _Converter:
-    """Markdown du dictionnaire → XHTML (code, formules et images protégés)."""
+    """Markdown du dictionnaire → XHTML (code, formules, liens et images protégés)."""
 
-    def __init__(self, images: Dict[str, str]):
+    def __init__(self, images: Dict[str, str], mentions: reperes.Mentions, href):
         self.images = images          # chemin source → nom dans OEBPS/images
-        self.has_math = False
+        self.mentions = mentions
+        self.href = href              # ancre → lien, ou "" si l'édition ne contient pas l'entrée
 
-    def __call__(self, content: str, assets_dir: Optional[Path] = None, slug: str = "",
-                 credits: Optional[Dict[str, str]] = None) -> str:
+    def __call__(self, content: str, assets_dir: Optional[Path] = None, slug: str = "", name: str = "",
+                 credits: Optional[Dict[str, str]] = None, own: Optional[str] = None) -> str:
+        """`own` : ancre de l'entrée convertie, "" si elle n'en a pas, None hors du dictionnaire
+        (aucun renvoi cherché dans le texte)."""
         store: List[str] = []
 
         def keep(xhtml: str) -> str:
             store.append(xhtml)
             return f"\u0007{len(store) - 1}\u0007"
 
-        def block_code(m):
-            return "\n\n" + keep("<pre><code>" + _xml(m.group(2).rstrip("\n")) + "</code></pre>") + "\n\n"
-        content = re.sub(r"```([\w+-]*)[ \t]*\n(.*?)```", block_code, content, flags=re.DOTALL)
-        content = re.sub(r"`([^`\n]+)`", lambda m: keep("<code>" + _xml(m.group(1)) + "</code>"), content)
+        def restore(xhtml: str) -> str:
+            for _ in range(3):
+                xhtml = re.sub(r"\u0007(\d+)\u0007", lambda m: store[int(m.group(1))], xhtml)
+            return xhtml
+
+        content = re.sub(r"```([\w+-]*)[ \t]*\n(.*?)```", lambda m: "\n\n" + keep(
+            "<pre><code>" + E(m.group(2).rstrip("\n")) + "</code></pre>") + "\n\n", content, flags=re.DOTALL)
+
+        def code(m):
+            text = m.group(1).replace(" ", INSECABLE) if MONTANT_RE.fullmatch(m.group(1)) else m.group(1)
+            return keep("<code>" + E(text) + "</code>")
+        content = re.sub(r"`([^`\n]+)`", code, content)
 
         def math(m, display):
-            self.has_math = True
+            source = m.group(1).strip()
             try:
-                mathml = latex_to_mathml(m.group(1).strip(), display="block" if display else "inline")
+                mathml = latex_to_mathml(source, display="block" if display else "inline")
             except Exception:  # formule que latex2mathml ne sait pas lire : texte brut
-                return keep("<code>" + _xml(m.group(1)) + "</code>")
+                return keep("<code>" + E(source) + "</code>")
             mathml = re.sub(r"&#x0*([0-9A-Fa-f]+);", lambda e: chr(int(e.group(1), 16)), mathml)
+            mathml = mathml.replace("<math ", f'<math alttext="{E(source)}" ', 1)
             # <math> est un contenu de phrase : même en bloc, il reste valide dans un <p>.
-            return keep(f'<span class="{"math-bloc" if display else "math"}">{mathml}</span>')
+            return keep(f'<span class="math-bloc">{mathml}</span>' if display else mathml)
         content = re.sub(r"\$\$(.+?)\$\$", lambda m: math(m, True), content, flags=re.DOTALL)
         content = re.sub(r"(?<!\\)\$([^$\n]+?)\$", lambda m: math(m, False), content)
 
         def image(m):
-            if not assets_dir:
+            src = assets_dir / m.group(2) if assets_dir else None
+            if not src or not src.exists():
                 return ""
-            src = assets_dir / m.group(2)
-            if not src.exists():
-                return ""
-            name = self.images.setdefault(str(src), f"{slug}-{m.group(2)}".replace("/", "-"))
-            # La légende peut contenir du code ou une formule déjà protégés : texte brut pour
-            # l'attribut alt, balisage conservé pour la légende visible.
-            alt_plain = re.sub(r"\u0007(\d+)\u0007", lambda c: re.sub(r"<[^>]+>", "", store[int(c.group(1))]), m.group(1))
-            caption = f'<span class="legende">{_french_spaces(m.group(1))}</span>' if m.group(1).strip() else ""
+            file = self.images.setdefault(str(src), f"{slug}-{m.group(2)}".replace("/", "-"))
+            legend = _text(E(m.group(1).strip(), quote=False))
             credit = (credits or {}).get(m.group(2))
-            if credit:  # crédit d'une image de tiers, en petit sous l'image (texte secondaire, Écorce)
-                caption = f'<span class="credit">{_xml(_french_spaces(credit))}</span>' + caption
-            return "\n\n" + keep(f'<span class="figure"><img src="../images/{_xml(name)}" alt="{_xml(html.unescape(alt_plain))}"/>{caption}</span>') + "\n\n"
+            caption = (f"<p>{legend}</p>" if legend else "") + (
+                f'<p class="credit">{_text(E(credit))}</p>' if credit else "")
+            # La légende décrit le schéma : le texte de remplacement le nomme sans la répéter.
+            alt = f"Schéma de l’entrée « {name} », décrit par sa légende" if legend else name
+            return "\n\n" + keep(f'<figure><img src="../images/{E(file)}" alt="{E(_text(alt))}"/>'
+                                 + (f"<figcaption>{caption}</figcaption>" if caption else "") + "</figure>") + "\n\n"
         content = IMAGE_RE.sub(image, content)
 
-        content = _french_spaces(content)
+        def url(m):
+            raw = m.group(0).replace("\\_", "_")
+            clean = raw.rstrip(".,;:!?")
+            shown = re.sub(r"^https?://(www\.)?|/$", "", clean)
+            return keep(f'<a href="{E(clean)}">{E(shown)}</a>') + raw[len(clean):]
+        content = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+                         lambda m: keep(f'<a href="{E(m.group(2))}">{E(m.group(1))}</a>'), content)
+        content = URL_RE.sub(url, content)
+
+        def mention(target, text, first):
+            href = self.href(target) if first else ""
+            return keep(f'<a href="{href}">{E(_title(text))}</a>') if href else text
+        if own is not None:
+            content = self.mentions.lier(content, own, mention)
+
+        content = _text(content)
         # Python-Markdown exige une ligne vide avant une liste ; le dictionnaire ne la met pas toujours.
         content = re.sub(r"(?m)^(?![ \t]*(?:[*\-]|\d+\.)[ \t])(\S.*)\n(?=[ \t]*(?:[*\-]|\d+\.)[ \t])", r"\1\n\n", content)
-        out = md.markdown(content, extensions=["tables"], output_format="xhtml")
-        for _ in range(3):
-            out = re.sub(r"\u0007(\d+)\u0007", lambda m: store[int(m.group(1))], out)
+        out = restore(md.markdown(content, extensions=["tables"], output_format="xhtml"))
+        # La ponctuation reste sur la ligne de la formule qu'elle suit.
+        out = re.sub(r"(\(?<math [^>]*display=\"inline\"[^>]*>(?:(?!</math>).)*</math>[.,;)]+)", r'<span class="lie">\1</span>', out, flags=re.DOTALL)
         # Un bloc protégé seul dans son paragraphe ne doit pas rester dans un <p>.
-        out = re.sub(r"<p>\s*(<(?:div|pre)\b.*?</(?:div|pre)>)\s*</p>", r"\1", out, flags=re.DOTALL)
-        return out
+        return re.sub(r"<p>\s*(<(figure|pre)\b.*?</\2>)\s*</p>", r"\1", out, flags=re.DOTALL)
 
 
+@dataclass
 class _Doc:
-    def __init__(self, file: str, title: str, body: str, nav_title: Optional[str] = None, level: int = 1):
-        self.file, self.title, self.body = file, title, body
-        self.nav_title, self.level = nav_title, level
-        self.math = "<math" in body
+    """Fichier XHTML du livre. `body` est un corps complet, `toc` ses lignes de table des matières :
+    (niveau, titre, ancre ou "")."""
+    file: str
+    title: str
+    body: str
+    toc: List[tuple] = field(default_factory=list)
 
 
 def _page(title: str, body: str) -> str:
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n'
             '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" '
             'xml:lang="fr" lang="fr">\n<head>\n<meta charset="UTF-8"/>\n'
-            f'<title>{_xml(title)}</title>\n<link rel="stylesheet" type="text/css" href="../styles.css"/>\n'
+            f'<title>{E(title)}</title>\n<link rel="stylesheet" type="text/css" href="../styles.css"/>\n'
             f'</head>\n<body>\n{body}\n</body>\n</html>\n')
+
+
+def _part_image(order: int, total: int) -> str:
+    """Bandeau d'ouverture d'une partie : le ciel et le soleil de la couverture, comme à l'imprimé."""
+    t = order / max(total - 1, 1)
+    x, y = 170 + 460 * t, 215 - 105 * sin(pi * (0.12 + 0.76 * t))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">'
+            f'<rect width="800" height="300" fill="#FD550A"/><circle cx="{x:.0f}" cy="{y:.0f}" r="82" fill="#E0F354"/>'
+            '<rect y="236" width="800" height="64" fill="#FD550A"/><rect y="230" width="800" height="8" fill="#0B2E25"/></svg>')
 
 
 class EpubBuilder:
     def __init__(self, book: Book):
         self.book = book
         self.images: Dict[str, str] = {}
-        self.convert = _Converter(self.images)
+        self.drawings: Dict[str, str] = {}      # nom dans OEBPS/images → SVG écrit par ce module
         self.anchor_file: Dict[str, str] = {}   # ancre → fichier XHTML
+        self.convert = _Converter(self.images, reperes.Mentions(book),
+                                  lambda a: self._href(a) if a in self.anchor_file else "")
+        self.cited_by: Dict[str, List[tuple]] = {}   # ancre → [(ancre, libellé)] des textes qui y renvoient
         self.docs: List[_Doc] = []
 
-    # --- plan des fichiers et des ancres ---------------------------------
+    # --- plan des fichiers, des ancres et des retours ----------------------
 
-    def _plan(self) -> List[Tuple[Section, str, list]]:
-        """(section, nom de fichier, contenu) pour chaque fichier du corps du livre."""
+    def _plan(self) -> List[tuple]:
+        """[(section, fichier, [(groupe, éléments, premier fichier du groupe)])]. Un dictionnaire ouvre
+        un fichier par lettre ; un groupe trop long continue dans le fichier suivant."""
         plan = []
         for s in self.book.edition.sections:
-            if s.kind == "dictionary":
-                for letter, defs in s.letters.items():
-                    f = f"{s.id}-{letter.lower()}.xhtml"
-                    plan.append((s, f, (letter, defs)))
-                    for d in defs:
-                        self.anchor_file[d.slug] = f
-            elif s.kind == "chronology":
-                years: Dict[int, list] = {}
-                for ev in s.events:
-                    years.setdefault(ev.year, []).append(ev)
-                for y, evs in years.items():
-                    plan.append((s, f"chronologie-{y}.xhtml", (y, evs)))
-            elif s.kind == "specs":
-                for serie in s.series:
-                    for i in range(0, len(serie.entries), SPEC_CHUNK):
-                        chunk = serie.entries[i:i + SPEC_CHUNK]
-                        f = f"{serie.series}-{i // SPEC_CHUNK + 1:02d}.xhtml"
-                        plan.append((s, f, (serie, chunk)))
-                        for doc in chunk:
-                            self.anchor_file[self.book.spec_anchor(doc)] = f
-                            if doc.definition:
-                                self.anchor_file.setdefault(doc.definition, f)
+            files, size = [], FILE_CHARS + 1
+            for g in reperes.groupes(s):
+                started = False
+                for item in g.items:
+                    weight = self._weight(s, item)
+                    if size + weight > FILE_CHARS or (not started and s.kind == "dictionary"):
+                        files.append([])
+                        size = 0
+                    if not files[-1] or files[-1][-1][0] is not g:
+                        files[-1].append((g, [], not started))
+                    files[-1][-1][1].append(item)
+                    size += weight
+                    started = True
+            for n, content in enumerate(files, 1):
+                file = f"{s.id}-{n:02d}.xhtml"
+                plan.append((s, file, content))
+                for g, items, first in content:
+                    if first:
+                        self.anchor_file[g.id] = file
+                    for k, item in enumerate(items):
+                        self._register(s, item, file)
         return plan
 
-    def _link(self, slug: str, label: str) -> str:
-        return f'<a href="{self.anchor_file[slug]}#{slug}">{_xml(label)}</a>'
+    def _weight(self, s: Section, item) -> int:
+        if s.kind == "dictionary":
+            return len(self.book.body(item, s)) + 300
+        if s.kind == "chronology":
+            return len(item.text) + 200
+        linked = self.book.definition_for(item) if s.detail else None
+        return len(item.summary) + (len(linked.content) if linked else 0) + 300
 
-    def _see(self, targets, one: str, many: str) -> str:
-        targets = [t for t in targets if t.slug in self.anchor_file]
-        if not targets:
+    def _register(self, s: Section, item, file: str):
+        if s.kind == "dictionary":
+            anchor, label = item.slug, _title(item.title)
+            targets = self.book.cross_references(item) if s.version == "developpee" else []
+        elif s.kind == "chronology":
+            anchor, label = self._event_anchor(item), f"Chronologie, {item.year}"
+            targets = self.book.related(item.related)
+        else:
+            anchor, label = self.book.spec_anchor(item), item.id
+            targets = self.book.related(item.related)
+            if item.definition:
+                self.anchor_file.setdefault(item.definition, file)
+        self.anchor_file[anchor] = file
+        for t in targets:
+            self.cited_by.setdefault(t.slug, []).append((anchor, label))
+
+    def _event_anchor(self, ev) -> str:
+        if not hasattr(self, "_events"):
+            events = [e for s in self.book.edition.sections if s.kind == "chronology" for e in s.events]
+            self._events = {id(e): f"evenement-{i}" for i, e in enumerate(events, 1)}
+        return self._events[id(ev)]
+
+    def _href(self, anchor: str) -> str:
+        return f"{self.anchor_file[anchor]}#{anchor}"
+
+    def _links(self, label: str, links: List[tuple], css: str = "renvois") -> str:
+        if not links:
             return ""
-        label = one if len(targets) == 1 else many
-        links = ", ".join(self._link(t.slug, t.title) for t in targets)
-        return f'<p class="renvois">{label}{NBSP}: {links}</p>'
+        items = " ".join(f'<a href="{self._href(a)}">{E(t)}</a>' for a, t in links)
+        return f'<p class="{css}"><span class="titre-renvois">{label}</span> {items}</p>'
 
-    # --- rendu ---------------------------------------------------------
+    def _see(self, targets, label: str) -> str:
+        return self._links(label, [(t.slug, _title(t.title)) for t in targets if t.slug in self.anchor_file])
+
+    def _back(self, slug: str, already) -> str:
+        """Textes qui renvoient à l'entrée sans qu'elle renvoie à eux : le chemin du retour."""
+        known = {t.slug for t in already}
+        return self._links("Cité par", [(a, t) for a, t in self.cited_by.get(slug, []) if a not in known], "renvois retour")
+
+    # --- entrées -------------------------------------------------------------
+
+    def _picto(self, category: str) -> str:
+        """Pictogramme de la catégorie, dans un gris qui se lit sur fond clair comme sur fond sombre :
+        une image ne suit pas la couleur du texte de la liseuse."""
+        name = self.book.taxonomy.pictogram(category)
+        source = PICTOGRAMS_DIR / f"{name}.svg"
+        if not name or not source.exists():
+            return ""
+        file = f"picto-{name}.svg"
+        if file not in self.drawings:
+            self.drawings[file] = source.read_text(encoding="utf-8").replace("currentColor", PICTO_GRAY)
+        return f'<img class="picto" src="../images/{file}" alt="" role="presentation"/>{INSECABLE}'
 
     def _entry(self, s: Section, d) -> str:
-        parts = [f'<section class="entree" id="{d.slug}">', f'<h3 class="vedette">{_xml(d.title)}</h3>']
-        meta = [_xml(d.category)] if d.category else []
+        parts = [f'<section class="entree" id="{d.slug}">', f'<h3 class="vedette">{E(_title(d.title))}</h3>']
+        meta = [self._picto(d.category) + E(self.book.taxonomy.display(d.category))] if d.category else []
         if d.english_term:
-            meta.append(f"EN{NBSP}: {_xml(d.english_term)}")
+            meta.append(f'anglais <b xml:lang="en" lang="en">{E(_title(d.english_term))}</b>')
         elif d.french_term:
-            meta.append(f"FR{NBSP}: {_xml(d.french_term)}")
+            meta.append(f"français <b>{E(_title(d.french_term))}</b>")
         if meta:
             parts.append(f'<p class="meta">{" · ".join(meta)}</p>')
-        parts.append(self.convert(self.book.body(d, s), d.path / "assets", d.slug, d.credits))
-        if s.version == "developpee":
-            parts.append(self._see(self.book.cross_references(d), "Terme associé", "Termes associés"))
-        parts.append("</section>")
+        parts.append(self.convert(self.book.body(d, s), d.path / "assets", d.slug, _title(d.title), d.credits, d.slug))
+        see_also = self.book.cross_references(d) if s.version == "developpee" else []
+        parts += [self._see(see_also, "Voir aussi"), self._back(d.slug, see_also), "</section>"]
         return "\n".join(p for p in parts if p)
 
-    def _status(self, doc) -> str:
-        labels = []
-        for st in doc.status:
-            fr = STATUS_FR.get(st.lower())
-            labels.append(fr if fr and fr.lower() == st.lower() else f"{fr} ({st})" if fr else st)
-        return ", ".join(labels)
-
-    def _spec_entry(self, s: Section, doc) -> str:
+    def _spec(self, s: Section, doc) -> str:
         anchor = self.book.spec_anchor(doc)
         parts = [f'<section class="entree" id="{anchor}">']
-        if doc.definition and self.anchor_file.get(doc.definition) == self.anchor_file[anchor]:
-            parts.append(f'<span id="{doc.definition}"></span>')
-        parts.append(f'<h3 class="vedette">{_xml(doc.id)}</h3>')
-        meta = []
-        if doc.status:
-            meta.append(f"Statut{NBSP}: {_xml(self._status(doc))}")
-        if doc.type:
-            meta.append(f"Type{NBSP}: {_xml(doc.type)}")
-        if doc.created:
-            meta.append(f"Créé le{NBSP}: {_xml(doc.created)}")
-        if meta:
-            parts.append(f'<p class="meta">{" · ".join(meta)}</p>')
+        own = doc.definition and self.anchor_file.get(doc.definition) == self.anchor_file[anchor]
+        parts.append(f'<h3 class="vedette"{f" id={chr(34)}{doc.definition}{chr(34)}" if own else ""}>{E(doc.id)}</h3>')
         if doc.title:
-            parts.append(f'<p class="titre-doc" xml:lang="en" lang="en">{_xml(doc.title)}</p>')
+            parts.append(f'<p class="titre-doc" xml:lang="en" lang="en">{E(doc.title)}</p>')
+        parts.append(f'<p class="meta">{" · ".join(E(x) for x in reperes.meta_spec(doc))}</p>')
         if doc.summary:
-            parts.append(self.convert(doc.summary))
-        parts.append(self._see(self.book.related(doc.related), "Voir", "Voir"))
+            parts.append(self.convert(doc.summary, own=doc.definition or ""))
         linked = self.book.definition_for(doc)
         if s.detail and linked:
-            parts.append(self.convert(linked.content, linked.path / "assets", linked.slug, linked.credits))
-        parts.append("</section>")
+            parts.append(self.convert(linked.content, linked.path / "assets", linked.slug, doc.id, linked.credits, linked.slug))
+        related = self.book.related(doc.related)
+        parts += [self._see(related, "Voir"), self._back(doc.definition, related) if own else "", "</section>"]
         return "\n".join(p for p in parts if p)
 
     def _event(self, ev) -> str:
-        parts = [f'<p class="date">{_xml(ev.date_fr())} · <em>{_xml(_french_spaces(ev.title))}</em></p>',
-                 self.convert(ev.text),
-                 self._see(self.book.related(ev.related), "Voir", "Voir")]
-        return "\n".join(p for p in parts if p)
+        day = re.sub(rf"\s*{ev.year}$", "", ev.date_fr())   # l'année est déjà dans l'intertitre
+        date = f'<span class="jour">{E(day[:1].upper() + day[1:])}</span> ' if day else ""
+        heading = re.sub(r"^<p>|</p>$", "", self.convert(ev.title))
+        return "\n".join(p for p in (f'<section class="evenement" id="{self._event_anchor(ev)}">',
+                                     f"<h3>{date}{heading}</h3>", self.convert(ev.text, own=""),
+                                     self._see(self.book.related(ev.related), "Voir"), "</section>") if p)
 
-    def _front(self, legal: dict):
+    # --- barres et listes de navigation -----------------------------------------
+
+    def _bar(self, groups, current: str = "", label: str = "Lettres", tail: bool = True) -> str:
+        cells = []
+        for g in groups:
+            name = E(g.label)
+            cells.append(f"<li><strong>{name}</strong></li>" if g.id == current
+                         else f'<li><a href="{self._href(g.id)}">{name}</a></li>')
+        if tail:
+            cells += ['<li><a href="sommaire.xhtml">Sommaire</a></li>', f'<li><a href="{self._href("index")}">Index</a></li>']
+        return f'<nav class="barre" aria-label="{label}"><ul>{"".join(cells)}</ul></nav>'
+
+    def _summary(self) -> str:
+        out = ['<h1>Sommaire</h1>']
+        labels = {"dictionary": "Lettres", "chronology": "Années", "specs": "Documents"}
+        for s in self.book.edition.sections:
+            groups = reperes.groupes(s)
+            out.append(f'<h2 class="ligne"><a href="partie-{s.id}.xhtml">{E(_text(s.title))}</a></h2>')
+            if len(groups) > 1:
+                out.append(self._bar(groups, label=f"{labels[s.kind]} : {E(_text(s.title))}", tail=False))
+        out.append(f'<h2 class="ligne"><a href="{self._href("index")}">Index général, français et anglais</a></h2>')
+        out.append(f'<h2 class="ligne"><a href="{self._href("categories")}">Index par catégorie</a></h2>')
+        return "\n".join(out)
+
+    def _index_docs(self) -> List[_Doc]:
+        """Index général (découpé par lettres) et index par catégorie."""
+        letters = [reperes.Groupe(f"index-{k.lower()}", k, k, entries) for k, entries in reperes.index_general(self.book)]
+        files, size = [], FILE_CHARS + 1
+        for g in letters:
+            if size > FILE_CHARS // 3:
+                files.append([])
+                size = 0
+            files[-1].append(g)
+            size += 60 * len(g.items)
+            self.anchor_file[g.id] = f"index-{len(files):02d}.xhtml"
+        self.anchor_file["index"] = "index-01.xhtml"
+        docs = []
+        for n, groups in enumerate(files, 1):
+            body, toc = [], []
+            if n == 1:
+                body.append('<h1 id="index">Index général</h1>\n<p>Tous les termes du livre. Une flèche mène d’un autre nom '
+                            '(équivalent anglais ou français, nom développé d’un sigle, titre d’une spécification) '
+                            'à l’entrée qui le définit.</p>')
+                toc.append((1, "Index général", ""))
+            for g in groups:
+                if g is groups[0]:   # une barre par fichier : un groupe court serait noyé entre deux barres
+                    body.append(self._bar(letters, label="Lettres de l’index", tail=False))
+                body.append(f'<h2 class="lettre" id="{g.id}">{E(g.label)}</h2>')
+                rows = []
+                for e in g.items:
+                    target = E(_title(e.renvoi)) if e.renvoi else ""
+                    if e.anglais:   # « BIP-0323 » ne se coupe pas
+                        target = f'<span class="lie">{target}</span>'
+                    arrow = f' <span class="cible">→ {target}</span>' if e.renvoi else ""
+                    rows.append(f'<li><a href="{self._href(e.cible)}">{E(_title(e.texte))}{arrow}</a></li>')
+                body.append('<ul class="index">' + "\n".join(rows) + "</ul>")
+                toc.append((2, g.label, g.id))
+            docs.append(_Doc(f"index-{n:02d}.xhtml", "Index général",
+                             f'<section epub:type="index" role="doc-index" aria-label="Index général">{chr(10).join(body)}</section>', toc))
+        self.anchor_file["categories"] = "categories.xhtml"
+        body = ['<h1 id="categories">Index par catégorie</h1>\n<p>Pour lire par thème : les entrées de chaque catégorie.</p>']
+        toc, n = [(1, "Index par catégorie", "")], 0
+        for part, cats in reperes.index_categories(self.book):
+            body.append(f'<h2>{E(_text(part.title))}</h2>')
+            for cat, defs in cats:
+                n += 1
+                name = self._picto(cat) + E(self.book.taxonomy.display(cat))
+                links = "\n".join(f'<li><a href="{self._href(d.slug)}">{E(_title(d.title))}</a></li>' for d in defs)
+                body.append(f'<h3 class="categorie" id="categorie-{n}">{name}</h3>\n<ul class="index">{links}</ul>')
+                toc.append((2, self.book.taxonomy.display(cat), f"categorie-{n}"))
+        docs.append(_Doc("categories.xhtml", "Index par catégorie",
+                         f'<section epub:type="index" role="doc-index" aria-label="Index par catégorie">{chr(10).join(body)}</section>', toc))
+        return docs
+
+    # --- assemblage -------------------------------------------------------------
+
+    def _front(self, legal: dict) -> List[_Doc]:
         e = self.book.edition
         now = datetime.now()
-        self.docs.append(_Doc("titre.xhtml", e.title,
-            f'<section epub:type="titlepage"><h1>{_xml(e.title)}</h1>'
-            f'<p class="centre">{_xml(e.subtitle)}</p><p class="centre"><em>{_xml(legal.get("author", ""))}</em></p></section>'))
-        lines = [f"© {now.year} {legal.get('author', '')}", f"{e.title} : {e.subtitle}",
-                 f"Version du {now.day:02d}/{now.month:02d}/{now.year}",
-                 f"Cet ouvrage est sous licence {legal.get('license', '')}"]
-        links = [legal.get("github_url", ""), legal.get("license_url", ""), legal.get("website", "")]
-        body = "".join(f'<p class="centre">{_xml(_french_spaces(l))}</p>' for l in lines)
-        body += "".join(f'<p class="centre"><a href="{_xml(u)}">{_xml(u)}</a></p>' for u in links if u)
-        body += f'<p class="centre">Lightning{NBSP}: {_xml(legal.get("lightning_address", ""))}</p>'
-        self.docs.append(_Doc("mentions.xhtml", "Mentions légales", f'<section epub:type="copyright-page">{body}</section>'))
-        for f, title, template in [("contributeurs.xhtml", "Contributeurs et remerciements", "contributors.md"),
-                                   ("note.xhtml", "Note de l'auteur", "introduction.md")]:
+        year = f"Édition {e.year}" if e.year else ""
+        docs = [_Doc("titre.xhtml", e.title,
+                     f'<section class="page-titre" epub:type="titlepage"><h1>{E(e.title)}</h1><p>{E(_text(e.subtitle))}</p>'
+                     f'<p>{E(legal.get("author", ""))}</p><p>{year}</p></section>', [(1, "Page de titre", "")])]
+        lines = [f"© {e.year or now.year} {legal.get('author', '')}",
+                 f"{e.title}{f', édition {e.year}' if e.year else ''} : {e.subtitle}",
+                 f"Version du {reperes.date_fr(now.strftime('%Y-%m-%d'))}",
+                 f"Texte sous licence {legal.get('license', '')} : {legal.get('license_url', '')}",
+                 "Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image.",
+                 legal.get("github_url", ""), f"Lightning : {legal.get('lightning_address', '')}",
+                 f"Site web : {legal.get('website', '')}"]
+        body = "\n".join(self.convert(l) for l in lines if l)
+        docs.append(_Doc("mentions.xhtml", "Mentions légales",
+                         f'<section class="mentions" epub:type="copyright-page"><h1>Mentions légales</h1>{body}</section>', [(1, "Mentions légales", "")]))
+        docs.append(_Doc("sommaire.xhtml", "Sommaire", "", [(1, "Sommaire", "")]))   # rempli une fois les ancres connues
+        for file, title, template in [("contributeurs.xhtml", "Contributeurs et remerciements", "contributors.md"),
+                                      ("note.xhtml", "Note de l’auteur", "introduction.md")]:
             path = TEXTS_DIR / template
-            text = path.read_text(encoding="utf-8") if path.exists() else ""
-            text = re.sub(r"^# ", "## ", text, flags=re.MULTILINE)
-            self.docs.append(_Doc(f, title, f"<h1>{_xml(title)}</h1>\n{self.convert(text)}", nav_title=title))
+            text = for_edition(path.read_text(encoding="utf-8"), e.id, "epub") if path.exists() else ""
+            text = re.sub(r"^# (.+)$", lambda m: "## " + m.group(1)[:1] + m.group(1)[1:].lower(), text, flags=re.MULTILINE)
+            text = re.sub(r"^\* (.+?) \((https?://[^)\s]+)\)", r"* [\1](\2)", text, flags=re.MULTILINE).replace(r"\_", "_")
+            docs.append(_Doc(file, title, f"<h1>{title}</h1>\n{self.convert(text)}", [(1, title, "")]))
+        return docs
+
+    def _part_doc(self, s: Section, order: int, total: int) -> _Doc:
+        self.drawings[f"partie-{order + 1}.svg"] = _part_image(order, total)
+        groups = reperes.groupes(s)
+        intro = self.convert(" ".join(s.intro.split())) if s.intro else ""
+        body = (f'<section class="partie" epub:type="part"><img class="ciel" src="../images/partie-{order + 1}.svg" alt="" role="presentation"/>'
+                f"<h1>{E(_text(s.title))}</h1>\n{intro}\n"
+                f'{self._bar(groups, label="Accès direct") if len(groups) > 1 else ""}</section>')
+        return _Doc(f"partie-{s.id}.xhtml", s.title, body, [(1, s.title, "")])
 
     def build(self) -> List[_Doc]:
-        legal = load_legal()
-        self._front(legal)
         plan = self._plan()
+        index = self._index_docs()          # avant les parties, qui portent des liens vers l'index
+        self.docs = self._front(load_legal())
+        next(d for d in self.docs if d.file == "sommaire.xhtml").body = self._summary()
+        sections = self.book.edition.sections
         opened = set()
-        for s, f, payload in plan:
-            body = []
-            nav_title = None
+        for s, file, content in plan:
             if s.id not in opened:
                 opened.add(s.id)
-                body.append(f'<h1 class="partie" id="partie-{s.id}">{_xml(s.title)}</h1>')
-                if s.intro:
-                    body.append(f'<p class="intro">{_xml(_french_spaces(" ".join(s.intro.split())))}</p>')
-                self.docs.append(_Doc(f"partie-{s.id}.xhtml", s.title, "\n".join(body), nav_title=s.title, level=1))
-                body = []
-            if s.kind == "dictionary":
-                letter, defs = payload
-                body.append(f"<h2>{letter}</h2>")
-                body += [self._entry(s, d) for d in defs]
-                nav_title = letter
-            elif s.kind == "chronology":
-                year, evs = payload
-                body.append(f"<h2>{year}</h2>")
-                body += [self._event(ev) for ev in evs]
-                nav_title = str(year)
-            else:
-                serie, chunk = payload
-                first, last = chunk[0].id, chunk[-1].id
-                body.append(f"<h2>{_xml(first)} à {_xml(last)}</h2>" if len(chunk) > 1 else f"<h2>{_xml(first)}</h2>")
-                body += [self._spec_entry(s, doc) for doc in chunk]
-                nav_title = f"{first} à {last}" if len(chunk) > 1 else first
-            self.docs.append(_Doc(f, f"{s.title} : {nav_title}", "\n".join(body), nav_title=nav_title, level=2))
+                self.docs.append(self._part_doc(s, sections.index(s), len(sections)))
+            body, toc = [], []
+            for g, items, first in content:
+                if first:
+                    label = E(g.label if s.kind == "dictionary" else g.titre)
+                    body.append(f'<h2 class="lettre" id="{g.id}">{label}</h2>')
+                    if s.kind == "dictionary":
+                        body.append(self._bar(reperes.groupes(s), g.id))
+                    toc.append((2, g.label if s.kind == "dictionary" else g.titre, g.id))
+                for item in items:
+                    if s.kind == "dictionary":
+                        body.append(self._entry(s, item))
+                        toc.append((3, _title(item.title), item.slug))
+                    elif s.kind == "chronology":
+                        body.append(self._event(item))
+                    else:
+                        body.append(self._spec(s, item))
+                        toc.append((3, f"{item.id} : {item.title}" if item.title else item.id, self.book.spec_anchor(item)))
+            names = [g.label for g, _, _ in content]
+            title = f"{s.title} : {names[0]}" + (f" à {names[-1]}" if len(names) > 1 else "")
+            self.docs.append(_Doc(file, title, "\n".join(body), toc))
+        self.docs += index
         return self.docs
 
-    # --- paquet ----------------------------------------------------------
+    # --- paquet ----------------------------------------------------------------
 
-    def _nav(self) -> Tuple[str, str]:
-        items, ncx_points, open_level1 = [], [], False
-        order = 0
-        for d in self.docs:
-            if not d.nav_title:
-                continue
-            order += 1
-            link = f'<a href="text/{d.file}">{_xml(d.nav_title)}</a>'
-            if d.level == 1:
-                if open_level1:
-                    items.append("</ol></li>")
-                items.append(f"<li>{link}<ol>")
-                open_level1 = True
+    def _nav(self) -> tuple:
+        """Table des matières de la liseuse (nav.xhtml) et sa copie pour les liseuses EPUB 2 (toc.ncx)."""
+        rows = [(level, title, f"text/{d.file}" + (f"#{anchor}" if anchor else ""))
+                for d in self.docs for level, title, anchor in d.toc]
+        items, points, depth = [], [], 0
+        for order, (level, title, href) in enumerate(rows, 1):
+            if level > depth:
+                items.append("<ol>")
             else:
-                items.append(f"<li>{link}</li>")
-            ncx_points.append((order, d.level, d.nav_title, d.file))
-        if open_level1:
-            items.append("</ol></li>")
-        nav_list = "\n".join(items).replace("<ol></ol>", "")
-        # Une partie sans sous-entrée laisse un <ol> vide, interdit en EPUB 3.
-        nav_list = re.sub(r"<ol>\s*</ol>", "", nav_list)
+                items.append("</li>" + "</ol></li>" * (depth - level))
+                points.append("</navPoint>" * (depth - level + 1))
+            items.append(f'<li><a href="{href}">{E(title)}</a>')
+            points.append(f'<navPoint id="np{order}" playOrder="{order}"><navLabel><text>{E(title)}</text></navLabel><content src="{href}"/>')
+            depth = level
+        items.append("</li></ol>" * depth)
+        points.append("</navPoint>" * depth)
+        first = next(d.file for d in self.docs if d.file.startswith("partie-"))
         nav = ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n'
                '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="fr" lang="fr">\n'
-               '<head><meta charset="UTF-8"/><title>Table des matières</title></head>\n<body>\n'
-               f'<nav epub:type="toc" id="toc"><h1>Table des matières</h1><ol>\n{nav_list}\n</ol></nav>\n'
-               '<nav epub:type="landmarks" hidden="hidden"><ol>'
-               f'<li><a epub:type="bodymatter" href="text/{self._first_body()}">Début</a></li>'
+               '<head><meta charset="UTF-8"/><title>Table des matières</title>'
+               '<link rel="stylesheet" type="text/css" href="styles.css"/></head>\n<body>\n'
+               f'<nav epub:type="toc" role="doc-toc" id="toc"><h1>Table des matières</h1>\n{"".join(items)}\n</nav>\n'
+               '<nav epub:type="landmarks" hidden="hidden"><h2>Repères</h2><ol>'
+               '<li><a epub:type="toc" href="text/sommaire.xhtml">Sommaire</a></li>'
+               f'<li><a epub:type="bodymatter" href="text/{first}">Début du dictionnaire</a></li>'
+               f'<li><a epub:type="index" href="text/{self._href("index")}">Index</a></li>'
                '</ol></nav>\n</body>\n</html>\n')
-        # toc.ncx pour les liseuses EPUB 2
-        points, depth, stack = [], 1, []
-        for order, level, title, f in ncx_points:
-            while stack and stack[-1] >= level:
-                points.append("</navPoint>")
-                stack.pop()
-            points.append(f'<navPoint id="np{order}" playOrder="{order}"><navLabel><text>{_xml(title)}</text></navLabel>'
-                          f'<content src="text/{f}"/>')
-            stack.append(level)
-            depth = max(depth, len(stack))
-        points += ["</navPoint>"] * len(stack)
-        self._ncx_depth = depth
-        return nav, "\n".join(points)
+        return nav, "\n".join(points), max(level for level, _, _ in rows)
 
-    def _first_body(self) -> str:
-        return next((d.file for d in self.docs if d.file.startswith("partie-")), self.docs[0].file)
+    def _metadata(self, legal: dict, identifier: str, cover: Optional[Path]) -> str:
+        e = self.book.edition
+        name = e.title + (f", édition {e.year}" if e.year else "")
+        features = ["alternativeText", "MathML", "readingOrder", "structuralNavigation", "tableOfContents", "index",
+                    "displayTransformability"]
+        summary = ("Texte adaptable, titres hiérarchisés, table des matières jusqu’à chaque entrée, index. Les schémas sont des "
+                   "images décrites par leur légende ; les formules sont en MathML.")
+        return "\n".join([
+            f'<dc:identifier id="bookid">{identifier}</dc:identifier>',
+            f"<dc:title>{E(name)}</dc:title>", f"<dc:creator>{E(legal.get('author', ''))}</dc:creator>",
+            "<dc:language>fr</dc:language>",
+            f"<dc:publisher>{E(legal.get('publisher', legal.get('author', '')))}</dc:publisher>",
+            f"<dc:rights>{E(legal.get('license', ''))}</dc:rights>",
+            f"<dc:description>{E(_text(e.subtitle))}</dc:description>",
+            "<dc:subject>Bitcoin</dc:subject>", "<dc:subject>Dictionnaires</dc:subject>",
+            f'<meta property="dcterms:modified">{datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}</meta>',
+            '<meta property="schema:accessMode">textual</meta>', '<meta property="schema:accessMode">visual</meta>',
+            '<meta property="schema:accessModeSufficient">textual,visual</meta>',
+            '<meta property="schema:accessModeSufficient">textual</meta>',
+            *(f'<meta property="schema:accessibilityFeature">{f}</meta>' for f in features),
+            '<meta property="schema:accessibilityHazard">none</meta>',
+            f'<meta property="schema:accessibilitySummary">{summary}</meta>',
+            *(['<meta name="cover" content="couverture"/>'] if cover else []),
+        ])
 
     def write(self, path: Path) -> Path:
         self.build()
-        e = self.book.edition
-        identifier = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, 'dictionnaire-de-bitcoin/' + e.id)}"
-        modified = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        legal = load_legal()
-        nav, ncx_points = self._nav()
+        e, legal, cover = self.book.edition, load_legal(), cover_file(self.book.edition)
+        # Chaque édition annuelle est un livre distinct pour la liseuse, pas une mise à jour du précédent.
+        identifier = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, f'dictionnaire-de-bitcoin/{e.id}/{e.year or 0}')}"
+        nav, points, depth = self._nav()
 
-        manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
-                    '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
+        files: Dict[str, object] = {f"text/{d.file}": _page(d.title, d.body) for d in self.docs}
+        files["nav.xhtml"], files["styles.css"] = nav, (TEMPLATES_DIR / "livre" / "epub.css").read_text(encoding="utf-8")
+        for font in FONTS:
+            files[f"fonts/{font}"] = FONTS_DIR / "static" / font
+        files.update({f"images/{name}": svg for name, svg in self.drawings.items()})
+        files.update({f"images/{name}": Path(src) for src, name in self.images.items()})
+        if cover:
+            files[f"images/couverture{cover.suffix}"] = cover
+
+        manifest = ['<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
+                    '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
                     '<item id="css" href="styles.css" media-type="text/css"/>']
-        spine = []
         for i, d in enumerate(self.docs):
-            props = ' properties="mathml"' if d.math else ""
+            props = ' properties="mathml"' if "<math" in d.body else ""
             manifest.append(f'<item id="x{i}" href="text/{d.file}" media-type="application/xhtml+xml"{props}/>')
-            spine.append(f'<itemref idref="x{i}"/>')
-        for i, name in enumerate(sorted(set(self.images.values()))):
-            ext = name.rsplit(".", 1)[-1].lower()
-            mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif",
-                    "svg": "image/svg+xml", "webp": "image/webp"}[ext]
-            manifest.append(f'<item id="img{i}" href="images/{_xml(name)}" media-type="{mime}"/>')
+        manifest += [f'<item id="police{i}" href="fonts/{name}" media-type="{mime}"/>' for i, (name, mime) in enumerate(FONTS.items())]
+        for i, name in enumerate(sorted(n for n in files if n.startswith("images/"))):
+            is_cover = cover and name == f"images/couverture{cover.suffix}"
+            manifest.append(f'<item id="{"couverture" if is_cover else f"img{i}"}" href="{E(name)}" '
+                            f'media-type="{MIME[name.rsplit(".", 1)[-1].lower()]}"{" properties=" + chr(34) + "cover-image" + chr(34) if is_cover else ""}/>')
+        spine = [f'<itemref idref="x{i}"/>' for i in range(len(self.docs))]
 
-        opf = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-               '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="fr">\n'
-               '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
-               f'<dc:identifier id="bookid">{identifier}</dc:identifier>\n'
-               f'<dc:title>{_xml(e.title)}</dc:title>\n'
-               f'<dc:creator>{_xml(legal.get("author", ""))}</dc:creator>\n'
-               '<dc:language>fr</dc:language>\n'
-               f'<dc:publisher>{_xml(legal.get("publisher", legal.get("author", "")))}</dc:publisher>\n'
-               f'<dc:rights>{_xml(legal.get("license", ""))}</dc:rights>\n'
-               f'<dc:description>{_xml(e.subtitle)}</dc:description>\n'
-               f'<meta property="dcterms:modified">{modified}</meta>\n'
-               '</metadata>\n'
-               f'<manifest>\n{chr(10).join(manifest)}\n</manifest>\n'
-               f'<spine toc="ncx">\n{chr(10).join(spine)}\n</spine>\n</package>\n')
-        ncx = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-               '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="fr">\n'
-               f'<head><meta name="dtb:uid" content="{identifier}"/><meta name="dtb:depth" content="{self._ncx_depth}"/>'
-               '<meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head>\n'
-               f'<docTitle><text>{_xml(e.title)}</text></docTitle>\n<navMap>\n{ncx_points}\n</navMap>\n</ncx>\n')
+        files["content.opf"] = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="fr">\n'
+            f'<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n{self._metadata(legal, identifier, cover)}\n</metadata>\n'
+            f'<manifest>\n{chr(10).join(manifest)}\n</manifest>\n<spine toc="ncx">\n{chr(10).join(spine)}\n</spine>\n</package>\n')
+        files["toc.ncx"] = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="fr">\n'
+            f'<head><meta name="dtb:uid" content="{identifier}"/><meta name="dtb:depth" content="{depth}"/>'
+            '<meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head>\n'
+            f'<docTitle><text>{E(e.title)}</text></docTitle>\n<navMap>\n{points}\n</navMap>\n</ncx>\n')
         container = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                      '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">'
                      '<rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>'
@@ -398,17 +559,14 @@ class EpubBuilder:
 
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
-        with zipfile.ZipFile(tmp, "w") as z:
+        with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as z:
             z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip", compress_type=zipfile.ZIP_STORED)
-            z.writestr("META-INF/container.xml", container, compress_type=zipfile.ZIP_DEFLATED)
-            z.writestr("OEBPS/content.opf", opf, compress_type=zipfile.ZIP_DEFLATED)
-            z.writestr("OEBPS/nav.xhtml", nav, compress_type=zipfile.ZIP_DEFLATED)
-            z.writestr("OEBPS/toc.ncx", ncx, compress_type=zipfile.ZIP_DEFLATED)
-            z.writestr("OEBPS/styles.css", CSS, compress_type=zipfile.ZIP_DEFLATED)
-            for d in self.docs:
-                z.writestr(f"OEBPS/text/{d.file}", _page(d.title, d.body), compress_type=zipfile.ZIP_DEFLATED)
-            for src, name in self.images.items():
-                z.write(src, f"OEBPS/images/{name}", compress_type=zipfile.ZIP_DEFLATED)
+            z.writestr("META-INF/container.xml", container)
+            for name, content in files.items():
+                if isinstance(content, Path):
+                    z.write(content, f"OEBPS/{name}")
+                else:
+                    z.writestr(f"OEBPS/{name}", content)
         shutil.move(str(tmp), path)
         return path
 
@@ -423,5 +581,7 @@ def generate(book: Book, output_dir: Optional[Path] = None) -> Optional[Path]:
         traceback.print_exc()
         print(f"[ERREUR] EPUB : {exc}")
         return None
-    print(f"[OK] EPUB : {path}")
+    if not cover_file(book.edition):
+        print(f"  [ATTENTION] EPUB sans couverture : {book.edition.cover + ' absent' if book.edition.cover else 'clé cover vide dans templates/editions.yaml'}")
+    print(f"[OK] EPUB : {path} ({path.stat().st_size / 1e6:.1f} Mo)")
     return path
