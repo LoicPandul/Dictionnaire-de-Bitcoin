@@ -7,6 +7,9 @@ italique, gras dans les textes liminaires seulement, code inline et blocs de cod
 formules `$…$` et `$$…$$`, listes, citations, tableaux, images `![alt](./assets/x.png)`
 et liens. Chaque construction est protégée par un marqueur avant l'échappement des
 caractères spéciaux, puis restaurée.
+
+Les commandes LaTeX employées ici (\\code, \\schema, \\formule, \\debutlarge…) sont définies dans
+templates/livre/preambule.tex.
 """
 
 import re
@@ -14,33 +17,48 @@ from pathlib import Path
 from typing import Optional
 
 from . import images
+from .typographie import FINE, INSECABLE, lier_nombres, par_morceaux, titre
 
 URL_TRAILING = ".,;:!?"
+# Un schéma, entre deux commentaires LaTeX : l'assemblage le retrouve pour placer les renvois.
+SCHEMA_RE = re.compile(r"%SCHEMA\n(.*?)\n%FIN\n", re.DOTALL)
+
+_SPECIAUX = {
+    "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+}
+# Caractères absents d'Archivo et d'Atkinson Hyperlegible Mono
+_ABSENTS = {"₿": r"\btc{}", "‖": r"\ensuremath{\Vert}"}
 
 
 def escape(text: str) -> str:
     """Échappe les caractères spéciaux LaTeX d'un texte brut."""
-    replacements = [
-        ("\\", r"\textbackslash{}"),
-        ("&", r"\&"),
-        ("%", r"\%"),
-        ("$", r"\$"),
-        ("#", r"\#"),
-        ("_", r"\_"),
-        ("{", r"\{"),
-        ("}", r"\}"),
-        ("~", r"\textasciitilde{}"),
-        ("^", r"\textasciicircum{}"),
-    ]
-    out = []
-    for ch in text:
-        for old, new in replacements:
-            if ch == old:
-                out.append(new)
-                break
-        else:
-            out.append(ch)
-    return "".join(out)
+    return "".join(_SPECIAUX.get(ch) or _ABSENTS.get(ch) or ch for ch in text)
+
+
+def _insecables(latex: str) -> str:
+    """Espaces insécables et tirets des identifiants (« BIP-0032 » ne se coupe pas)."""
+    latex = latex.replace(FINE, r"\,").replace(INSECABLE, "~")
+    # Une adresse ou une empreinte citée dans le texte se coupe n'importe où, comme dans le code.
+    latex = re.sub(r"(?<!\\)\b(?=\w*\d)[A-Za-z0-9]{24,}\b", lambda m: r"\cb{}".join(m.group(0)), latex)
+    latex = re.sub(r"\b((?:BIP|BOLT|bLIP|BLIP|NIP|SLIP|RFC|CVE)-\d+)", r"\\mbox{\1}", latex)
+    # Sigles courts à trait d'union : SHA-512, ML-DSA-44.
+    return re.sub(r"(?<![\w{\\-])([A-Z][A-Z0-9]{1,3}(?:-[A-Z0-9]{1,4}[a-z]?){1,2})(?![\w}-])", r"\\mbox{\1}", latex)
+
+
+def _capitales(latex: str) -> str:
+    """Un mot en capitales ne se coupe pas : « ECD-SA » se lirait comme un autre sigle."""
+    return re.sub(r"(?<![\w\\{])([A-ZÀ-ÖØ-ÝŒ][A-Z0-9À-ÖØ-ÝŒ]{3,}s?)(?![\w}])", r"\\mbox{\1}", latex)
+
+
+def title(text: str) -> str:
+    """Titre d'entrée : échappé, apostrophe courbe, tiret demi-cadratin."""
+    return _insecables(escape(titre(text)))
+
+
+def bookmark(text: str) -> str:
+    """Texte d'un signet PDF : ni commande de composition, ni espace fine."""
+    return "".join(_SPECIAUX.get(ch, ch) for ch in titre(text).replace(FINE, " ").replace(INSECABLE, " "))
 
 
 def escape_url(url: str) -> str:
@@ -48,14 +66,27 @@ def escape_url(url: str) -> str:
     return url.replace("\\", "/").replace("%", r"\%").replace("#", r"\#").replace("{", "").replace("}", "")
 
 
+def lien(url: str) -> str:
+    """Lien imprimé sans « https:// », que personne ne recopie, et sans barre finale."""
+    url = url.replace(r"\_", "_")
+    shown = re.sub(r"^https?://(www\.)?|/$", "", url)
+    return rf"\lien{{{escape_url(url)}}}{{{escape_url(shown)}}}"
+
+
 def clean_content(content: str) -> str:
-    """Normalise les espaces : polyglossia gère seul les espaces de la ponctuation française."""
-    content = content.replace("&nbsp;", " ")
+    """Normalise les espaces du texte ; ceux du code comptent et restent tels quels.
+
+    polyglossia pose seul les espaces de la ponctuation française ; les autres espaces
+    insécables (nombres, unités) sont posées par typographie.lier_nombres."""
+    content = content.replace("&nbsp;", INSECABLE)
     content = content.replace("\u200b", "")  # espace sans chasse, absente d'Archivo
-    content = content.replace("\u00A0", " ").replace("\u202F", " ")
     content = re.sub(r"(https?)[\s]*:[\s]*//", r"\1://", content)
-    content = re.sub(r"[ \t]+", " ", content)
-    return content
+
+    def spaces(text: str) -> str:
+        text = re.sub(r"[ \u00a0\u202f]+(?=[:;!?»])", " ", text)
+        text = re.sub(r"(?<=«)[ \u00a0\u202f]+", " ", text)
+        return re.sub(r"[ \t]+", " ", text)
+    return lier_nombres(par_morceaux(content, spaces))
 
 
 def fix_math(content: str) -> str:
@@ -65,25 +96,66 @@ def fix_math(content: str) -> str:
     return content
 
 
-def format_code_block(code: str, max_chars: int) -> str:
-    """Bloc de code : sauts de ligne d'origine conservés, lignes longues coupées, échappement."""
-    def esc(text: str) -> str:
-        text = text.replace("\\", r"\textbackslash{}")
-        for old, new in [("{", r"\{"), ("}", r"\}"), ("$", r"\$"), ("%", r"\%"), ("#", r"\#"),
-                         ("&", r"\&"), ("_", r"\_"), ("^", r"\textasciicircum{}"),
-                         ("~", r"\textasciitilde{}")]:
-            text = text.replace(old, new)
-        # Les espaces multiples comptent dans du code.
-        return re.sub(r" {2,}", lambda m: r"\ " * len(m.group(0)), text)
+# --- code ---------------------------------------------------------------------
 
+MONTANT_RE = re.compile(r"\d{1,3}(?: \d{3})+(?: \w{1,5})?")
+
+
+def inline_code(code: str) -> str:
+    """Code en ligne : un identifiant long se coupe après un séparateur, une empreinte n'importe où."""
+    words = []
+    for word in code.split(" "):
+        out, n = [], len(word)
+        if word.startswith("OP_") and n <= 26:   # un opcode se lit d'un bloc ; à défaut, coupé avant VERIFY
+            words.append(re.sub(r"(?<=\w{12})(?=VERIFY$)", r"\\penalty700 ", word).replace("_", _SPECIAUX["_"]))
+            continue
+        for i, ch in enumerate(word):
+            out.append(_SPECIAUX.get(ch) or _ABSENTS.get(ch) or ch)
+            left = n - i - 1
+            number = ch in ".,:" and word[i - 1:i].isdigit() and word[i + 1:i + 2].isdigit()
+            if i >= 2 and left >= 3 and ((n > 9 and ch in "_/.:-=," and not number) or n > 26):
+                out.append(r"\cb{}")
+        words.append("".join(out))
+    space = "~" if MONTANT_RE.fullmatch(code) else " "   # « 15 000 sats » tient sur une ligne
+    return rf"\code{{{space.join(words)}}}"
+
+
+def _code_line(text: str) -> str:
+    escaped = "".join(_SPECIAUX.get(ch) or _ABSENTS.get(ch) or ch for ch in text)
+    # Les espaces multiples et les retraits comptent dans du code.
+    escaped = re.sub(r" {2,}", lambda m: r"\ " * len(m.group(0)), escaped)
+    return re.sub(r"^ ", r"\\ ", escaped)
+
+
+def code_block(code: str, column_chars: int, wide_chars: int) -> str:
+    """Bloc de code. Une ligne trop longue pour la colonne : bloc en pleine largeur si elle a une
+    structure (des espaces), coupée à la largeur de la colonne si c'est une seule donnée
+    (empreinte, clé, script), avec un retrait sur la suite."""
+    source = code.split("\n")
+    longest = max(len(l) for l in source)
+    structured = any(" " in l.strip() for l in source if len(l) > column_chars)
+    size = ""
+    wide = False
+    limit = column_chars
+    if longest > column_chars and longest <= column_chars * 1.12:
+        limit, size = longest, r"\small\fontsize{6.6}{9.4}\selectfont "  # à peine trop long : un peu plus petit
+    elif structured and wide_chars > column_chars:
+        wide, limit = True, wide_chars
     lines = []
-    for line in code.split("\n"):
-        while len(line) > max_chars:
-            lines.append(esc(line[:max_chars]))
-            line = line[max_chars:]
-        lines.append(esc(line) if line else r"\mbox{}")
-    return r"\noindent " + ("\\\\\n").join(lines)
+    for line in source:
+        first = True
+        while len(line) > (limit if first else limit - 2):
+            cut = limit if first else limit - 2
+            space = line.rfind(" ", int(cut * 0.6), cut + 1) if structured else -1
+            cut = space if space > 0 else cut
+            lines.append(("" if first else r"\ \ ") + _code_line(line[:cut]))
+            line, first = line[cut:].lstrip(" "), False
+        lines.append((("" if first else r"\ \ ") + _code_line(line)) if line else r"\mbox{}")
+    block = "\\begin{codeblock}" + size + "\n\\noindent " + "\\\\\n".join(lines) + "\n\\end{codeblock}"
+    return "\\debutlarge\n" + block + "\n\\finlarge" if wide else block
 
+
+# --- tableaux -------------------------------------------------------------------
 
 def _convert_table(table_text: str) -> Optional[str]:
     lines = table_text.strip().split("\n")
@@ -92,19 +164,19 @@ def _convert_table(table_text: str) -> Optional[str]:
     header = [c.strip() for c in lines[0].strip().strip("|").split("|")]
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines[2:]]
     n = len(header)
-    col_spec = "@{}" + " ".join([">{\\raggedright\\arraybackslash}X"] * n) + "@{}"
+    col_spec = "@{}" + "".join([">{\\raggedright\\arraybackslash}X"] * n) + "@{}"
     out = [
-        r"\par\vspace{0.25em}",
-        r"{\tablesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\setlength{\arrayrulewidth}{0.3pt}",
-        r"\noindent\begin{xltabular}{\linewidth}{" + col_spec + "}",
-        # Filets de 0,3 pt : ceux de l'en-tête en Forêt, ceux des lignes en noir
+        r"\par\vspace{3pt}",
+        r"{\tablesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\setlength{\arrayrulewidth}{0.3pt}",
+        r"\noindent\begin{tabularx}{\linewidth}{" + col_spec + "}",
         r"\arrayrulecolor{foret}\hline",
-        " & ".join(rf"\textbf{{{_cell(h)}}}" for h in header) + r" \\ \hline\arrayrulecolor{black}",
+        " & ".join(rf"\textbf{{{_cell(h)}}}" for h in header) + r" \\ \hline\arrayrulecolor{galet}",
     ]
-    for row in rows:
+    for i, row in enumerate(rows):
         cells = [_cell(c) for c in row[:n]] + [""] * max(0, n - len(row))
-        out.append(" & ".join(cells) + r" \\ \hline")
-    out += [r"\end{xltabular}", r"}", r"\vspace{0.15em}"]
+        out.append(" & ".join(cells) + r" \\ " + (r"\arrayrulecolor{foret}\hline\arrayrulecolor{black}"
+                                                   if i == len(rows) - 1 else r"\hline"))
+    out += [r"\end{tabularx}\par}", r"\vspace{3pt}"]
     return "\n".join(out)
 
 
@@ -126,13 +198,18 @@ def inline(text: str) -> str:
     return markdown_to_latex(text, inline_only=True)
 
 
-def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_max_chars: int = 64,
-                      use_cartouche_h1: bool = False, inline_only: bool = False,
-                      color: bool = True, credits: Optional[dict] = None) -> str:
+def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_chars: tuple = (64, 64),
+                      inline_only: bool = False, color: bool = True, credits: Optional[dict] = None,
+                      figure_title: str = "", cmyk: bool = False, slug: str = "", mentions=None) -> str:
     """Convertit du markdown du dictionnaire en LaTeX.
 
-    `color` : livre imprimé en couleur (schémas en couleur) ou en noir et blanc (versions « -nb »).
-    `credits` : crédit des images de tiers, par nom de fichier, imprimé sous l'image.
+    `code_chars` : caractères par ligne de code dans la colonne, puis en pleine largeur.
+    `color` : schémas en couleur, ou en noir et blanc (versions « -nb »). `cmyk` : schémas en
+    couleur convertis dans les encres du livre imprimé.
+    `credits` : crédit des images de tiers, par nom de fichier, imprimé sous la légende.
+    `figure_title` : titre de l'entrée, rappelé dans la légende de ses schémas.
+    `slug` : ancre de l'entrée, qui nomme aussi celles de ses schémas.
+    `mentions` : renvois à lier dans le texte (reperes.Mentions).
     """
     store = []
 
@@ -142,20 +219,18 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_max_
 
     # 1. Blocs de code
     if not inline_only:
-        def code_block(m):
-            code = m.group(2).rstrip("\n")
-            return keep("\\begin{codeblock}\n" + format_code_block(code, code_max_chars) + "\n\\end{codeblock}")
-        content = re.sub(r"```([\w+-]*)[ \t]*\n(.*?)```", code_block, content, flags=re.DOTALL)
+        content = re.sub(r"```([\w+-]*)[ \t]*\n(.*?)```",
+                         lambda m: keep(code_block(m.group(2).rstrip("\n"), *code_chars)), content, flags=re.DOTALL)
 
-    # 2. Code inline
-    def inline_code(m):
-        code = m.group(1)
-        code = escape(code).replace("‖", r"{\rmfamily ‖}")  # absent d'Atkinson Hyperlegible Mono
-        return keep(rf"\inlinecodelong{{{code}}}")
-    content = re.sub(r"`([^`\n]+)`", inline_code, content)
+    # 2. Code inline. Avant un identifiant long, la ligne peut finir court plutôt que s'étirer.
+    if not inline_only:
+        # Une puce ou un numéro de liste suivi d'un code reste tel quel : c'est du balisage, pas du texte.
+        content = re.sub(r"(?m)(^[ \t]*(?:[*+-]|\d+\.)[ \t]+)|(?<=[^\s|])[ \u00a0](\(?)(?=`[^`\n]{9,}`)",
+                         lambda m: m.group(1) or keep(r"\lignecourte ") + m.group(2), content)
+    content = re.sub(r"`([^`\n]+)`", lambda m: keep(inline_code(m.group(1))), content)
 
     # 3. Formules (bloc puis inline)
-    content = re.sub(r"\$\$(.+?)\$\$", lambda m: keep("$$" + fix_math(m.group(1)) + "$$"), content, flags=re.DOTALL)
+    content = re.sub(r"\$\$(.+?)\$\$", lambda m: keep(r"\formule{" + fix_math(m.group(1).strip()) + "}"), content, flags=re.DOTALL)
     content = re.sub(r"(?<!\\)\$([^$\n]+?)\$", lambda m: keep("$" + fix_math(m.group(1)) + "$"), content)
 
     # 4. Images (avec ou sans texte alternatif)
@@ -163,17 +238,17 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_max_
         if assets_dir is None:
             return ""
         # Version couleur ou noir et blanc du schéma, vectorielle si possible (images.py).
-        path = images.for_print(assets_dir / m.group(2), color).as_posix()
-        caption = ""
+        path = images.for_print(assets_dir / m.group(2), color, cmyk).as_posix()
+        caption = _insecables(_emphasis(escape(m.group(1).strip())))
         credit = (credits or {}).get(m.group(2))
         if credit:
-            # Crédit d'une image de tiers : petit, en Écorce, sous l'image et avant la légende
-            caption += r"\par\vspace{1pt}{\creditsize\color{ecorce}" + _emphasis(escape(credit)) + r"\par}"
-        if m.group(1).strip():
-            # Légende : texte secondaire, en Écorce (charte, section 2)
-            caption += (r"\par\vspace{2pt}{\footnotesize\itshape\color{ecorce} " + _emphasis(escape(m.group(1).strip()))
-                       + r"\par}")
-        return keep(rf"{{\centering\includegraphics[width=0.8\linewidth,keepaspectratio,height=\imagemaxheight]{{{path}}}{caption}\par}}")
+            # Un logo reste dans la colonne, sous le texte qu'il accompagne.
+            credit = r"{\creditsize " + _insecables(_emphasis(escape(credit))) + r"\par}"
+            return "\n\n" + keep(f"%SCHEMA\n\\logo{{{path}}}{{{caption}}}{{{credit}}}\n%FIN\n") + "\n\n"
+        # La légende est étroite : un identifiant (OP_CHECKTEMPLATEVERIFY) s'y coupe après « _ ».
+        heading, caption = (re.sub(r"(\\_)(?=\w{8})", r"\1\\cb{}", x) for x in (title(figure_title), caption))
+        key = f"{slug}:{Path(m.group(2)).stem}"
+        return "\n\n" + keep(f"%SCHEMA\n\\schema{{{path}}}{{{heading}}}{{\\ancre{{fig:{key}}}{caption}\\label{{fig:{key}}}}}\n%FIN\n") + "\n\n"
     content = re.sub(r"!\[([^\]]*)\]\(\./assets/([^)\s]+)\)", image, content)
 
     # 5. Liens markdown : le texte seul
@@ -186,8 +261,8 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_max_
         while raw and raw[-1] in URL_TRAILING:
             trail = raw[-1] + trail
             raw = raw[:-1]
-        return keep(rf"\cleanurl{{{escape_url(raw)}}}") + trail
-    content = re.sub(r"https?://[^\s<>()\[\]{}\\\"«»*\x00]+", url, content)
+        return keep(lien(raw)) + trail
+    content = re.sub(r"https?://(?:\\_|[^\s<>()\[\]{}\\\"«»*\x00])+", url, content)
 
     # 7. Tableaux
     if not inline_only:
@@ -196,16 +271,17 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_max_
             return keep(latex) + "\n" if latex else m.group(0)
         content = re.sub(r"(?:^\|.+\|[ \t]*\n?)+", table, content, flags=re.MULTILINE)
 
-    # 8. Titres de niveau 1 (textes liminaires)
+    # 8. Titres (textes liminaires)
     if not inline_only:
-        if use_cartouche_h1:
-            content = re.sub(r"^# (.+)$", lambda m: keep(r"\par\vspace{0.4em}\noindent\vedette{" + escape(m.group(1)) + r"}\par\nopagebreak"), content, flags=re.MULTILINE)
-        content = re.sub(r"^### (.+)$", lambda m: keep(r"\subsubsection*{" + escape(m.group(1)) + "}"), content, flags=re.MULTILINE)
-        content = re.sub(r"^## (.+)$", lambda m: keep(r"\subsection*{" + escape(m.group(1)) + "}"), content, flags=re.MULTILINE)
-        content = re.sub(r"^# (.+)$", lambda m: keep(r"\section*{" + escape(m.group(1)) + "}"), content, flags=re.MULTILINE)
+        content = re.sub(r"^#{1,3} (.+)$", lambda m: keep(
+            r"\par\addpenalty{-200}\vspace{0.7em}\noindent\vedette{" + title(m.group(1)) + r"}\par\nopagebreak"),
+            content, flags=re.MULTILINE)
 
-    # 9. Échappement du texte restant (marqueurs \x00n\x00 intacts)
-    content = escape(content)
+    # 9. Renvois écrits dans le texte, puis échappement du reste (marqueurs \x00n\x00 intacts)
+    if mentions:
+        content = mentions.lier(content, slug, lambda target, text, first: keep(
+            rf"\mention{'' if first else 'suite'}{{{target}}}{{{_capitales(title(text))}}}"))
+    content = _capitales(escape(content))
 
     # 10. Emphase
     content = _emphasis(content)
@@ -215,10 +291,11 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_max_
         content = re.sub(r"^> ?(.*)$", lambda m: r"\begin{quote}" + m.group(1) + r"\end{quote}", content, flags=re.MULTILINE)
         # 12. Listes
         content = _lists(content)
+    content = _insecables(content)
 
     # 13. Restauration (en boucle : un marqueur peut en contenir un autre)
     for _ in range(4):
-        content = re.sub(r"\x00(\d+)\x00", lambda m: store[int(m.group(1))], content)
+        content = re.sub(r"\x00(\d+)\x00", lambda m: store[int(m.group(1))].replace(FINE, r"\,").replace(INSECABLE, "~"), content)
     return content
 
 
@@ -235,7 +312,8 @@ def _lists(content: str) -> str:
                 kind = None
             if not kind:
                 if out and out[-1].strip():
-                    out.append("")
+                    # La phrase qui annonce la liste ne reste pas seule au bas d'une colonne.
+                    out += [r"\par\nopagebreak", ""]
                 out.append(rf"\begin{{{item_kind}}}")
                 kind = item_kind
             out.append(r"  \item " + (bullet or number).group(1))

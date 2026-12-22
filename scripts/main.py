@@ -27,7 +27,7 @@ from scripts.core import translations  # noqa: E402
 from scripts.validators import (  # noqa: E402
     content_validator, markdown_linter, metadata_validator, sync_checker, translation_checker)
 
-FORMATS = ("pdf", "epub")
+FORMATS = ("pdf", "ecran", "epub")   # PDF à imprimer, PDF à lire à l'écran, EPUB
 
 
 def _report(title: str, errors: list, limit: int = 40) -> bool:
@@ -108,6 +108,10 @@ def cmd_build(dictionary: Dictionary, args=None) -> bool:
         out_dir.mkdir(parents=True, exist_ok=True)
         if "pdf" in wanted_formats:
             path = pdf_generator.generate(book, out_dir)
+            ok &= path is not None
+            produced += [path] if path else []
+        if "ecran" in wanted_formats and (book.edition.format == "couleur" or (args and args.format != "all")):
+            path = pdf_generator.generate(book, out_dir, variant="ecran")
             ok &= path is not None
             produced += [path] if path else []
         if "epub" in wanted_formats:
@@ -282,7 +286,7 @@ def main() -> int:
         p = sub.add_parser(name, help=help_text)
         if name == "build":
             p.add_argument("--edition", default="all", help="éditions de templates/editions.yaml séparées par des virgules (complete, essentiel) ou all (défaut)")
-            p.add_argument("--format", default="all", help="pdf, epub (séparés par des virgules) ou all")
+            p.add_argument("--format", default="all", help="pdf (à imprimer), ecran (PDF à lire à l'écran), epub, séparés par des virgules, ou all")
             p.add_argument("--output-dir", help="dossier de sortie (défaut : build/)")
             p.add_argument("--force", action="store_true", help="générer même si la validation échoue")
         if name == "sync":

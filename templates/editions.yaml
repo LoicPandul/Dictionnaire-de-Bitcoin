@@ -8,16 +8,20 @@
 #   - type: specs       → une ou plusieurs séries de specifications/ ; detail: true
 #                         imprime sous le résumé la définition développée liée.
 #
-# `format` choisit le PDF imprimé (scripts/generators/pdf_generator.py) : « couleur »
-# (7 × 10 po, intérieur couleur, par défaut) ou « poche » (5 × 8 po, noir et blanc).
+# `format` choisit le PDF (scripts/generators/pdf_generator.py) : « couleur » (7 × 10 po,
+# intérieur couleur en deux colonnes, par défaut) ou « poche » (5 × 8 po, noir et blanc).
+# `year` est le millésime de la page de titre, `cover` la première de couverture de l'EPUB et du
+# PDF à lire à l'écran (1 600 × 2 560 px ; absente, la construction le signale et continue).
 #
-# Génération : python3 scripts/main.py build --edition <id> --format pdf,epub
+# Génération : python3 scripts/main.py build --edition <id> --format pdf,ecran,epub
 
 editions:
   complete:
     title: "Dictionnaire de Bitcoin"
+    year: 2027
     subtitle: "Tout le vocabulaire technique de Bitcoin"
     file: "dictionnaire-de-bitcoin"
+    cover: "design/couverture/export/couverture-2027-kindle.jpg"
     sections:
       - type: dictionary
         part: technique
@@ -57,8 +61,10 @@ editions:
 
   essentiel:
     title: "Dictionnaire de Bitcoin"
+    year: 2027
     subtitle: "L'essentiel en définitions courtes"
     file: "dictionnaire-de-bitcoin-essentiel"
+    cover: ""   # à renseigner avec la couverture propre à cette édition (son sous-titre diffère)
     format: poche
     sections:
       - type: dictionary

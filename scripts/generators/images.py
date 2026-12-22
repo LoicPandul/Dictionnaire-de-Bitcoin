@@ -13,6 +13,10 @@ vectorielle :
   4. à défaut de couleur, la version noir et blanc (`-nb.pdf`, puis `-nb.png`).
 Le livre de poche, imprimé en noir et blanc, prend d'abord les versions « -nb ». Les fichiers
 des définitions ne sont jamais modifiés.
+
+Pour l'imprimeur, chaque schéma vectoriel est ensuite récrit dans les encres de la charte
+(`to_inks`, cache dans `build/cache/encres/`) : les PDF de Chrome sont en RVB, et un texte RVB
+presque noir s'imprime en quatre encres superposées, flou aux petits corps.
 """
 
 import hashlib
@@ -28,6 +32,22 @@ from typing import Iterable, Optional
 from ..config import BUILD_DIR, FONTS_DIR
 
 CACHE_DIR = BUILD_DIR / "cache" / "schemas"
+INKS_DIR = BUILD_DIR / "cache" / "encres"
+
+# Palette des schémas (charte, sections 2 et 6) → recettes CMJN du livre. L'Encre des textes et
+# des traits devient du noir pur. Olive, Forêt clair et Galet, réservés à l'écran dans la charte,
+# prennent ici une recette dérivée de la Crête et de la Forêt.
+INKS = {
+    "0B231D": (0, 0, 0, 1), "000000": (0, 0, 0, 1), "FFFFFF": (0, 0, 0, 0),
+    "4F5F58": (0.40, 0.15, 0.35, 0.65),   # Écorce
+    "FD550A": (0, 0.75, 1, 0),            # Mandarine
+    "E0F354": (0.15, 0, 0.80, 0),         # Crête
+    "015D47": (0.90, 0, 0.70, 0.65),      # Forêt
+    "656D26": (0.35, 0.20, 0.90, 0.45),   # Olive
+    "CCDFDA": (0.18, 0, 0.14, 0.05),      # Forêt clair
+    "D2D9C9": (0.12, 0.04, 0.18, 0.06),   # Galet
+}
+_RGB_OP = re.compile(rb"(?<![\d.])(\d*\.?\d+) (\d*\.?\d+) (\d*\.?\d+) (rg|RG)\b")
 
 # Polices des schémas : celles que déclare la feuille de style de la charte (charte.css).
 _FONT_FACES = [
@@ -109,10 +129,48 @@ def prepare(svgs: Iterable[Path]) -> int:
         return sum(1 for r in pool.map(_convert, svgs) if r)
 
 
-def for_print(image_path: Path, color: bool = True) -> Path:
+def _ink_operator(m) -> bytes:
+    rgb = "".join(f"{round(float(v) * 255):02X}" for v in m.groups()[:3])
+    recipe = INKS.get(rgb)
+    if recipe is None:  # couleur hors palette : laissée telle quelle, l'imprimeur la convertit
+        return m.group(0)
+    return " ".join(f"{v:g}" for v in recipe).encode() + (b" k" if m.group(4) == b"rg" else b" K")
+
+
+def to_inks(pdf: Path) -> Path:
+    """Copie du schéma vectoriel dans les encres CMJN de la charte (en cache)."""
+    signature = repr(sorted(INKS.items())).encode()
+    target = INKS_DIR / f"{hashlib.sha256(pdf.read_bytes() + signature).hexdigest()[:20]}.pdf"
+    if target.exists() and target.stat().st_size:
+        return target
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import StreamObject
+    writer = PdfWriter(clone_from=PdfReader(pdf))
+    for obj in writer._objects:
+        # Contenu des pages et formulaires ; ni polices, ni images
+        if not isinstance(obj, StreamObject) or obj.get("/Subtype") == "/Image" or "/Length1" in obj:
+            continue
+        data = obj.get_data()
+        if isinstance(data, bytes) and _RGB_OP.search(data):
+            obj.set_data(_RGB_OP.sub(_ink_operator, data))
+    INKS_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_suffix(f".{os.getpid()}.part")
+    with open(tmp, "wb") as f:
+        writer.write(f)
+    tmp.replace(target)
+    return target
+
+
+def for_print(image_path: Path, color: bool = True, cmyk: bool = False) -> Path:
     """Fichier à inclure dans le PDF pour l'image `./assets/image-N.png` d'une définition.
 
-    En noir et blanc (livre de poche), les versions « -nb » passent en premier."""
+    En noir et blanc (livre de poche), les versions « -nb » passent en premier. `cmyk` : schéma
+    vectoriel converti dans les encres du livre imprimé en couleur."""
+    found = _find(image_path, color)
+    return to_inks(found) if color and cmyk and found.suffix == ".pdf" else found
+
+
+def _find(image_path: Path, color: bool) -> Path:
     stem = image_path.with_suffix("")
     if not color:
         for nb in (stem.with_name(stem.name + "-nb.pdf"), stem.with_name(stem.name + "-nb" + image_path.suffix)):

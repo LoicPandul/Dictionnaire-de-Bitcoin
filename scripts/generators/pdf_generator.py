@@ -2,15 +2,18 @@
 """
 Génération du PDF d'une édition via XeLaTeX (ou Tectonic, son équivalent autonome).
 
-Mise en page de la charte graphique 2027 (design/charte-2027.md, sections 3 et 4, branche
-feat/couverture-2027) : Archivo en instances statiques (assets/fonts/static/), Atkinson Hyperlegible
-Mono pour le code, Fira Math pour les formules. Deux brochés Amazon KDP, choisis par
-l'édition (clé `format` de templates/editions.yaml) :
-  - `couleur` : 7 × 10 po (17,78 × 25,4 cm), intérieur couleur premium, papier blanc,
-    24 à 828 pages ; l'édition complète ;
+Deux brochés Amazon KDP, choisis par l'édition (clé `format` de templates/editions.yaml) :
+  - `couleur` : 7 × 10 po (17,78 × 25,4 cm), intérieur couleur, papier blanc ; l'édition complète,
+    composée en deux colonnes ;
   - `poche` : 5 × 8 po (12,7 × 20,32 cm), intérieur noir et blanc ; l'édition « essentiel ».
-La couleur suit la charte (section 2) en recettes CMJN ; en noir et blanc, la Forêt devient
-du noir et les schémas passent en version « -nb ».
+
+Chaque édition sort en deux variantes de même pagination :
+  - `impression` : fond perdu de 3,2 mm (onglets, bandeaux de lettre), encres CMJN de la charte ;
+  - `ecran` : au format de coupe, marges égales, couleurs RVB, couverture, alphabet cliquable au
+    bord de chaque page.
+
+Le préambule LaTeX (polices, colonnes, onglets, schémas) est dans templates/livre/preambule.tex ;
+ce module calcule les mesures, assemble le texte et compile.
 """
 
 import re
@@ -18,22 +21,29 @@ import shutil
 import subprocess
 from dataclasses import dataclass, replace
 from datetime import datetime
+from math import pi, sin
 from pathlib import Path
 from typing import List, Optional
 
 import yaml
 
-from ..config import BASE_DIR, BUILD_DIR, DEFINITIONS_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR, TEXTS_DIR, find_tex_engine
-from ..core.book import Book, Section
+from ..config import (BASE_DIR, BUILD_DIR, DEFINITIONS_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR, TEXTS_DIR,
+                      find_tex_engine)
+from ..core.book import Book, Edition, Section
 from ..core.chronology import MOIS_FR
-from . import images
-from .latex import clean_content, escape, inline, markdown_to_latex
+from . import images, reperes
+from .latex import SCHEMA_RE, bookmark, clean_content, escape, inline, lien, markdown_to_latex, title
 
-# Marge intérieure minimale d'un broché KDP selon le nombre de pages (sans fond perdu ; marge
-# extérieure, haute et basse : 6,4 mm au moins). Source : aide KDP, « Paperback and hardcover
-# manuscript formatting », https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6
+# Marge intérieure minimale d'un broché KDP selon le nombre de pages (marge extérieure, haute et
+# basse : 6,4 mm au moins depuis la coupe ; avec fond perdu, la page livrée gagne 3,2 mm en largeur
+# et 6,4 mm en hauteur). Source : aide KDP, « Set Trim Size, Bleed, and Margins »,
+# https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6
 KDP_GUTTER_MM = ((150, 9.6), (300, 12.7), (500, 15.9), (700, 19.1), (828, 22.3))
 KDP_MIN_PAGES, KDP_MAX_PAGES = 24, 828
+BLEED = 3.175
+
+VARIANTS = ("impression", "ecran")
+MAX_PASSES = 9           # passes LaTeX au plus, pour stabiliser les numéros de page des renvois
 
 
 def kdp_gutter(pages: int) -> float:
@@ -47,59 +57,90 @@ class PdfFormat:
     label: str
     color: bool              # intérieur couleur (sinon noir et blanc)
     isbn_key: str
-    paper: str               # paperwidth, paperheight
+    trim: tuple              # format de coupe : largeur, hauteur (mm)
     inner: float             # marge intérieure (mm), relevée si KDP en exige plus
-    margins: str             # autres marges et en-têtes
-    code_max_chars: int      # caractères par ligne d'un bloc de code
+    outer: float             # marge extérieure (mm)
+    top: float               # du haut de la page au titre courant (mm)
+    bottom: float
+    columns: int
+    gutter: float            # blanc entre les colonnes (mm)
+    code_chars: tuple        # caractères par ligne d'un bloc de code : colonne, pleine largeur
     body: tuple              # corps et interlignage du texte courant (pt)
     code_inline: float
     code_block: tuple
-    vedette: float
-    categorie: float
-    renvois: float
+    vedette: tuple
+    meta: tuple
+    renvoi: tuple
     note: tuple
     table: tuple
-    folio: float
-    toc: tuple
-    letter: float            # lettre de section, pleine page
-    part: float              # ouverture de partie
+    legende: tuple
+    index: tuple
+    index_columns: int
+    guide: tuple
+    folio: tuple
+    intertitre: tuple        # lettre, année ou série dans la colonne
+    lettre: float            # lettre du bandeau
+    bandeau: float           # hauteur du bandeau de lettre (mm)
+    partie: float            # titre d'ouverture de partie
     entry_gap: str           # blanc entre deux entrées
-    image_gap: str
-    image_height: str        # hauteur maximale d'une image
+    schema: tuple            # largeur et hauteur maximales d'un schéma (mm)
     picto: str               # hauteur du pictogramme de catégorie
+    screen: bool = False     # variante à lire à l'écran
 
-    def geometry(self) -> str:
-        return f"{self.paper}, inner={self.inner}mm, {self.margins}"
+    @property
+    def bleed(self) -> float:
+        return 0.0 if self.screen else BLEED
+
+    @property
+    def paper(self) -> tuple:
+        """Page livrée : fond perdu sur trois côtés, jamais du côté de la reliure."""
+        return self.trim[0] + self.bleed, self.trim[1] + 2 * self.bleed
+
+    @property
+    def text_width(self) -> float:
+        return self.trim[0] - self.inner - self.outer
+
+    def for_screen(self) -> "PdfFormat":
+        """Même bloc de texte, donc même pagination, centré dans la page."""
+        side = (self.inner + self.outer) / 2
+        return replace(self, screen=True, inner=side, outer=side, label=f"{self.label}, écran")
 
 
 FORMATS = {
-    # Livre complet : grand format en couleur, corps du broché de la charte (9 / 11,5 pt,
-    # section 3) pour rester sous 750 pages avec les schémas 2027.
     "couleur": PdfFormat(
         id="couleur", label="7 × 10 po, couleur", color=True, isbn_key="isbn_paperback",
-        paper="paperwidth=17.78cm, paperheight=25.4cm", inner=25.5,
-        margins="top=9.5mm, bottom=9.5mm, outer=13.5mm, headheight=14pt, headsep=6mm, footskip=9.5mm",
-        code_max_chars=81, body=(9, 11.5), code_inline=8.5, code_block=(7.4, 10), vedette=11,
-        categorie=8.5, renvois=8, note=(8.5, 11), table=(8, 10), folio=8, toc=(7.5, 9),
-        letter=150, part=60, entry_gap="9pt", image_gap="6pt", image_height="90mm", picto="3mm",
+        trim=(177.8, 254.0), inner=20, outer=14.5, top=9.5, bottom=12, columns=2, gutter=6,
+        code_chars=(40, 84), body=(9, 11.8), code_inline=8, code_block=(7.4, 9.6), vedette=(11, 12.6),
+        meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8.2, 10.4), table=(7.5, 9.5), legende=(7.4, 9.4),
+        index=(7.5, 9.2), index_columns=3, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=128,
+        bandeau=50, partie=58, entry_gap="8.5pt", schema=(105, 92), picto="2.7mm",
     ),
-    # Essentiel : livre de poche en noir et blanc, réglages du broché de la charte.
     "poche": PdfFormat(
         id="poche", label="5 × 8 po, noir et blanc", color=False, isbn_key="",
-        paper="paperwidth=12.7cm, paperheight=20.32cm", inner=16,
-        margins="top=8mm, bottom=8mm, outer=10mm, headheight=12pt, headsep=5mm, footskip=8mm",
-        code_max_chars=58, body=(9, 11.5), code_inline=8.5, code_block=(7.4, 10), vedette=10.5,
-        categorie=8, renvois=7.5, note=(8, 10.5), table=(7.5, 9.5), folio=7.5, toc=(7, 8.5),
-        letter=120, part=44, entry_gap="9pt", image_gap="6pt", image_height="85mm", picto="3mm",
+        trim=(127.0, 203.2), inner=16.2, outer=13, top=8, bottom=10.5, columns=1, gutter=5,
+        code_chars=(58, 58), body=(9, 11.5), code_inline=8, code_block=(7.4, 9.6), vedette=(10.5, 12),
+        meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8, 10), table=(7.5, 9.5), legende=(7.4, 9.4),
+        index=(7.5, 9.1), index_columns=2, guide=(8.5, 10), folio=(9, 11), intertitre=(24, 25), lettre=96,
+        bandeau=38, partie=42, entry_gap="8.5pt", schema=(97, 85), picto="2.7mm",
     ),
 }
 
-STATUS_FR = {
-    # BIP (BIP-0003 et anciens statuts de BIP-0002)
-    "draft": "Brouillon", "complete": "Complet", "deployed": "Déployé", "closed": "Clos",
-    "final": "Final", "active": "Actif", "proposed": "Proposé", "withdrawn": "Retiré",
-    "replaced": "Remplacé", "rejected": "Rejeté", "obsolete": "Obsolète", "deferred": "Reporté",
+# Couleurs de la charte (section 2) : hexadécimal à l'écran, recettes CMJN telles quelles à
+# l'impression (convertir l'hexadécimal donnerait des teintes ternes), gris en noir et blanc.
+COLORS = {
+    #             écran      impression couleur        impression noir et blanc
+    "encre":     ("0B231D", "0,0,0,1",                "0"),
+    "foret":     ("015D47", "0.90,0,0.70,0.65",       "0"),
+    "canopee":   ("0B2E25", "0.80,0,0.65,0.95",       "0"),
+    "mandarine": ("FD550A", "0,0.75,1,0",             "0.88"),
+    "crete":     ("E0F354", "0.15,0,0.80,0",          "1"),
+    "ecorce":    ("4F5F58", "0.40,0.15,0.35,0.65",    "0.30"),
+    "galet":     ("D2D9C9", "0.12,0.04,0.18,0.06",    "0.80"),
+    "codebg":    ("F1F3EC", "0,0,0,0.07",             "0.93"),
 }
+# Couleur de l'onglet de chaque partie : la tranche du livre fermé montre où commence chacune.
+TAB_COLORS = {"technique": "foret", "ecosysteme": "mandarine", "personnes": "crete",
+              "chronologie": "canopee", "bip": "mandarine", "bolt": "foret"}
 
 
 def load_legal() -> dict:
@@ -108,167 +149,104 @@ def load_legal() -> dict:
 
 
 def _colors(fmt: PdfFormat) -> str:
-    """Couleurs de la charte (section 2). Couleur : recettes CMJN de la charte, écrites telles
-    quelles (convertir l'hexadécimal donnerait des teintes plus ternes). La Forêt, couleur de
-    travail de la charte, s'imprime exactement (7,90 : 1 sur Blanc). Noir et blanc : la Forêt
-    devient du noir, l'Écorce passe en N70 (en couleur, sa recette verte garde 4,5 : 1 sur le gris
-    du code, que le N70 n'atteint pas : 4,27)."""
-    if fmt.color:
-        return "\n".join([
-            "% Charte 2027 : Forêt (C90 M0 J70 N65), Écorce (C40 M15 J35 N65), gris 8 % du code ; texte en noir pur",
-            r"\definecolor{foret}{cmyk}{0.90,0,0.70,0.65}",
-            r"\definecolor{ecorce}{cmyk}{0.40,0.15,0.35,0.65}",
-            r"\definecolor{codebg}{cmyk}{0,0,0,0.08}",
-        ])
-    return "\n".join([
-        "% Charte 2027, intérieur noir et blanc : Forêt en noir, Écorce N70, gris 8 % du code",
-        r"\definecolor{foret}{gray}{0}",
-        r"\definecolor{ecorce}{gray}{0.30}",
-        r"\definecolor{codebg}{gray}{0.92}",
-    ])
+    out = []
+    for name, (screen, ink, gray) in COLORS.items():
+        if not fmt.color:
+            out.append(rf"\definecolor{{{name}}}{{gray}}{{{gray}}}")
+        elif fmt.screen:
+            out.append(rf"\definecolor{{{name}}}{{HTML}}{{{screen}}}")
+        else:
+            out.append(rf"\definecolor{{{name}}}{{cmyk}}{{{ink}}}")
+    if fmt.screen and fmt.color:
+        out.append(r"\color{encre}")
+    return "\n".join(out)
 
 
-def _fs(size, leading=None) -> str:
-    leading = leading if leading is not None else round(size * 1.2, 1)
-    return rf"\fontsize{{{size}}}{{{leading}}}\selectfont"
+def _fs(size, leading) -> str:
+    return rf"\fontsize{{{size}}}{{{leading}}}\selectfont "
 
 
-# --------------------------------------------------------------------------
-# Préambule
-# --------------------------------------------------------------------------
+def _tabs(fmt: PdfFormat) -> str:
+    """Onglets. Imprimé : une barre au bord extérieur, jusque dans le fond perdu, à la hauteur de
+    la lettre, et la lettre à côté, dans la zone sûre. Écran : tout l'alphabet, cliquable."""
+    top, bottom = fmt.paper[1] - fmt.bleed - 22, fmt.bleed + 14
+    if fmt.screen:
+        size = 7.5
+        return rf"""\newcommand{{\navcase}}[3]{{\pgfmathsetmacro{{\navy}}{{{top}-(#1-0.5)*min(({top - bottom})/\navnombre,8.4)}}%
+  \edef\navici{{#1}}\ifx\navici\ongletno
+    \fill[mandarine] (\papierl-9.2,\navy-3.1) rectangle (\papierl,\navy+3.1);\fi
+  \node[anchor=center] at (\papierl-4.6,\navy) {{\hyperlink{{#3}}{{\makebox[8mm]{{\strut\categoriefont{_fs(size, size)}\color{{encre}}#2}}}}}};}}
+\newcommand{{\dessineonglets}}{{\ifx\navliens\empty\else\dessin{{%
+  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 5}) {{\hyperlink{{sommaire}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}Sommaire}}}};
+  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 9}) {{\hyperlink{{index}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}Index}}}};
+  \navliens}}\fi}}"""
+    # Une année ou un numéro de BIP est plus long qu'une lettre : corps réduit, pour rester à
+    # distance du texte et de la coupe.
+    return rf"""\gdef\ongletcouleur{{foret}}
+\newcommand{{\ongletlettre}}{{\sbox{{\guidebox}}{{\categoriefont{_fs(9.5, 9.5)}\ongletnom}}%
+  \ifdim\wd\guidebox>5mm \categoriefont{_fs(6.8, 6.8)}\else\categoriefont{_fs(9.5, 9.5)}\fi\color{{encre}}\ongletnom}}
+\newcommand{{\dessineonglets}}{{\ifx\ongletno\empty\else\dessin{{%
+  \pgfmathsetmacro{{\navh}}{{min(({top - bottom})/\navnombre,10)/2-0.4}}%
+  \pgfmathsetmacro{{\navy}}{{{top}-(\ongletno-0.5)*({top - bottom})/\navnombre}}%
+  \ifodd\value{{page}}
+    \fill[\ongletcouleur] (\papierl-\perdu-4.2,\navy-\navh) rectangle (\papierl,\navy+\navh);
+    \node[anchor=east] at (\papierl-\perdu-6.4,\navy) {{\ongletlettre}};
+  \else
+    \fill[\ongletcouleur] (0,\navy-\navh) rectangle (\perdu+4.2,\navy+\navh);
+    \node[anchor=west] at (\perdu+6.4,\navy) {{\ongletlettre}};
+  \fi}}\fi}}"""
+
 
 def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
-    static = (FONTS_DIR / "static").as_posix() + "/"
-    pictos = PICTOGRAMS_DIR.as_posix() + "/"
-    title = book.edition.title
-    subtitle = book.edition.subtitle
+    e = book.edition
+    b = fmt.bleed
+    w, h = fmt.paper
     isbn = legal.get(fmt.isbn_key, "")
-    keywords = f"Bitcoin, {legal.get('license', '')}" + (f", ISBN {isbn}" if isbn else "")
-    body, body_lead = fmt.body
-    return rf"""% {title} - édition {book.edition.id}, format {fmt.id}
-% Mise en page : charte graphique 2027 (design/charte-2027.md)
-\documentclass[9pt,twoside,openright]{{extbook}}
-
-\usepackage{{fontspec}}
-\usepackage{{polyglossia}}
-\setdefaultlanguage{{french}}
-\setotherlanguage{{english}}
-
-\usepackage[{fmt.geometry()}, includehead, includefoot]{{geometry}}
-
-% Polices : instances statiques d'Archivo et d'Atkinson Hyperlegible Mono (assets/fonts/static/)
-\setmainfont{{ArchivoTexte}}[Path={static}, Extension=.ttf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold]
-\setsansfont{{ArchivoTexte}}[Path={static}, Extension=.ttf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold]
-\setmonofont{{AtkinsonHyperlegibleMono}}[Path={static}, Extension=.ttf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold]
-\newfontfamily\vedettefont{{ArchivoVedette-Regular}}[Path={static}, Extension=.ttf, LetterSpace=1]
-\newfontfamily\categoriefont{{ArchivoCategorie-Regular}}[Path={static}, Extension=.ttf, Numbers=Tabular]
-\newfontfamily\titrefont{{ArchivoTitre-Regular}}[Path={static}, Extension=.ttf]
-\newfontfamily\couverturefont{{ArchivoCouverture-Regular}}[Path={static}, Extension=.ttf]
-
-% Formules : Fira Math, seule exception aux deux familles (charte, section 3)
-\usepackage{{amsmath}}
-\usepackage{{unicode-math}}
-\setmathfont{{FiraMath-Regular.otf}}
-
-\renewcommand{{\normalsize}}{{{_fs(body, body_lead)}}}
-\normalsize
-\newcommand{{\inlinecodesize}}{{{_fs(fmt.code_inline)}}}
-\newcommand{{\codeblocksize}}{{{_fs(*fmt.code_block)}}}
-\newcommand{{\notesize}}{{{_fs(*fmt.note)}}}
-\newcommand{{\creditsize}}{{{_fs(7, 8.5)}}}
-\newcommand{{\tablesize}}{{{_fs(*fmt.table)}\addfontfeature{{Numbers=Tabular}}}}
-
-\usepackage{{microtype}}
-\setlength{{\parindent}}{{0pt}}
-\setlength{{\parskip}}{{0.3em}}
-\usepackage{{ragged2e}}
-\justifying
-\tolerance=1000
-\emergencystretch=3em
-\hyphenpenalty=50
-\exhyphenpenalty=50
-\widowpenalty=10000
-\clubpenalty=10000
-\raggedbottom
-
-\usepackage{{xcolor}}
-{_colors(fmt)}
-
-% Liens sans couleur propre : chaque élément porte la couleur que lui donne la charte.
-\usepackage[hidelinks, pdfborder={{0 0 0}},
-  pdftitle={{{title}}}, pdfauthor={{{legal.get('author', '')}}},
-  pdfsubject={{{title} : {subtitle}}}, pdfkeywords={{{keywords}}}]{{hyperref}}
-\urlstyle{{same}}
-
-\usepackage{{graphicx}}
-\graphicspath{{{{{pictos}}}}}
-\newcommand{{\imagespace}}{{{fmt.image_gap}}}
-\newcommand{{\imagemaxheight}}{{{fmt.image_height}}}
-
-\usepackage{{array}}
-\usepackage{{colortbl}}
-\usepackage{{xltabular}}
-\usepackage{{multicol}}
-\setlength{{\multicolsep}}{{0pt}}
-\setlength{{\columnsep}}{{1.2em}}
-
-% Listes : puce, retrait de 4 mm, 2 pt entre les éléments
-\usepackage{{enumitem}}
-\setlist[itemize]{{label=•, topsep=2pt, itemsep=2pt, parsep=0pt, leftmargin=4mm, before=\vspace{{-\parskip}}}}
-\setlist[enumerate]{{topsep=2pt, itemsep=2pt, parsep=0pt, leftmargin=5mm, before=\vspace{{-\parskip}}}}
-
-% Citations : italique, retrait de 4 mm
-\renewenvironment{{quote}}{{\list{{}}{{\leftmargin=4mm\rightmargin=0pt\topsep=2pt}}\item\relax\itshape}}{{\endlist}}
-
-% Code : fond gris 8 %, sans cadre
-\usepackage{{tcolorbox}}
-\tcbuselibrary{{breakable,skins}}
-\newtcolorbox{{codeblock}}{{colback=codebg, colframe=codebg, boxrule=0pt, arc=0pt, boxsep=0pt,
-  left=2mm, right=2mm, top=2mm, bottom=2mm, breakable, fontupper=\ttfamily\codeblocksize\raggedright}}
-\usepackage{{soul}}
-\DeclareRobustCommand{{\inlinecodelong}}[1]{{\begingroup\sethlcolor{{codebg}}\ttfamily\inlinecodesize\hl{{\,#1\,}}\endgroup}}
-
-\usepackage{{csquotes}}
-\usepackage{{needspace}}
-
-% En-têtes : folio et titre courant en Archivo Catégorie, mots vedettes en capitales ;
-% titre courant en Forêt, comme les mots vedettes qu'il reprend, folio en noir
-\usepackage{{fancyhdr}}
-\newcommand{{\currentletter}}{{}}
-\newcommand{{\foliofont}}{{\categoriefont{_fs(fmt.folio)}}}
-\fancypagestyle{{dictionary}}{{
-  \fancyhf{{}}
-  \fancyhead[CE,CO]{{\foliofont\color{{foret}}\currentletter}}
-  \fancyhead[LE]{{\foliofont\color{{foret}}\rightmark}}
-  \fancyhead[RO]{{\foliofont\color{{foret}}\leftmark}}
-  \fancyfoot[C]{{\foliofont\thepage}}
-  \renewcommand{{\headrulewidth}}{{0pt}}
-  \renewcommand{{\footrulewidth}}{{0pt}}
-}}
-\fancypagestyle{{frontmatter}}{{
-  \fancyhf{{}}
-  \fancyfoot[C]{{\foliofont\thepage}}
-  \renewcommand{{\headrulewidth}}{{0pt}}
-  \renewcommand{{\footrulewidth}}{{0pt}}
-}}
-\fancypagestyle{{letterpage}}{{\fancyhf{{}}\renewcommand{{\headrulewidth}}{{0pt}}\renewcommand{{\footrulewidth}}{{0pt}}}}
-
-% Pages blanches insérées par \cleardoublepage : sans en-tête
-\makeatletter
-\renewcommand{{\cleardoublepage}}{{\clearpage\if@twoside\ifodd\c@page\else\hbox{{}}\thispagestyle{{empty}}\newpage\fi\fi}}
-\makeatother
-
-\newcommand{{\cleanurl}}[1]{{{{\color{{foret}}\textenglish{{\url{{#1}}}}}}}}
-
-% Mot vedette : Archivo Vedette, capitales, interlettrage +1 %, sans cartouche, en Forêt
-\newcommand{{\vedette}}[1]{{{{\vedettefont{_fs(fmt.vedette)}\color{{foret}}#1}}}}
-% Catégorie : Archivo Catégorie, casse de phrase
-\newcommand{{\categorie}}[1]{{{{\categoriefont{_fs(fmt.categorie)}#1}}}}
-% Renvois : « Voir aussi : » puis les titres en Archivo Vedette, séparés de 3 mm, en Forêt (liens)
-\newcommand{{\renvoisfont}}{{\vedettefont{_fs(fmt.renvois)}\color{{foret}}}}
-\newcommand{{\renvoislabel}}{{{_fs(fmt.renvois)}}}
-\newcommand{{\entrygap}}{{\vspace{{{fmt.entry_gap}}}}}
-"""
+    values = {
+        "GEOMETRIE": (f"paperwidth={w}mm, paperheight={h}mm, inner={fmt.inner}mm, outer={round(fmt.outer + b, 3)}mm, "
+                      f"top={round(fmt.top + b, 3)}mm, bottom={round(fmt.bottom + b, 3)}mm, "
+                      "headheight=14pt, headsep=4.2mm, footskip=0pt"),
+        "POLICES": (FONTS_DIR / "static").as_posix() + "/",
+        "PICTOS": PICTOGRAMS_DIR.as_posix() + "/",
+        "CORPS": _fs(*fmt.body), "CORPS_CODE": _fs(fmt.code_inline, fmt.body[1]), "CORPS_BLOC": _fs(*fmt.code_block),
+        "CORPS_NOTE": _fs(*fmt.note), "CORPS_LEGENDE": _fs(*fmt.legende), "CORPS_TABLE": _fs(*fmt.table),
+        "CORPS_INDEX": _fs(*fmt.index), "CORPS_VEDETTE": _fs(*fmt.vedette), "CORPS_META": _fs(*fmt.meta),
+        "CORPS_RENVOI": _fs(*fmt.renvoi), "CORPS_INTERTITRE": _fs(*fmt.intertitre), "CORPS_GUIDE": _fs(*fmt.guide),
+        "CORPS_FOLIO": _fs(*fmt.folio), "CORPS_MENTION": f"{fmt.body[0] - 1}", "PICTO": fmt.picto, "ECART_ENTREES": fmt.entry_gap,
+        "COULEURS": _colors(fmt),
+        "AFFICHAGE": "SinglePage" if fmt.screen else "TwoPageRight",
+        "TITRE_PDF": f"{e.title}{f', édition {e.year}' if e.year else ''}", "AUTEUR": legal.get("author", ""),
+        "SUJET": f"{e.title} : {e.subtitle}",
+        "MOTS_CLES": f"Bitcoin, {legal.get('license', '')}" + (f", ISBN {isbn}" if isbn else ""),
+        "GOUTTIERE": f"{fmt.gutter}mm",
+        "COLONNE": f"{(fmt.text_width - fmt.gutter * (fmt.columns - 1)) / fmt.columns:.2f}mm",
+        "SCHEMA_LARGEUR": f"{fmt.schema[0]}mm", "SCHEMA_HAUTEUR": f"{fmt.schema[1]}mm",
+        "PAPIER_L": str(round(w, 3)), "PAPIER_H": str(round(h, 3)), "FOND_PERDU": str(b),
+        "MARGE_INT": str(fmt.inner), "MARGE_EXT": str(round(fmt.outer + b, 3)),
+        "ONGLETS": _tabs(fmt),
+        # Imprimé : page blanche s'il le faut pour ouvrir à droite. Écran : la page blanche est
+        # sautée, mais son numéro compte, pour garder la pagination du livre.
+        "PAGE_DROITE": (r"\renewcommand{\cleardoublepage}{\clearpage\ifodd\c@page\else"
+                        + (r"\global\advance\c@page 1\relax" if fmt.screen
+                           else r"\hbox{}\thispagestyle{empty}\gdef\ongletno{}\newpage") + r"\fi}"),
+        # Coupe et fond perdu déclarés dans le fichier (points PDF), pour l'imprimeur
+        "BOITES": "" if fmt.screen else (
+            r"\ifodd\value{page}\special{pdf:put @thispage << /TrimBox [0 %s %s %s] >>}"
+            r"\else\special{pdf:put @thispage << /TrimBox [%s %s %s %s] >>}\fi"
+            % tuple(f"{v * 72 / 25.4:.3f}" for v in (b, fmt.trim[0], b + fmt.trim[1], b, b, w, b + fmt.trim[1]))),
+    }
+    text = (TEMPLATES_DIR / "livre" / "preambule.tex").read_text(encoding="utf-8")
+    text = re.sub(r"@@([A-Z_]+)@@", lambda m: values[m.group(1)], text)
+    if fmt.screen:  # folio toujours à droite, du côté de l'alphabet
+        text = text.replace(r"\fancyhead[LE]", r"\fancyhead[RE]").replace(
+            r"\fancyhead[CE]{\hspace*{9mm}\titrecourant}", r"\fancyhead[CE]{\titrecourant\hspace*{9mm}}").replace(
+            r"\makebox[9mm][l]{\foliofont\thepage}", r"\makebox[9mm][r]{\foliofont\thepage}").replace(
+            r"\ifodd\value{page}\leftmark\else\rightmark\fi", r"\leftmark")   # pages lues une à une
+    if fmt.columns == 1:  # une colonne : les blocs « pleine largeur » n'ont rien à interrompre
+        text += "\n".join([
+            r"\renewcommand{\schema}[3]{\preparebande{#1}{#2}{#3}\par\vspace{5pt}\noindent\usebox{\figbande}\par\vspace{2pt}}",
+            r"\renewcommand{\debutlarge}{\par}\renewcommand{\finlarge}{\par}", ""])
+    return text
 
 
 # --------------------------------------------------------------------------
@@ -276,295 +254,431 @@ def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
 # --------------------------------------------------------------------------
 
 def _date_fr(now: datetime) -> str:
-    return f"{now.day:02d} {MOIS_FR[now.month]} {now.year}"
+    return f"{'1er' if now.day == 1 else now.day} {MOIS_FR[now.month]} {now.year}"
 
 
-def _half_title(book: Book) -> str:
+def cover_file(edition: Edition) -> Optional[Path]:
+    """Première de couverture des versions numériques (clé `cover` de l'édition), si elle existe."""
+    path = BASE_DIR / edition.cover if edition.cover else None
+    return path if path and path.exists() else None
+
+
+def _cover_page(book: Book, fmt: PdfFormat) -> str:
+    cover = cover_file(book.edition)
+    if not (fmt.screen and cover):
+        return ""
+    # La couverture est plus haute que les pages : la sienne prend ses proportions.
+    w, h = fmt.paper
     return rf"""
-\clearpage\thispagestyle{{empty}}
-\vspace*{{\fill}}
-\begin{{center}}{{\titrefont\fontsize{{20}}{{24}}\selectfont\color{{foret}} {escape(book.edition.title)}}}\end{{center}}
-\vspace*{{\fill}}
-\clearpage"""
+\clearpage\thispagestyle{{partie}}\pdfbookmark[0]{{Couverture}}{{couverture}}
+\begingroup\setbox0=\hbox{{\includegraphics[width={w}mm]{{{cover.as_posix()}}}}}%
+\global\paperheight=\ht0\global\pdfpageheight=\ht0\endgroup
+\gdef\decor{{\node[anchor=south west, inner sep=0pt] at (0,0) {{\includegraphics[width={w}mm]{{{cover.as_posix()}}}}};}}
+\null\clearpage\global\paperheight={h}mm\global\pdfpageheight={h}mm\setcounter{{page}}{{1}}"""
 
 
-def _title_page(book: Book, legal: dict) -> str:
+def _title_page(book: Book, legal: dict, fmt: PdfFormat) -> str:
+    e = book.edition
+    size = 46 if fmt.columns == 2 else 34
+    lines = r"\\ ".join(_title_lines(e.title.upper()))
     return rf"""
-\clearpage\thispagestyle{{empty}}
-\vspace*{{3cm}}
-\begin{{center}}
-{{\couverturefont\fontsize{{30}}{{32}}\selectfont\color{{foret}} {escape(book.edition.title.upper())}}}\\[0.6cm]
-{{\categoriefont\fontsize{{11}}{{14}}\selectfont {escape(book.edition.subtitle)}}}
-\end{{center}}
+\clearpage\thispagestyle{{partie}}
+\vspace*{{{fmt.trim[1] * 0.27:.0f}mm}}
+{{\raggedright\couverturefont{_fs(size, round(size * 0.94, 1))}\color{{foret}} {lines}\par}}
+\vspace{{4mm}}{{\color{{foret}}\hrule height 2pt}}\vspace{{4mm}}
+{{\raggedright\categoriefont{_fs(12, 15)}{escape(e.subtitle)}\par}}
 \vfill
-\begin{{center}}{{\fontsize{{12}}{{16}}\selectfont\itshape {escape(legal.get('author', ''))}}}\end{{center}}
-\vspace*{{2cm}}
+{{\categoriefont{_fs(11, 14)}{escape(legal.get('author', ''))}\hfill {f"Édition {e.year}" if e.year else ""}\par}}
+\vspace*{{14mm}}
 \clearpage"""
+
+
+def _title_lines(text: str) -> List[str]:
+    """« DICTIONNAIRE DE BITCOIN » sur deux lignes, comme sur la couverture."""
+    first, _, rest = text.partition(" ")
+    return [escape(x) for x in (first, rest) if x]
 
 
 def _legal_lines(book: Book, legal: dict, fmt: PdfFormat) -> List[str]:
+    e = book.edition
     now = datetime.now()
     isbn = legal.get(fmt.isbn_key, "")
     lines = [
-        rf"\textbf{{© {now.year} {escape(legal.get('author', ''))}}}",
-        rf"\textbf{{\textit{{{escape(book.edition.title)} : {escape(book.edition.subtitle)}}}}}",
+        rf"\textbf{{© {e.year or now.year} {escape(legal.get('author', ''))}}}",
+        rf"\textit{{{escape(e.title)}}}{f', édition {e.year}' if e.year else ''} : {escape(e.subtitle)}",
         rf"Version du {_date_fr(now)}",
-        rf"\cleanurl{{{legal.get('github_url', '')}}}",
-        rf"Cet ouvrage est sous licence {escape(legal.get('license', ''))}",
-        rf"\cleanurl{{{legal.get('license_url', '')}}}",
+        lien(legal.get("github_url", "")),
+        f"Texte sous licence {escape(legal.get('license', ''))} : {lien(legal.get('license_url', ''))}",
+        "Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image.",
         rf"Lightning : {escape(legal.get('lightning_address', ''))}",
-        rf"Email : {escape(legal.get('email', ''))}",
-        rf"Site web : \cleanurl{{{legal.get('website', '')}}}",
-        rf"GitHub : \cleanurl{{{legal.get('github_profile', '')}}}",
+        rf"E-mail : {escape(legal.get('email', ''))}",
+        f"Site web : {lien(legal.get('website', ''))}",
+        f"GitHub : {lien(legal.get('github_profile', ''))}",
     ]
-    if isbn and book.edition.id == "complete":
+    if isbn and e.id == "complete" and not fmt.screen:
         lines.append(rf"ISBN : {isbn}")
     return lines
 
 
 def _copyright_page(book: Book, legal: dict, fmt: PdfFormat) -> str:
-    body = "\\\\[0.4em]\n".join(r"\noindent " + l for l in _legal_lines(book, legal, fmt))
+    body = "\\par\n".join(r"\noindent " + l for l in _legal_lines(book, legal, fmt))
     return rf"""
-\clearpage\thispagestyle{{empty}}
+\clearpage\thispagestyle{{partie}}
 \vspace*{{\fill}}
-{{\small
-{body}
-\par}}
+{{\raggedright{_fs(8, 11)}{body}\par}}
 \clearpage"""
 
 
-def _final_page(book: Book, legal: dict, fmt: PdfFormat) -> str:
-    body = "\\\\[0.4em]\n".join(_legal_lines(book, legal, fmt))
-    return rf"""
-\clearpage\thispagestyle{{empty}}
-\vspace*{{\fill}}
-\begin{{center}}\small
-{body}
-\end{{center}}
-\vspace*{{\fill}}
-\clearpage"""
+def _front_title(text: str, anchor: str = "") -> str:
+    mark = rf"\hypertarget{{{anchor}}}{{}}\label{{part:{anchor}}}\pdfbookmark[0]{{{bookmark(text)}}}{{l-{anchor}}}" if anchor else ""
+    return rf"{{\raggedright{mark}\titrefont{_fs(22, 25)}\color{{foret}}{title(text)}\par}}\vspace{{0.8em}}"
 
 
-def _front_title(title: str) -> str:
-    return rf"\begin{{center}}{{\titrefont\fontsize{{16}}{{20}}\selectfont\color{{foret}} {title}}}\end{{center}}\vspace{{0.4em}}"
-
-
-def _front_text(title: str, template: str) -> str:
+def _front_text(text: str, anchor: str, template: str, book: Book, two_columns: bool = False,
+                small: bool = False) -> str:
     path = TEXTS_DIR / template
     content = path.read_text(encoding="utf-8") if path.exists() else ""
-    latex = markdown_to_latex(clean_content(content))
-    # Intertitres des textes liminaires : Archivo Vedette, comme les mots vedettes
-    latex = re.sub(r"\\section\*\{(.+?)\}", r"\\par\\vspace{0.6em}\\noindent\\vedette{\1}\\par\\nopagebreak", latex)
-    latex = re.sub(r"\\subsection\*\{(.+?)\}", r"\\par\\vspace{0.4em}\\noindent\\vedette{\1}\\par\\nopagebreak", latex)
+    latex = markdown_to_latex(clean_content(for_edition(content, book.edition.id, "pdf")))
+    if two_columns:
+        latex = r"\begin{multicols}{2}" + "\n" + latex + "\n" + r"\end{multicols}"
+    if small:
+        latex = r"{\notesize\listeserree" + "\n" + latex + "\n}"
     return rf"""
-\clearpage\thispagestyle{{frontmatter}}
-{_front_title(title)}
+\clearpage
+{_front_title(text, anchor)}
 {latex}
 \clearpage"""
 
 
+def for_edition(content: str, *tags: str) -> str:
+    """Garde les passages communs et ceux qui portent sur ce livre. `<!-- pour: complete epub -->` …
+    `<!-- fin -->` n'est composé que si l'édition et le support (pdf ou epub) sont tous nommés dans `tags`."""
+    return re.sub(r"<!-- pour: ([\w ]+?) -->\n(.*?)<!-- fin -->\n?",
+                  lambda m: m.group(2) if set(m.group(1).split()) <= set(tags) else "", content, flags=re.DOTALL)
+
+
 # --------------------------------------------------------------------------
-# Table des matières
+# Sommaire et index
 # --------------------------------------------------------------------------
 
-def _toc(book: Book, fmt: PdfFormat) -> str:
-    toc_font = _fs(*fmt.toc) + r"\addfontfeature{Numbers=Tabular}"
-    out = [rf"""
-\clearpage\thispagestyle{{frontmatter}}
-{_front_title("Table des matières")}"""]
-    out.append(r"{\small")
-    for s in book.edition.sections:
-        out.append(rf"\noindent\hyperlink{{part-{s.id}}}{{\vedette{{{escape(s.title.upper())}}}}}\dotfill\pageref*{{part:{s.id}}}\par")
-    out.append(r"}\vspace{1.2em}")
+def _summary(book: Book, fmt: PdfFormat) -> str:
+    """Une page : chaque partie, et la page de chacune de ses lettres, années ou centaines."""
+    out = [r"\cleardoublepage", _front_title("Sommaire", "sommaire")]
+
+    def line(anchor, text):
+        return (rf"\par\addpenalty{{-100}}\vspace{{9pt}}\noindent\hyperlink{{part-{anchor}}}{{\vedette{{{title(text)}}}}}"
+                rf"\hfill{{\foliofont\pageref*{{part:{anchor}}}}}\par\nopagebreak\vspace{{3pt}}{{\color{{galet}}\hrule height 0.4pt}}\nopagebreak\vspace{{4pt}}")
 
     for s in book.edition.sections:
-        if s.kind != "dictionary":
-            continue
-        out.append(rf"\needspace{{6\baselineskip}}\noindent\vedette{{{escape(s.title.upper())}}}\par\vspace{{0.4em}}")
-        for letter, defs in s.letters.items():
-            out.append(rf"\needspace{{5\baselineskip}}\par\vspace{{0.6em}}\noindent\vedette{{{letter}}}\par\nopagebreak\vspace{{0.2em}}")
-            out.append(r"\begin{multicols}{2}")
-            out.append(rf"{toc_font}\raggedright\setlength{{\parskip}}{{0.12em}}")
-            for d in defs:
-                out.append(rf"\noindent\hyperlink{{{d.slug}}}{{{escape(d.title)}}}\dotfill\pageref*{{def:{d.slug}}}\par")
-            out.append(r"\end{multicols}")
-        out.append(r"\vspace{1.5em}")
+        out.append(line(s.id, s.title.upper()))
+        groups = reperes.groupes(s)
+        # Une case par onglet, sur une grille : 13 lettres par ligne dans le grand format, 9 en poche.
+        longest = max(len(g.label) for g in groups)
+        per_row = (13 if fmt.columns == 2 else 9) if longest <= 2 else (9 if fmt.columns == 2 else 6)
+        cell = int(fmt.text_width / per_row * 100) / 100
+        cells = [rf"\makebox[{cell:.2f}mm][l]{{\hyperlink{{{g.id}}}{{\categoriefont{_fs(8.5, 13)}\color{{foret}}{escape(g.label)}}}"
+                 rf"\hspace{{1.2mm}}{{{_fs(7.5, 13)}\color{{ecorce}}\pageref*{{nav:{g.id}}}}}}}" for g in groups]
+        if len(cells) > 1:
+            out.append(r"{\raggedright\noindent " + r"\allowbreak ".join(cells) + r"\par}")
+    out.append(line("index", "INDEX GÉNÉRAL, FRANÇAIS ET ANGLAIS"))
+    out.append(line("categories", "INDEX PAR CATÉGORIE"))
+    specs = any(s.kind == "specs" for s in book.edition.sections)
+    out.append(r"\par\vspace{14pt}{\raggedright\notesize\color{ecorce}Vous cherchez un terme anglais"
+               + (", un sigle ou un BIP dont vous connaissez le titre" if specs else " ou un sigle")
+               + r" ? L’index général les range en une seule liste, avec la page de l’entrée qui les définit.\par}")
+    out.append(r"\clearpage")
+    return "\n".join(out)
+
+
+def _index_open(text: str, anchor: str, intro: str) -> str:
+    return rf"""
+\cleardoublepage\gdef\navliens{{}}\pagestyle{{dictionary}}\thispagestyle{{ouverture}}\markboth{{}}{{}}
+\hypertarget{{part-{anchor}}}{{}}{_front_title(text, anchor)}
+{{{_fs(8.5, 11)}{intro}\par}}\vspace{{8pt}}"""
+
+
+def _index_title(text: str) -> str:
+    """Titre dans une colonne d'index : un mot plus long qu'elle se coupe après son « _ »."""
+    long = max(map(len, text.split()), default=0) > 24
+    return title(text).replace(r"\_", r"\_\allowbreak{}") if long else title(text)
+
+
+def _index_general(book: Book, fmt: PdfFormat) -> str:
+    out = [_index_open("Index général", "index",
+                       "Chaque terme du livre, avec sa page. Une flèche mène d'un autre nom (équivalent anglais ou "
+                       "français, nom développé d'un sigle, titre d'une spécification) à l'entrée qui le définit.".replace("'", "’"))]
+    letters = reperes.index_general(book)
+    number = {k: ord(k) - 64 if k.isalpha() else "" for k, _ in letters}   # onglets comme au dictionnaire
+    cells = "".join(rf"\navcase{{{number[k]}}}{{{k}}}{{idx-{k.lower()}}}" for k, _ in letters if k.isalpha())
+    out.append(r"\gdef\navnombre{26}" + (rf"\gdef\navliens{{{cells}}}" if fmt.screen else r"\gdef\ongletcouleur{encre}"))
+    out.append(rf"\begin{{multicols}}{{{fmt.index_columns}}}\indexsize\raggedright\parskip=0pt")
+    for letter, entries in letters:
+        out.append(rf"\par\addpenalty{{-300}}\vspace{{7pt plus 2pt}}{{\noindent\couverturefont{_fs(15, 16)}\color{{foret}}\ancre{{idx-{letter.lower()}}}{letter}\par}}\nopagebreak\vspace{{1pt}}")
+        for e in entries:
+            text = rf"\textenglish{{{title(e.texte)}}}" if e.anglais else _index_title(e.texte)
+            tab = f"{{{number[letter]}}}{{{letter if number[letter] else ''}}}"
+            mark = rf"\marque{tab}{{{title(e.texte)}}}"   # \textenglish ne passe pas dans une marque
+            if e.renvoi:
+                out.append(rf"\idxr{{{e.cible}}}{{{text}{mark}}}{{{title(e.renvoi)}}}")
+            else:
+                out.append(rf"\idx{{{e.cible}}}{{{text}{mark}}}")
+    out.append(r"\end{multicols}")
+    return "\n".join(out)
+
+
+def _index_categories(book: Book, fmt: PdfFormat) -> str:
+    out = [_index_open("Index par catégorie", "categories",
+                       "Pour lire par thème : les entrées de chaque catégorie, repérées par le même pictogramme "
+                       "que dans le livre.")]
+    for part, cats in reperes.index_categories(book):
+        # Titre donné à multicols : il ne reste pas seul au bas d'une page (\endgraf : \par y est interdit).
+        heading = rf"\vspace{{8pt}}\noindent{{\titrefont{_fs(13, 15)}\color{{foret}}{escape(part.title)}\endgraf}}\vspace{{2pt}}"
+        out.append(rf"\begin{{multicols}}{{{fmt.index_columns}}}[{{{heading}}}][9\baselineskip]\indexsize\raggedright\parskip=0pt")
+        for cat, defs in cats:
+            icon = book.taxonomy.pictogram(cat)
+            picto = rf"\picto{{{icon}}}" if icon and (PICTOGRAMS_DIR / f"{icon}.pdf").exists() else ""
+            name = escape(book.taxonomy.display(cat))
+            out.append(rf"\par\addpenalty{{-200}}\vspace{{6pt plus 2pt}}{{\categoriefont{_fs(8, 10)}{picto}{name}\marque{{}}{{}}{{{name}}}\par}}\nopagebreak\vspace{{1pt}}")
+            out += [rf"\idx{{{d.slug}}}{{{_index_title(d.title)}}}" for d in defs]
+        out.append(r"\end{multicols}")
     return "\n".join(out)
 
 
 # --------------------------------------------------------------------------
-# Parties
+# Ouvertures de partie et bandeaux de lettre
 # --------------------------------------------------------------------------
 
-def _part_opener(section: Section, fmt: PdfFormat) -> str:
-    intro = ""
-    if section.intro:
-        intro = r"\vspace{1cm}" + "\n\n" + markdown_to_latex(clean_content(section.intro), inline_only=True) + "\n"
-    return rf"""
-\cleardoublepage
-\thispagestyle{{letterpage}}
-\renewcommand{{\currentletter}}{{}}
-\phantomsection\hypertarget{{part-{section.id}}}{{}}\label{{part:{section.id}}}
-\vspace*{{4cm}}
-\noindent{{\couverturefont\fontsize{{{fmt.part}}}{{{fmt.part}}}\selectfont\raggedright\color{{foret}} {escape(section.title.upper())}\par}}
-{intro}
-\clearpage"""
+_MARGES = r"\ifodd\value{page}\def\xg{\margeg}\def\xd{\papierl-\marged}\else\def\xg{\marged}\def\xd{\papierl-\margeg}\fi"
 
 
-def _letter_page(letter: str, fmt: PdfFormat) -> str:
+def _navigation(section: Section, fmt: PdfFormat) -> str:
+    """Onglets de la section : position de chaque groupe, et liens de la variante écran."""
+    groups = reperes.groupes(section)
+    alphabetic = section.kind == "dictionary"
+    count = 26 if alphabetic else max(len(groups), 1)
+    out = [rf"\gdef\navnombre{{{count}}}"]
+    if fmt.screen:
+        cells = "".join(rf"\navcase{{{_tab_number(section, i, g)}}}{{{escape(g.label)}}}{{{g.id}}}" for i, g in enumerate(groups))
+        out.append(rf"\gdef\navliens{{{cells}}}")
+    else:
+        color = TAB_COLORS.get(section.id, "foret")
+        out.append(rf"\gdef\ongletcouleur{{{color if fmt.color else ('encre' if section.id == 'technique' else 'ecorce')}}}")
+    return "\n".join(out)
+
+
+def _tab_number(section: Section, index: int, group) -> int:
+    """Une lettre garde la même hauteur dans toutes les parties alphabétiques."""
+    if section.kind == "dictionary" and group.label.isalpha():
+        return ord(group.label[0]) - 64
+    return index + 1
+
+
+def _part_opener(book: Book, section: Section, fmt: PdfFormat, order: int, total: int) -> str:
+    """Page pleine : le ciel et le soleil de la couverture, le titre sous l'horizon."""
+    w, h = fmt.paper
+    sky = 0.53 if fmt.columns == 2 else 0.44   # part du ciel : la petite page garde plus de place au titre
+    horizon = h * (1 - sky)
+    radius = fmt.trim[0] * 0.15
+    progress = order / max(total - 1, 1)
+    sun_x = w * (0.26 + 0.48 * progress)
+    sun_y = horizon + radius * (0.55 + 1.5 * sin(pi * (0.12 + 0.76 * progress)))
+    n = sum(len(g.items) for g in reperes.groupes(section))
+    unit = "événements" if section.kind == "chronology" else "documents" if section.kind == "specs" else "entrées"
+    intro = inline(clean_content(section.intro)) if section.intro else ""
+    count = str(n) if n < 1000 else rf"{n // 1000}\,{n % 1000:03d}"
+    text = section.title.upper()
+    longest = max(len(x) for x in text.split())
+    size = min(fmt.partie, fmt.text_width / (longest * 0.5) * 2.83)
     return rf"""
-\cleardoublepage
-\thispagestyle{{letterpage}}
-\renewcommand{{\currentletter}}{{{letter}}}
-\vspace*{{\fill}}
-\begin{{center}}{{\couverturefont\fontsize{{{fmt.letter}}}{{{fmt.letter}}}\selectfont\color{{foret}} {letter}}}\end{{center}}
-\vspace*{{\fill}}
+\cleardoublepage\gdef\navliens{{}}\thispagestyle{{frontmatter}}
+\pdfbookmark[0]{{{bookmark(section.title)}}}{{p-{section.id}}}%
+\hypertarget{{part-{section.id}}}{{}}\label{{part:{section.id}}}
+\gdef\decor{{{_MARGES}
+  \fill[mandarine] (0,0) rectangle ({w},{h});
+  \fill[crete] ({sun_x:.1f},{sun_y:.1f}) circle[radius={radius:.1f}];
+  \fill[mandarine] (0,0) rectangle ({w},{horizon:.1f});
+  \fill[canopee] (\xg,{horizon - 1.3:.1f}) rectangle (\xd,{horizon:.1f});}}
+\vspace*{{{fmt.trim[1] * sky - fmt.top:.1f}mm}}
+{{\raggedright\hyphenpenalty=10000\couverturefont{_fs(round(size, 1), round(size * 0.94, 1))}\color{{encre}}{title(text)}\par}}
+\vspace{{5mm}}
+{{\raggedright\color{{encre}}{_fs(10.5, 15) if fmt.columns == 2 else _fs(9.5, 13)}\rightskip={fmt.text_width * 0.16:.0f}mm plus 1fil\relax {intro}\par}}
+\vspace{{4mm}}{{\color{{encre}}\categoriefont{_fs(9.5, 12)}{count} {unit}\par}}
 \clearpage
-\pagestyle{{dictionary}}"""
+{_navigation(section, fmt)}"""
 
 
-def _letter_heading(letter: str) -> str:
+def _letter_opener(section: Section, group, fmt: PdfFormat, index: int, total: int) -> str:
+    """Nouvelle page : la lettre debout sur l'horizon, le soleil avance avec l'alphabet."""
+    w, h = fmt.paper
+    base = h - fmt.bleed - fmt.bandeau
+    radius = fmt.bandeau * 0.25
+    t = index / max(total - 1, 1)
+    x0, x1 = 0.36, 0.90
+    sun_x = w * (x0 + (x1 - x0) * t)
+    sun_y = base + fmt.bandeau * (0.34 + 0.24 * sin(pi * t))
+    n = len(group.items)
     return rf"""
-\renewcommand{{\currentletter}}{{{letter}}}
-\par\needspace{{6\baselineskip}}\vspace{{1.2em}}
-\noindent{{\couverturefont\fontsize{{28}}{{30}}\selectfont\color{{foret}} {letter}}}\par\nopagebreak
-\vspace{{0.3em}}"""
+\clearpage\thispagestyle{{ouverture}}
+\gdef\decor{{{_MARGES}
+  \fill[mandarine] (0,{base:.1f}) rectangle ({w},{h});
+  \fill[crete] ({sun_x:.1f},{sun_y:.1f}) circle[radius={radius:.1f}];
+  \fill[canopee] (0,{base:.1f}) rectangle ({w},{base + 2:.1f});
+  \node[anchor=base west] at (\xg-0.8,{base + 2:.1f}) {{\couverturefont{_fs(fmt.lettre, fmt.lettre)}\color{{encre}}{group.label}}};
+  \node[anchor=base east] at (\xd,{base + 5.2:.1f}) {{\categoriefont{_fs(8.5, 10)}\color{{encre}}{n} entrée{'s' if n > 1 else ''}}};}}
+\hypertarget{{{group.id}}}{{}}\label{{nav:{group.id}}}\pdfbookmark[1]{{{group.titre}}}{{g-{group.id}}}
+\vspace*{{{fmt.bandeau - fmt.top - 9.1 + 4.5:.1f}mm}}"""
 
 
-def _meta_line(book: Book, d) -> str:
-    """Ligne sous le mot vedette : pictogramme, catégorie en casse de phrase, traduction."""
+# --------------------------------------------------------------------------
+# Entrées
+# --------------------------------------------------------------------------
+
+def _meta_line(book: Book, d, figure: str = "") -> str:
+    """Ligne sous le mot vedette : pictogramme, catégorie en casse de phrase, traduction, et la page
+    du premier schéma s'il n'est pas sur celle de l'entrée."""
     bits = []
     if d.category:
         picto = book.taxonomy.pictogram(d.category) if book.taxonomy else None
         label = escape(book.taxonomy.display(d.category) if book.taxonomy else d.category)
-        icon = ""
-        if picto and (PICTOGRAMS_DIR / f"{picto}.pdf").exists():
-            icon = rf"\raisebox{{-0.6mm}}{{\includegraphics[height=3mm]{{{picto}.pdf}}}}\hspace{{1.2mm}}"
+        icon = rf"\picto{{{picto}}}" if picto and (PICTOGRAMS_DIR / f"{picto}.pdf").exists() else ""
         bits.append(icon + label)
     if d.english_term:
-        bits.append(rf"EN\,: {escape(d.english_term)}")
+        bits.append(rf"anglais \textbf{{{title(d.english_term)}}}")
     elif d.french_term:
-        bits.append(rf"FR\,: {escape(d.french_term)}")
+        bits.append(rf"français \textbf{{{title(d.french_term)}}}")
+    return _meta(bits, d.slug, figure)
+
+
+def _meta(bits: List[str], slug: str = "", figure: str = "") -> str:
     if not bits:
         return ""
-    return r"\noindent\categorie{" + r"\enspace·\enspace ".join(bits) + r"}\par\nopagebreak"
+    line = r"\separemeta ".join(bits)
+    if figure:
+        line = rf"\metaschema{{{line}}}{{{slug}}}{{{figure}}}"
+    # \noindent d'abord : une couleur ouverte entre deux paragraphes permettrait d'y couper la page.
+    return r"{\raggedright\noindent\metafont " + line + r"\par}\nopagebreak"
 
 
 def _see_also(targets, label: str = "Voir aussi") -> str:
+    """Renvois, chacun avec sa page : les parties ont chacune leur alphabet."""
     if not targets:
         return ""
-    links = (r"\hspace{3mm}" + "\n").join(
-        rf"\mbox{{\hyperlink{{{t.slug}}}{{{escape(t.title)}}}}}" for t in targets)
-    return "\n".join([
-        r"\par\nopagebreak\vspace{1pt}",
-        r"{\raggedright\renvoislabel " + label + r"\,: \renvoisfont " + links + r"\par}",
-    ])
+    def link(t) -> str:
+        latex = rf"\renvoi{{{t.slug}}}{{{title(t.title)}}}"
+        return rf"\mbox{{{latex}}}" if len(t.title) <= 34 else latex
+    links = r"\hspace{2.6mm plus 1mm}".join(link(t) for t in targets)
+    return "\n".join([r"\par\nopagebreak\vspace{1pt}",
+                      r"{\raggedright\hyphenpenalty=10000\interlinepenalty=10000\noindent\renvoisize{\color{ecorce}"
+                      + label + r"}\enspace " + links + r"\par}"])
 
 
-def _md(content: str, fmt: PdfFormat, d) -> str:
-    """Markdown d'une entrée (images, crédits et largeur de code du format)."""
-    return markdown_to_latex(content, assets_dir=d.path / "assets", code_max_chars=fmt.code_max_chars,
-                             color=fmt.color, credits=d.credits)
+def _md(content: str, fmt: PdfFormat, d, mentions) -> str:
+    """Markdown d'une entrée (images, crédits, renvois du texte et largeur de code du format)."""
+    return markdown_to_latex(content, assets_dir=d.path / "assets", code_chars=fmt.code_chars, color=fmt.color,
+                             credits=d.credits, figure_title=d.title, cmyk=fmt.color and not fmt.screen,
+                             slug=d.slug, mentions=mentions)
 
 
-def _body(content: str, d, fmt: PdfFormat) -> str:
-    """Corps d'une entrée ; une note finale tout en italique passe au corps de note."""
+def _body(content: str, d, fmt: PdfFormat, mentions, see_also: str = "") -> str:
+    """Corps d'une entrée ; une note finale tout en italique passe au corps de note.
+
+    Un schéma ne s'ouvre pas avant le premier paragraphe, et les renvois passent avant un schéma
+    qui termine l'entrée : une ligne seule sous une bande pleine largeur serait perdue."""
     content = clean_content(content).strip()
     paragraphs = re.split(r"\n\s*\n", content)
     note = ""
     if len(paragraphs) > 1 and re.fullmatch(r"\*[^*\n](?:.|\n)*[^*\n]\*", paragraphs[-1].strip()):
-        note = _md(paragraphs[-1], fmt, d)
+        note = "\n\n{\\notesize " + _md(paragraphs[-1], fmt, d, mentions) + "\\par}"
         content = "\n\n".join(paragraphs[:-1])
-    body = _md(content, fmt, d)
-    if note:
-        body += "\n\n{\\notesize " + note + "\\par}"
-    return body
+    body = _md(content, fmt, d, mentions).strip() + "\n"   # SCHEMA_RE compte sur la fin de ligne
+    first = SCHEMA_RE.match(body)
+    if first:
+        rest = body[first.end():].lstrip()
+        lead, sep, tail = rest.partition("\n\n")
+        body = lead + "\n\n" + first.group(0) + sep + tail
+    figures = list(SCHEMA_RE.finditer(body))
+    if (see_also and not note and figures and not body[figures[-1].end():].strip()
+            and figures[-1].group(1).startswith(r"\schema")):
+        cut = figures[-1].start()
+        return body[:cut].rstrip() + "\n" + see_also + "\n\n" + body[cut:]
+    return body + note + ("\n" + see_also if see_also else "")
 
 
-def _entry(book: Book, section: Section, d, fmt: PdfFormat) -> str:
-    title = escape(d.title)
-    parts = [
-        r"\par\needspace{4\baselineskip}\entrygap",
-        rf"\label{{def:{d.slug}}}\markboth{{{title}}}{{{title}}}\hypertarget{{{d.slug}}}{{}}",
-        rf"\noindent\vedette{{{title}}}\par\nopagebreak\vspace{{1pt}}",
-        _meta_line(book, d),
-        r"\nopagebreak",
-    ]
+def _head(anchor: str, text: str, tab: int, tab_label: str, first: bool) -> str:
+    command = "entreesuite" if first else "entree"
+    return rf"\{command}{{{anchor}}}{{{title(text)}}}{{{tab}}}{{{escape(tab_label)}}}{{{bookmark(text)}}}"
+
+
+def _entry(book: Book, section: Section, d, fmt: PdfFormat, tab: int, tab_label: str, first: bool) -> str:
     text = book.body(d, section)
-    body = _body(text, d, fmt) if section.version == "developpee" else _md(clean_content(text), fmt, d)
-    parts.append(body)
-    if section.version == "developpee":
-        parts.append(_see_also(book.cross_references(d)))
-    return "\n".join(p for p in parts if p)
+    see_also = _see_also(book.cross_references(d)) if section.version == "developpee" else ""
+    body = _body(text, d, fmt, book.mentions, see_also)
+    figure = re.search(r"\\label\{fig:([^}]+)\}", body)
+    return "\n".join([_head(d.slug, d.title, tab, tab_label, first),
+                      _meta_line(book, d, figure.group(1) if figure else ""), body])
+
+
+def _columns(fmt: PdfFormat, content: str) -> str:
+    if fmt.columns == 1:
+        return content
+    return rf"\begin{{multicols}}{{{fmt.columns}}}" + "\n" + content + "\n" + r"\par\end{multicols}"
 
 
 def _dictionary_section(book: Book, section: Section, fmt: PdfFormat) -> str:
-    out = [_part_opener(section, fmt), r"\pagestyle{dictionary}"]
-    for letter, defs in section.letters.items():
-        out.append(_letter_page(letter, fmt) if section.letter_pages else _letter_heading(letter))
-        for d in defs:
-            out.append(_entry(book, section, d, fmt))
+    out, flow = [], []
+    groups = reperes.groupes(section)
+    for i, g in enumerate(groups):
+        tab = _tab_number(section, i, g)
+        entries = [_entry(book, section, d, fmt, tab, g.label, first=k == 0) for k, d in enumerate(g.items)]
+        if section.letter_pages:
+            out.append(_letter_opener(section, g, fmt, ord(g.label[0]) - 65 if g.label.isalpha() else i, 26))
+            out.append(_columns(fmt, "\n".join(entries)))
+        else:
+            flow.append(rf"\intertitre{{{g.id}}}{{{escape(g.label)}}}\pdfbookmark[1]{{{bookmark(g.titre)}}}{{g-{g.id}}}")
+            flow += entries
+    if flow:
+        out.append(_columns(fmt, "\n".join(flow)))
     return "\n".join(out)
 
 
 def _chronology_section(book: Book, section: Section, fmt: PdfFormat) -> str:
-    out = [_part_opener(section, fmt), r"\pagestyle{dictionary}"]
-    year = None
-    for ev in section.events:
-        if ev.year != year:
-            year = ev.year
-            out.append(_letter_heading(str(year)))
-        date = escape(ev.date_fr())
-        out.append(r"\par\needspace{3\baselineskip}\vspace{4pt}")
-        out.append(rf"\markboth{{{year}}}{{{year}}}\noindent\vedette{{{date.upper()}}}\enspace{{\itshape {inline(ev.title)}}}\par\nopagebreak")
-        out.append(markdown_to_latex(clean_content(ev.text), inline_only=True))
-        out.append(_see_also(book.related(ev.related), "Voir"))
-    return "\n".join(out)
-
-
-def _status_label(doc) -> str:
-    labels = []
-    for s in doc.status:
-        fr = STATUS_FR.get(s.lower())
-        labels.append(fr if fr and fr.lower() == s.lower() else f"{fr} ({s})" if fr else s)
-    return ", ".join(labels)
+    out = []
+    for i, g in enumerate(reperes.groupes(section)):
+        out.append(rf"\intertitre{{{g.id}}}{{{g.label}}}\pdfbookmark[1]{{{g.titre}}}{{g-{g.id}}}")
+        for k, ev in enumerate(g.items):
+            if k:
+                out.append(r"\par\addpenalty{-150}\vspace{6pt plus 1pt}")
+            day = re.sub(rf"\s*{g.label}$", "", ev.date_fr()).upper()  # l'année est déjà dans l'intertitre
+            day = re.sub(r"^1ER\b", r"1\\textsuperscript{er}", title(day))
+            date = rf"\vedette{{{day}}}\enspace " if day else ""
+            out.append(rf"{{\raggedright\noindent {date}\textbf{{{inline(clean_content(ev.title))}}}\marque{{{i + 1}}}{{{g.label}}}{{{g.label}}}\par}}\nopagebreak")
+            out.append(inline(clean_content(ev.text)))
+            out.append(_see_also(book.related(ev.related), "Voir"))
+    return _columns(fmt, "\n".join(out))
 
 
 def _specs_section(book: Book, section: Section, fmt: PdfFormat) -> str:
-    out = [_part_opener(section, fmt), r"\pagestyle{dictionary}"]
-    for serie in section.series:
-        if len(section.series) > 1:
-            out.append(_letter_heading(serie.label))
+    out = []
+    for i, g in enumerate(reperes.groupes(section)):
+        if g.intertitre:
+            out.append(rf"\intertitre{{{g.id}}}{{{escape(g.label)}}}\pdfbookmark[1]{{{bookmark(g.titre)}}}{{g-{g.id}}}")
         else:
-            out.append(rf"\renewcommand{{\currentletter}}{{{serie.label}}}")
-        for doc in serie.entries:
-            ident = escape(doc.id)
-            anchors = rf"\hypertarget{{{book.spec_anchor(doc)}}}{{}}"
+            out.append(rf"\par\ancre{{{g.id}}}\label{{nav:{g.id}}}\pdfbookmark[1]{{{bookmark(g.titre)}}}{{g-{g.id}}}\nopagebreak")
+        for k, doc in enumerate(g.items):
+            out.append(_head(book.spec_anchor(doc), doc.id, i + 1, g.label, first=k == 0))
             if doc.definition:
-                anchors += rf"\hypertarget{{{doc.definition}}}{{}}\label{{def:{doc.definition}}}"
-            out.append(r"\par\needspace{4\baselineskip}\entrygap")
-            out.append(rf"\markboth{{{ident}}}{{{ident}}}{anchors}")
-            out.append(rf"\noindent\vedette{{{ident.upper()}}}\par\nopagebreak\vspace{{1pt}}")
-            meta = []
-            status = _status_label(doc)
-            if status:
-                meta.append(rf"Statut\,: {escape(status)}")
-            if doc.type:
-                meta.append(rf"Type\,: {escape(doc.type)}")
-            if doc.created:
-                meta.append(rf"Créé le\,: {escape(doc.created)}")
-            if meta:
-                out.append(r"\noindent\categorie{" + r"\enspace·\enspace ".join(meta) + r"}\par\nopagebreak")
+                out.append(rf"\ancre{{{doc.definition}}}\label{{def:{doc.definition}}}\nopagebreak")
             if doc.title:
-                out.append(rf"\noindent\textenglish{{\textit{{{inline(doc.title)}}}}}\par\nopagebreak")
-            if doc.summary:
-                out.append(markdown_to_latex(clean_content(doc.summary), inline_only=True) + r"\par")
-            out.append(_see_also(book.related(doc.related), "Voir"))
-            linked = book.definition_for(doc)
-            if section.detail and linked:
-                out.append(r"\vspace{0.2em}")
-                out.append(_body(linked.content, linked, fmt))
-    return "\n".join(out)
+                out.append(rf"{{\raggedright\noindent\textenglish{{\textbf{{{inline(doc.title)}}}}}\par}}\nopagebreak")
+            out.append(_meta([escape(x) for x in reperes.meta_spec(doc)]))
+            see_also = _see_also(book.related(doc.related), "Voir")
+            linked = book.definition_for(doc) if section.detail else None
+            summary = inline(clean_content(doc.summary)) + r"\par" if doc.summary else ""
+            if linked:
+                out += [summary, _body(linked.content, linked, fmt, book.mentions, see_also)]
+            else:
+                out += [summary, see_also]
+    return _columns(fmt, "\n".join(x for x in out if x))
 
 
 # --------------------------------------------------------------------------
@@ -573,23 +687,21 @@ def _specs_section(book: Book, section: Section, fmt: PdfFormat) -> str:
 
 def build_latex(book: Book, fmt: PdfFormat, legal: Optional[dict] = None) -> str:
     legal = legal or load_legal()
+    book.mentions = reperes.Mentions(book)
+    wide = fmt.columns == 2
     s = [_preamble(fmt, legal, book), r"\begin{document}", r"\frontmatter", r"\pagestyle{frontmatter}",
-         _half_title(book), r"\cleardoublepage", _title_page(book, legal), _copyright_page(book, legal, fmt),
-         r"\clearpage\thispagestyle{empty}\null",
-         _front_text("Contributeurs et remerciements", "contributors.md"),
-         _front_text("Note de l'auteur", "introduction.md"),
-         r"\cleardoublepage", _toc(book, fmt),
-         r"\mainmatter", r"\pagestyle{dictionary}", r"\setcounter{page}{1}"]
-    for section in book.edition.sections:
-        if section.kind == "dictionary":
-            s.append(_dictionary_section(book, section, fmt))
-        elif section.kind == "chronology":
-            s.append(_chronology_section(book, section, fmt))
-        elif section.kind == "specs":
-            s.append(_specs_section(book, section, fmt))
-    s += [r"\backmatter", r"\pagestyle{empty}", r"\cleardoublepage", _final_page(book, legal, fmt),
-          r"\clearpage\thispagestyle{empty}\null", r"\end{document}"]
-    return "\n\n".join(s)
+         _cover_page(book, fmt), _title_page(book, legal, fmt), _copyright_page(book, legal, fmt),
+         _summary(book, fmt),
+         _front_text("Contributeurs et remerciements", "contributeurs", "contributors.md", book, two_columns=wide, small=True),
+         _front_text("Note de l'auteur", "note", "introduction.md", book, two_columns=wide),
+         r"\cleardoublepage\mainmatter\pagestyle{dictionary}\setcounter{page}{1}"]
+    render = {"dictionary": _dictionary_section, "chronology": _chronology_section, "specs": _specs_section}
+    sections = book.edition.sections
+    for i, section in enumerate(sections):
+        s.append(_part_opener(book, section, fmt, i, len(sections)))
+        s.append(render[section.kind](book, section, fmt))
+    s += [_index_general(book, fmt), _index_categories(book, fmt), r"\clearpage\end{document}"]
+    return "\n\n".join(x for x in s if x)
 
 
 def _compile(tex_path: Path) -> subprocess.CompletedProcess:
@@ -602,27 +714,24 @@ def _compile(tex_path: Path) -> subprocess.CompletedProcess:
         # Une passe par processus, jusqu'à ce que le .aux ne bouge plus. Les recompilations
         # automatiques de Tectonic dans un même processus gonflent des lignes de plusieurs
         # dizaines de points (constaté avec Tectonic 0.17 : 936 pages au lieu de 744).
-        aux = tex_path.with_suffix(".aux")
-        if aux.exists():
-            aux.unlink()
-        result, previous = None, None
-        for _ in range(5):
-            cmd = [binary, "-X", "compile", "--reruns", "0", "--keep-intermediates", "--keep-logs",
-                   "--outdir", str(workdir), str(tex_path)]
-            result = subprocess.run(cmd, capture_output=True, text=True, errors="replace", cwd=workdir)
-            if result.returncode != 0:
-                break
-            current = aux.read_text(errors="replace") if aux.exists() else ""
-            if current == previous:
-                break
-            previous = current
-        return result
-    result = None
-    for _ in range(2):  # deux passes : références de pages de la table des matières
+        cmd = [binary, "-X", "compile", "--reruns", "0", "--keep-intermediates", "--keep-logs",
+               "--outdir", str(workdir), str(tex_path)]
+    else:
         cmd = [binary, "-interaction=nonstopmode", "-halt-on-error", "-output-directory", str(workdir), str(tex_path)]
+    # Les renvois portent une page : on recompose jusqu'à ce que plus aucun numéro ne bouge.
+    aux = tex_path.with_suffix(".aux")
+    aux.unlink(missing_ok=True)
+    result, previous = None, None
+    for _ in range(MAX_PASSES):
         result = subprocess.run(cmd, capture_output=True, text=True, errors="replace", cwd=workdir)
         if result.returncode != 0:
             break
+        current = aux.read_text(errors="replace") if aux.exists() else ""
+        if current == previous:
+            break
+        previous = current
+    else:
+        print(f"[ATTENTION] Les numéros de page ne se sont pas stabilisés en {MAX_PASSES} passes.")
     return result
 
 
@@ -632,29 +741,59 @@ def _page_count(pdf: Path) -> int:
     return int(m.group(1)) if m else 0
 
 
-def generate(book: Book, output_dir: Optional[Path] = None) -> Optional[Path]:
-    """Génère le PDF d'une édition, au format qu'elle demande. Retourne le chemin, ou None en cas d'échec."""
-    fmt = FORMATS.get(book.edition.format)
-    if fmt is None:
+def _log_problems(log: Path) -> List[str]:
+    """Défauts que LaTeX tait : caractère absent d'une police, texte qui déborde de la colonne."""
+    if not log.exists():
+        return []
+    text = log.read_text(errors="replace")
+    out = [f"{n} × {what}" for what, n in _tally(re.findall(r"Missing character: (There is no \S+ \([^)]*\))", text)).items()]
+    wide = [float(x) for x in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\)", text) if float(x) > 3]
+    if wide:
+        out.append(f"{len(wide)} ligne(s) débordent de plus de 3 pt (jusqu'à {max(wide):.0f} pt)")
+    undefined = len(re.findall(r"Reference `[^']+' on page \S+ undefined", text))
+    if undefined:
+        out.append(f"{undefined} renvoi(s) de page sans cible")
+    return out
+
+
+def _tally(items) -> dict:
+    out: dict = {}
+    for x in items:
+        out[x] = out.get(x, 0) + 1
+    return out
+
+
+def generate(book: Book, output_dir: Optional[Path] = None, variant: str = "impression") -> Optional[Path]:
+    """Génère un PDF de l'édition, au format qu'elle demande. Retourne le chemin, ou None en cas d'échec."""
+    base = FORMATS.get(book.edition.format)
+    if base is None:
         print(f"[ERREUR] format PDF inconnu : {book.edition.format} (formats : {', '.join(FORMATS)})")
         return None
     output_dir = output_dir or BUILD_DIR / book.edition.id
-    workdir = output_dir / "tex"
+    screen = variant == "ecran"
+    name = book.edition.file + ("-ecran" if screen else "")
+    workdir = output_dir / ("tex-ecran" if screen else "tex")
     workdir.mkdir(parents=True, exist_ok=True)
-    name = book.edition.file
     tex_path = workdir / f"{name}.tex"
     pdf = workdir / f"{name}.pdf"
-    if fmt.color:
+    if base.color:
         ready = images.prepare(sorted(DEFINITIONS_DIR.glob("*/*/assets/*.svg")))
         if not images.find_chrome():
             print("  [ATTENTION] Chrome introuvable : schémas en PNG couleur (CHROME_PATH=<chemin> pour le PDF vectoriel).")
         elif ready:
             print(f"  {ready} schéma(s) SVG convertis en PDF couleur ({images.CACHE_DIR})")
 
+    # La marge intérieure dépend du nombre de pages, donc du livre imprimé : la variante écran la
+    # reprend du dernier livre imprimé construit au même endroit, pour garder sa pagination.
+    marker = output_dir / "marge-interieure.txt"
+    if screen and marker.exists():
+        base = replace(base, inner=float(marker.read_text().strip()))
+    pages = 0
     for attempt in range(2):
+        fmt = base.for_screen() if screen else base
         tex_path.write_text(build_latex(book, fmt), encoding="utf-8")
         rel = tex_path.relative_to(BASE_DIR) if tex_path.is_relative_to(BASE_DIR) else tex_path
-        print(f"  Compilation de {rel} ({fmt.label}, marge intérieure {fmt.inner} mm)…")
+        print(f"  Compilation de {rel} ({fmt.label}, marge intérieure {fmt.inner} mm)…", flush=True)
         result = _compile(tex_path)
         if result.returncode != 0 or not pdf.exists():
             log = workdir / f"{name}.log"
@@ -667,17 +806,23 @@ def generate(book: Book, output_dir: Optional[Path] = None) -> Optional[Path]:
         pages = _page_count(pdf)
         # Livre épais : si KDP exige une marge intérieure plus large, on recompose une fois.
         required = kdp_gutter(pages)
-        if pages and fmt.inner < required and attempt == 0:
-            fmt = replace(fmt, inner=round(required + 0.2, 1))
+        if not screen and pages and base.inner < required and attempt == 0:
+            base = replace(base, inner=round(required + 0.2, 1))
             continue
         break
 
     final = output_dir / f"{name}.pdf"
     shutil.move(str(pdf), final)
     print(f"[OK] PDF : {final} ({pages} pages, {fmt.label})")
+    for problem in _log_problems(workdir / f"{name}.log"):
+        print(f"[ATTENTION] {problem}")
+    if screen:
+        return final
+    marker.write_text(f"{base.inner}\n")
     if pages and not KDP_MIN_PAGES <= pages <= KDP_MAX_PAGES:
         print(f"[ATTENTION] {pages} pages : KDP imprime de {KDP_MIN_PAGES} à {KDP_MAX_PAGES} pages "
               f"(broché, papier blanc{', couleur premium' if fmt.color else ''}).")
-    elif fmt.color and pages > 600:
-        print(f"  {pages} pages : couleur premium obligatoire chez KDP (la couleur standard s'arrête à 600 pages).")
+    elif fmt.color:
+        print(f"  {pages} pages : " + ("couleur premium obligatoire chez KDP (la couleur standard s'arrête à 600 pages)."
+                                       if pages > 600 else "couleur standard possible chez KDP (600 pages au plus)."))
     return final
