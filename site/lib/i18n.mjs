@@ -55,7 +55,7 @@ const CATEGORIES_EN = {
   'ACTEURS DU MINAGE': 'Mining companies',
   "PLATEFORME D'ÉCHANGE": 'Exchanges',
   'SERVICE ET PAIEMENT': 'Services and payments',
-  'APPLICATION NOSTR': 'Nostr apps',
+
   ENTREPRISE: 'Companies',
   'COMMUNAUTÉ ET FONDATION': 'Communities and foundations',
   CYPHERPUNK: 'Cypherpunks',
@@ -67,7 +67,6 @@ const CATEGORIES_EN = {
   BIP: 'BIP',
   BOLT: 'BOLT',
   BLIP: 'bLIP',
-  NIP: 'NIP',
 };
 
 const PARTIES_EN = {
@@ -84,7 +83,7 @@ const PARTIES_FR_SITE = {
   personnes: 'Les figures historiques de Bitcoin et du mouvement cypherpunk, ainsi que les personnalités principales de l’écosystème. Chaque fiche commence par le rôle de la personne, puis le relie à Bitcoin.',
 };
 
-const KEEP_UPPER = new Set(['BIP', 'RGB', 'BOLT', 'NIP']);
+const KEEP_UPPER = new Set(['BIP', 'RGB', 'BOLT']);
 // Noms affichés du livre (templates/parts.yaml, champ display), donnés par le build.
 const AFFICHAGE = new Map();
 export const setAffichage = (paires) => paires.forEach(([k, v]) => v && AFFICHAGE.set(k, v));
@@ -287,7 +286,7 @@ const FR = {
     // titre : celui de la page ; nom : la série dans une phrase. « BIP » seul est la page des définitions.
     bip: { titre: 'Résumés des BIP', nom: 'BIP', long: 'Bitcoin Improvement Proposals', intro: 'Les BIP sont les documents qui proposent et décrivent les évolutions de Bitcoin. Chaque entrée donne son numéro, son titre d’origine, son statut et un résumé.' },
     bolt: { titre: 'Résumés des BOLT et bLIP', nom: 'BOLT et bLIP', long: 'Basis of Lightning Technology', intro: 'Les BOLT forment la spécification du Lightning Network. Les bLIP (Bitcoin Lightning Improvement Proposals) décrivent les fonctionnalités optionnelles proposées par-dessus.' },
-    nip: { titre: 'Résumés des NIP', nom: 'NIP', long: 'Nostr Implementation Possibilities', intro: 'Les NIP décrivent le protocole Nostr et ses extensions : format des événements, relais, clés, messages privés, paiements.' },
+
   },
   statut: 'Statut',
   auteurs: ['Auteur', 'Auteurs'],
@@ -538,7 +537,7 @@ const EN = {
   series: {
     bip: { titre: 'BIP summaries', nom: 'BIP', long: 'Bitcoin Improvement Proposals', intro: 'BIPs are the documents that propose and describe changes to Bitcoin. Each entry gives its number, original title, status and a summary.' },
     bolt: { titre: 'BOLT and bLIP summaries', nom: 'BOLT and bLIP', long: 'Basis of Lightning Technology', intro: 'The BOLTs make up the Lightning Network specification. bLIPs (Bitcoin Lightning Improvement Proposals) describe optional features built on top of it.' },
-    nip: { titre: 'NIP summaries', nom: 'NIP', long: 'Nostr Implementation Possibilities', intro: 'NIPs describe the Nostr protocol and its extensions: event format, relays, keys, private messages, payments.' },
+
   },
   statut: 'Status',
   auteurs: ['Author', 'Authors'],
@@ -650,7 +649,7 @@ export function catSlug(cat, L = t) {
 const PARTIE_SLUG_EN = { technique: 'technical', ecosysteme: 'ecosystem', personnes: 'people', specifications: 'specifications' };
 export const partieSlug = (id, L = t) => (L.code === 'en' ? PARTIE_SLUG_EN[id] || id : id);
 // Noms des séries de spécifications présentes : « BIP, BOLT et bLIP » / « BIPs, BOLTs and bLIPs ».
-const NOM_SERIE = { bip: 'BIP', bolt: 'BOLT', blip: 'bLIP', nip: 'NIP' };
+const NOM_SERIE = { bip: 'BIP', bolt: 'BOLT', blip: 'bLIP' };
 export const nomsSeries = (ids, L = t) => new Intl.ListFormat(L.locale, { type: 'conjunction' }).format(ids.map((id) => (NOM_SERIE[id] || id.toUpperCase()) + (L.code === 'en' ? 's' : '')));
 export const partieTitre = (p, L = t) => (L.code === 'en' && PARTIES_EN[p.id] ? PARTIES_EN[p.id].title : p.title);
 export const partieIntro = (p, L = t) => (L.code === 'en' && PARTIES_EN[p.id] ? PARTIES_EN[p.id].intro : PARTIES_FR_SITE[p.id] || p.intro || '');

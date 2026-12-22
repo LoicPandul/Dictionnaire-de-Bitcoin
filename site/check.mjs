@@ -54,13 +54,20 @@ if (fs.existsSync(path.join(pandulDir, '_dictionnaire'))) {
   console.log(`Comparaison avec ${pandulDir}`);
   const pandulSlugs = fs.readdirSync(path.join(pandulDir, '_dictionnaire')).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')).sort();
   (built.length >= pandulSlugs.length ? ok : ko)(`${pandulSlugs.length} définitions sur pandul.fr, ${built.length} ici`);
-  const missing = pandulSlugs.filter((s) => !fs.existsSync(path.join(dist, s, 'index.html')));
-  (missing.length === 0 ? ok : ko)(`slugs de pandul.fr absents ici : ${missing.length}${missing.length ? ` (${missing.slice(0, 5).join(', ')}…)` : ''}`);
-  const step = Math.floor(pandulSlugs.length / 10);
-  samples.definitions = Array.from({ length: 10 }, (_, i) => pandulSlugs[i * step + 3]);
+  const redirs = fs.readFileSync(path.join(dist, '_redirects'), 'utf8');
+  // Une entrée retirée en 2027 compte si _redirects la mène à une page qui existe.
+  const absents = pandulSlugs.filter((s) => !fs.existsSync(path.join(dist, s, 'index.html')));
+  const rediriges = absents.filter((s) => {
+    const vers = redirs.match(new RegExp(`^/${s}/ (/[a-z0-9/-]+/) 301$`, 'm'))?.[1];
+    return vers && fs.existsSync(path.join(dist, vers, 'index.html'));
+  });
+  const missing = absents.filter((s) => !rediriges.includes(s));
+  (missing.length === 0 ? ok : ko)(`slugs de pandul.fr absents ici : ${missing.length}${missing.length ? ` (${missing.slice(0, 5).join(', ')}…)` : ''}, redirigés : ${rediriges.length}${rediriges.length ? ` (${rediriges.join(', ')})` : ''}`);
+  const presents = pandulSlugs.filter((s) => !absents.includes(s));
+  const step = Math.floor(presents.length / 10);
+  samples.definitions = Array.from({ length: 10 }, (_, i) => presents[i * step + 3]);
   const cats = fs.readdirSync(path.join(pandulDir, '_categorie')).map((f) => f.replace(/\.md$/, ''));
   // Une catégorie renommée en 2027 compte si _redirects la mène à sa remplaçante.
-  const redirs = fs.readFileSync(path.join(dist, '_redirects'), 'utf8');
   const catMissing = cats.filter((c) => !fs.existsSync(path.join(dist, 'categorie', c, 'index.html')));
   const catRedirigees = catMissing.filter((c) => new RegExp(`^/categorie/${c}/ /categorie/[a-z0-9-]+/ 301$`, 'm').test(redirs));
   (catMissing.length === catRedirigees.length ? ok : ko)(`${cats.length} catégories de pandul.fr : ${cats.length - catMissing.length} présentes, ${catRedirigees.length} redirigées (${catRedirigees.join(', ') || 'aucune'}), ${catMissing.length - catRedirigees.length} perdues`);
@@ -103,6 +110,19 @@ for (const p of paths) {
     }
     ok(`${p} → ${canonical} · HTTP 200`);
   } else ok(`${p} → ${canonical}`);
+}
+
+// Entrées retirées : chaque ancienne adresse, dans les deux langues, mène à une page qui existe, en une étape.
+const tsvRetirees = path.join(here, '..', 'docs', 'edition-2027', 'entrees-retirees.tsv');
+if (fs.existsSync(tsvRetirees)) {
+  const regles = new Map(fs.readFileSync(path.join(dist, '_redirects'), 'utf8').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(' ').slice(0, 2)));
+  const adresses = fs.readFileSync(tsvRetirees, 'utf8').split('\n').slice(1).filter(Boolean).flatMap((l) => {
+    const [slug, slugEn] = l.split('\t');
+    return [`/${slug}/`, `/en/${slug}/`, ...(slugEn ? [`/en/${slugEn}/`] : [])];
+  });
+  const uniques = [...new Set(adresses)];
+  const perdues = uniques.filter((a) => !regles.has(a) || !fs.existsSync(path.join(dist, regles.get(a), 'index.html')));
+  (perdues.length === 0 ? ok : ko)(`${uniques.length} adresses d'entrées retirées, toutes redirigées vers une page${perdues.length ? ` ; perdues : ${perdues.slice(0, 5).join(', ')}` : ''}`);
 }
 
 // 4. Sitemap et données structurées

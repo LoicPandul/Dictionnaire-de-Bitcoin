@@ -319,7 +319,33 @@ const traductions = Object.entries(bilan).filter(([c]) => c !== 'fr').flatMap(([
   const pris = new Set(b.definitions.map((d) => d.slug));
   return b.definitions.filter((d) => d.lang === c && d.slug !== d.slugs.fr && !pris.has(d.slugs.fr)).map((d) => [d.slugs.fr, d.slug]);
 });
-write('_redirects', redirects({ anciennes, traductions }));
+// Entrées retirées : docs/edition-2027/entrees-retirees.tsv (slug, slug anglais, titre, catégorie, entrée qui la remplace).
+// Leur adresse, dans les deux langues, mène à cette entrée.
+// Une adresse qu'une page occupe n'est jamais redirigée : Cloudflare Pages redirigerait avant de servir la page.
+const retirees = [];
+{
+  const f = path.join(repoRoot, 'docs', 'edition-2027', 'entrees-retirees.tsv');
+  const libre = (p) => !fs.existsSync(path.join(out, p, 'index.html'));
+  const vues = new Set();
+  const renvoyer = (de, vers) => {
+    if (!libre(de) || vues.has(de)) return;
+    if (libre(vers)) throw new Error(`entrees-retirees.tsv : ${de} mène à ${vers}, qui n'existe pas`);
+    vues.add(de);
+    retirees.push([de, vers]);
+  };
+  if (fs.existsSync(f)) {
+    const parSlug = new Set(definitions.map((d) => d.slug));
+    const enDe = new Map((bilan.en?.definitions || []).map((d) => [d.slugs.fr, d.slug]));
+    for (const ligne of fs.readFileSync(f, 'utf8').split('\n').slice(1)) {
+      const [slug, slugEn, , , vers] = ligne.split('\t');
+      if (!slug) continue;
+      if (!parSlug.has(vers)) throw new Error(`entrees-retirees.tsv : « ${vers} », qui remplace ${slug}, n'existe pas`);
+      renvoyer(`/${slug}/`, `/${vers}/`);
+      if (enDe.has(vers)) for (const s of [slugEn, slug]) if (s) renvoyer(`/en/${s}/`, `/en/${enDe.get(vers)}/`);
+    }
+  }
+}
+write('_redirects', redirects({ anciennes, traductions, retirees }));
 
 const defPages = definitions.filter((d) => fs.existsSync(path.join(out, d.slug, 'index.html'))).length;
 let files = 0;
