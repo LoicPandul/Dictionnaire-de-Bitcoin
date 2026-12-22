@@ -1,1 +1,1 @@
-Implémentation minoritaire maintenue par Luke Dashjr, longtemps compatible avec Bitcoin Core malgré quelques règles différentes. Depuis sa version 29.4.1, de septembre 2026, elle suit par un hard fork sa propre chaîne, dont la preuve de travail repose sur BLAKE2b.
+Logiciel de nœud minoritaire dérivé de Bitcoin Core, maintenu par Luke Dashjr et longtemps compatible avec les autres nœuds. Depuis sa version 29.4.1, de septembre 2026, il suit par un hard fork sa propre chaîne, dont la preuve de travail repose sur BLAKE2b.
