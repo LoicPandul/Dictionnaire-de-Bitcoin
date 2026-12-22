@@ -646,6 +646,8 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
   margin-bottom: 24px;
 }
 .vedette .vw { display: inline-block; }
+/* Le nom officiel d'une spécification, sous son numéro. */
+.vedette-nom { max-width: 34em; margin: -8px 0 24px; font-size: var(--t-enonce); font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .vedette--bas { line-height: 1.08; }
 .vedette-code { display: block; width: fit-content; margin-top: 0.3em; padding: 0.1em 0.35em; background: var(--surface); font: 700 max(16px, 0.3em) / 1.2 var(--mono); letter-spacing: 0; color: var(--texte); }
 .mot-marge { display: contents; }
@@ -870,7 +872,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .cat-debut { width: 100%; margin-top: 8px; }
 .cat-debut-titre { font-size: var(--t-nom); font-weight: 700; margin-bottom: 4px; }
 .cat-debut ul { display: grid; gap: 2px; }
-@media (max-width: 1023px) { .cat-debut .renvoi-desc { display: none; } .cat-debut ul { display: flex; flex-wrap: wrap; gap: 6px; } .cat-debut li { min-width: 0; max-width: 100%; } .cat-debut .renvoi { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; background: var(--surface); } }
+@media (max-width: 1023px) { .cat-debut .renvoi-desc { display: none; } .cat-debut ul { display: flex; flex-wrap: wrap; gap: 6px; } .cat-debut li { min-width: 0; max-width: 100%; } .cat-debut .renvoi { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 44px; padding: 8px 12px; background: var(--surface); } }
 @media (min-width: 1024px) {
   .cat-tete { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: start; }
   .cat-tete > * { grid-column: 1 / 8; }
@@ -892,7 +894,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .entree > * { min-width: 0; }
 .entree-nom { justify-self: start; color: var(--lien); font-size: var(--t-nom); line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .entree-nom .picto { display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -0.14em; color: var(--texte); }
-.entree-sujet { font-size: var(--t-note); font-weight: 600; font-stretch: 87.5%; letter-spacing: 0.01em; color: var(--doux); }
+.entree-sujet, .renvoi-officiel { font-size: var(--t-note); font-weight: 600; font-stretch: 87.5%; letter-spacing: 0.01em; color: var(--doux); }
 /* Les résumés sont coupés au mot au build (120 caractères) ; la limite de lignes ne sert que de filet, avec deux lignes de marge
    pour les colonnes étroites (320 px, deux colonnes en paysage) : elle ne coupe jamais au milieu d'un mot. */
 .entree-desc { font-size: var(--t-ui); line-height: 1.45; color: var(--texte); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
@@ -930,6 +932,10 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .resultat-infos { display: contents; }
 .resultat-desc { grid-column: 1 / -1; font-size: var(--t-ui); line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .resultat-alt { grid-column: 1 / -1; font-size: var(--t-note); color: var(--doux); overflow-wrap: anywhere; }
+/* « In French » : devant le résumé d'une définition pas encore traduite. */
+.en-langue { margin-right: 0.35em; font-weight: 700; color: var(--doux); }
+.resultat a[aria-selected='true'] .en-langue { color: var(--texte); }
+.perdu-desc .en-langue { color: inherit; }
 /* La place du résumé tant qu'il charge : une ligne, deux sur téléphone. */
 .resultat-desc--attente { min-height: 1.45em; }
 /* La partie trouvée passe à l'encre, le reste du nom garde la couleur des liens : lisible sur tous les fonds, sélection comprise. */
@@ -954,9 +960,11 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .recherche-champ { margin: 16px; }
   /* Trois lignes par résultat : le nom, sa catégorie et son autre nom, le résumé. */
   .resultat a { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; min-height: 56px; }
-  .resultat-infos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-  .resultat-cat { align-self: center; }
-  .resultat-alt { line-height: 1.35; }
+  /* La catégorie puis l'autre nom, à la suite dans le même texte : un nom long passe à la ligne sans changer de place. */
+  .resultat-infos { display: block; font-size: var(--t-note); line-height: 1.4; color: var(--doux); }
+  .resultat-cat { display: inline; }
+  .resultat-cat .picto { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+  .resultat-alt::before { content: '·'; margin-inline: 0.2em 0.45em; }
   .resultat-desc--attente { min-height: 2.9em; }
 }
 @media (max-height: 500px) {
@@ -1319,7 +1327,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .index-az a, .index-az .absente { min-width: 0; }
   .sous-index ul, .filtres { flex-wrap: wrap; overflow: visible; }
 }
-@media (min-width: 1280px) and (min-height: 501px) { .index-az ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+@media (min-width: 1280px) and (min-height: 501px) { .index-az ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(auto, 1fr); } }
 /* Années de la chronologie : des étiquettes de longueurs différentes (« Avant 2009 ») ; une seule ligne, chaque case à
    la largeur de la sienne, qui défile quand elle ne tient pas : sa hauteur ne change pas et les ancres restent justes. */
 .index-annees { padding-inline: 0; padding-block: 0; }

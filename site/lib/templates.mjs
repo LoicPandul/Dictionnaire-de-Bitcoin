@@ -344,6 +344,10 @@ const lienPartie = (p) => (p.id === 'specifications' ? lien.specs() : lien.parti
 // Le texte d'une définition pas encore traduite reste en français : on le signale par lang="fr".
 const langAttr = (d) => (d.lang && d.lang !== t.code ? ` lang="${d.lang}"` : '');
 const resumeDe = (d) => d.resume || d.description || '';
+// Le nom officiel d'une spécification, toujours en anglais, à côté de son numéro.
+const nomOfficiel = (d, classe, balise = 'span') => (d.nomOfficiel ? `<${balise} class="${classe}"${t.code !== 'en' ? ' lang="en"' : ''}>${h(d.nomOfficiel)}</${balise}>` : '');
+// Et devant son résumé, un mot dit que ce qui suit est en français.
+const enLangue = (d) => (d.lang && d.lang !== t.code && t.resumeFr ? `<span class="en-langue" lang="${t.code}">${t.resumeFr}</span> ` : '');
 // Données de la carte d'aperçu au survol (nom, catégorie, définition courte).
 const apercuAttr = (d) => (resumeDe(d) ? ` data-apercu="${hd(resume(resumeDe(d), 220))}" data-apercu-cat="${h(categoryLabel(d.category))}" data-apercu-nom="${h(affiche(d.title))}"` : '');
 // Une entrée de liste : nom, catégorie, une ligne de description.
@@ -351,8 +355,8 @@ function entry(def, picto, { showCategory = true } = {}) {
   const bip = /^BIP-\d/.test(def.titleFr || def.title);
   const sujet = bip ? def.related.filter((r) => !/^BIP(-\d|$)/.test(r.titleFr || r.title)).slice(0, 2).map((r) => breakable(r.title)).join(', ') : '';
   return `<li><a class="entree" href="${lien.def(def.slug)}">
-  <span class="entree-nom" data-vt-nom>${showCategory && !bip ? picto.use(def.categorySlug) : ''}${breakable(def.title)}</span>${sujet ? `<span class="entree-sujet">${sujet}</span>` : ''}
-  ${resumeDe(def) ? `<span class="entree-desc"${langAttr(def)}>${hdt(resume(resumeDe(def), 120))}</span>` : ''}
+  <span class="entree-nom" data-vt-nom>${showCategory && !bip ? picto.use(def.categorySlug) : ''}${breakable(def.title)}</span>${nomOfficiel(def, 'entree-sujet') || (sujet ? `<span class="entree-sujet">${sujet}</span>` : '')}
+  ${resumeDe(def) ? `<span class="entree-desc"${langAttr(def)}>${enLangue(def)}${hdt(resume(resumeDe(def), 120))}</span>` : ''}
 </a></li>`;
 }
 
@@ -463,9 +467,9 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
   ].join('');
 
   const renvoi = (r) => `<li><a class="renvoi" href="${lien.def(r.slug)}">
-  <span class="renvoi-nom" data-vt-nom>${breakable(r.title)}</span>
+  <span class="renvoi-nom" data-vt-nom>${breakable(r.title)}</span>${nomOfficiel(r, 'renvoi-officiel')}
   <span class="renvoi-cat">${picto.use(r.categorySlug)}${h(categoryLabel(r.category))}</span>
-  ${resumeDe(r) ? `<span class="renvoi-desc"${langAttr(r)}>${hdt(resume(resumeDe(r), 120))}</span>` : ''}
+  ${resumeDe(r) ? `<span class="renvoi-desc"${langAttr(r)}>${enLangue(r)}${hdt(resume(resumeDe(r), 120))}</span>` : ''}
 </a></li>`;
   const related = def.related.length
     ? `<aside class="renvois" aria-labelledby="renvois-titre">
@@ -498,7 +502,7 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
           sp.created ? `<div><dt>${t.cree}</dt><dd><time datetime="${h(sp.created)}">${h(dateLisible(sp.created))}</time></dd></div>` : '',
         ].join('');
         return `<aside class="mot-spec" aria-labelledby="mot-spec-titre">
-  <h2 class="cites-titre" id="mot-spec-titre"><span lang="en">${h(sp.id)}</span> · <span lang="en">${h(sp.title)}</span></h2>
+  <h2 class="cites-titre" id="mot-spec-titre">${t.leDocument}</h2>
   <dl>${lignes}</dl>
   <p class="mot-spec-liens">${sp.url ? `<a href="${h(sp.url)}" rel="noopener">${t.lireDocument}</a>` : ''} <a href="${lien.specs(sp.groupe)}#${sp.id.toLowerCase()}">${t.voirResume}</a></p>
 </aside>`;
@@ -511,7 +515,7 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
     return `<a class="tourner-lien tourner-lien--${dir}" href="${lien.def(d.slug)}" rel="${dir}" data-turn="${dir}">
   <span class="tourner-sens">${label}</span>
   <span class="tourner-nom">${breakable(d.title)}</span>
-  ${resumeDe(d) ? `<span class="tourner-desc"${langAttr(d)}>${hdt(resume(resumeDe(d), 120))}</span>` : ''}
+  ${resumeDe(d) ? `<span class="tourner-desc"${langAttr(d)}>${enLangue(d)}${hdt(resume(resumeDe(d), 120))}</span>` : ''}
 </a>`;
   };
   const editUrl = `${site.github}/blob/main/${def.sourcePath}`;
@@ -528,7 +532,7 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
 <article class="mot${related ? '' : ' mot--seul'}${def.body.length < 360 && !def.assets.length ? ' mot--bref' : ''}" data-mot="${h(def.slug)}" data-titre="${h(affiche(def.title))}" data-citation="${h(citation)}">
   <header class="mot-tete">
     <div class="mot-titre">
-      <h1 class="vedette${def.title.includes('_') ? ' vedette--bas' : ''}" style="--em:${headwordEm(def.title)}">${headwordWords(def.title)}</h1>
+      <h1 class="vedette${def.title.includes('_') ? ' vedette--bas' : ''}" style="--em:${headwordEm(def.title)}">${headwordWords(def.title)}</h1>${nomOfficiel(def, 'vedette-nom', 'p')}
       <ul class="etiquettes">${tags}</ul>
     </div>
   </header>
@@ -652,7 +656,7 @@ export function categoryPage(cat, note, { assets, jsonLd, letters, total, catego
   <p class="enonce cat-note">${t.defsDuDico(plural(cat.defs.length, t.definition))}${premiere ? `<span class="cat-note-premiere"> ${h(premiere)}</span>` : ''}${suite ? `<span class="cat-note-suite" data-repliable-suite> ${h(suite)}</span>` : ''}</p>
   <section class="cat-debut" aria-labelledby="debut-titre">
     <h2 class="cat-debut-titre" id="debut-titre">${t.pourCommencer}</h2>
-    <ul>${[...cat.defs].sort((a, b) => b.citedBy.length - a.citedBy.length || compareTitres(a.title, b.title)).slice(0, 4).map((d) => `<li><a class="renvoi" href="${lien.def(d.slug)}"><span class="renvoi-nom" data-vt-nom>${breakable(d.title)}</span>${resumeDe(d) ? `<span class="renvoi-desc"${langAttr(d)}>${hdt(resume(resumeDe(d)))}</span>` : ''}</a></li>`).join('')}</ul>
+    <ul>${[...cat.defs].sort((a, b) => b.citedBy.length - a.citedBy.length || compareTitres(a.title, b.title)).slice(0, 4).map((d) => `<li><a class="renvoi" href="${lien.def(d.slug)}"><span class="renvoi-nom" data-vt-nom>${breakable(d.title)}</span>${nomOfficiel(d, 'renvoi-officiel')}${resumeDe(d) ? `<span class="renvoi-desc"${langAttr(d)}>${enLangue(d)}${hdt(resume(resumeDe(d)))}</span>` : ''}</a></li>`).join('')}</ul>
   </section>
 </header>
 <div class="liste-bloc">

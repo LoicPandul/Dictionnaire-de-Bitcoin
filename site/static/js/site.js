@@ -363,7 +363,7 @@
       lireJson(`${B}/recherche.json`),
       lireJson(`${B}/tranche.json`).catch(() => ({ renvois: [] })),
     ]).then(([j, tranche]) => {
-      index = j.terms.map(([title, slug, cat, alt, lang], i) => {
+      index = j.terms.map(([title, slug, cat, alt, lang, officiel = ''], i) => {
         const morceaux = (x) => { const p = x.split(' - ').map(simple).filter(Boolean); return { tete: p[0], suite: p.slice(1) }; };
         const { tete, suite } = morceaux(title);
         const titre = simple(title);
@@ -376,7 +376,7 @@
         }
         noms.delete(titre);
         return {
-          i, title, slug, alt, desc: '', lang,
+          i, title, slug, alt, desc: '', lang, officiel, po: simple(officiel),
           cat: j.categories[cat] || ['', ''],
           poids: tranche.renvois?.[i] || 0,
           pt: plat(title), ct: compact(title), titre, tete, rt: ` ${racines(titre)} `, rtete: ` ${racines(tete || '')} `,
@@ -504,6 +504,7 @@
       if (t.rt === rmot || t.rtete === rmot) return 9.8;
       if (t.noms.includes(pq)) return 9.5;
       if (t.rnoms.includes(rq)) return 9.3;
+      if (t.po === pq) return 8.1;
       // Un mot entier : le plus cité remonte (« hash » : FONCTION DE HACHAGE avant PAYMENT HASH).
       const cite = Math.min(t.poids, 60) / 100;
       if (t.rt.startsWith(rmot)) return 8.5 + cite;
@@ -520,13 +521,17 @@
     const rangFaible = (t) => {
       // Le nom d'un terme se lit dans la requête (« adresse de change », « multisignature »).
       if (mots.length > 1 && t.titre.length > 2 && !VIDES.has(t.titre) && (rmot.includes(t.rt) || rmot.includes(t.rtete))) return 3 + Math.min(t.rt.length, 20) / 40;
+      // Les mots du nom officiel d'une spécification (« hierarchical deterministic wallets » → BIP-0032), entiers :
+      // « merkel » n'est pas un début de « Merkelized », c'est une faute à corriger. Le dernier peut être en cours de frappe.
+      const officiel = t.po && mots.every((m, i) => (i && i === mots.length - 1 ? enTete(t.po, m) : ` ${t.po} `.includes(` ${m} `)));
+      if (officiel && mots.length > 1) return 3.6;
       if (t.ct.length > 4 && cq.startsWith(t.ct)) return 2.5;
       if (t.pt.includes(pq)) return 2;
       if (mots.length > 1 && mots.every((m) => enTete(t.pd, m) || enTete(t.pt, m) || t.tnoms.includes(` ${m}`))) {
         // Plusieurs mots trouvés çà et là : devant, ceux dont un mot cherché est le titre ou un mot du titre (« hd wallet » → HD).
         return 1.5 + mots.filter((m) => enTete(t.pt, m)).length * 0.2 + (mots.includes(t.tete) ? 0.3 : 0);
       }
-      return pq.length > 2 && enTete(t.pd, pq) ? 1 : 0;
+      return pq.length > 2 && (officiel || enTete(t.pd, pq)) ? 1 : 0;
     };
     const forts = [];
     const faibles = [];
@@ -597,10 +602,12 @@
     return `${esc(title.slice(0, a))}<mark>${esc(title.slice(a, b))}</mark>${esc(title.slice(b))}`;
   };
   const picto = (slug) => `<svg class="picto" aria-hidden="true" focusable="false"><use href="/img/pictos.svg#p-${slug}"/></svg>`;
+  // Une définition pas encore traduite : un mot devant son résumé dit qu'il est en français.
+  const enLangue = (t) => (t.lang && tx('resumeFr') ? `<span class="en-langue" lang="${root.lang}">${tx('resumeFr')}</span> ` : '');
   // Une ligne de résultat : lien ordinaire sur la page de recherche, option de la liste dans la fenêtre (`option` : son id).
   // Tant que les résumés n'ont pas fini de charger, leur place est tenue : rien ne saute sous le doigt.
   const ligne = ({ t, at, len }, option = '') => `<li class="resultat"${option ? ' role="presentation"' : ''}>
-  <a href="${B}/${t.slug}/"${option ? ` role="option" id="${option}" aria-selected="false" tabindex="-1"` : ''}><span class="resultat-nom" data-vt-nom>${surligner(t.title, at, len)}</span> <span class="resultat-infos"><span class="resultat-cat">${picto(t.cat[1])}${esc(t.cat[0])}</span>${t.alt ? ` <span class="resultat-alt">${insec(esc(affiche(t.alt)))}</span>` : ''}</span>${t.desc ? ` <span class="resultat-desc"${t.lang ? ` lang="${t.lang}"` : ''}>${insec(esc(resume(t.desc)))}</span>` : index.decrit ? '' : '<span class="resultat-desc resultat-desc--attente"></span>'}</a></li>`;
+  <a href="${B}/${t.slug}/"${option ? ` role="option" id="${option}" aria-selected="false" tabindex="-1"` : ''}><span class="resultat-nom" data-vt-nom>${surligner(t.title, at, len)}</span> <span class="resultat-infos"><span class="resultat-cat">${picto(t.cat[1])}${esc(t.cat[0])}</span>${t.officiel || t.alt ? ` <span class="resultat-alt"${t.officiel ? ' lang="en"' : ''}>${insec(esc(t.officiel || affiche(t.alt)))}</span>` : ''}</span>${t.desc ? ` <span class="resultat-desc"${t.lang ? ` lang="${t.lang}"` : ''}>${enLangue(t)}${insec(esc(resume(t.desc)))}</span>` : index.decrit ? '' : '<span class="resultat-desc resultat-desc--attente"></span>'}</a></li>`;
   const point = (s) => (/[.!?…]$/.test(s) ? '' : '.');
   const pluriel = (n, [un, plusieurs] = ['', '']) => `${n.toLocaleString(loc)} ${n > 1 ? plusieurs : un}`;
   const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
@@ -939,12 +946,14 @@
       const q = champPerdu.value;
       if (q.trim().length < 2) { sugg.hidden = true; liste404.innerHTML = ''; return; }
       let { res } = chercher(q, { limite: 5 });
-      if (res.length < 3) {
+      // Un nom trouvé suffit : on n'y ajoute ni les définitions qui en parlent, ni d'autres mots voisins.
+      if (res[0]?.rang >= 8) res = res.filter((r) => r.rang >= 2);
+      else if (res.length < 3) {
         const vus = new Set(res.map((r) => r.t.slug));
         res = res.concat(proches(q, 3 - res.length, vus));
       }
       titre404.textContent = q === q0 ? tx('vouliez') : tx('resultats');
-      liste404.innerHTML = res.map(({ t }) => `<li><a href="${B}/${t.slug}/"><span class="perdu-nom">${esc(affiche(t.title))}</span>${t.desc ? `<span class="perdu-desc">${insec(esc(resume(t.desc)))}</span>` : ''}</a></li>`).join('');
+      liste404.innerHTML = res.map(({ t }) => `<li><a href="${B}/${t.slug}/"><span class="perdu-nom">${esc(affiche(t.title))}</span>${t.desc ? `<span class="perdu-desc"${t.lang ? ` lang="${t.lang}"` : ''}>${enLangue(t)}${insec(esc(resume(t.desc)))}</span>` : ''}</a></li>`).join('');
       sugg.hidden = !res.length;
     };
     charger().then(() => { montrer404(); return decrire(); }).then(montrer404).catch(() => {});

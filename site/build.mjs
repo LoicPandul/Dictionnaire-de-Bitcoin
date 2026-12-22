@@ -165,6 +165,8 @@ for (const code of Object.keys(LANGUES)) {
   }
   const specDe = new Map();
   for (const g of specs) for (const se of g.series) for (const e of se.entries) if (e.definition) specDe.set(e.definition, { ...e, groupe: g.id });
+  // « BIP-0032 » ne dit rien à qui n'a pas le numéro en tête : son nom officiel l'accompagne partout.
+  for (const d of definitions) d.nomOfficiel = specDe.get(d.slugs.fr)?.title || '';
 
   // Définitions
   const render = createRenderer({ linker: createLinker(definitions), label: (n) => categoryLabel(n), base: L.base, agrandir: L.agrandir, agrandirImage: L.agrandirImage, creditLabel: L.creditImage });
@@ -229,9 +231,9 @@ for (const code of Object.keys(LANGUES)) {
   write(`${P.recherche().slice(1)}index.html`, searchPage({ assets, letters, total, categories: ordreCats }));
   write(`${nIndex(L).slice(1)}${code === 'fr' ? '' : '/'}404.html`, notFoundPage({ assets, letters, total }));
 
-  // Index de recherche, chargé à la demande en deux temps : les noms (une ligne compacte par terme, environ 25 Ko
+  // Index de recherche, chargé à la demande en deux temps : les noms (une ligne compacte par terme, environ 28 Ko
   // compressés, assez pour les premiers résultats), puis les résumés, dans le même ordre (environ 105 Ko).
-  // [titre, slug, catégorie, autres noms, langue du résumé si ce n'est pas celle de la page]
+  // [titre, slug, catégorie, autres noms, langue du résumé si ce n'est pas celle de la page, nom officiel d'une spécification]
   // Le fichier des résumés porte son empreinte et recherche.json donne son nom : les deux vont toujours ensemble.
   const catIndex = categories.map((c) => [categoryLabel(c.name), c.slug, P.categorie(c)]);
   const catPos = new Map(categories.map((c, i) => [c.name, i]));
@@ -251,7 +253,7 @@ for (const code of Object.keys(LANGUES)) {
   write(`${nIndex(L).slice(1)}${code === 'fr' ? '' : '/'}recherche.json`, JSON.stringify({
     resumes: resumesUrl,
     categories: catIndex,
-    terms: definitions.map((d) => [d.title, d.slug, catPos.get(d.category), autresNoms(d), ...(d.lang !== code ? [d.lang] : [])]),
+    terms: definitions.map((d) => [d.title, d.slug, catPos.get(d.category), autresNoms(d), ...(d.lang !== code || d.nomOfficiel ? [d.lang !== code ? d.lang : ''] : []), ...(d.nomOfficiel ? [d.nomOfficiel] : [])]),
   }));
   // La tranche : longueur de chaque définition, dans le même ordre que l'index.
   // Avec le nombre de renvois reçus, qui départage les résultats de recherche de même rang.

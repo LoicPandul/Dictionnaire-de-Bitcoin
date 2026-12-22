@@ -38,7 +38,7 @@ Cloudflare installe les dépendances (`npm ci`, grâce à `package-lock.json`) a
 Le build écrit lui-même dans `dist/` :
 
 - `_headers` : politique de sécurité du contenu (avec l'empreinte du seul script en ligne), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` ; cache d'un an pour le CSS et les scripts (leur nom contient une empreinte), les polices et KaTeX ; une semaine pour les images, la vidéo et les schémas ; une heure pour les index de recherche.
-- `recherche.json` et `js/resumes.<langue>.<empreinte>.json` (un couple par langue) : l'index de recherche, en deux temps. Les noms, les catégories et les autres noms d'abord (environ 25 Ko compressés, assez pour afficher les premiers résultats), puis les résumés (environ 105 Ko). `recherche.json` donne le nom du fichier de résumés qui va avec lui, et `check.mjs` vérifie qu'ils ont le même nombre de lignes.
+- `recherche.json` et `js/resumes.<langue>.<empreinte>.json` (un couple par langue) : l'index de recherche, en deux temps. Les noms, les catégories, les autres noms et le nom officiel des spécifications d'abord (environ 28 Ko compressés, assez pour afficher les premiers résultats), puis les résumés (environ 105 Ko). `recherche.json` donne le nom du fichier de résumés qui va avec lui, et `check.mjs` vérifie qu'ils ont le même nombre de lignes.
 - `_redirects` : les anciennes adresses en `/dictionnaire/…` (forme de pandul.fr) vers les nouvelles.
 - `404.html` : Cloudflare Pages la sert automatiquement, avec le code 404, pour toute adresse inconnue.
 
