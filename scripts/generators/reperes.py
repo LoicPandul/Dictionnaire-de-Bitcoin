@@ -11,6 +11,7 @@ Repères de recherche communs au PDF et à l'EPUB : onglets, index, libellés de
 
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
@@ -41,7 +42,7 @@ class Groupe:
 class EntreeIndex:
     texte: str
     cible: str                      # ancre de l'entrée
-    renvoi: Optional[str] = None    # titre de l'entrée, si `texte` est un autre nom
+    renvoi: Optional[str] = None    # titre de l'entrée ou son sigle, si `texte` est un autre nom
     anglais: bool = False           # titre d'origine d'une spécification : ponctuation anglaise
 
 
@@ -141,11 +142,23 @@ def _autres_noms(d) -> List[str]:
     return out
 
 
+def _titre_de_renvoi(name: str, title: str, starts: Counter) -> str:
+    """« NDK » au lieu de « NDK - NOSTR DEVELOPMENT KIT » : après une flèche, le sigle suffit.
+
+    Le titre reste entier si le sigle en désigne plusieurs, sauf depuis son nom développé, ou si `name`
+    commence par ce sigle (P2P - PEER-TO-PEER)."""
+    short, dash, long = title.partition(" - ")
+    if not dash or len(short) > 8 or not _developpe(short, long) or name.startswith(short):
+        return title
+    return short if starts[short] == 1 or cle_de_tri(name) == cle_de_tri(long) else title
+
+
 def index_general(book: Book) -> List[Tuple[str, List[EntreeIndex]]]:
     entries = []
+    starts = Counter(d.title.partition(" - ")[0] for d in _definitions(book))
     for d in _definitions(book):
         entries.append(EntreeIndex(d.title, d.slug))
-        entries += [EntreeIndex(n, d.slug, d.title) for n in _autres_noms(d)]
+        entries += [EntreeIndex(n, d.slug, _titre_de_renvoi(n, d.title, starts)) for n in _autres_noms(d)]
     for s in book.edition.sections:
         if s.kind == "specs":
             for serie in s.series:
