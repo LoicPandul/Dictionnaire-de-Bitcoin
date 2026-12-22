@@ -1,1 +1,1 @@
-Nom du fichier de données utilisé par le logiciel Bitcoin Core pour stocker l'état actuel de la mempool, qui est l'ensemble des transactions non confirmées en attente d'être ajoutées à un bloc.
+Nom du fichier de données dans lequel Bitcoin Core enregistre, à l'arrêt du nœud, le contenu de la mempool, qui est l'ensemble des transactions non confirmées en attente d'être ajoutées à un bloc. Il est rechargé au démarrage suivant.

@@ -1,1 +1,1 @@
-Nom de l'ancien dossier utilisé dans Bitcoin Core pour cataloguer les métadonnées sur tous les blocs. Ce dossier a été remplacé par le dossier `blocks/index/` dans la version `0.8.0`.
+Nom de l'ancien dossier utilisé dans Bitcoin Core pour cataloguer les métadonnées sur tous les blocs. Il a été renommé `blocks/index/` en janvier 2013, avant la sortie de la version 0.8.0. Comme `coins/`, il n'a donc existé que dans des versions de développement, jamais dans une version publiée.

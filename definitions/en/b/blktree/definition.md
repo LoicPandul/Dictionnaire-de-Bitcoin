@@ -1,1 +1,1 @@
-Name of the old directory used in Bitcoin Core to catalog metadata about all blocks. This directory was replaced by the `blocks/index/` directory in version `0.8.0`.
+Name of the old directory used in Bitcoin Core to catalog metadata about all blocks. It was renamed `blocks/index/` in January 2013, before the release of version 0.8.0. Like `coins/`, it therefore existed only in development versions, never in a released version.
