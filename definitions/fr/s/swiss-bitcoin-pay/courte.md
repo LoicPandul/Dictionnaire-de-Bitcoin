@@ -1,1 +1,1 @@
-Solution d'encaissement qui permet aux commerçants d'accepter des paiements en bitcoins, on-chain ou par Lightning, sans gérer de nœud. Les recettes sont reversées chaque jour, en bitcoins ou converties en monnaie fiat.
+Solution d'encaissement, renommée sattle.me en novembre 2026, qui permet aux commerçants d'accepter des paiements en bitcoins, *on-chain* ou par Lightning, sans gérer de nœud. Depuis ce changement, chaque paiement arrive directement dans le portefeuille du commerçant.

@@ -2,5 +2,6 @@ uuid: "ccd2e351-a6c8-4af7-a928-5ea70af064eb"
 title: "MINISKETCH"
 slug: "minisketch"
 category: "OUTIL DE DÉVELOPPEMENT"
-cross_references: []
+cross_references:
+  - "937d8f64-c3f4-4ca3-879b-3ef56b543fe8"
 version: "1"

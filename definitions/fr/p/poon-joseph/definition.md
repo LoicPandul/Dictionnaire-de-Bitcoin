@@ -4,4 +4,4 @@ Le brouillon 0.5 de « The Bitcoin Lightning Network », signé Poon et Dryja, e
 
 Le 26 février 2016, Poon écrit sur bitcoin-dev, sous le titre « SIGHASH_NOINPUT in Segregated Witness », qu'un drapeau de signature qui ne couvre pas l'identifiant ni l'index de l'entrée serait utile à Lightning. Il permettrait de confier à un tiers chargé de surveiller un canal une seule transaction qui vaut pour tous les états antérieurs, au lieu de lui remettre toutes les signatures une à une.
 
-BIP-0118 reprend ce drapeau, renommé `SIGHASH_ANYPREVOUT`, et cite Poon dans ses remerciements. Le protocole eltoo en dépend.
+BIP-0118 reprend ce drapeau, renommé `SIGHASH_ANYPREVOUT`, et cite Poon dans ses remerciements. Le protocole eltoo en dépend dans sa version d'origine.

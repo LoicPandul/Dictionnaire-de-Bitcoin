@@ -4,6 +4,6 @@ Son premier commit dans le dépôt de lnd date du 27 octobre 2015. Au 26 octobre
 
 Le 1er juin 2017, il propose sur bitcoin-dev, avec Alex Akselrod, un filtrage côté client pour les clients légers, en alternative aux filtres de Bloom de BIP-0037. Les nœuds complets servent un filtre compact de chaque bloc, le client le teste localement et ne télécharge le bloc que si un élément le concerne. La construction du filtre devient BIP-0158, fondée sur le codage de Golomb-Rice, et le protocole BIP-0157, que Jim Posen cosigne. Les deux BIP sont assignés le 24 mai 2017 et leur statut est « Deployed ».
 
-En avril 2018, il annonce avec Christian Decker et Rusty Russell eltoo, un mécanisme de remplacement d'état pour les protocoles de seconde couche, fondé sur des numéros d'état que la chaîne fait respecter. eltoo suppose `SIGHASH_NOINPUT`, devenu `SIGHASH_ANYPREVOUT`.
+En avril 2018, il annonce avec Christian Decker et Rusty Russell eltoo, un mécanisme de remplacement d'état pour les protocoles de seconde couche, fondé sur des numéros d'état que la chaîne fait respecter. La version d'origine d'eltoo suppose `SIGHASH_NOINPUT`, devenu `SIGHASH_ANYPREVOUT`.
 
-En avril 2024, il rejoint Bryan Bishop, Murch, Ruben Somsen et Jon Atack parmi les éditeurs des BIP. BIP-0003 le liste toujours.
+En avril 2024, il devient éditeur des BIP, en même temps que Bryan Bishop, Murch, Ruben Somsen et Jon Atack. BIP-0003 le liste toujours.

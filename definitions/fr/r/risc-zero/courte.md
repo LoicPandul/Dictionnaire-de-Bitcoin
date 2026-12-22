@@ -1,1 +1,1 @@
-Entreprise et *framework open source* qui fournit une zkVM basée sur RISC-V, capable de prouver cryptographiquement la bonne exécution d'un programme écrit en Rust, C ou C++. Le rollup Citrea s'appuie sur elle pour prouver la validité de ses lots de transactions.
+Entreprise et *framework open source* qui fournit une zkVM basée sur RISC-V, capable de prouver cryptographiquement la bonne exécution d'un programme écrit en Rust, C ou C++. Le rollup Citrea s'est appuyé sur elle jusqu'en novembre 2026 pour prouver ses lots de transactions.

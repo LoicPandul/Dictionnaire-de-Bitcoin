@@ -1,1 +1,1 @@
-Entreprise fondée en 2019, anciennement Zebedee, qui fournit aux développeurs de jeux vidéo des outils pour intégrer des paiements en bitcoin via Lightning, ainsi qu'un portefeuille Lightning mobile.
+Entreprise fondée en 2019, anciennement Zebedee, connue pour ses outils d'intégration de paiements Lightning dans les jeux vidéo. En 2026, elle propose surtout aux studios des comptes et des versements en dollars et en euros.
