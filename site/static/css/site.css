@@ -24,8 +24,14 @@
   font-weight: 400;
   font-display: swap;
 }
-/* Repli aux mêmes proportions, pour que l'arrivée d'Archivo ne fasse pas sauter la page. */
-@font-face { font-family: 'Archivo repli'; src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Helvetica'); size-adjust: 101%; ascent-override: 87%; descent-override: 21%; }
+/* Repli aux mêmes proportions, pour que l'arrivée d'Archivo ne fasse pas sauter la page. Une face par largeur utilisée :
+   les titres étroits (62 et 75) passeraient sinon d'un Arial bien plus large à Archivo, avec une ligne de moins.
+   size-adjust : chasse d'Archivo rapportée à celle d'Arial ; ascent et descent : 87,8 % et 21 %, divisés par elle. */
+@font-face { font-family: 'Archivo repli'; font-weight: 400 500; font-stretch: 100%; src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Helvetica'), local('Roboto'), local('Roboto-Regular'); size-adjust: 98%; ascent-override: 89.6%; descent-override: 21.4%; }
+@font-face { font-family: 'Archivo repli'; font-weight: 600 900; font-stretch: 100%; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 95.5%; ascent-override: 92%; descent-override: 22%; }
+@font-face { font-family: 'Archivo repli'; font-weight: 400 900; font-stretch: 85%; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 86.5%; ascent-override: 101.5%; descent-override: 24.3%; }
+@font-face { font-family: 'Archivo repli'; font-weight: 400 900; font-stretch: 75%; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 83.6%; ascent-override: 105%; descent-override: 25.1%; }
+@font-face { font-family: 'Archivo repli'; font-weight: 400 900; font-stretch: 62%; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 73.6%; ascent-override: 119.3%; descent-override: 28.5%; }
 
 /* ---------------------------------------------------------------- Jetons */
 :root {
@@ -641,7 +647,8 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
 .vedette-code { display: block; width: fit-content; margin-top: 0.3em; padding: 0.1em 0.35em; background: var(--surface); font: 700 max(16px, 0.3em) / 1.2 var(--mono); letter-spacing: 0; color: var(--texte); }
 .mot-marge { display: contents; }
 .mot-corps { order: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-content: start; min-width: 0; }
-.signet { order: 3; margin: 48px 0 0; display: grid; gap: 22px; max-width: 520px; }
+/* Sous 1 024 px, le mot lié suit le texte ; la place dans le livre ferme la page, juste avant « tourner la page ». */
+.signet { order: 6; margin: 64px 0 0; display: grid; gap: 22px; max-width: 520px; }
 .renvois { order: 4; margin-top: 56px; min-width: 0; }
 .cites { order: 5; margin-top: 56px; min-width: 0; }
 
@@ -693,6 +700,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .prose blockquote p { margin: 0; }
 /* Schémas : posés sur le fond ; en mode sombre, sur une carte blanche de 16 px de marge (charte). */
 .prose .figure { margin: 2em 0; max-width: none; }
+.prose > .figure:last-child { margin-bottom: 0; }
 .prose .figure-cadre a { display: block; cursor: zoom-in; }
 .prose .figure img { margin: 0 auto; }
 .prose figcaption { display: grid; gap: 4px; margin-top: 10px; font-size: var(--t-note); color: var(--doux); }
@@ -711,11 +719,17 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .prose .figure--tiers .figure-cadre a { width: auto; }
   .prose .figure--tiers img { width: 100%; max-width: 100%; }
 }
-.prose .table-scroll { overflow-x: auto; }
+.prose .table-scroll { overflow-x: auto; border-right: 4px solid transparent; scrollbar-width: thin; scrollbar-color: var(--doux) var(--surface); }
+.prose .table-scroll.a-suivre, .prose .katex-display.a-suivre { border-right-color: var(--lien); }
 .prose table { border-collapse: collapse; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { padding: 8px 14px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--trait); }
 .prose th { font-weight: 700; }
-.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; border-right: 4px solid transparent; scrollbar-width: thin; scrollbar-color: var(--doux) var(--surface); }
+/* Téléphone : une formule ou un tableau plus large que la colonne file jusqu'au bord, comme le code et les schémas. */
+@media (max-width: 639px) {
+  .prose .katex-display, .prose .table-scroll { margin-inline: calc(-1 * var(--marge)); padding-inline: var(--marge) calc(var(--marge) - 4px); }
+  .prose .katex-display:focus-visible, .prose .table-scroll:focus-visible { outline-offset: -3px; }
+}
 .prose .katex { font-size: 1.05em; }
 
 .loupe { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--blanc); color: var(--encre); }
@@ -900,23 +914,31 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .recherche-champ input::placeholder { color: var(--doux); opacity: 1; }
 .recherche-champ:focus-within { outline: 3px solid var(--anneau); outline-offset: 2px; }
 .recherche-fermer { flex: none; height: 44px; padding: 0 12px; border: 0; background: var(--surface); color: var(--texte); font-size: var(--t-note); font-weight: 600; }
-.recherche-etat { padding: 0 16px 6px; font-size: var(--t-note); color: var(--doux); flex: none; }
+.recherche-ligne { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 44px; margin-top: -8px; padding: 0 16px; flex: none; }
+.recherche-ligne:not(:has(.recherche-etat:not(:empty))) { display: none; }
+.recherche-etat { font-size: var(--t-note); color: var(--doux); }
+.recherche-tout { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-note); font-weight: 600; }
 .recherche-etat:empty { display: none; }
 .resultats { overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 12px; }
 .resultat a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 16px; color: var(--texte); text-decoration: none; }
 .resultat-nom { color: var(--lien); font-size: var(--t-nom); line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .resultat-cat { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-note); color: var(--doux); justify-self: end; }
 .resultat-cat .picto { width: 15px; height: 15px; }
+.resultat-infos { display: contents; }
 .resultat-desc { grid-column: 1 / -1; font-size: var(--t-ui); line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .resultat-alt { grid-column: 1 / -1; font-size: var(--t-note); color: var(--doux); overflow-wrap: anywhere; }
+/* La place du résumé tant qu'il charge : une ligne, deux sur téléphone. */
+.resultat-desc--attente { min-height: 1.45em; }
 /* La partie trouvée passe à l'encre, le reste du nom garde la couleur des liens : lisible sur tous les fonds, sélection comprise. */
 .resultat mark { background: none; color: var(--texte); }
-.resultat[aria-selected='true'] a { background: var(--surface); box-shadow: inset 4px 0 0 var(--lien); }
-@media (hover: hover) { .resultats--page .resultat:not([aria-selected='true']) a:hover { background: var(--surface); } }
+/* La ligne choisie : un fond teinté, où le gris n'atteint pas 4,5:1 ; ses textes secondaires passent à l'encre. */
+.resultat a[aria-selected='true'] { background: color-mix(in srgb, var(--lien) 14%, var(--flottant)); box-shadow: inset 4px 0 0 var(--lien); }
+.resultat a[aria-selected='true'] :is(.resultat-cat, .resultat-alt) { color: var(--texte); }
+@media (hover: hover) { .resultats--page .resultat a:hover { background: var(--surface); } }
 .suggestions-vides { padding: 8px 16px 16px; display: grid; gap: 12px; }
 .suggestions-vides p { font-size: var(--t-note); color: var(--doux); }
 .suggestions-vides .suggestions-sous { margin-top: 8px; font-size: var(--t-ui); font-weight: 700; color: var(--texte); }
-.recherche-etat.etat-vide { padding-block: 4px 12px; font-size: var(--t-nom); line-height: 1.4; color: var(--texte); text-wrap: pretty; }
+.recherche-etat.etat-vide { padding-block: 12px; font-size: var(--t-nom); line-height: 1.4; color: var(--texte); text-wrap: pretty; }
 .cherche-etat.etat-vide { max-width: 42em; padding-block: 8px 4px; font-size: var(--t-enonce); line-height: 1.35; color: var(--texte); text-wrap: pretty; }
 .suggestions-vides .abc > * { min-height: 44px; font-size: 20px; }
 .cats-mini { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -927,10 +949,12 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .recherche { width: 100%; height: 100%; max-height: none; margin: 0; box-shadow: none; }
   .recherche-panneau { height: 100%; }
   .recherche-champ { margin: 16px; }
-  .resultat a { grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; padding: 14px 16px; min-height: 56px; }
-  .resultat-nom { grid-column: 1 / -1; }
-  .resultat-cat { justify-self: start; }
-  .resultat-alt { grid-column: 1 / -1; }
+  /* Trois lignes par résultat : le nom, sa catégorie et son autre nom, le résumé. */
+  .resultat a { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; min-height: 56px; }
+  .resultat-infos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  .resultat-cat { align-self: center; }
+  .resultat-alt { line-height: 1.35; }
+  .resultat-desc--attente { min-height: 2.9em; }
 }
 @media (max-height: 500px) {
   .recherche { width: 100%; height: 100%; max-height: none; margin: 0; box-shadow: none; }
@@ -938,7 +962,6 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .recherche-champ { margin: 8px 16px; }
 }
 @media (max-width: 359px) { .recherche-champ { gap: 8px; padding-left: 12px; } .recherche-champ input { font-size: 18px; } }
-.recherche .resultat[aria-selected='true'] a { background: color-mix(in srgb, var(--lien) 14%, var(--flottant)); }
 /* Dans la feuille, la souris choisit la ligne qu'elle survole (pas de second fond de survol à côté du choix clavier). */
 
 .cherche-tete { padding: clamp(24px, 4vw, 56px) var(--m) 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -1246,9 +1269,34 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
+/* Impression : le texte, les schémas, les termes liés et la référence à citer, en clair quel que soit le thème. */
 @media print {
-  .barre, .dos, .tourner, .reperes, .recherche, .menu, .haut { display: none !important; }
-  body { background: #fff; color: #000; }
+  @page { margin: 18mm 16mm; }
+  :root, :root[data-theme='dark'], :root:not([data-theme='light']) {
+    --fond: var(--blanc); --surface: var(--brume); --texte: var(--encre); --doux: var(--ecorce); --lien: var(--foret);
+    --trait: var(--galet); --marque: var(--crete); --sur-marque: var(--encre); --m: 0px; --marge: 0px; --section: 32px;
+    color-scheme: light;
+  }
+  .barre, .dos, .tourner, .reperes, .recherche, .menu, .haut, .evitement, .signet, .carte-apercu, .loupe,
+  .figure-ouvrir, .index-az, .sous-index, .filtres, .cat-choix, .lire-suite, .cites, .colophon { display: none !important; }
+  body { font-size: 11pt; }
+  .mot-tete { padding: 0 0 20px; }
+  .vedette { font-size: 30pt; }
+  .prose, .mot--bref .prose { max-width: none; font-size: 11pt; }
+  .prose .figure { margin: 1.2em 0; }
+  .prose .figure img { max-height: 200mm; object-fit: contain; }
+  .prose .figure-cadre a, :root[data-theme='dark'] .prose .figure-cadre a { padding: 0; }
+  .prose pre, .prose .katex-display, .prose .table-scroll { overflow: visible; white-space: pre-wrap; border-right: 0; }
+  .prose .katex-display, .prose .table-scroll { white-space: normal; }
+  .renvois, .mot-chrono, .mot-spec { margin-top: 28px; }
+  .renvois ul { columns: 2; display: block; }
+  .renvoi { padding: 0 0 10px; }
+  .renvoi-cat, .renvoi-desc { font-size: 9.5pt; }
+  h1, h2, h3, .groupe-tete, .annee-tete { break-after: avoid; }
+  .figure, .renvoi, .entree, .evt, .spec, .resultat, .mot-spec, .prose pre, .prose blockquote { break-inside: avoid; }
+  .annee-tete, .groupe-tete { position: static !important; }
+  /* La référence complète, prête à citer, ferme la page. */
+  .mot::after { content: attr(data-citation); order: 9; grid-column: 1 / -1; margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--trait); font-size: 9.5pt; line-height: 1.45; color: var(--doux); }
 }
 
 /* ---------------------------------------------------------------- Rangées de pastilles (lettres, groupes, filtres)

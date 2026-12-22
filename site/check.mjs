@@ -224,5 +224,20 @@ for (const [nom, motif] of [['mots-outils', /\/\\s\(\(\?:\[dljnmstc\][^\n]*?\)\$
   (pareils ? ok : ko)(`règle des ${nom} identique dans ${vus.map(([f]) => f).join(', ')}`);
 }
 
+for (const [nom, motif] of [['fins de phrase', /const FIN_PHRASE = ([^\n]+)/], ['sigles', /const SIGLE = ([^\n]+)/]]) {
+  const vus = sources.map(([f, s]) => [f, s.match(motif)?.[1]]).filter(([f, m]) => m || f !== 'static/js/accueil.js');
+  (vus.length > 1 && vus.every(([, m]) => m && m === vus[0][1]) ? ok : ko)(`règle des ${nom} identique dans ${vus.map(([f]) => f).join(', ')}`);
+}
+
+// 8. Index de recherche : chaque terme mène à une page, et le fichier des résumés a une ligne par terme, dans le même ordre.
+console.log('Index de recherche');
+for (const [prefixe, nom] of [['', 'français'], ['en/', 'anglais']]) {
+  const index = JSON.parse(fs.readFileSync(path.join(dist, prefixe, 'recherche.json'), 'utf8'));
+  const resumes = JSON.parse(fs.readFileSync(path.join(dist, index.resumes), 'utf8'));
+  const perdus = index.terms.filter(([, slug]) => !fs.existsSync(path.join(dist, prefixe, slug, 'index.html')));
+  (index.terms.length && !perdus.length ? ok : ko)(`${index.terms.length} termes, sans page : ${perdus.length} (${nom})`);
+  (resumes.length === index.terms.length ? ok : ko)(`${resumes.length} résumés pour ${index.terms.length} termes (${nom})`);
+}
+
 console.log(failures ? `\n${failures} échec(s).` : '\nTout est conforme.');
 process.exit(failures ? 1 : 0);

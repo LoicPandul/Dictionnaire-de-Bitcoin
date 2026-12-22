@@ -84,12 +84,15 @@ const hdt = (t) => insec(hd(t));
 // n'est pas une fin de phrase. Même règle dans static/js/site.js et static/js/accueil.js.
 export const MOTS_OUTILS = /\s((?:[dljnmstc]|qu|lorsqu|puisqu)['’]\S{0,4}|\S{1,3}|\S*\d\S*|que|qui|dont|dans|pour|avec|sans|sous|leur|leurs|cette|entre|plus|moins|très|comme|selon|grâce|afin|parmi|vers|contre|chaque|plusieurs|jusqu['’]à|puis|donc|mais|ainsi|alors|aussi|autre|autres|aucun|aucune|avant|après|auprès|depuis|chez|lors|lorsque|puisque|quand|tandis|notamment|sont|était|étaient|sera|seront|être|avoir|peut|peuvent|doit|doivent|permet|permettent|permettant|permettre|fait|font|tous|tout|toute|toutes|même|mêmes|bien|encore|the|and|with|from|that|which|into|their|without|through|such|than|each|between|under|where|when|until|about|them|those|this|these|despite|while|whose|also|its|after|before|other|others|another|both|most|more|less|only|same|being|been|have|must|will|would|could|should|lets|allows|allow|over|onto|upon|within|because|since|either|neither|whether|some|many|every|very|just|even|then|once|like|unlike|using|including|whereas|although|though|instead|rather|well)$/i;
 export const FIN_PHRASE = /(?<!(?:^|[\s(])[A-Z])(?<!\bInc)[.!?](?=\s|$)/g;
+// « Sigle de X. » seul ne dit pas ce que c'est : la phrase suivante commence sur la même ligne.
+export const SIGLE = /^(?:Sigle|Acronyme|Abréviation|Acronym|Abbreviation|Initialism|Short) (?:de|du|d['’]|pour|for|of)[^.]*\.$/;
 export const resume = (t, n = 84) => {
   t = String(t || '').replace(/\s*(\.\.\.|…)$/, '');
   if (t.length <= n) return t === '' ? '' : /[.!?)»]$/.test(t) ? t : `${t}…`;
   // Une phrase entière qui tient, même courte, vaut mieux qu'une coupe : pas de points de suspension.
-  const fin = Math.max(...[...t.slice(0, n + 1).matchAll(FIN_PHRASE)].map((m) => m.index));
-  if (fin > n * 0.3) return t.slice(0, fin + 1);
+  // Le point au bord de la coupe ne finit une phrase que s'il est suivi d'une espace dans le texte entier (« banlist.dat »).
+  const fin = Math.max(...[...t.matchAll(FIN_PHRASE)].map((m) => m.index).filter((i) => i <= n));
+  if (fin > n * 0.3 && !(SIGLE.test(t.slice(0, fin + 1)) && n - fin > 36)) return t.slice(0, fin + 1);
   let s = t.slice(0, n + 1);
   s = s.slice(0, Math.max(s.lastIndexOf(' '), 1));
   s = s.replace(/[\s,;:(«–-]+$/, '');
@@ -115,7 +118,7 @@ const headwordWords = (title) => {
 // ---------------------------------------------------------------- Tête de page
 // alt : le chemin de la même page dans l'autre langue (null : pas d'équivalent).
 // canonique : un autre chemin canonique (une page anglaise pas encore traduite renvoie au français).
-function head({ title, description, path: p, jsonLd = '', math = false, assets, themeColor = palette.blanc, type = 'website', preloadImage = '', extraJs = '', alt = null, canonique = null, robots = '' }) {
+function head({ title, description, path: p, jsonLd = '', math = false, assets, themeColor = null, type = 'website', preloadImage = '', extraJs = '', alt = null, canonique = null, robots = '' }) {
   const canonical = `${url}${canonique || p}`;
   const [fr, en] = t.code === 'fr' ? [p, alt] : [alt, p];
   const alternates = alt && !canonique
@@ -134,7 +137,8 @@ function head({ title, description, path: p, jsonLd = '', math = false, assets, 
 <meta name="description" content="${h(description)}">
 <link rel="canonical" href="${canonical}">
 ${alternates}${robots ? `<meta name="robots" content="${robots}">\n` : ''}
-<meta name="theme-color" content="${themeColor}">
+${themeColor ? `<meta name="theme-color" content="${themeColor}">` : `<meta name="theme-color" content="${palette.blanc}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="${palette.nuit}" media="(prefers-color-scheme: dark)">`}
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="${type}">
 <meta property="og:locale" content="${t.og}">
@@ -185,7 +189,7 @@ function bar({ home = false, current = '', alt = null } = {}) {
   return `<a class="evitement" href="#contenu">${t.allerContenu}</a>
 <header class="barre${home ? ' barre--jaquette' : ''}" data-barre>
   <a class="marque" href="${lien.accueil()}"${home ? ' aria-current="page"' : ''}>${h(t.marque)}</a>
-  <button class="bouton-recherche" type="button" data-search-open aria-haspopup="dialog" aria-controls="recherche" aria-label="${t.rechercherMot}">${loupe}<span class="bouton-recherche-mot">${t.rechercher}</span><kbd data-kbd>Ctrl${NB}K</kbd></button>
+  <button class="bouton-recherche" type="button" data-search-open aria-haspopup="dialog" aria-controls="recherche" aria-label="${t.rechercher}">${loupe}<span class="bouton-recherche-mot">${t.rechercher}</span><kbd data-kbd aria-hidden="true">Ctrl${NB}K</kbd></button>
   <nav class="nav" aria-label="${t.navPrincipale}">
     <a href="${lien.accueil()}#categories"${cur('categories')}>${t.categories}</a>
     <a href="${lien.chronologie()}"${cur('chronologie')}>${t.chronologie}</a>
@@ -271,8 +275,12 @@ function searchDialog() {
         placeholder="${t.exemple}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="recherche-resultats">
       <button class="recherche-fermer" type="button" data-search-close>${t.fermer}</button>
     </form>
-    <p class="recherche-etat" role="status" aria-live="polite"></p>
-    <ul class="resultats" id="recherche-resultats" role="listbox" aria-label="${t.resultats}" tabindex="-1"></ul>
+    <div class="recherche-ligne">
+      <p class="recherche-etat" role="status" aria-live="polite"></p>
+      <a class="recherche-tout" href="${lien.recherche()}" data-tout-voir hidden>${t.toutVoir}</a>
+    </div>
+    <ul class="resultats" id="recherche-resultats" role="listbox" aria-label="${t.resultats}" tabindex="-1" hidden></ul>
+    <div class="resultats suggestions-vides" data-pistes></div>
   </div>
 </dialog>`;
 }
@@ -289,7 +297,7 @@ function footer(letters, total) {
     .join('');
   return `<footer class="dos dos--court" id="lettres">
   <h2 class="dos-court">${t.toutesLettres}</h2>
-  <nav class="alphabet alphabet--court" aria-label="${t.toutesLettres}"><ol class="abc">${items}</ol></nav>
+  <nav class="alphabet alphabet--court" aria-label="${t.lettresPied}"><ol class="abc">${items}</ol></nav>
   <div class="dos-pied">
     <p class="dos-marque">${h(t.marque)}, ${h(site.author)}, ${t.edition(site.edition)}</p>
     <ul class="dos-liens">
@@ -504,6 +512,8 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
 </a>`;
   };
   const editUrl = `${site.github}/blob/main/${def.sourcePath}`;
+  // La référence à citer : le bouton la copie, la page imprimée se termine par elle.
+  const citation = t.citation(site.author, affiche(def.title), t.marque, site.edition, `${url}${lien.def(def.slug)}`);
   const avis = nonTraduite ? `<p class="avis-langue" role="note"><span class="avis-langue-cle">${t.nonTraduitCourt}</span> ${t.nonTraduit}</p>` : '';
   // Le texte vient avant la marge dans le HTML : le clavier et les lecteurs d'écran lisent la définition
   // d'abord ; dès 1 024 px, la grille place la marge à droite, et sur téléphone elle suit le texte.
@@ -512,7 +522,7 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
   <a class="reperes-lettre" href="${lien.lettre(letter)}" aria-label="${t.lettreAria(letter, plural(letterCount, t.mot))}">${letter}</a>
   ${def.alphaNext ? `<a class="reperes-suiv" href="${lien.def(def.alphaNext.slug)}" data-turn="next"${apercuAttr(def.alphaNext)}><span class="masque">${t.motSuivant} : </span><span class="reperes-nom">${breakable(def.alphaNext.title)}</span><span class="reperes-court" aria-hidden="true">${t.suivant}</span></a>` : '<span></span>'}
 </nav>
-<article class="mot${related ? '' : ' mot--seul'}${def.body.length < 360 && !def.assets.length ? ' mot--bref' : ''}" data-mot="${h(def.slug)}" data-titre="${h(affiche(def.title))}">
+<article class="mot${related ? '' : ' mot--seul'}${def.body.length < 360 && !def.assets.length ? ' mot--bref' : ''}" data-mot="${h(def.slug)}" data-titre="${h(affiche(def.title))}" data-citation="${h(citation)}">
   <header class="mot-tete">
     <div class="mot-titre">
       <h1 class="vedette${def.title.includes('_') ? ' vedette--bas' : ''}" style="--em:${headwordEm(def.title)}">${headwordWords(def.title)}</h1>
@@ -538,7 +548,7 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
   ${turn(def.alphaPrev, 'prev')}
   ${turn(def.alphaNext, 'next')}
 </nav>
-<p class="colophon"><cite>${h(t.marque)}</cite>, ${t.edition(site.edition)}. <a href="${editUrl}" rel="noopener">${t.corriger}</a> <button class="citer" type="button" data-citer="${h(t.citation(site.author, affiche(def.title), t.marque, site.edition, `${url}${lien.def(def.slug)}`))}" hidden>${t.citer}</button></p>`;
+<p class="colophon"><cite>${h(t.marque)}</cite>, ${t.edition(site.edition)}. <a href="${editUrl}" rel="noopener">${t.corriger}</a> <button class="citer" type="button" data-citer hidden>${t.citer}</button></p>`;
 
   const autre = autres();
   return page({

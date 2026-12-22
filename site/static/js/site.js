@@ -23,12 +23,14 @@
   // Même règle que lib/templates.mjs : jamais de coupe sur un mot-outil, une élision, un nombre ; une initiale n'est pas une fin de phrase.
   const MOTS_OUTILS = /\s((?:[dljnmstc]|qu|lorsqu|puisqu)['’]\S{0,4}|\S{1,3}|\S*\d\S*|que|qui|dont|dans|pour|avec|sans|sous|leur|leurs|cette|entre|plus|moins|très|comme|selon|grâce|afin|parmi|vers|contre|chaque|plusieurs|jusqu['’]à|puis|donc|mais|ainsi|alors|aussi|autre|autres|aucun|aucune|avant|après|auprès|depuis|chez|lors|lorsque|puisque|quand|tandis|notamment|sont|était|étaient|sera|seront|être|avoir|peut|peuvent|doit|doivent|permet|permettent|permettant|permettre|fait|font|tous|tout|toute|toutes|même|mêmes|bien|encore|the|and|with|from|that|which|into|their|without|through|such|than|each|between|under|where|when|until|about|them|those|this|these|despite|while|whose|also|its|after|before|other|others|another|both|most|more|less|only|same|being|been|have|must|will|would|could|should|lets|allows|allow|over|onto|upon|within|because|since|either|neither|whether|some|many|every|very|just|even|then|once|like|unlike|using|including|whereas|although|though|instead|rather|well)$/i;
   const FIN_PHRASE = /(?<!(?:^|[\s(])[A-Z])(?<!\bInc)[.!?](?=\s|$)/g;
+  // « Sigle de X. » seul ne dit pas ce que c'est : la phrase suivante commence sur la même ligne.
+  const SIGLE = /^(?:Sigle|Acronyme|Abréviation|Acronym|Abbreviation|Initialism|Short) (?:de|du|d['’]|pour|for|of)[^.]*\.$/;
   const resume = (t, n = 84) => {
     t = String(t || '').replace(/'/g, '’').replace(/\s*(\.\.\.|…)$/, '');
     if (t.length <= n) return t === '' ? '' : /[.!?)»]$/.test(t) ? t : `${t}…`;
     // Une phrase entière qui tient, même courte, vaut mieux qu'une coupe : pas de points de suspension.
-    const fin = Math.max(...[...t.slice(0, n + 1).matchAll(FIN_PHRASE)].map((m) => m.index));
-    if (fin > n * 0.3) return t.slice(0, fin + 1);
+    const fin = Math.max(...[...t.matchAll(FIN_PHRASE)].map((m) => m.index).filter((i) => i <= n));
+    if (fin > n * 0.3 && !(SIGLE.test(t.slice(0, fin + 1)) && n - fin > 36)) return t.slice(0, fin + 1);
     let s = t.slice(0, n + 1);
     s = s.slice(0, Math.max(s.lastIndexOf(' '), 1));
     s = s.replace(/[\s,;:(«–-]+$/, '');
@@ -45,10 +47,16 @@
   // Deux boutons : l'icône de la barre, et une ligne du menu sur les petits téléphones.
   const themeBtns = d.querySelectorAll('[data-theme-toggle]');
   const sombre = () => root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-  const majTheme = () => themeBtns.forEach((b) => {
-    const nom = sombre() ? tx('themeClair') : tx('themeSombre');
-    if (b.classList.contains('menu-theme')) b.textContent = nom; else b.setAttribute('aria-label', nom);
-  });
+  // La barre du navigateur suit aussi : [clair, sombre], sauf sur la couverture, mandarine dans les deux thèmes.
+  const teintes = [...d.querySelectorAll('meta[name="theme-color"][media]')];
+  const couleurs = teintes.map((m) => m.content);
+  const majTheme = () => {
+    themeBtns.forEach((b) => {
+      const nom = sombre() ? tx('themeClair') : tx('themeSombre');
+      if (b.classList.contains('menu-theme')) b.textContent = nom; else b.setAttribute('aria-label', nom);
+    });
+    if (root.dataset.theme) teintes.forEach((m) => { m.content = couleurs[sombre() ? 1 : 0]; });
+  };
   majTheme();
   themeBtns.forEach((b) => b.addEventListener('click', () => {
     const t = sombre() ? 'light' : 'dark';
@@ -120,16 +128,19 @@
     boucles.forEach((v) => iov.observe(v));
   }
 
-  // ------------------------------------------------------------ Blocs de code plus larges que la colonne : un filet de la couleur des liens au bord droit tant qu'il reste à voir
-  const larges = d.querySelectorAll('.prose pre, .prose .figure-cadre');
+  // ------------------------------------------------------------ Blocs plus larges que la colonne (code, schéma, tableau, formule) :
+  // un filet de la couleur des liens au bord droit tant qu'il reste à voir, et le défilement au clavier.
+  const larges = d.querySelectorAll('.prose pre, .prose .figure-cadre, .prose .table-scroll, .prose .katex-display');
   // Un dépassement qui ne mord que sur la marge intérieure droite ne cache rien : pas de filet.
   const aSuivre = (el) => el.classList.toggle('a-suivre', el.scrollWidth - el.clientWidth - el.scrollLeft > Math.max(2, (parseFloat(getComputedStyle(el).paddingRight) || 0) - 1));
-  larges.forEach((el) => { aSuivre(el); el.addEventListener('scroll', () => aSuivre(el), { passive: true }); });
+  // Un bloc qui défile prend le focus (les flèches le parcourent) ; un bloc qui tient entier ne s'ajoute pas au chemin de Tab.
+  const mesurer = (el) => { aSuivre(el); if (el.scrollWidth - el.clientWidth > 2) el.tabIndex = 0; else el.removeAttribute('tabindex'); };
+  larges.forEach((el) => { mesurer(el); el.addEventListener('scroll', () => aSuivre(el), { passive: true }); });
   if (larges.length) {
-    addEventListener('resize', () => larges.forEach(aSuivre), { passive: true });
+    addEventListener('resize', () => larges.forEach(mesurer), { passive: true });
     // La police à chasse fixe arrive après le premier calcul : on recompte une fois chargée.
-    d.fonts?.ready.then(() => larges.forEach(aSuivre));
-    addEventListener('load', () => larges.forEach(aSuivre));
+    d.fonts?.ready.then(() => larges.forEach(mesurer));
+    addEventListener('load', () => larges.forEach(mesurer));
   }
 
   // ------------------------------------------------------------ Renvois entrants repliés au-delà de 8
@@ -153,6 +164,7 @@
 
   // ------------------------------------------------------------ Citer, et garder les derniers mots consultés
   const citer = d.querySelector('[data-citer]');
+  const reference = d.querySelector('[data-citation]')?.dataset.citation || '';
   if (citer) {
     citer.hidden = false;
     const confirmer = (ok) => {
@@ -166,7 +178,7 @@
       // Copie refusée : la citation s'affiche sous le bouton, sélectionnée, à copier à la main (le bouton garde sa taille).
       let s = citer.nextElementSibling?.matches('.citer-secours') ? citer.nextElementSibling : null;
       if (!s) { s = d.createElement('span'); s.className = 'citer-secours'; citer.after(s); }
-      s.innerHTML = `${esc(tx('copiez'))}<span class="citer-texte">${esc(citer.dataset.citer)}</span>`;
+      s.innerHTML = `${esc(tx('copiez'))}<span class="citer-texte">${esc(reference)}</span>`;
       const r = d.createRange();
       r.selectNodeContents(s.lastChild);
       getSelection().removeAllRanges();
@@ -174,7 +186,7 @@
     };
     const secours = () => {
       const t = d.createElement('textarea');
-      t.value = citer.dataset.citer;
+      t.value = reference;
       t.setAttribute('readonly', '');
       t.style.position = 'fixed';
       t.style.opacity = '0';
@@ -186,7 +198,7 @@
       confirmer(ok);
     };
     citer.addEventListener('click', () => {
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(citer.dataset.citer).then(() => confirmer(true), secours);
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(reference).then(() => confirmer(true), secours);
       else secours();
     });
   }
@@ -315,130 +327,277 @@
   });
 
   // ------------------------------------------------------------ Recherche : index et moteur
-  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  // Même longueur que l'original : chaque caractère non alphanumérique devient une espace.
+  // Sans accent ni casse, ligatures ouvertes : « NŒUD », « nœud » et « noeud » se cherchent pareil.
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+  // Chaque caractère non alphanumérique devient une espace. Seules les ligatures changent la longueur (voir `dansTitre`).
   const plat = (s) => norm(s).replace(/[^a-z0-9]/g, ' ');
+  const simple = (s) => plat(s).replace(/ +/g, ' ').trim();
   const compact = (s) => plat(s).replace(/ +/g, '');
+  // Singulier et pluriel ramenés à la même forme, en français et en anglais : « clés » et « clé », « canaux » et « canal », « addresses » et « address ».
+  const racine = (m) => {
+    if (m.length < 4 || /\d/.test(m)) return m;
+    let r = /eaux$/.test(m) ? m.slice(0, -1) : /aux$/.test(m) && m.length > 4 ? `${m.slice(0, -3)}al` : m.replace(/([^s])s$/, '$1');
+    if (r.length > 4) r = r.replace(/e$/, '');
+    return r.length > 3 ? r.replace(/y$/, 'i') : r;
+  };
+  const racines = (s) => s.split(' ').map(racine).join(' ');
+
+  // Les lettres du sigle se suivent, dans l'ordre, dans son développé (« CLN », « CORE LIGHTNING » ; « TX », « TRANSACTION »).
+  const estSigle = (sigle = '', nom) => {
+    const l = sigle.replace(/[0-9x]/g, '');
+    if (!l || l.includes(' ') || l[0] !== nom[0]) return false;
+    let k = 0;
+    for (const c of nom) if (c === l[k]) k++;
+    return k === l.length;
+  };
+
+  // Deux fichiers : les noms d'abord (légers, ils suffisent aux premiers résultats), puis les résumés.
   let index = null;
   let chargement = null;
+  const lireJson = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const charger = () => {
-    if (index) return Promise.resolve(index);
     chargement ||= Promise.all([
-      fetch(`${B}/recherche.json`).then((r) => r.json()),
-      fetch(`${B}/tranche.json`).then((r) => r.json()).catch(() => ({ renvois: [] })),
+      lireJson(`${B}/recherche.json`),
+      lireJson(`${B}/tranche.json`).catch(() => ({ renvois: [] })),
     ]).then(([j, tranche]) => {
-      index = j.terms.map(([title, slug, cat, alt, desc, lang], i) => ({
-        i, title, slug, alt, desc, lang,
-        cat: j.categories[cat] || ['', ''],
-        poids: tranche.renvois?.[i] || 0,
-        pt: plat(title), ct: compact(title), pa: plat(alt), noms: alt.split(' · ').map((x) => plat(x).replace(/ +/g, ' ').trim()).filter(Boolean), pd: plat(desc),
-        // La première partie d'un titre composé (« DLP - DISCRETE LOGARITHM PROBLEM ») compte comme titre exact ;
-        // les suivantes sont souvent des qualificatifs (« FEE RATE - LIGHTNING »).
-        parts: title.includes(' - ') ? title.split(' - ').map((x) => plat(x).trim()) : [],
-      }));
+      index = j.terms.map(([title, slug, cat, alt, lang], i) => {
+        const morceaux = (x) => { const p = x.split(' - ').map(simple).filter(Boolean); return { tete: p[0], suite: p.slice(1) }; };
+        const { tete, suite } = morceaux(title);
+        const titre = simple(title);
+        // Un titre composé porte un second nom (« DLP - DISCRETE LOGARITHM PROBLEM », dont DLP est le sigle)
+        // ou une précision (« FEE RATE - LIGHTNING ») : seul le nom vaut un titre exact.
+        const noms = new Set(suite.filter((p) => estSigle(tete, p)));
+        for (const n of alt.split(' · ')) {
+          const m = morceaux(n);
+          if (m.tete) [simple(n), m.tete, ...m.suite.filter((p) => estSigle(m.tete, p))].forEach((x) => noms.add(x));
+        }
+        noms.delete(titre);
+        return {
+          i, title, slug, alt, desc: '', lang,
+          cat: j.categories[cat] || ['', ''],
+          poids: tranche.renvois?.[i] || 0,
+          pt: plat(title), ct: compact(title), titre, tete, rt: ` ${racines(titre)} `, rtete: ` ${racines(tete || '')} `,
+          // Les autres noms bout à bout, pour les parcourir d'un coup.
+          noms: [...noms], rnoms: [...noms].map(racines), tnoms: [...noms].map((n) => ` ${n} `).join('|'), trnoms: [...noms].map((n) => ` ${racines(n)} `).join('|'), pd: '',
+        };
+      });
       index.categories = j.categories;
+      index.resumes = j.resumes;
       return index;
-    });
+    }).catch((e) => { chargement = null; throw e; });
     return chargement;
   };
-  window.dicoIndex = charger;
+  let description = null;
+  const decrire = () => {
+    description ||= charger().then(() => lireJson(index.resumes)).then((l) => {
+      index.forEach((t, i) => { t.desc = l[i] || ''; t.pd = plat(t.desc); });
+      index.decrit = true;
+      return index;
+    }).catch((e) => { description = null; throw e; });
+    return description;
+  };
+  // L'index complet, résumés compris (accueil).
+  window.dicoIndex = decrire;
 
+  // Distance entre deux mots, deux lettres voisines inversées comptant pour une seule faute (« ligthning »).
+  // Trois lignes de calcul réutilisées : le vocabulaire entier se compare à chaque frappe.
+  const rangs = [0, 1, 2].map(() => new Uint8Array(200));
   const lev = (a, b, max) => {
-    if (Math.abs(a.length - b.length) > max) return max + 1;
-    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      const cur = [i];
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > max || lb > 199) return max + 1;
+    let [avant, prev, cur] = rangs;
+    for (let j = 0; j <= lb; j++) prev[j] = j;
+    for (let i = 1; i <= la; i++) {
+      cur[0] = i;
       let best = i;
-      for (let j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-        best = Math.min(best, cur[j]);
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= lb; j++) {
+        const cb = b.charCodeAt(j - 1);
+        let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca === cb ? 0 : 1));
+        if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === cb) v = Math.min(v, avant[j - 2] + 1);
+        cur[j] = v;
+        if (v < best) best = v;
       }
       if (best > max) return max + 1;
-      prev = cur;
+      [avant, prev, cur] = [prev, cur, avant];
     }
-    return prev[b.length];
+    return prev[lb];
+  };
+  // Chaque mot inconnu du dictionnaire, remplacé par le mot connu le plus proche.
+  let vocabulaire = null;
+  const corriger = (mots) => {
+    if (!vocabulaire) {
+      vocabulaire = new Map();
+      for (const t of index) for (const n of [t.titre, ...t.noms]) for (const m of n.split(' ')) if (m.length > 2) vocabulaire.set(m, Math.max(vocabulaire.get(m) || 0, t.poids));
+    }
+    return mots.map((m) => {
+      if (m.length < 3 || /^\d+$/.test(m) || VIDES.has(m) || vocabulaire.has(m)) return m;
+      const max = m.length < 5 ? 1 : m.length < 9 ? 2 : 3;
+      let choix = m;
+      let note = Infinity;
+      for (const [v, poids] of vocabulaire) {
+        const dist = lev(m, v, max);
+        if (dist > max) continue;
+        // À distance égale : la même initiale d'abord, puis le mot le plus cité.
+        const n = dist + (v[0] === m[0] ? 0 : 0.8) - Math.min(poids, 200) / 1000;
+        if (n < note) { note = n; choix = v; }
+      }
+      return choix;
+    });
   };
 
-  // Rang d'un terme, du plus fort au plus faible : terme exact (titre, partie du titre ou terme anglais),
-  // début du titre, début du terme anglais, début d'un mot du titre, puis milieu de mot et description,
+  // Rang d'un terme, du plus fort au plus faible : nom exact (titre, terme anglais ou français), nom exact au
+  // singulier ou au pluriel, mot entier du titre ou d'un autre nom, début de mot, puis milieu de mot et résumé,
   // gardés seulement quand les rangs forts donnent peu de résultats. Fautes de frappe en dernier recours.
-  // À rang égal, le terme le plus renvoyé par les autres définitions passe devant.
-  // Mots anglais et formes courantes vers le vocabulaire du dictionnaire.
+  // À rang voisin, le terme le plus cité par les autres définitions passe devant.
+  // Ce que le lecteur tape, et le terme du dictionnaire qu'il cherche (nom français, présent dans les deux langues) :
+  // ce terme passe devant les titres qui ne font que contenir le mot.
+  const PHRASE = 'phrase de recuperation';
+  const VISES = {
+    adresse: 'adresse de reception', adresses: 'adresse de reception', address: 'adresse de reception', addresses: 'adresse de reception',
+    frais: 'frais de transaction', fee: 'frais de transaction', fees: 'frais de transaction', hash: 'fonction de hachage', hashes: 'fonction de hachage',
+    signature: 'signature numerique', signatures: 'signature numerique', canal: 'canal de paiement', channel: 'canal de paiement', channels: 'canal de paiement',
+    lightning: 'lightning network', ln: 'lightning network', merkle: 'arbre de merkle', btc: 'bitcoin', tx: 'transaction', sat: 'satoshi', sats: 'satoshi',
+    mnemonic: PHRASE, mnemonique: PHRASE, 'seed phrase': PHRASE, 'recovery phrase': PHRASE, 'backup phrase': PHRASE, 'seed words': PHRASE,
+    'phrase secrete': PHRASE, 'phrase mnemotechnique': PHRASE, '12 mots': PHRASE, '24 mots': PHRASE, '12 words': PHRASE, '24 words': PHRASE,
+    l2: 'surcouche', 'layer 2': 'surcouche', 'second layer': 'surcouche', 'couche 2': 'surcouche', 'seconde couche': 'surcouche', 'deuxieme couche': 'surcouche',
+    'tour de guet': 'tour de garde', multisignature: 'multisig', 'multi signature': 'multisig', 'multi signatures': 'multisig',
+    'monnaie rendue': 'change', 'rendu de monnaie': 'change', 'bloc genesis': 'genese', 'bloc de genese': 'genese',
+  };
+  // Mot à mot, de l'anglais ou d'une forme courante vers le français du dictionnaire.
   const SYNONYMES = {
     wallet: 'portefeuille', seed: 'graine', key: 'cle', keys: 'cles', clef: 'cle', clefs: 'cles', address: 'adresse', fee: 'frais', fees: 'frais',
-    mnemonic: 'phrase de recuperation', 'seed phrase': 'phrase de recuperation', '12 mots': 'phrase de recuperation',
-    '24 mots': 'phrase de recuperation', block: 'bloc', mining: 'minage', miner: 'mineur', node: 'noeud', channel: 'canal',
-    signature: 'signature', privacy: 'confidentialite', transaction: 'transaction', hash: 'hachage',
+    block: 'bloc', mining: 'minage', miner: 'mineur', node: 'noeud', channel: 'canal', privacy: 'confidentialite', hash: 'hachage',
   };
-  function chercher(q, { cat = '', limite = 60 } = {}) {
+  // Mots qui ne disent rien du terme cherché : « c'est quoi un utxo », « what is a utxo ».
+  const VIDES = new Set('a an the of in on for to is are what how does do and or le la les l un une des du de d en au aux et ou est ce c qu que quoi qui quel quelle comment pourquoi sur dans avec pour definition signifie fonctionne mean means work works'.split(' '));
+  function chercher(q, { cat = '', limite = 60, brut = false } = {}) {
     // « bip32 », « BIP 32 », « bip-0032 » : la forme du dictionnaire, BIP-0032.
     const bip = q.trim().match(/^bip\s*-?\s*(\d{1,4})$/i);
     if (bip) q = `BIP-${bip[1].padStart(4, '0')}`;
-    const pq = plat(q).replace(/ +/g, ' ').trim();
-    if (!pq || !index) return { res: [], approx: false };
+    const pq = simple(q);
+    if (!pq || !index) return { res: [], approx: false, total: 0, tous: [] };
     const cq = pq.replace(/ /g, '');
     const mots = pq.split(' ');
+    const rq = racines(pq);
+    const mot = ` ${pq} `;
+    const rmot = ` ${rq} `;
+    // Où passe la requête dans le titre, au singulier comme au pluriel : la partie écrite à l'encre.
+    const place = (t) => {
+      // Le mot entier d'abord, puis un début de mot, puis l'autre nombre, enfin n'importe où.
+      let at = ` ${t.pt} `.indexOf(mot);
+      if (at < 0) at = ` ${t.pt}`.indexOf(` ${pq}`);
+      if (at > -1) return { at, len: pq.length };
+      const m = [...t.pt.matchAll(/[a-z0-9]+/g)];
+      const r = rq.split(' ');
+      const k = m.findIndex((_, i) => r.every((x, j) => m[i + j] && racine(m[i + j][0]) === x));
+      return k < 0 ? { at: t.pt.indexOf(pq), len: pq.length } : { at: m[k].index, len: m[k + r.length - 1].index + m[k + r.length - 1][0].length - m[k].index };
+    };
+    // Un mot commence là : au début du texte ou après une espace.
+    const enTete = (texte, m) => texte.startsWith(m) || texte.includes(` ${m}`);
+    const rangFort = (t) => {
+      if (t.titre === pq || t.tete === pq) return 10;
+      if (t.rt === rmot || t.rtete === rmot) return 9.8;
+      if (t.noms.includes(pq)) return 9.5;
+      if (t.rnoms.includes(rq)) return 9.3;
+      // Un mot entier : le plus cité remonte (« hash » : FONCTION DE HACHAGE avant PAYMENT HASH).
+      const cite = Math.min(t.poids, 60) / 100;
+      if (t.rt.startsWith(rmot)) return 8.5 + cite;
+      if (t.rt.includes(rmot)) return 8.2 + cite;
+      if (t.trnoms.includes(rmot)) return 8 + cite;
+      if (t.titre.startsWith(pq)) return 7.5;
+      if (cq.length > 1 && t.ct.startsWith(cq)) return 7;
+      if (t.pt.includes(` ${pq}`)) return 5;
+      if (t.tnoms.includes(` ${pq}`)) return t.noms.some((n) => n.startsWith(pq)) ? 6 : 4;
+      if (mots.length > 1 && mots.every((m) => enTete(t.titre, m))) return 4;
+      if (mots.length > 1 && mots.every((m) => enTete(t.titre, m) || t.tnoms.includes(` ${m}`))) return 3.8;
+      return 0;
+    };
+    const rangFaible = (t) => {
+      // Le nom d'un terme se lit dans la requête (« adresse de change », « multisignature »).
+      if (mots.length > 1 && t.titre.length > 2 && !VIDES.has(t.titre) && (rmot.includes(t.rt) || rmot.includes(t.rtete))) return 3 + Math.min(t.rt.length, 20) / 40;
+      if (t.ct.length > 4 && cq.startsWith(t.ct)) return 2.5;
+      if (t.pt.includes(pq)) return 2;
+      if (mots.length > 1 && mots.every((m) => enTete(t.pd, m) || enTete(t.pt, m) || t.tnoms.includes(` ${m}`))) {
+        // Plusieurs mots trouvés çà et là : devant, ceux dont un mot cherché est le titre ou un mot du titre (« hd wallet » → HD).
+        return 1.5 + mots.filter((m) => enTete(t.pt, m)).length * 0.2 + (mots.includes(t.tete) ? 0.3 : 0);
+      }
+      return pq.length > 2 && enTete(t.pd, pq) ? 1 : 0;
+    };
     const forts = [];
     const faibles = [];
     for (const t of index) {
       if (cat && t.cat[1] !== cat) continue;
-      const titre = t.pt.replace(/ +/g, ' ').trim();
-      const alt = t.pa.replace(/ +/g, ' ').trim();
-      let rang = 0;
-      let at = -1;
-      if (titre === pq || t.parts[0] === pq) { rang = 10; at = t.pt.indexOf(pq); }
-      else if (t.parts.includes(pq)) { rang = 9.5; at = t.pt.indexOf(pq); }
-      // Un autre nom exact : le terme français d'une page anglaise, l'anglais d'une page française.
-      else if (t.noms.includes(pq)) rang = 9;
-      else if (` ${titre} `.includes(` ${pq} `)) { rang = 8.5; at = t.pt.indexOf(pq); }
-      else if (t.pt.startsWith(pq)) { rang = 8; at = 0; }
-      else if (cq.length > 1 && t.ct.startsWith(cq)) rang = 7;
-      else if (t.noms.some((n) => n.startsWith(pq))) rang = 6;
-      else if ((at = t.pt.indexOf(` ${pq}`)) > -1) { rang = 5; at += 1; }
-      else if (alt && alt.includes(` ${pq}`)) rang = 4;
-      else if (mots.length > 1 && mots.every((m) => t.pt.includes(` ${m}`) || t.pt.startsWith(m))) rang = 4;
-      // Trouvé par un autre nom ou en compact (« nip-4 ») : la partie du titre qui correspond passe quand même à l'encre.
-      if (rang && at < 0) at = t.pt.indexOf(pq);
-      if (rang) { forts.push({ t, rang, at, len: pq.length }); continue; }
-      if ((at = t.pt.indexOf(pq)) > -1) faibles.push({ t, rang: 2, at, len: pq.length });
-      else if (mots.length > 1 && mots.every((m) => ` ${t.pt} ${t.pa} ${t.pd}`.includes(` ${m}`))) {
-        // Plusieurs mots trouvés çà et là : devant, ceux dont un mot cherché est le titre ou un mot du titre (« hd wallet » → HD).
-        const dansTitre = mots.filter((m) => t.parts.includes(m) || ` ${t.pt}`.includes(` ${m}`)).length;
-        faibles.push({ t, rang: 1.5 + dansTitre * 0.2 + (mots.includes(t.parts[0]) ? 0.3 : 0), at: -1 });
+      let rang = rangFort(t);
+      if (rang) forts.push({ t, rang, ...place(t) });
+      else if ((rang = rangFaible(t))) faibles.push({ t, rang, ...place(t) });
+    }
+    // Le terme visé, puis les synonymes mot à mot : une requête anglaise ou courante cherche aussi sa forme du dictionnaire.
+    const ajouter = (autre, note) => {
+      const vus = new Map(forts.concat(faibles).map((r) => [r.t.slug, r]));
+      for (const r of chercher(autre, { cat, limite: 30, brut: true }).tous) {
+        const rang = note(r.rang);
+        const deja = vus.get(r.t.slug);
+        if (deja) deja.rang = Math.max(deja.rang, rang);
+        else (rang >= 8 ? forts : faibles).push({ ...r, rang, ...place(r.t) });
       }
-      else if (pq.length > 2 && (t.pd.startsWith(pq) || t.pd.includes(` ${pq}`))) faibles.push({ t, rang: 1, at: -1 });
+    };
+    if (!brut) {
+      if (VISES[pq]) ajouter(VISES[pq], (r) => (r >= 9.3 ? 9 : Math.min(r / 2.6, 3.8)));
+      const syn = mots.map((m) => SYNONYMES[m] || m).join(' ');
+      if (syn !== pq) ajouter(syn, (r) => Math.min(r / 2.6, 3.8));
+      // Trouvé seulement comme début d'un autre mot (« satochi », SATOCHIP) : le mot voisin est proposé aussi.
+      if (forts.length < 5 && !forts.some((r) => r.rang >= 8) && mots.every((m) => m.length > 6)) {
+        const corrige = corriger(mots).join(' ');
+        if (corrige !== pq && (forts.length || faibles.length)) ajouter(corrige, (r) => (r >= 9.3 ? 2.8 : 0.9));
+      }
     }
-    // Les correspondances faibles (milieu de mot, description) ne viennent que si les fortes sont rares.
-    // Synonymes : une requête anglaise ou courante cherche aussi sa forme du dictionnaire.
-    const syn = SYNONYMES[pq] || (mots.length > 1 ? mots.map((m) => SYNONYMES[m] || m).join(' ') : '');
-    if (syn && syn !== pq && !arguments[1]?.sansSynonyme) {
-      const vus = new Set(forts.concat(faibles).map((r) => r.t.slug));
-      for (const r of chercher(syn, { cat, limite: 30, sansSynonyme: true }).res) if (!vus.has(r.t.slug)) faibles.push({ ...r, rang: Math.min(r.rang, 3), at: -1 });
+    // Rien que des mots vides en trop : la même recherche sans eux.
+    const utiles = mots.filter((m) => !VIDES.has(m));
+    if (!forts.length && utiles.length && utiles.length < mots.length && !VISES[pq]) {
+      const r = chercher(utiles.join(' '), { cat, limite, brut });
+      if (r.total && !r.approx) return r;
     }
-    // « cle » : s'il y a assez de titres où c'est un mot entier (CLÉ PUBLIQUE…), on n'y mêle pas les débuts de mot (CLEMENTINE).
-    const entiers = forts.filter((r) => r.rang >= 8.5);
+    // Les correspondances faibles (milieu de mot, résumé) ne viennent que si les fortes sont rares.
+    // « cle » : s'il y a assez de noms où c'est un mot entier (CLÉ PUBLIQUE…), on n'y mêle pas les débuts de mot (CLEMENTINE).
+    const entiers = forts.filter((r) => r.rang >= 8);
     let res = entiers.length >= 5 ? entiers : forts.length >= 5 ? forts : forts.concat(faibles);
     let approx = false;
-    if (!res.length && cq.length > 2) {
+    if (!res.length && cq.length > 2 && !brut) {
       approx = true;
-      const max = cq.length < 6 ? 1 : 2;
-      for (const t of index) {
-        if (cat && t.cat[1] !== cat) continue;
-        // Une faute de frappe garde en général la première lettre : on ne propose rien d'autre.
-        if (t.ct[0] !== cq[0]) continue;
-        const dist = Math.min(lev(cq, t.ct, max), lev(cq, t.ct.slice(0, cq.length), max) + 1);
-        if (dist <= max) res.push({ t, rang: -dist, at: -1 });
+      const corrige = corriger(mots).join(' ');
+      if (corrige !== pq) res = chercher(corrige, { cat, limite: Infinity }).tous;
+      if (!res.length) {
+        const max = cq.length < 6 ? 1 : 2;
+        for (const t of index) {
+          if (cat && t.cat[1] !== cat) continue;
+          // Une faute de frappe garde en général la première lettre : on ne propose rien d'autre.
+          if (t.ct[0] !== cq[0]) continue;
+          const dist = Math.min(lev(cq, t.ct, max), lev(cq, t.ct.slice(0, cq.length), max) + 1);
+          if (dist <= max) res.push({ t, rang: -dist, at: -1, len: 0 });
+        }
       }
     }
     res.sort((a, b) => b.rang - a.rang || b.t.poids - a.t.poids || a.t.title.length - b.t.title.length || a.t.i - b.t.i);
     return { res: res.slice(0, limite), approx, total: res.length, tous: res };
   }
-  window.dicoChercher = (q, o) => charger().then(() => chercher(q, o));
+  window.dicoChercher = (q, o) => decrire().then(() => chercher(q, o));
 
-  const surligner = (title, at, len) => { title = affiche(title); return at < 0 ? esc(title) : `${esc(title.slice(0, at))}<mark>${esc(title.slice(at, at + len))}</mark>${esc(title.slice(at + len))}`; };
+  // Un rang de la forme cherchée, rapporté au titre écrit : « œ » y compte pour deux lettres.
+  const dansTitre = (title, n) => { let i = 0; for (let k = 0; k < n && i < title.length; i++) k += plat(title[i]).length; return i; };
+  const surligner = (title, at, len) => {
+    title = affiche(title);
+    if (at < 0) return esc(title);
+    const a = dansTitre(title, at);
+    const b = dansTitre(title, at + len);
+    return `${esc(title.slice(0, a))}<mark>${esc(title.slice(a, b))}</mark>${esc(title.slice(b))}`;
+  };
   const picto = (slug) => `<svg class="picto" aria-hidden="true" focusable="false"><use href="/img/pictos.svg#p-${slug}"/></svg>`;
-  const ligne = ({ t, at, len }, i, prefix) => `<li class="resultat" role="option" id="${prefix}-${i}" aria-selected="false">
-  <a href="${B}/${t.slug}/" tabindex="-1"><span class="resultat-nom" data-vt-nom>${surligner(t.title, at, len)}</span><span class="resultat-cat">${picto(t.cat[1])}${esc(t.cat[0])}</span>${t.alt ? `<span class="resultat-alt">${insec(esc(affiche(t.alt)))}</span>` : ''}${t.desc ? `<span class="resultat-desc"${t.lang ? ` lang="${t.lang}"` : ''}>${insec(esc(resume(t.desc)))}</span>` : ''}</a></li>`;
+  // Une ligne de résultat : lien ordinaire sur la page de recherche, option de la liste dans la fenêtre (`option` : son id).
+  // Tant que les résumés n'ont pas fini de charger, leur place est tenue : rien ne saute sous le doigt.
+  const ligne = ({ t, at, len }, option = '') => `<li class="resultat"${option ? ' role="presentation"' : ''}>
+  <a href="${B}/${t.slug}/"${option ? ` role="option" id="${option}" aria-selected="false" tabindex="-1"` : ''}><span class="resultat-nom" data-vt-nom>${surligner(t.title, at, len)}</span> <span class="resultat-infos"><span class="resultat-cat">${picto(t.cat[1])}${esc(t.cat[0])}</span>${t.alt ? ` <span class="resultat-alt">${insec(esc(affiche(t.alt)))}</span>` : ''}</span>${t.desc ? ` <span class="resultat-desc"${t.lang ? ` lang="${t.lang}"` : ''}>${insec(esc(resume(t.desc)))}</span>` : index.decrit ? '' : '<span class="resultat-desc resultat-desc--attente"></span>'}</a></li>`;
   const point = (s) => (/[.!?…]$/.test(s) ? '' : '.');
   const pluriel = (n, [un, plusieurs] = ['', '']) => `${n.toLocaleString(loc)} ${n > 1 ? plusieurs : un}`;
   const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
@@ -447,13 +606,16 @@
   const dialog = d.getElementById('recherche');
   const champ = dialog?.querySelector('input');
   const liste = dialog?.querySelector('.resultats');
+  const pistes = dialog?.querySelector('[data-pistes]');
   const etat = dialog?.querySelector('.recherche-etat');
+  const toutVoir = dialog?.querySelector('[data-tout-voir]');
   let actif = -1;
+  let enCharge = false;
   let declencheur = null;
   let retour = null;
 
   function selectionner(i) {
-    const items = liste.querySelectorAll('.resultat');
+    const items = liste.querySelectorAll('[role="option"]');
     if (!items.length) { actif = -1; champ.removeAttribute('aria-activedescendant'); return; }
     actif = (i + items.length) % items.length;
     items.forEach((el, k) => el.setAttribute('aria-selected', String(k === actif)));
@@ -461,6 +623,7 @@
     items[actif].scrollIntoView({ block: 'nearest' });
   }
 
+  // Sans résultat à montrer : les derniers mots, le mot du jour, les lettres et les catégories.
   function suggestions(avecCategories) {
     // Le même mot du jour que l'accueil : parmi les entrées écrites dans la langue de la page.
     const ecrits = index ? index.filter((t) => !t.lang) : [];
@@ -470,36 +633,68 @@
     const lettres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l) => `<a href="${B}/${T.lettre || 'lettre'}/${l.toLowerCase()}/">${l}</a>`).join('');
     const derniers = lireDerniers().filter((m) => !motCourant || m[0] !== motCourant.dataset.mot).slice(0, 5);
     const cats = avecCategories && index?.categories ? `<p class="suggestions-sous">${tx('parCategorie')}</p><div class="cats-mini">${[...index.categories].sort((a, b) => a[0].localeCompare(b[0], d.documentElement.lang)).map(([label, slug, chemin]) => `<a href="${chemin}">${picto(slug)}${esc(label)}</a>`).join('')}</div>` : '';
-    return `<li class="suggestions-vides" role="presentation">${derniers.length ? `<p>${tx('derniers')} ${derniers.map((m) => `<a class="lien" href="${B}/${esc(m[0])}/">${esc(m[1])}</a>`).join(', ')}${point(derniers.at(-1)[1])}</p>` : ''}${n ? `<p>${tx('motDuJour')} <a class="lien" href="${B}/${n.slug}/">${esc(affiche(n.title))}</a>${point(n.title)} ${tx('auHasard')} <a class="lien" href="${B}/${h.slug}/">${esc(affiche(h.title))}</a>${point(h.title)}</p>` : ''}<p class="suggestions-sous">${tx('parLettre')}</p><div class="abc">${lettres}</div>${cats}</li>`;
+    return `${derniers.length ? `<p>${tx('derniers')} ${derniers.map((m) => `<a class="lien" href="${B}/${esc(m[0])}/">${esc(m[1])}</a>`).join(', ')}${point(derniers.at(-1)[1])}</p>` : ''}${n ? `<p>${tx('motDuJour')} <a class="lien" href="${B}/${n.slug}/">${esc(affiche(n.title))}</a>${point(n.title)} ${tx('auHasard')} <a class="lien" href="${B}/${h.slug}/">${esc(affiche(h.title))}</a>${point(h.title)}</p>` : ''}<p class="suggestions-sous">${tx('parLettre')}</p><div class="abc">${lettres}</div>${cats}`;
   }
 
-  function vide() {
-    etat.textContent = '';
-    etat.classList.remove('etat-vide');
-    liste.innerHTML = suggestions(false);
-    liste.scrollTop = 0;
+  // La liste des résultats et les pistes se remplacent : une seule des deux est à l'écran.
+  function montrerPistes(avecCategories) {
+    liste.replaceChildren();
+    liste.hidden = true;
+    toutVoir.hidden = true;
+    pistes.innerHTML = suggestions(avecCategories);
+    pistes.hidden = false;
+    pistes.scrollTop = 0;
     champ.setAttribute('aria-expanded', 'false');
+    champ.removeAttribute('aria-activedescendant');
     actif = -1;
   }
 
   function afficher() {
     const q = champ.value;
-    if (!q.trim()) return vide();
+    etat.classList.remove('etat-vide');
+    if (!q.trim()) { etat.textContent = ''; montrerPistes(false); return; }
+    // Connexion lente : les noms ne sont pas encore là, la fenêtre le dit.
+    if (!index) { etat.textContent = tx('chargement'); montrerPistes(false); return; }
     const { res, approx, total } = chercher(q);
     if (!res.length) {
+      // Les résumés arrivent encore : « aucun mot » serait peut-être faux.
+      if (enCharge && !index.decrit) { etat.textContent = tx('chargement'); montrerPistes(false); return; }
       etat.innerHTML = tx('aucun', { q: esc(q.trim()) });
       etat.classList.add('etat-vide');
-      liste.innerHTML = suggestions(true);
-      liste.scrollTop = 0;
-      champ.setAttribute('aria-expanded', 'false');
+      montrerPistes(true);
       return;
     }
-    etat.classList.remove('etat-vide');
     etat.textContent = approx ? tx('aucunExact') : total > res.length ? tx('premiers', { total: pluriel(total, T.resultat), n: res.length }) : pluriel(total, T.resultat);
-    liste.innerHTML = res.map((r, i) => ligne(r, i, 'res')).join('');
+    // La page de recherche montre tous les résultats et les filtre par catégorie.
+    toutVoir.hidden = total < 8;
+    toutVoir.href = `${dialog.querySelector('form').getAttribute('action')}?q=${encodeURIComponent(q.trim())}`;
+    pistes.hidden = true;
+    liste.hidden = false;
+    liste.innerHTML = res.map((r, i) => ligne(r, `res-${i}`)).join('');
     champ.setAttribute('aria-expanded', 'true');
     selectionner(0);
   }
+
+  // Les noms, puis les résumés : la liste se complète sans perdre la ligne choisie ni le défilement.
+  const chercherIci = () => {
+    afficher();
+    if (index?.decrit || enCharge) return;
+    enCharge = true;
+    charger()
+      .then(() => { if (dialog.open) afficher(); return decrire(); })
+      .then(() => {
+        enCharge = false;
+        if (!dialog.open || !champ.value.trim()) return;
+        const [choisi, haut] = [actif, liste.scrollTop];
+        afficher();
+        if (choisi > 0) selectionner(choisi);
+        liste.scrollTop = haut;
+      }, () => {
+        enCharge = false;
+        // Sans les résumés, la recherche marche sur les noms ; sans les noms, elle le dit et réessaie à la frappe suivante.
+        if (index) afficher(); else etat.textContent = tx('indexErreur');
+      });
+  };
 
   function ouvrir(valeur = '', depuis = null) {
     if (!dialog || dialog.open) return;
@@ -509,6 +704,7 @@
     dialog.showModal();
     champ.focus();
     if (valeur) champ.setSelectionRange(valeur.length, valeur.length);
+    chercherIci();
     // La fenêtre s'ouvre depuis le bouton ou le champ qui l'a appelée.
     if (depuis && !reduit.matches && dialog.animate) {
       const a = depuis.getBoundingClientRect();
@@ -521,12 +717,11 @@
         dialog.style.transformOrigin = '0 0';
       }
     }
-    charger().then(afficher).catch(() => { etat.textContent = tx('indexErreur'); });
   }
   window.dicoOuvrirRecherche = ouvrir;
 
   if (dialog) {
-    champ.addEventListener('input', () => (index ? afficher() : charger().then(afficher)));
+    champ.addEventListener('input', chercherIci);
     champ.addEventListener('keydown', (e) => {
       // Échap ferme la fenêtre d'un coup (un champ « search » se contenterait d'effacer son texte).
       if (e.key === 'Escape') { e.preventDefault(); dialog.close(); return; }
@@ -585,7 +780,7 @@
       heros.addEventListener('submit', (e) => { e.preventDefault(); ouvrirDepuis(); });
     }
     // Préchargement discret de l'index quand on survole un bouton de recherche.
-    d.addEventListener('pointerover', (e) => { if (e.target.closest('[data-search-open], [data-hero-search]')) charger(); }, { passive: true });
+    d.addEventListener('pointerover', (e) => { if (!description && e.target.closest('[data-search-open], [data-hero-search]')) decrire().catch(() => {}); }, { passive: true });
   }
 
   // ------------------------------------------------------------ Menu (téléphone et tablette)
@@ -647,6 +842,7 @@
       if (cat) u.searchParams.set('cat', cat); else u.searchParams.delete('cat');
       history.replaceState(null, '', u);
     };
+    const pisteLigne = () => `<li class="suggestions-vides">${suggestions(true)}</li>`;
     const lancer = () => {
       const q = input.value;
       adresse(q);
@@ -656,7 +852,7 @@
         qFiltres = null;
         statut.classList.remove('etat-vide');
         statut.textContent = tx('tapez', { n: index.length.toLocaleString(loc) });
-        sortie.innerHTML = suggestions(true);
+        sortie.innerHTML = pisteLigne();
         return;
       }
       // Une seule recherche : les filtres comptent ses résultats et le filtre choisi la découpe, jamais une autre liste.
@@ -685,11 +881,11 @@
         const p = proches(q, 5);
         statut.innerHTML = tx(p.length ? 'aucunProches' : 'aucunPage', { q: esc(q.trim()) });
         statut.classList.add('etat-vide');
-        sortie.innerHTML = p.map((r, i) => ligne(r, i, 'page')).join('') + suggestions(true);
+        sortie.innerHTML = p.map((r) => ligne(r)).join('') + pisteLigne();
       } else {
         statut.classList.remove('etat-vide');
         statut.textContent = approx ? tx('aucunExact') : pluriel(total, T.resultat);
-        sortie.innerHTML = res.map((r, i) => ligne(r, i, 'page')).join('');
+        sortie.innerHTML = res.map((r) => ligne(r)).join('');
         // Premier affichage : les rangées arrivent l'une après l'autre (une fois, pas à chaque frappe).
         if (!sortie.dataset.vu) {
           sortie.dataset.vu = '1';
@@ -698,11 +894,22 @@
           setTimeout(() => sortie.classList.remove('arrivee'), 1200);
         }
       }
-      sortie.querySelectorAll('a').forEach((a) => a.removeAttribute('tabindex'));
     };
-    statut.textContent = tx('chargement');
-    charger().then(() => { lancer(); if (!input.value) input.focus(); });
-    input.addEventListener('input', () => index && lancer());
+    // Les noms d'abord, puis les résumés ; la liste ne se refait pas sous un lien qui a le focus.
+    let attente = false;
+    const preparer = () => {
+      if (attente) return;
+      attente = true;
+      if (!index) statut.textContent = tx('chargement');
+      charger().then(() => { lancer(); return decrire(); }).then(() => {
+        attente = false;
+        sortie.classList.remove('arrivee');
+        if (!sortie.contains(d.activeElement)) lancer();
+      }, () => { attente = false; if (!index) statut.textContent = tx('indexErreur'); });
+    };
+    preparer();
+    if (!input.value) input.focus();
+    input.addEventListener('input', () => { if (index) lancer(); if (!index?.decrit) preparer(); });
     // Un filtre touché à moitié visible au bord de la rangée revient entier dans l'écran.
     const amener = (rangee, el) => {
       const r = el.getBoundingClientRect(), g = rangee.getBoundingClientRect(), m = 16;
@@ -737,7 +944,7 @@
       liste404.innerHTML = res.map(({ t }) => `<li><a href="${B}/${t.slug}/"><span class="perdu-nom">${esc(affiche(t.title))}</span>${t.desc ? `<span class="perdu-desc">${insec(esc(resume(t.desc)))}</span>` : ''}</a></li>`).join('');
       sugg.hidden = !res.length;
     };
-    charger().then(montrer404);
+    charger().then(() => { montrer404(); return decrire(); }).then(montrer404).catch(() => {});
     champPerdu.addEventListener('input', () => index && montrer404());
     // « Chercher » mène à la première suggestion affichée ; sans suggestion, à la page de recherche ; champ vide : rien.
     form.addEventListener('submit', (e) => {

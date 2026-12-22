@@ -226,8 +226,10 @@ for (const code of Object.keys(LANGUES)) {
   write(`${P.recherche().slice(1)}index.html`, searchPage({ assets, letters, total, categories: ordreCats }));
   write(`${nIndex(L).slice(1)}${code === 'fr' ? '' : '/'}404.html`, notFoundPage({ assets, letters, total }));
 
-  // Index de recherche : une ligne compacte par terme, chargée à la demande.
-  // [titre, slug, catégorie, autres noms, résumé, langue du résumé si ce n'est pas celle de la page]
+  // Index de recherche, chargé à la demande en deux temps : les noms (une ligne compacte par terme, environ 25 Ko
+  // compressés, assez pour les premiers résultats), puis les résumés, dans le même ordre (environ 105 Ko).
+  // [titre, slug, catégorie, autres noms, langue du résumé si ce n'est pas celle de la page]
+  // Le fichier des résumés porte son empreinte et recherche.json donne son nom : les deux vont toujours ensemble.
   const catIndex = categories.map((c) => [categoryLabel(c.name), c.slug, P.categorie(c)]);
   const catPos = new Map(categories.map((c, i) => [c.name, i]));
   // Les autres noms d'un terme, sans répéter son titre (comparés sans la casse).
@@ -235,16 +237,18 @@ for (const code of Object.keys(LANGUES)) {
     const vus = new Set([d.title.toLocaleLowerCase('fr')]);
     return [d.englishTerm, d.frenchTerm, d.titleFr].filter((x) => x && !vus.has(x.toLocaleLowerCase('fr')) && vus.add(x.toLocaleLowerCase('fr'))).join(' · ');
   };
+  // Le résumé avec la typographie des pages (espaces fines insécables, en français la ponctuation haute) :
+  // le JS l'affiche tel quel dans la tranche, la recherche et « Un autre mot ».
+  const resumes = JSON.stringify(definitions.map((d) => {
+    const resume = d.resume || '';
+    return d.lang === 'fr' ? fr(resume) : unites(resume.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f'));
+  }));
+  const resumesUrl = `/js/resumes.${code}.${sha(resumes)}.json`;
+  write(resumesUrl.slice(1), resumes);
   write(`${nIndex(L).slice(1)}${code === 'fr' ? '' : '/'}recherche.json`, JSON.stringify({
+    resumes: resumesUrl,
     categories: catIndex,
-    terms: definitions.map((d) => {
-      // Le résumé avec la typographie des pages (espaces fines insécables, en français la ponctuation haute) :
-      // le JS l'affiche tel quel dans la tranche, la recherche et « Un autre mot ».
-      const resume = d.resume || '';
-      const ligne = [d.title, d.slug, catPos.get(d.category), autresNoms(d), d.lang === 'fr' ? fr(resume) : unites(resume.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f'))];
-      if (d.lang !== code) ligne.push(d.lang);
-      return ligne;
-    }),
+    terms: definitions.map((d) => [d.title, d.slug, catPos.get(d.category), autresNoms(d), ...(d.lang !== code ? [d.lang] : [])]),
   }));
   // La tranche : longueur de chaque définition, dans le même ordre que l'index.
   // Avec le nombre de renvois reçus, qui départage les résultats de recherche de même rang.
