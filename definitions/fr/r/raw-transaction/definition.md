@@ -6,7 +6,7 @@ Transaction Bitcoin construite et signée, qui se trouve dans sa forme binaire. 
 * Le witness (pour les transactions SegWit) ;
 * Le locktime.
 
-![Champs d'une transaction brute dans leur ordre de sérialisation, du premier au dernier octet : seuls la version, les entrées, les sorties et le locktime entrent dans le double SHA-256 qui donne le TXID.](./assets/image-1.png)
+![Champs d'une transaction brute dans leur ordre de sérialisation, du premier au dernier octet : seuls la version, les entrées, les sorties et le locktime entrent dans le double SHA256 qui donne le TXID.](./assets/image-1.png)
 
 Ce que l'on appelle « *raw transaction* » représente les données brutes qui sont passées deux fois dans la fonction de hachage `SHA256` pour générer le TXID de la transaction. Pour les transactions SegWit, seule la sérialisation originale (sans le *marker*, le *flag* et le *witness*) est utilisée pour calculer le TXID. Le TXID est ensuite utilisé dans l'arbre de Merkle du bloc pour intégrer la transaction dans la blockchain.
 

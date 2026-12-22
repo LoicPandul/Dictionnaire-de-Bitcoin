@@ -6,4 +6,4 @@ The backward spread, for its part, is the ratio between the coin's backward anon
 
 These two indicators make it possible to evaluate how effectively the coin has been mixed relative to the potential the pool offers. A low forward spread, such as 5%, indicates a large margin for improvement through additional mixes. Conversely, a high forward spread, such as 97%, means that little additional anonset can be gained from further coinjoins.
 
-*Samourai Wallet ceased operations on April 24, 2024, with the arrest of its founders and the seizure of its servers: these indicators now apply only to mixes carried out before that date.*
+*Samourai Wallet ceased operations on April 24, 2024, with the arrest of its founders and the seizure of its servers. The OXT platform, from which Whirlpool Stat Tool drew its data, has been offline since.*
