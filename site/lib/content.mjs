@@ -239,8 +239,12 @@ export function loadDictionary(repoRoot, { lang = 'fr', reserves = [] } = {}) {
         sourcePath: path.relative(repoRoot, mdPath),
         body: sanitized,
         description: computeMetaDescription(raw) || STUB_DESCRIPTIONS[meta.slug] || null,
-        // La version courte du livre (courte.md) : le résumé des listes, des cartes d'aperçu et de la recherche.
+        // La version courte du livre (courte.md) : en tête de la page du mot, et en texte seul dans les listes,
+        // les cartes d'aperçu et la recherche.
+        courteMd: courte || null,
         courte: courte ? stripMarkdown(courte) : null,
+        // Un BIP numéroté se range à la page des BIP, pas à la lettre B.
+        bip: /^BIP-\d/.test(meta.title) && slugify(meta.category || '') === 'bip',
         lang: 'fr',
       };
       // L'adresse de l'entrée dans chaque langue : son slug traduit, le slug français tant
@@ -263,6 +267,7 @@ export function loadDictionary(repoRoot, { lang = 'fr', reserves = [] } = {}) {
         def.sourcePath = tr.sourcePath;
         def.body = sanitizeBody(tr.body).sanitized;
         def.description = computeMetaDescription(tr.body) || def.description;
+        def.courteMd = tr.courte || null;
         def.courte = tr.courte ? stripMarkdown(tr.courte) : null;
         const initiale = def.title.normalize('NFD').replace(/[^A-Za-z]/g, '')[0];
         if (initiale) def.letter = initiale.toUpperCase();
@@ -298,12 +303,16 @@ export function loadDictionary(repoRoot, { lang = 'fr', reserves = [] } = {}) {
 
   // Ordre de lecture : alphabétique français sur le titre, comme pandul.fr.
   definitions.sort((a, b) => compare(a.title, b.title));
-  // Rang dans le livre et voisins alphabétiques : les mots-repères des pages de définition.
-  definitions.forEach((def, i) => {
-    def.n = i + 1;
-    def.alphaPrev = definitions[i - 1] || null;
-    def.alphaNext = definitions[i + 1] || null;
-  });
+  // Rang dans le livre, BIP compris. Les voisins (mots-repères, « tourner la page ») suivent les listes du site :
+  // les mots d'un côté, les BIP numérotés de l'autre.
+  definitions.forEach((def, i) => { def.n = i + 1; });
+  const bips = definitions.filter((d) => d.bip);
+  for (const suite of [definitions.filter((d) => !d.bip), bips]) {
+    suite.forEach((def, i) => {
+      def.alphaPrev = suite[i - 1] || null;
+      def.alphaNext = suite[i + 1] || null;
+    });
+  }
 
   const categories = new Map();
   for (const def of definitions) {
@@ -321,7 +330,9 @@ export function loadDictionary(repoRoot, { lang = 'fr', reserves = [] } = {}) {
 
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const lettersMap = new Map(alphabet.map((l) => [l, []]));
-  for (const def of definitions) lettersMap.get(def.letter)?.push(def);
+  for (const def of definitions) if (!def.bip) lettersMap.get(def.letter)?.push(def);
+  // Le rang d'un mot dans sa lettre, et celui d'un BIP parmi les BIP.
+  for (const liste of [...lettersMap.values(), bips]) liste.forEach((def, i) => { def.rang = i + 1; });
 
   // Qui renvoie vers moi : utile pour « cité dans ».
   for (const def of definitions) def.citedBy = [];
@@ -333,6 +344,7 @@ export function loadDictionary(repoRoot, { lang = 'fr', reserves = [] } = {}) {
     translated: definitions.filter((d) => d.lang !== 'fr').length,
     collisions,
     letters: lettersMap,
+    bips,
     warnings,
     unresolved,
     sanitizationHits,

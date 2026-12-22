@@ -82,7 +82,8 @@
     bande.setAttribute('aria-valuetext', `${t.title}, ${t.cat[0]}`);
   }
   // Chaque lettre réunit ses mots (ids, dans l'ordre du livre), comme sa page de lettre ; debut est le premier mot
-  // de sa plus longue série consécutive, là où l'aiguille se pose quand on choisit la lettre.
+  // de sa première série d'au moins cinq mots qui se suivent (à défaut, de la plus longue) : l'aiguille s'y pose
+  // quand on choisit la lettre, et pas sur un mot isolé rangé plus loin.
   let lettreDuMot = [];
   const lettreDe = (i) => lettreDuMot[i] || lettres[0];
   // Coupe au mot un texte limité en lignes par le CSS (line-clamp) : jamais au milieu d'un mot ni sur un mot-outil.
@@ -255,18 +256,20 @@
     termes.forEach((t, i) => {
       // La lettre des pages de lettre ; à défaut (ancien tranche.json, chiffre), l'initiale du titre ou la précédente.
       let l = (lettresMots[i] || t.title.normalize('NFD').replace(/[^A-Za-z]/g, '')[0] || '').toUpperCase();
-      if (!/^[A-Z]$/.test(l)) l = prec;
-      prec = l;
+      // Les BIP numérotés (« # ») ont leur case, après le Z, comme dans chaque alphabet du site.
+      if (l === '#') l = 'BIP';
+      else if (!/^[A-Z]$/.test(l)) l = prec;
+      if (l !== 'BIP') prec = l;
       if (!parLettre.has(l)) parLettre.set(l, []);
       parLettre.get(l).push(i);
     });
-    lettres = [...parLettre.keys()].sort().map((l) => {
+    lettres = [...parLettre.keys()].sort((a, b) => a.length - b.length || (a < b ? -1 : 1)).map((l) => {
       const ids = parLettre.get(l);
       let debut = ids[0];
       let meilleure = 0;
       for (let k = 0, depart = 0; k < ids.length; k++) {
         if (k > 0 && ids[k] !== ids[k - 1] + 1) depart = k;
-        if (k - depart + 1 > meilleure) { meilleure = k - depart + 1; debut = ids[depart]; }
+        if (meilleure < 5 && k - depart + 1 > meilleure) { meilleure = k - depart + 1; debut = ids[depart]; }
       }
       return { l, ids, debut };
     });

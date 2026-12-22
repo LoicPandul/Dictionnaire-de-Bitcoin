@@ -131,11 +131,12 @@ export function createRenderer({ linker = null, label = (x) => x, base = '', agr
     },
   });
 
-  return function render(def) {
+  // source : un autre texte de la même entrée (sa version courte, ou le texte long sans son ouverture).
+  return function render(def, { source = def.body, renvois = true } = {}) {
     current = def;
-    const { text, formulas } = protectMath(def.body);
+    const { text, formulas } = protectMath(source);
     let html = marked.parse(text);
-    if (linker) html = linker(html, def, { label, base });
+    if (linker && renvois) html = linker(html, def, { label, base });
     html = apostrophes(html);
     html = unitesHtml(typo(html, (def.lang || 'fr') === 'fr'));
     html = restoreMath(html, formulas);

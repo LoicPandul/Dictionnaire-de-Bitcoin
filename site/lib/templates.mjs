@@ -169,10 +169,14 @@ ${extraJs ? `<script src="${extraJs}" defer></script>\n` : ''}${jsonLd}
 
 // ---------------------------------------------------------------- Navigation commune
 // Lettres et catégories, données une fois par le build, pour le menu de toutes les pages.
-let NAV = { letters: new Map(), categories: [], parts: [] };
-export function setNavigation(letters, categories, parts) {
-  NAV = { letters, categories, parts };
+// bips : les BIP numérotés et leur catégorie ({ defs, cat }), rangés à leur page et pas à la lettre B.
+let NAV = { letters: new Map(), categories: [], parts: [], bips: null };
+export function setNavigation(letters, categories, parts, bips) {
+  NAV = { letters, categories, parts, bips };
 }
+const bipAria = () => t.bipAria(plural(NAV.bips.defs.length, t.definition));
+// La case « BIP » qui ferme chaque alphabet, après le Z : lettres et BIP font ensemble tout le dictionnaire.
+const caseBip = ({ attrs = '', contenu = 'BIP' } = {}) => (NAV.bips ? `<li class="case-bip"><a href="${lien.categorie(NAV.bips.cat)}"${attrs} aria-label="${bipAria()}">${contenu}</a></li>` : '');
 
 // ---------------------------------------------------------------- Barre
 const loupe = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.2 15.2 5.3 5.3" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>`;
@@ -194,6 +198,7 @@ function bar({ home = false, current = '', alt = null } = {}) {
   <a class="marque" href="${lien.accueil()}"${home ? ' aria-current="page"' : ''}>${h(t.marque)}</a>
   <button class="bouton-recherche" type="button" data-search-open aria-haspopup="dialog" aria-controls="recherche">${loupe}<span class="bouton-recherche-mot">${t.rechercher}</span><kbd data-kbd aria-hidden="true">Ctrl${NB}K</kbd></button>
   <nav class="nav" aria-label="${t.navPrincipale}">
+    <a href="${lien.lettre('A')}"${cur('lettres')}>${t.lettres}</a>
     <a href="${lien.accueil()}#categories"${cur('categories')}>${t.categories}</a>
     <a href="${lien.chronologie()}"${cur('chronologie')}>${t.chronologie}</a>
     <a href="${lien.specs()}"${cur('specs')}>${t.specifications}</a>
@@ -240,7 +245,7 @@ function menuDialog(alt) {
       <li><button class="menu-theme" type="button" data-theme-toggle>${t.theme}</button></li>
     </ul>
     <h3 class="menu-sous">${t.lesLettres}</h3>
-    <ol class="abc">${lettres}</ol>
+    <ol class="abc">${lettres}${caseBip()}</ol>
     <h3 class="menu-sous">${t.categories}</h3>
     <div class="menu-parties">
     ${parties}
@@ -253,7 +258,7 @@ function menuDialog(alt) {
 </dialog>`;
 }
 
-// Barre A–Z collante des pages de lettre et de catégorie. hrefFor(l) renvoie le lien, ou null si la lettre est absente.
+// Barre A–Z collante des pages de lettre. hrefFor(l) renvoie le lien, ou null si la lettre est absente.
 function azIndex({ current = null, hrefFor, label }) {
   const items = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     .split('')
@@ -263,7 +268,7 @@ function azIndex({ current = null, hrefFor, label }) {
       return `<li><a href="${href}"${l === current ? ' aria-current="page"' : ''}>${l}</a></li>`;
     })
     .join('');
-  return `<nav class="index-az" aria-label="${h(label)}"><ol>${items}</ol></nav>`;
+  return `<nav class="index-az" aria-label="${h(label)}"><ol>${items}${caseBip()}</ol></nav>`;
 }
 
 // ---------------------------------------------------------------- Recherche (fenêtre partagée)
@@ -300,7 +305,7 @@ function footer(letters, total) {
     .join('');
   return `<footer class="dos dos--court" id="lettres">
   <h2 class="dos-court">${t.toutesLettres}</h2>
-  <nav class="alphabet alphabet--court" aria-label="${t.lettresPied}"><ol class="abc">${items}</ol></nav>
+  <nav class="alphabet alphabet--court" aria-label="${t.lettresPied}"><ol class="abc">${items}${caseBip({ contenu: '<span class="dos-l" aria-hidden="true">BIP</span>' })}</ol></nav>
   <div class="dos-pied">
     <p class="dos-marque">${h(t.marque)}, ${h(site.author)}, ${t.edition(site.edition)}</p>
     <ul class="dos-liens">
@@ -407,16 +412,6 @@ function groupEntries(defs, mode) {
     out.at(-1).keys.push(g.key);
   }
   for (const g of out) if (!g.bip) g.label = g.first === g.last ? g.first : `${g.first} – ${g.last}`;
-  // Un libellé en double (« BI » avant et après les BIP) prend les trois premières lettres de ses mots.
-  const trois = (d) => norm(d.title).replace(/[^A-Z0-9]/g, '').slice(0, 3);
-  const compte = new Map();
-  for (const g of out) compte.set(g.label, (compte.get(g.label) || 0) + 1);
-  for (const g of out) {
-    if (g.bip || compte.get(g.label) < 2) continue;
-    const a = trois(g.defs[0]);
-    const b = trois(g.defs.at(-1));
-    g.label = a === b ? a : `${a} – ${b}`;
-  }
   return out;
 }
 
@@ -452,12 +447,18 @@ export function dateLisible(d) {
 export const ancreEvenement = (e, i) => `d-${e.date}-${i}`;
 
 // ---------------------------------------------------------------- Définition
+// chapo : la version courte, en tête du texte ; vide, le texte long se lit seul (lib/tete.mjs).
 // liens : { chrono: [événements liés], spec: entrée de spécification consacrée au mot }.
-export function definitionPage(def, { html, math, assets, jsonLd, total, letters, liens = {} }) {
+export function definitionPage(def, { html, chapo = '', math, assets, jsonLd, total, letters, liens = {} }) {
   const picto = pictoCollector();
   const cat = categoryLabel(def.category);
   const letter = def.letter;
-  const letterCount = letters.get(letter)?.length || 0;
+  // Le repère du haut : la lettre du mot et sa page ; pour un BIP numéroté, « BIP » et la page des BIP.
+  const repere = def.bip && NAV.bips
+    ? `<a class="reperes-lettre reperes-lettre--bip" href="${lien.categorie(NAV.bips.cat)}" aria-label="${bipAria()}">BIP</a>`
+    : `<a class="reperes-lettre" href="${lien.lettre(letter)}" aria-label="${t.lettreAria(letter, plural(letters.get(letter)?.length || 0, t.mot))}">${letter}</a>`;
+  // Un texte qui se lit seul, sans rien d'autre à montrer, s'affiche à la taille de la version courte.
+  const bref = !chapo && !def.assets.length && (def.body.length < 360 || !!def.courte);
   const nonTraduite = def.lang !== t.code;
   const tags = [
     `<li><a class="etiquette" href="${lien.categorie({ name: def.category, slug: def.categorySlug })}">${picto.use(def.categorySlug)}${h(cat)}</a></li>`,
@@ -526,10 +527,10 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
   // d'abord ; dès 1 024 px, la grille place la marge à droite, et sur téléphone elle suit le texte.
   const body = `<nav class="reperes" aria-label="${t.motsVoisins}">
   ${def.alphaPrev ? `<a class="reperes-prec" href="${lien.def(def.alphaPrev.slug)}" data-turn="prev"${apercuAttr(def.alphaPrev)}><span class="masque">${t.motPrecedent} : </span><span class="reperes-nom">${breakable(def.alphaPrev.title)}</span><span class="reperes-court" aria-hidden="true">${t.precedent}</span></a>` : '<span></span>'}
-  <a class="reperes-lettre" href="${lien.lettre(letter)}" aria-label="${t.lettreAria(letter, plural(letterCount, t.mot))}">${letter}</a>
+  ${repere}
   ${def.alphaNext ? `<a class="reperes-suiv" href="${lien.def(def.alphaNext.slug)}" data-turn="next"${apercuAttr(def.alphaNext)}><span class="masque">${t.motSuivant} : </span><span class="reperes-nom">${breakable(def.alphaNext.title)}</span><span class="reperes-court" aria-hidden="true">${t.suivant}</span></a>` : '<span></span>'}
 </nav>
-<article class="mot${related ? '' : ' mot--seul'}${def.body.length < 360 && !def.assets.length ? ' mot--bref' : ''}" data-mot="${h(def.slug)}" data-titre="${h(affiche(def.title))}" data-citation="${h(citation)}">
+<article class="mot${related ? '' : ' mot--seul'}${bref ? ' mot--bref' : ''}" data-mot="${h(def.slug)}" data-titre="${h(affiche(def.title))}" data-citation="${h(citation)}">
   <header class="mot-tete">
     <div class="mot-titre">
       <h1 class="vedette${def.title.includes('_') ? ' vedette--bas' : ''}" style="--em:${headwordEm(def.title)}">${headwordWords(def.title)}</h1>${nomOfficiel(def, 'vedette-nom', 'p')}
@@ -538,12 +539,13 @@ export function definitionPage(def, { html, math, assets, jsonLd, total, letters
   </header>
   <div class="mot-corps">
     ${avis}
+    ${chapo ? `<div class="chapo"${langAttr(def)}>${chapo}</div>\n    <h2 class="prose-titre">${t.enDetail}</h2>` : ''}
     <div class="prose"${langAttr(def)}>${html}</div>
   </div>
   <div class="mot-marge">
     <figure class="signet" style="--pos:${((def.n - 0.5) / total * 100).toFixed(3)}%">
       <div class="signet-tranche" role="img" aria-label="${t.placeLivre(num(def.n), num(total))}"><span class="signet-ruban"></span></div>
-      <figcaption class="signet-legende">${t.signetLegende(num(def.n), num(total), ordinal(def.n - (letters.get(letter)?.[0]?.n || 1) + 1), letter)}</figcaption>
+      <figcaption class="signet-legende">${def.bip ? t.signetLegendeBip(num(def.n), num(total), ordinal(def.rang)) : t.signetLegende(num(def.n), num(total), ordinal(def.rang), letter)}</figcaption>
     </figure>
     ${spec}
     ${related}
@@ -591,6 +593,11 @@ export function letterPage(letter, defs, letters, { assets, jsonLd, total }) {
   <ul>${groups.map((g, k) => `<li><a href="#groupe-${k + 1}">${h(g.label)}</a></li>`).join('')}</ul>
 </nav>`
     : '';
+  // La lettre des BIP : leur page, leur nombre et leur étendue sur une ligne, avant la liste des mots.
+  const bips = NAV.bips?.defs[0].letter === letter ? NAV.bips : null;
+  const versBip = bips
+    ? `<p class="lettre-bip"><a href="${lien.categorie(bips.cat)}">${picto.use('bip')}<span class="lettre-bip-nom">BIP</span><span class="lettre-bip-n">${t.bipsEtendue(plural(bips.defs.length, t.definition), insecable(bips.defs[0].title), insecable(bips.defs.at(-1).title))}</span></a></p>\n`
+    : '';
   const body = `${azIndex({ current: letter, hrefFor: (l) => (letters.get(l)?.length ? lien.lettre(l) : null), label: t.toutesLettres })}
 <header class="lettre-tete">
   <p class="grande-lettre" aria-hidden="true"><span class="gl"><span class="gl-in">${letter}</span></span></p>
@@ -599,7 +606,7 @@ export function letterPage(letter, defs, letters, { assets, jsonLd, total }) {
     <p class="enonce">${t.motsDuDico(plural(defs.length, t.mot), insecable(defs[0].title), insecable(defs.at(-1).title))}</p>
   </div>
 </header>
-<div class="liste-bloc">
+${versBip}<div class="liste-bloc">
 ${sousIndex}
 <div class="liste">
 ${groupedList(defs, picto, { mode: defs.length > 40 ? 'deux' : 'une', labelPrefix: t.groupe })}
@@ -620,26 +627,24 @@ ${next ? `<p class="lettre-suite"><a class="bouton" href="${lien.lettre(next)}">
     picto,
     letters,
     total,
+    current: 'lettres',
   });
 }
 
 // ---------------------------------------------------------------- Catégorie
-export function categoryPage(cat, note, { assets, jsonLd, letters, total, categories, part }) {
+// resumes : le groupe de spécifications de la même série (BIP, BOLT, bLIP), dont la page donne statut et auteurs.
+export function categoryPage(cat, note, { assets, jsonLd, letters, total, categories, part, resumes = null }) {
   const picto = pictoCollector();
   const label = categoryLabel(cat.name);
   const groups = groupEntries(cat.defs, 'une');
   // Barre d'index collante : une entrée par groupe (lettres, et centaines pour les BIP).
-  // Toutes les lettres restent à leur place (les absentes, désactivées) ; les BIP ajoutent leurs centaines,
-  // et une catégorie qui n'a que des BIP n'a que ces centaines, en toutes lettres.
+  // Toutes les lettres restent à leur place (les absentes, désactivées) ; la page des BIP a leurs centaines à la place.
   const quedesBip = groups.length > 1 && groups.every((g) => g.key.startsWith('BIP-'));
   const ancres = new Map();
   groups.forEach((g, i) => (g.keys || [g.key]).forEach((k) => ancres.set(k, `#groupe-${i + 1}`)));
   const cases = [];
   if (quedesBip) for (const g of groups) cases.push(`<li><a href="${ancres.get(g.key)}" aria-label="${h(g.label)}">${h(g.label.replace(/^BIP-/, ''))}</a></li>`);
-  else for (const l of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
-    cases.push(ancres.has(l) ? `<li><a href="${ancres.get(l)}">${l}</a></li>` : `<li><span class="absente" aria-hidden="true">${l}</span></li>`);
-    if (l === 'B') for (const g of groups) if (g.key.startsWith('BIP-')) cases.push(`<li><a href="${ancres.get(g.key)}" aria-label="${h(g.label)}">${g.key.slice(4)}</a></li>`);
-  }
+  else for (const l of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') cases.push(ancres.has(l) ? `<li><a href="${ancres.get(l)}">${l}</a></li>` : `<li><span class="absente" aria-hidden="true">${l}</span></li>`);
   const indexGroupes = `<nav class="index-az${quedesBip ? ' index-az--bip' : ''}" aria-label="${h(t.lettresCategorie(label))}"><ol>${cases.join('')}</ol></nav>`;
   // Le rayon : les catégories de la même partie du livre.
   const voisines = part ? part.cats : categories;
@@ -656,7 +661,8 @@ export function categoryPage(cat, note, { assets, jsonLd, letters, total, catego
   <p class="cat-picto">${picto.use(cat.slug, 'picto picto--grand')}</p>
   ${part ? `<p class="cat-partie"><a href="${lienPartie(part)}">${h(partieTitre(part))}</a></p>` : ''}
   <h1 class="cat-nom">${h(label)}</h1>
-  <p class="enonce cat-note">${t.defsDuDico(plural(cat.defs.length, t.definition))}${premiere ? `<span class="cat-note-premiere"> ${h(premiere)}</span>` : ''}${suite ? `<span class="cat-note-suite" data-repliable-suite> ${h(suite)}</span>` : ''}</p>
+  <p class="enonce cat-note">${t.defsDuDico(plural(cat.defs.length, t.definition))}${premiere ? `<span class="cat-note-premiere"> ${h(premiere)}</span>` : ''}${suite ? `<span class="cat-note-suite" data-repliable-suite> ${h(suite)}</span>` : ''}</p>${resumes ? `
+  <p class="note cat-resumes">${t.versResumes} <a class="lien" href="${lien.specs(resumes.id)}">${h(t.series[resumes.id]?.titre || resumes.title)}</a></p>` : ''}
   <section class="cat-debut" aria-labelledby="debut-titre">
     <h2 class="cat-debut-titre" id="debut-titre">${t.pourCommencer}</h2>
     <ul>${[...cat.defs].sort((a, b) => b.citedBy.length - a.citedBy.length || compareTitres(a.title, b.title)).slice(0, 4).map((d) => `<li><a class="renvoi" href="${lien.def(d.slug)}"><span class="renvoi-nom" data-vt-nom>${breakable(d.title)}</span>${nomOfficiel(d, 'renvoi-officiel')}${resumeDe(d) ? `<span class="renvoi-desc"${langAttr(d)}>${enLangue(d)}${hdt(resume(resumeDe(d)))}</span>` : ''}</a></li>`).join('')}</ul>
@@ -770,7 +776,7 @@ export function homePage(data, { assets, jsonLd }) {
   const letterBlocks = [...letters.entries()]
     .filter(([, d]) => d.length)
     .map(([l, d]) => `<li style="--n:${d.length}"><a href="${lien.lettre(l)}" data-lettre="${l}" aria-label="${t.lettreAria(l, plural(d.length, t.mot))}"><span class="bloc-l" aria-hidden="true">${l}</span></a></li>`)
-    .join('');
+    .join('') + caseBip({ attrs: ' data-lettre="BIP"', contenu: '<span class="bloc-l" aria-hidden="true">BIP</span>' });
 
   // Nouveautés de l'édition : les chiffres viennent des fichiers présents.
   const nEvenements = chrono.reduce((s, a) => s + a.events.length, 0);
@@ -1074,7 +1080,8 @@ export function specsHubPage(groupes, { assets, letters, total, jsonLd }) {
   });
 }
 
-export function specsPage(groupe, { assets, letters, total, bySlug, jsonLd }) {
+// cats : les catégories du dictionnaire de la même série, dont les pages listent les définitions complètes.
+export function specsPage(groupe, { assets, letters, total, bySlug, cats = [], jsonLd }) {
   const picto = pictoCollector();
   const s = t.series[groupe.id] || { titre: groupe.title, long: '', intro: '' };
   const entries = groupe.series.flatMap((se) => se.entries);
@@ -1110,13 +1117,22 @@ export function specsPage(groupe, { assets, letters, total, bySlug, jsonLd }) {
 </li>`;
   };
   const statuts = [...new Set(entries.flatMap((e) => e.status.map((x) => String(x))))];
+  // Le champ de filtre, pour une longue série seulement ; sans JavaScript, il reste caché et la liste est entière.
+  const filtre = entries.length > 40
+    ? `<form class="specs-filtre" role="search" action="${lien.specs(groupe.id)}" data-filtre-specs hidden>
+    <label class="specs-filtre-nom" for="specs-q">${t.filtrerSpecs}</label>
+    <p class="specs-filtre-etat" role="status" aria-live="polite" data-specs-etat></p>
+    <div class="specs-filtre-champ">${loupe}<input id="specs-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${t.exempleSpecs}" aria-controls="specs-liste"><button class="recherche-fermer" type="button" data-specs-effacer aria-label="${t.effacerFiltre}" hidden>${t.effacer}</button></div>
+  </form>
+  `
+    : '';
   const body = `<header class="specs-tete">
   <p class="cat-partie"><a href="${lien.specs()}">${t.specsTitre}</a></p>
   <h1 class="titre-page">${h(s.titre)}</h1>
   <p class="enonce">${h(fr(s.intro))}</p>
-  <p class="note">${plural(entries.length, t.document)}.${maj ? ` ${t.majLe(dateLisible(maj))}` : ''}${groupe.series.map((se) => (se.source ? ` <a class="lien" href="${h(se.source)}" rel="noopener">${h(new URL(se.source).pathname.slice(1))}</a>` : '')).join('')}</p>
+  <p class="note">${plural(entries.length, t.document)}.${maj ? ` ${t.majLe(dateLisible(maj))}` : ''}${groupe.series.map((se) => (se.source ? ` <a class="lien" href="${h(se.source)}" rel="noopener">${h(new URL(se.source).pathname.slice(1))}</a>` : '')).join('')}${cats.length ? `<br>${t.dansDictionnaire} ${cats.map((c) => `<a class="lien" href="${lien.categorie(c)}">${t.definitionsDe(num(c.defs.length), h(categoryLabel(c.name)))}</a>`).join(', ')}.` : ''}</p>
   ${enFr ? `<p class="avis-langue" role="note"><span class="avis-langue-cle">${t.nonTraduitCourt}</span> ${t.resumesFr}</p>` : ''}
-  <fieldset class="filtres filtres--statut" data-filtres-statut hidden>
+  ${filtre}<fieldset class="filtres filtres--statut" data-filtres-statut hidden>
     <legend class="masque">${t.filtrerStatut}</legend>
     <label class="filtre"><input type="radio" name="statut" value="" checked><span>${t.tous}</span></label>
     ${statuts.map((x) => `<label class="filtre"><input type="radio" name="statut" value="${h(x.toLowerCase())}"><span lang="en">${h(x)}</span></label>`).join('\n    ')}
@@ -1124,7 +1140,8 @@ export function specsPage(groupe, { assets, letters, total, bySlug, jsonLd }) {
 </header>
 <div class="liste-bloc">
 <nav class="sous-index sous-index--specs" aria-label="${t.sommaireSerie}"><ul>${entries.map((e) => `<li><a href="#${ancre(e)}">${h(e.id.replace(/^(BIP|BOLT|bLIP|BLIP|NIP)-/i, ''))}</a></li>`).join('')}</ul></nav>
-<div class="specs">
+<div class="specs" id="specs-liste">
+<div class="specs-vide" role="status" data-specs-vide hidden></div>
 ${groupe.series.map((se) => `<section class="serie-bloc" aria-labelledby="s-${se.id}">
   ${groupe.series.length > 1 ? `<h2 class="annee-titre" id="s-${se.id}">${h(se.id === 'blip' ? 'bLIP' : se.id.toUpperCase())}</h2>` : `<h2 class="masque" id="s-${se.id}">${h(s.titre)}</h2>`}
   <ol class="specs-liste">${se.entries.map(fiche).join('\n')}</ol>
@@ -1134,7 +1151,7 @@ ${groupe.series.map((se) => `<section class="serie-bloc" aria-labelledby="s-${se
   return page({
     headOpts: {
       title: t.titreSerie(s.titre, entries.length),
-      description: t.descSerie(s.titre, entries.length),
+      description: t.descSerie(s.nom || s.titre, entries.length),
       path: lien.specs(groupe.id),
       alt: autres().specs(groupe.id),
       jsonLd,

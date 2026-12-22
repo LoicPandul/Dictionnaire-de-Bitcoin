@@ -11,6 +11,7 @@ import { loadParts, loadChronology, loadSpecifications } from './lib/edition.mjs
 import { createRenderer } from './lib/markdown.mjs';
 import { unites } from './lib/typo.mjs';
 import { createLinker } from './lib/liens.mjs';
+import { tete } from './lib/tete.mjs';
 import { definitionPage, letterPage, categoryPage, partPage, homePage, searchPage, notFoundPage, chronologyPage, specsHubPage, specsPage, ancreEvenement, categoryLabel, pictoSprite, setNavigation, setPictos, fr } from './lib/templates.mjs';
 import { LANGUES, setLangue, chemins, setAffichage } from './lib/i18n.mjs';
 import { homeJsonLd, definitionJsonLd, listJsonLd, sitemap, robots } from './lib/seo.mjs';
@@ -135,7 +136,7 @@ for (const code of Object.keys(LANGUES)) {
     for (const c of data.collisions) console.error(`ERREUR ${c}`);
     process.exit(1);
   }
-  const { definitions, categories, letters } = data;
+  const { definitions, categories, letters, bips } = data;
   if (code === 'fr') {
     for (const w of data.warnings) console.warn(`WARN ${w}`);
     for (const hit of data.sanitizationHits) console.log(`[assainissement] ${hit.slug} : ${hit.pattern} « ${hit.match} »`);
@@ -152,7 +153,8 @@ for (const code of Object.keys(LANGUES)) {
   if (orphelines.length) (partsL.find((p) => p.id === 'technique') || (partsL.push({ id: 'autres', title: 'Autres', intro: '', cats: [] }), partsL.at(-1))).cats.push(...orphelines);
   const partOf = new Map(partsL.flatMap((p) => p.cats.map((c) => [c.name, p])));
   const ordreCats = partsL.flatMap((p) => p.cats);
-  setNavigation(letters, ordreCats, partsL);
+  // Les BIP numérotés ont leur page, celle de leur catégorie ; chaque alphabet du site y mène après le Z.
+  setNavigation(letters, ordreCats, partsL, bips.length ? { defs: bips, cat: categories.find((c) => c.slug === 'bip') } : null);
 
   // Chronologie et spécifications, avec les liens retour vers les définitions.
   const chrono = loadChronology(repoRoot, code);
@@ -173,9 +175,12 @@ for (const code of Object.keys(LANGUES)) {
   let mathPages = 0;
   let images = 0;
   for (const def of definitions) {
-    const { html, math } = render(def);
+    const { courte, corps } = tete(def);
+    const chapo = courte ? render(def, { source: courte, renvois: false }) : null;
+    const long = render(def, { source: corps });
+    const math = long.math || !!chapo?.math;
     if (math) mathPages++;
-    write(`${P.def(def.slug).slice(1)}index.html`, definitionPage(def, { html, math, assets, jsonLd: definitionJsonLd(def), total, letters, liens: { chrono: chronoDe.get(def.slugs.fr), spec: specDe.get(def.slugs.fr) } }));
+    write(`${P.def(def.slug).slice(1)}index.html`, definitionPage(def, { html: long.html, chapo: chapo?.html, math, assets, jsonLd: definitionJsonLd(def), total, letters, liens: { chrono: chronoDe.get(def.slugs.fr), spec: specDe.get(def.slugs.fr) } }));
     if (code !== 'fr') {
       // Un schéma redessiné dans la langue de la traduction : dans son propre dossier assets/.
       const propres = path.join(def.mdDir, 'assets');
@@ -204,9 +209,12 @@ for (const code of Object.keys(LANGUES)) {
   for (const [letter, defs] of lettresPleines) {
     write(`${P.lettre(letter).slice(1)}index.html`, letterPage(letter, defs, letters, { assets, total, jsonLd: listJsonLd({ path: P.lettre(letter), name: L.nomLettre(letter), defs, L }) }));
   }
+  // Une catégorie de spécifications (BIP, BOLT, bLIP) et la page des résumés de la même série se renvoient l'une à l'autre.
+  const groupeDe = new Map(specs.flatMap((g) => g.series.map((se) => [se.id, g])));
+  const catsDe = (g) => g.series.map((se) => categories.find((c) => c.slug === se.id)).filter(Boolean);
   for (const cat of categories) {
     const p = P.categorie(cat);
-    write(`${p.slice(1)}index.html`, categoryPage(cat, notes.get(cat.name), { assets, letters, total, categories: ordreCats, part: partOf.get(cat.name), jsonLd: listJsonLd({ path: p, name: categoryLabel(cat.name), defs: cat.defs, L }) }));
+    write(`${p.slice(1)}index.html`, categoryPage(cat, notes.get(cat.name), { assets, letters, total, categories: ordreCats, part: partOf.get(cat.name), resumes: groupeDe.get(cat.slug), jsonLd: listJsonLd({ path: p, name: categoryLabel(cat.name), defs: cat.defs, L }) }));
   }
   for (const part of partsL.filter((x) => x.cats.length && x.id !== 'specifications')) {
     const p = P.partie(part.id);
@@ -217,7 +225,7 @@ for (const code of Object.keys(LANGUES)) {
   if (chrono.length) write(`${P.chronologie().slice(1)}index.html`, chronologyPage(chrono, { assets, letters, total, bySlug, jsonLd: '' }));
   if (specs.length) {
     write(`${P.specs().slice(1)}index.html`, specsHubPage(specs, { assets, letters, total, jsonLd: '' }));
-    for (const g of specs) write(`${P.specs(g.id).slice(1)}index.html`, specsPage(g, { assets, letters, total, bySlug, jsonLd: '' }));
+    for (const g of specs) write(`${P.specs(g.id).slice(1)}index.html`, specsPage(g, { assets, letters, total, bySlug, cats: catsDe(g), jsonLd: '' }));
   }
 
   // Accueil (le mot du jour du build ; le script le remplace par celui du jour du lecteur), recherche et 404.
@@ -257,8 +265,9 @@ for (const code of Object.keys(LANGUES)) {
   }));
   // La tranche : longueur de chaque définition, dans le même ordre que l'index.
   // Avec le nombre de renvois reçus, qui départage les résultats de recherche de même rang.
-  // Et la lettre de chaque mot, celle des pages de lettre : la tranche de l'accueil groupe ses traits de la même façon.
-  write(`${nIndex(L).slice(1)}${code === 'fr' ? '' : '/'}tranche.json`, JSON.stringify({ longueurs: definitions.map((d) => d.body.length), renvois: definitions.map((d) => d.citedBy.length), lettres: definitions.map((d) => d.letter).join('') }));
+  // Et la lettre de chaque mot, celle des pages de lettre (« # » pour un BIP numéroté) : la tranche de l'accueil
+  // groupe ses traits de la même façon.
+  write(`${nIndex(L).slice(1)}${code === 'fr' ? '' : '/'}tranche.json`, JSON.stringify({ longueurs: definitions.map((d) => d.body.length), renvois: definitions.map((d) => d.citedBy.length), lettres: definitions.map((d) => (d.bip ? '#' : d.letter)).join('') }));
   if (code === 'fr') {
     // La tranche dessinée, en masque teintable pour le signet des pages de définition :
     // un trait par mot, hauteur en racine carrée de la longueur, étirée à la largeur du bloc.
