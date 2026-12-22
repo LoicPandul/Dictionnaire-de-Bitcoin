@@ -1,1 +1,1 @@
-Proposition qui supprime le risque de paiement bloqué sur le Lightning Network grâce aux PTLC et à une clé que l'expéditeur garde jusqu'à l'accusé de réception. Celui-ci peut lancer plusieurs tentatives en parallèle sans risquer de payer deux fois.
+Proposition qui permet de relancer un paiement bloqué sur le Lightning Network sans risquer de payer deux fois, grâce aux PTLC et à une clé que l'expéditeur garde jusqu'à l'accusé de réception.

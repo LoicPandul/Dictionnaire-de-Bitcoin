@@ -1,1 +1,1 @@
-Proposal that removes the risk of a stuck payment on the Lightning Network through PTLCs and a key that the sender keeps until the recipient's acknowledgment. The sender can launch several attempts in parallel without risking paying twice.
+Proposal that lets a sender retry a stuck payment on the Lightning Network without risking paying twice, through PTLCs and a key that the sender keeps until the recipient's acknowledgment.
