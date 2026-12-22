@@ -332,7 +332,9 @@ p, li, figcaption { text-wrap: pretty; }
   .nav { gap: 0; }
   .nav a { padding-inline: 10px; }
   .bouton-recherche { width: 44px; padding: 0; justify-content: center; }
-  .bouton-recherche-mot, .bouton-recherche kbd { display: none; }
+  /* Le mot reste le nom du bouton pour les lecteurs d'écran. */
+  .bouton-recherche-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bouton-recherche kbd { display: none; }
 }
 /* Le thème passe dans le menu sur les petits téléphones. */
 .menu-theme { display: none; }
@@ -345,7 +347,8 @@ p, li, figcaption { text-wrap: pretty; }
   .barre { gap: 4px; }
   .marque { font-size: 19px; white-space: normal; line-height: 1; }
   .bouton-recherche { width: 44px; padding: 0; justify-content: center; margin-right: 4px; }
-  .bouton-recherche-mot, .bouton-recherche kbd, .bouton-menu-mot { display: none; }
+  .bouton-recherche-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bouton-recherche kbd, .bouton-menu-mot { display: none; }
   .bouton-menu { width: 44px; padding: 0; justify-content: center; }
 }
 
@@ -991,6 +994,8 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .cherche-etat { padding: 0 var(--m); font-size: var(--t-note); color: var(--doux); }
 .resultats--page { padding: 12px var(--m) var(--section); display: grid; grid-template-columns: 1fr; column-gap: var(--g); max-height: none; overflow: visible; }
 @media (min-width: 1024px) { .resultats--page { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; } }
+/* La place des résultats est tenue avant leur arrivée : le pied de page ne saute pas. */
+.js .resultats--page { min-height: 100vh; align-content: start; }
 .resultats--page .resultat a { margin-inline: -16px; padding-inline: 16px; }
 .resultats--page .suggestions-vides { grid-column: 1 / -1; padding-inline: 0; }
 
@@ -1281,6 +1286,8 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .figure-ouvrir, .index-az, .sous-index, .filtres, .cat-choix, .lire-suite, .cites, .colophon { display: none !important; }
   body { font-size: 11pt; }
   .mot-tete { padding: 0 0 20px; }
+  .etiquette { padding-inline: 0 14px; }
+  .prose code, .prose pre code { font-size: 10pt; }
   .vedette { font-size: 30pt; }
   .prose, .mot--bref .prose { max-width: none; font-size: 11pt; }
   .prose .figure { margin: 1.2em 0; }

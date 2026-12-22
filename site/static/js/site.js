@@ -24,18 +24,21 @@
   const MOTS_OUTILS = /\s((?:[dljnmstc]|qu|lorsqu|puisqu)['’]\S{0,4}|\S{1,3}|\S*\d\S*|que|qui|dont|dans|pour|avec|sans|sous|leur|leurs|cette|entre|plus|moins|très|comme|selon|grâce|afin|parmi|vers|contre|chaque|plusieurs|jusqu['’]à|puis|donc|mais|ainsi|alors|aussi|autre|autres|aucun|aucune|avant|après|auprès|depuis|chez|lors|lorsque|puisque|quand|tandis|notamment|sont|était|étaient|sera|seront|être|avoir|peut|peuvent|doit|doivent|permet|permettent|permettant|permettre|fait|font|tous|tout|toute|toutes|même|mêmes|bien|encore|the|and|with|from|that|which|into|their|without|through|such|than|each|between|under|where|when|until|about|them|those|this|these|despite|while|whose|also|its|after|before|other|others|another|both|most|more|less|only|same|being|been|have|must|will|would|could|should|lets|allows|allow|over|onto|upon|within|because|since|either|neither|whether|some|many|every|very|just|even|then|once|like|unlike|using|including|whereas|although|though|instead|rather|well)$/i;
   const FIN_PHRASE = /(?<!(?:^|[\s(])[A-Z])(?<!\bInc)[.!?](?=\s|$)/g;
   // « Sigle de X. » seul ne dit pas ce que c'est : la phrase suivante commence sur la même ligne.
-  const SIGLE = /^(?:Sigle|Acronyme|Abréviation|Acronym|Abbreviation|Initialism|Short) (?:de|du|d['’]|pour|for|of)[^.]*\.$/;
+  const SIGLE = /^(?:Sigle|Acronyme|Abréviation|Acronym|Abbreviation|Initialism|Short) (?:de|du|d['’]|pour|for|of)[^.:,]*\.$/;
   const resume = (t, n = 84) => {
     t = String(t || '').replace(/'/g, '’').replace(/\s*(\.\.\.|…)$/, '');
     if (t.length <= n) return t === '' ? '' : /[.!?)»]$/.test(t) ? t : `${t}…`;
     // Une phrase entière qui tient, même courte, vaut mieux qu'une coupe : pas de points de suspension.
     const fin = Math.max(...[...t.matchAll(FIN_PHRASE)].map((m) => m.index).filter((i) => i <= n));
-    if (fin > n * 0.3 && !(SIGLE.test(t.slice(0, fin + 1)) && n - fin > 36)) return t.slice(0, fin + 1);
+    const phrase = fin > n * 0.3 ? t.slice(0, fin + 1) : '';
+    if (phrase && !SIGLE.test(phrase)) return phrase;
     let s = t.slice(0, n + 1);
     s = s.slice(0, Math.max(s.lastIndexOf(' '), 1));
     s = s.replace(/[\s,;:(«–-]+$/, '');
     while (MOTS_OUTILS.test(s) && s.lastIndexOf(' ') > n / 2) s = s.slice(0, s.lastIndexOf(' ')).replace(/[\s,;:(«–-]+$/, '');
     if ((s.match(/\(/g) || []).length > (s.match(/\)/g) || []).length && s.lastIndexOf('(') > n / 2) s = s.slice(0, s.lastIndexOf('('));
+    // Après un sigle, un mot isolé (« Protocole… ») n'apprend rien : la phrase du sigle reste seule.
+    if (phrase && s.length - phrase.length < 24) return phrase;
     return `${s.replace(/[\s,;:.(«–-]+$/, '')}…`;
   };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

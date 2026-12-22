@@ -82,10 +82,13 @@ function appliquerPalette(css) {
   if (!bloc.test(css)) throw new Error('bloc « palette » introuvable dans site.css');
   return css.replace(bloc, `$1\n  ${lignes.join('\n  ')}\n  $2`);
 }
+// Même prudence pour les scripts : seules les lignes entières de commentaire partent (un quart du poids).
+const minJs = (js) => js.replace(/^[ \t]*\/\/.*\n/gm, '');
 const hashed = {};
 for (const f of ['css/site.css', 'js/site.js', 'js/accueil.js']) {
   let buf = fs.readFileSync(path.join(here, 'static', f));
   if (f.endsWith('.css')) buf = Buffer.from(minCss(appliquerPalette(buf.toString())));
+  else buf = Buffer.from(minJs(buf.toString()));
   const name = f.replace(/\.(css|js)$/, `.${sha(buf)}.$1`);
   write(name, buf);
   hashed[f] = `/${name}`;

@@ -85,20 +85,23 @@ const hdt = (t) => insec(hd(t));
 export const MOTS_OUTILS = /\s((?:[dljnmstc]|qu|lorsqu|puisqu)['’]\S{0,4}|\S{1,3}|\S*\d\S*|que|qui|dont|dans|pour|avec|sans|sous|leur|leurs|cette|entre|plus|moins|très|comme|selon|grâce|afin|parmi|vers|contre|chaque|plusieurs|jusqu['’]à|puis|donc|mais|ainsi|alors|aussi|autre|autres|aucun|aucune|avant|après|auprès|depuis|chez|lors|lorsque|puisque|quand|tandis|notamment|sont|était|étaient|sera|seront|être|avoir|peut|peuvent|doit|doivent|permet|permettent|permettant|permettre|fait|font|tous|tout|toute|toutes|même|mêmes|bien|encore|the|and|with|from|that|which|into|their|without|through|such|than|each|between|under|where|when|until|about|them|those|this|these|despite|while|whose|also|its|after|before|other|others|another|both|most|more|less|only|same|being|been|have|must|will|would|could|should|lets|allows|allow|over|onto|upon|within|because|since|either|neither|whether|some|many|every|very|just|even|then|once|like|unlike|using|including|whereas|although|though|instead|rather|well)$/i;
 export const FIN_PHRASE = /(?<!(?:^|[\s(])[A-Z])(?<!\bInc)[.!?](?=\s|$)/g;
 // « Sigle de X. » seul ne dit pas ce que c'est : la phrase suivante commence sur la même ligne.
-export const SIGLE = /^(?:Sigle|Acronyme|Abréviation|Acronym|Abbreviation|Initialism|Short) (?:de|du|d['’]|pour|for|of)[^.]*\.$/;
+export const SIGLE = /^(?:Sigle|Acronyme|Abréviation|Acronym|Abbreviation|Initialism|Short) (?:de|du|d['’]|pour|for|of)[^.:,]*\.$/;
 export const resume = (t, n = 84) => {
   t = String(t || '').replace(/\s*(\.\.\.|…)$/, '');
   if (t.length <= n) return t === '' ? '' : /[.!?)»]$/.test(t) ? t : `${t}…`;
   // Une phrase entière qui tient, même courte, vaut mieux qu'une coupe : pas de points de suspension.
   // Le point au bord de la coupe ne finit une phrase que s'il est suivi d'une espace dans le texte entier (« banlist.dat »).
   const fin = Math.max(...[...t.matchAll(FIN_PHRASE)].map((m) => m.index).filter((i) => i <= n));
-  if (fin > n * 0.3 && !(SIGLE.test(t.slice(0, fin + 1)) && n - fin > 36)) return t.slice(0, fin + 1);
+  const phrase = fin > n * 0.3 ? t.slice(0, fin + 1) : '';
+  if (phrase && !SIGLE.test(phrase)) return phrase;
   let s = t.slice(0, n + 1);
   s = s.slice(0, Math.max(s.lastIndexOf(' '), 1));
   s = s.replace(/[\s,;:(«–-]+$/, '');
   while (MOTS_OUTILS.test(s) && s.lastIndexOf(' ') > n / 2) s = s.slice(0, s.lastIndexOf(' ')).replace(/[\s,;:(«–-]+$/, '');
   // Une parenthèse ouverte et pas refermée : on coupe avant elle.
   if ((s.match(/\(/g) || []).length > (s.match(/\)/g) || []).length && s.lastIndexOf('(') > n / 2) s = s.slice(0, s.lastIndexOf('('));
+  // Après un sigle, un mot isolé (« Protocole… ») n'apprend rien : la phrase du sigle reste seule.
+  if (phrase && s.length - phrase.length < 24) return phrase;
   return `${s.replace(/[\s,;:.(«–-]+$/, '')}…`;
 };
 // Dans une phrase, un titre ne se coupe pas à son trait d'union (« B-MONEY ») : trait d'union insécable.
@@ -118,7 +121,7 @@ const headwordWords = (title) => {
 // ---------------------------------------------------------------- Tête de page
 // alt : le chemin de la même page dans l'autre langue (null : pas d'équivalent).
 // canonique : un autre chemin canonique (une page anglaise pas encore traduite renvoie au français).
-function head({ title, description, path: p, jsonLd = '', math = false, assets, themeColor = null, type = 'website', preloadImage = '', extraJs = '', alt = null, canonique = null, robots = '' }) {
+function head({ title, description, path: p, jsonLd = '', math = false, assets, themeColor = null, type = 'website', preload = '', extraJs = '', alt = null, canonique = null, robots = '' }) {
   const canonical = `${url}${canonique || p}`;
   const [fr, en] = t.code === 'fr' ? [p, alt] : [alt, p];
   const alternates = alt && !canonique
@@ -158,7 +161,7 @@ ${themeColor ? `<meta name="theme-color" content="${themeColor}">` : `<meta name
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-${preloadImage}<link rel="stylesheet" href="${assets.css}">
+${preload}<link rel="stylesheet" href="${assets.css}">
 ${math ? '<link rel="stylesheet" href="/katex/katex.min.css">\n' : ''}<script src="${assets.js}" defer></script>
 ${extraJs ? `<script src="${extraJs}" defer></script>\n` : ''}${jsonLd}
 </head>`;
@@ -189,7 +192,7 @@ function bar({ home = false, current = '', alt = null } = {}) {
   return `<a class="evitement" href="#contenu">${t.allerContenu}</a>
 <header class="barre${home ? ' barre--jaquette' : ''}" data-barre>
   <a class="marque" href="${lien.accueil()}"${home ? ' aria-current="page"' : ''}>${h(t.marque)}</a>
-  <button class="bouton-recherche" type="button" data-search-open aria-haspopup="dialog" aria-controls="recherche" aria-label="${t.rechercher}">${loupe}<span class="bouton-recherche-mot">${t.rechercher}</span><kbd data-kbd aria-hidden="true">Ctrl${NB}K</kbd></button>
+  <button class="bouton-recherche" type="button" data-search-open aria-haspopup="dialog" aria-controls="recherche">${loupe}<span class="bouton-recherche-mot">${t.rechercher}</span><kbd data-kbd aria-hidden="true">Ctrl${NB}K</kbd></button>
   <nav class="nav" aria-label="${t.navPrincipale}">
     <a href="${lien.accueil()}#categories"${cur('categories')}>${t.categories}</a>
     <a href="${lien.chronologie()}"${cur('chronologie')}>${t.chronologie}</a>
@@ -903,6 +906,8 @@ ${nouveautes}
 }
 
 // ---------------------------------------------------------------- Recherche (page)
+// La page de recherche et la 404 cherchent dès leur arrivée : l'index part avec la page, sans attendre le script.
+const indexDabord = () => `<link rel="preload" href="${t.base}/recherche.json" as="fetch" crossorigin>\n`;
 export function searchPage({ assets, letters, total, categories }) {
   const picto = pictoCollector();
   const body = `<header class="cherche-tete">
@@ -928,6 +933,7 @@ export function searchPage({ assets, letters, total, categories }) {
       path: lien.recherche(),
       alt: autres().recherche(),
       robots: 'noindex, follow',
+      preload: indexDabord(),
       assets,
     },
     body,
@@ -959,7 +965,7 @@ export function notFoundPage({ assets, letters, total }) {
   <div class="couverture-image" aria-hidden="true">${allee()}</div>
 </section>`;
   return page({
-    headOpts: { title: t.titre404, description: t.desc404, path: `${t.base}/404.html`, robots: 'noindex', assets, themeColor: palette.mandarine },
+    headOpts: { title: t.titre404, description: t.desc404, path: `${t.base}/404.html`, robots: 'noindex', preload: indexDabord(), assets, themeColor: palette.mandarine },
     body,
     bodyClass: 'p-perdu',
     picto,
