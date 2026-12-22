@@ -1,1 +1,1 @@
-Coinjoin protocol with a central coordinator, used in the Wasabi 2.0 wallet. This model was designed by Ádám Ficsór (nopara73), Yuval Kogman, Lucas Ontivero, and István András Seres in 2021, and was integrated into the Wasabi 2.0 software the following year.
+Coinjoin protocol with a central coordinator, used in the Wasabi 2.0 wallet. This model, designed by Ádám Ficsór (nopara73), Yuval Kogman, Lucas Ontivero, and István András Seres, was presented in June 2020 and integrated into the Wasabi 2.0 software in June 2022.

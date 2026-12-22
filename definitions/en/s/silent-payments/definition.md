@@ -28,7 +28,7 @@ With:
 * $outpoint_L$: the lexicographically smallest outpoint used as an input of Alice's transaction;
 * $\Vert$: the concatenation (the operation of placing the operands end to end);
 * $G$: the generator point of the `secp256k1` elliptic curve;
-* $hash$: the tagged SHA256 hash function: tag `BIP0352/Inputs` for $inputHash$, `BIP0352/SharedSecret` for the computation of $P_0$;
+* $hash$: the tagged `SHA256` hash function: tag `BIP0352/Inputs` for $inputHash$, `BIP0352/SharedSecret` for the computation of $P_0$;
 * $P_0$: the first public key / unique address for the payment to Bob;
 * $0$: an integer used to generate several unique payment addresses.
 

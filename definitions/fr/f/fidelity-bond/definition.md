@@ -2,4 +2,4 @@ Mécanisme par lequel un utilisateur sacrifie délibérément de la valeur en bi
 
 Dans JoinMarket, un *maker* qui publie un *fidelity bond* de valeur élevée a une probabilité plus grande d'être sélectionné par les *takers* pour participer aux coinjoins, et donc de percevoir des frais. Le moyen le plus courant de créer un *fidelity bond* est d'envoyer des bitcoins vers une adresse verrouillée dans le temps via un `OP_CHECKLOCKTIMEVERIFY`. Ce qui est sacrifié n'est pas le capital lui-même, mais sa valeur temporelle : les bitcoins restent la propriété du *maker*, mais sont immobilisés jusqu'à l'expiration du verrou. Un détenteur long terme peut ainsi constituer un *fidelity bond* à coût quasi nul, puisqu'il ne comptait pas dépenser ses bitcoins avant l'échéance.
 
-Une alternative consiste à détruire des bitcoins en les envoyant vers une sortie `OP_RETURN`, rendant le sacrifice permanent et la preuve triviale à vérifier.
+Une alternative, que JoinMarket n'accepte pas, consiste à détruire des bitcoins en les envoyant vers une sortie `OP_RETURN`, rendant le sacrifice permanent et la preuve triviale à vérifier.

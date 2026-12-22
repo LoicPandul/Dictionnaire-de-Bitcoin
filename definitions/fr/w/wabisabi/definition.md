@@ -1,1 +1,1 @@
-Protocole de coinjoins à coordinateur central utilisé sur le portefeuille Wasabi 2.0. Ce modèle a été conçu par Ádám Ficsór (nopara73), Yuval Kogman, Lucas Ontivero et István András Seres en 2021, et a été intégré dans le logiciel Wasabi 2.0 l'année suivante.
+Protocole de coinjoins à coordinateur central utilisé sur le portefeuille Wasabi 2.0. Ce modèle, conçu par Ádám Ficsór (nopara73), Yuval Kogman, Lucas Ontivero et István András Seres, a été présenté en juin 2020 et intégré dans le logiciel Wasabi 2.0 en juin 2022.

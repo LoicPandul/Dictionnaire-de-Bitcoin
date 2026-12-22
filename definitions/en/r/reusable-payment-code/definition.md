@@ -1,4 +1,4 @@
-Static identifier defined in BIP-0047, generated from a Bitcoin wallet, that makes it possible to initiate a notification transaction and derive unique addresses. This avoids address reuse, which leads to a loss of privacy, without having to manually derive and send a new blank address for each payment. In BIP-0047, reusable payment codes are built as follows:
+Static identifier defined in BIP-0047, generated from a Bitcoin wallet, that makes it possible to initiate a notification transaction and derive unique addresses. This avoids address reuse, which leads to a loss of privacy, without having to manually derive and send a fresh address for each payment. In BIP-0047, reusable payment codes are built as follows:
 * Byte 0 is the version;
 * Byte 1 is a bit field that allows adding information for specific uses;
 * Byte 2 indicates the parity of the `y` of the public key;
@@ -12,7 +12,7 @@ A version byte (`0x47`) is generally added at the start of the payment code and 
 PM8TJSBiQmNQDwTogMAbyqJe2PE2kQXjtgh88MRTxsrnHC8zpEtJ8j7Aj628oUFk8X6P5rJ7P5qDudE4Hwq9JXSRzGcZJbdJAjM9oVQ1UKU5j2nr7VR5
 ```
 
-In the PayNym implementation of BIP-0047, payment codes can also be expressed as identifiers associated with the image of a robot. Here is my former one, for example:
+In the PayNym implementation of BIP-0047, payment codes can also be expressed as identifiers associated with an image, originally that of a robot. Here is my former one, for example:
 
 ```text
 +throbbingpond8B1

@@ -4,7 +4,7 @@ To achieve this, users submit their input and a cryptographically blinded receiv
 
 ![Chaumian coinjoin: a single participant sends their input and their blinded output under one Tor identity, then reveals the unblinded output under another, so the coordinator cannot link the two.](../../../fr/c/chaumian-coinjoin/assets/image-1.png)
 
-This method guarantees that the coordinator can neither compromise the participants' anonymity nor steal the bitcoin during the whole coinjoin process.
+With this method, the coordinator can never steal the bitcoin. Anonymity, however, also depends on the participants' software: in December 2024, Yuval Kogman showed that a malicious Whirlpool coordinator could give each participant a different signing key, and so link inputs to outputs.
 
 It is hard to determine with certainty who first introduced the idea of coinjoin on Bitcoin, and who first thought of using David Chaum's blind signatures in this context. Gregory Maxwell is often thought to have been the first to mention it, in [a BitcoinTalk post in 2013](https://bitcointalk.org/index.php?topic=279249.0):
 
