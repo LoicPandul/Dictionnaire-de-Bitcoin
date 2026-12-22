@@ -1,1 +1,1 @@
-Attaque où un mineur tente de réécrire un bloc récent pour récupérer ses frais de transaction. Les portefeuilles la découragent en fixant le `nLocktime` de leurs transactions à la prochaine hauteur de bloc.
+Attaque où un mineur tente de réécrire un bloc récent pour récupérer ses frais de transaction. Plusieurs portefeuilles la découragent en fixant le `nLockTime` de leurs transactions à la hauteur du dernier bloc.
