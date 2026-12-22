@@ -1,0 +1,7 @@
+Option de Bitcoin Core qui fixe la quantité maximale de mémoire vive réservée aux caches de ses bases de données, exprimée en mébioctets. Elle se règle avec `-dbcache`, en ligne de commande ou dans le fichier de configuration.
+
+La plus grande partie de ce budget sert au cache de l'UTXO set, qui garde en mémoire des sorties récemment créées ou consultées au lieu de les relire dans la base du dossier `chainstate`. Prenons un exemple. Un bloc crée une sortie, et un bloc suivant la dépense. Si le cache n'a pas été écrit sur le disque entre-temps, la sortie en est effacée sans avoir jamais atteint le disque. Lorsque le cache est plein, le nœud écrit son contenu et le vide.
+
+Un cache plus grand espace ces écritures et raccourcit nettement la synchronisation initiale (IBD). Son effet est moindre une fois le nœud à jour. La mémoire que la mempool n'utilise pas s'ajoute à ce budget, et une petite part revient aux index facultatifs, comme `txindex`, lorsqu'ils sont activés.
+
+De Bitcoin Core 0.15.0 à la version 30, la valeur par défaut était de 450 Mio. La version 31.0 l'a relevée. Depuis cette version, elle atteint 1 024 Mio sur un système 64 bits où au moins 4 096 Mio de mémoire vive sont détectés, et reste à 450 Mio dans les autres cas. Le minimum est de 4 Mio. Une valeur trop élevée peut pousser le système à utiliser son fichier d'échange (*swap*), et le logiciel émet un avertissement au démarrage lorsqu'elle paraît excessive pour la machine.
