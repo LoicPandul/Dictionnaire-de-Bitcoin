@@ -4,4 +4,4 @@ This script is similar to P2PKH (*Pay to Public Key Hash*), since it also locks 
 
 ![In P2PKH, the signature and the public key are placed in the input's scriptSig; in P2WPKH, the scriptSig stays empty and these two items go into the witness, which is excluded from the txid and weighs less.](../../../fr/p/p2wpkh/assets/image-1.png)
 
-P2WPKH addresses are written using the `Bech32` encoding, with a checksum in the form of a BCH code. These addresses always begin with `bc1q`. P2WPKH is a SegWit version 0 output.
+P2WPKH addresses are written using the `Bech32` encoding, with a checksum in the form of a BCH code. These addresses begin with `bc1q` on mainnet. P2WPKH is a SegWit version 0 output.
