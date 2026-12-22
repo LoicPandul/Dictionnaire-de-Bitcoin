@@ -4,4 +4,4 @@ Dans le contexte de Bitcoin, l'escrow peut être implémenté de différentes ma
 
 ![Escrow en multisig 2-de-3 : l'acheteur, le vendeur et l'arbitre détiennent chacun une clé de l'adresse, et deux signatures sur trois suffisent à débloquer les fonds.](./assets/image-1.png)
 
-Des timelocks peuvent également être intégrés pour garantir que les fonds ne restent pas bloqués indéfiniment. L'escrow on-chain est notamment utilisé par les plateformes d'échange pair-à-pair comme Bisq ou HodlHodl pour sécuriser les transactions sans tiers centralisé.
+Des timelocks peuvent également être intégrés pour garantir que les fonds ne restent pas bloqués indéfiniment. L'escrow on-chain est notamment utilisé par des plateformes d'échange pair-à-pair pour sécuriser les transactions sans qu'un tiers contrôle seul les fonds : Hodl Hodl avec un multisig 2-de-3, Bisq avec un multisig 2-de-2 entre l'acheteur et le vendeur.
