@@ -1,1 +1,1 @@
-Frais qu'un nœud de routage Lightning applique selon le canal par lequel un paiement lui arrive, en plus de ceux du canal de sortie. Négatifs, ils servent de remise.
+Part des frais de routage Lightning qui dépend du canal par lequel le paiement arrive, et non de celui par lequel il repart. Un nœud peut la fixer négative, pour accorder une remise.

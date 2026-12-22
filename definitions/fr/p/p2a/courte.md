@@ -1,1 +1,1 @@
-Type de sortie dont le script est `OP_1 <0x4e73>` et que n'importe qui peut dépenser sans signature ni donnée de témoin. Elle sert d'ancre à une transaction signée à l'avance : un enfant qui la dépense paie les frais après coup (CPFP).
+Sortie de transaction que n'importe qui peut dépenser, sans signature ni donnée de témoin, grâce à son script fixe `OP_1 <0x4e73>`. Placée dans une transaction signée à l'avance, elle permet à une transaction enfant d'en payer les frais après coup (CPFP).

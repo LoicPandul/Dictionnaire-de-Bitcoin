@@ -1,1 +1,1 @@
-Carte NFC qui permet de payer en Lightning en l'approchant d'un terminal. Elle ne contient pas de bitcoins : elle autorise le terminal à retirer le montant auprès d'un service relié à un nœud.
+Équivalent pour Lightning de la carte bancaire sans contact : on l'approche d'un terminal pour payer. Elle ne contient pas de bitcoins, mais autorise le terminal à retirer le montant auprès d'un service relié à un nœud.

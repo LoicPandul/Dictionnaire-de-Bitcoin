@@ -1,1 +1,1 @@
-One-time hash-based signature that shortens Lamport's by signing several bits with a single secret, thanks to hash chains. A key must sign only one message.
+Hash-based signing method in which each key must be used only once. It shortens the Lamport signature: with hash chains, a single secret signs several bits.

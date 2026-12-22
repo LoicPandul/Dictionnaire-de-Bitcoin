@@ -1,1 +1,1 @@
-Schéma de signature à base de hachage conçu pour Bitcoin, qui combine une signature avec état très compacte et un repli sans état fondé sur les algorithmes de SLH-DSA. Il porte le numéro BIP-0363 et reste un brouillon en décembre 2026.
+Proposition de signature post-quantique pour Bitcoin, numérotée BIP-0363 et encore à l'état de brouillon en décembre 2026. Elle associe une voie avec état, aux signatures très compactes, et une voie de repli sans état tirée de SLH-DSA, toutes deux à base de hachage.

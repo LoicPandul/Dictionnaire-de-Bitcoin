@@ -1,1 +1,1 @@
-Moment à partir duquel une transaction est considérée comme irréversible. Sur Bitcoin, cette finalité est probabiliste : chaque nouveau bloc rend son annulation plus difficile, et l'usage retient 6 confirmations.
+Caractère irréversible que prend une transaction inscrite dans la blockchain. Sur Bitcoin, il n'est jamais absolu : annuler une transaction devient plus difficile à chaque nouveau bloc, et l'usage retient 6 confirmations.

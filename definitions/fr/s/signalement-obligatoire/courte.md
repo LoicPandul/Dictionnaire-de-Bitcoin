@@ -1,1 +1,1 @@
-Règle d'activation d'un soft fork par laquelle les nœuds qui l'appliquent rejettent, pendant une période donnée, les blocs qui ne signalent pas leur soutien. Elle garantit le verrouillage sur leur chaîne, au risque d'une scission.
+Condition posée par certains soft forks : pendant une période donnée, un bloc qui ne signale pas son soutien est rejeté par les nœuds qui appliquent la règle. Elle garantit le verrouillage sur leur chaîne, au risque d'une scission.

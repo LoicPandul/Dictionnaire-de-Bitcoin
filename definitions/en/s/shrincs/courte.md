@@ -1,1 +1,1 @@
-Hash-based signature scheme designed for Bitcoin, which combines a very compact stateful signature with a stateless fallback based on the SLH-DSA algorithms. It has been assigned number BIP-0363 and is still a draft as of December 2026.
+Proposed post-quantum signature scheme for Bitcoin, numbered BIP-0363 and still a draft as of December 2026. It combines a stateful path, with very compact signatures, and a stateless fallback path derived from SLH-DSA, both hash-based.

@@ -1,1 +1,1 @@
-Personne convaincue que Bitcoin est la seule cryptomonnaie dotée d'une valeur fondamentale et que les altcoins sont superflus, voire nuisibles. Le terme, popularisé par Vitalik Buterin en 2014, a ensuite été revendiqué par ceux qu'il visait.
+Partisan de Bitcoin qui ne reconnaît de valeur fondamentale à aucune autre cryptomonnaie et juge les altcoins inutiles, voire nuisibles. Le terme, popularisé par Vitalik Buterin en 2014, a ensuite été revendiqué par ceux qu'il visait.

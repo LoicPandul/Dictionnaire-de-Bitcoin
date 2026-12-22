@@ -1,1 +1,1 @@
-Arbre de Merkle qui réunit les scripts alternatifs d'une sortie Taproot (P2TR). Sa racine est engagée dans la clé de sortie, et une dépense ne révèle que la feuille utilisée et sa preuve.
+Structure qui range les scripts alternatifs d'une sortie Taproot dans un arbre de Merkle, dont la racine est engagée dans la clé de sortie. Une dépense ne révèle que la feuille utilisée et sa preuve.

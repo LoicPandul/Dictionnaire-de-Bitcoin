@@ -1,1 +1,1 @@
-Compilations qui, à partir du même code source, du même environnement et des mêmes instructions, donnent à quiconque des fichiers identiques au bit près. Elles permettent de vérifier qu'un binaire distribué correspond bien au code publié.
+Méthode de compilation qui donne à chacun le même fichier, au bit près, à partir du même code source, du même environnement et des mêmes instructions. Chacun peut ainsi vérifier qu'un binaire distribué correspond au code publié.
