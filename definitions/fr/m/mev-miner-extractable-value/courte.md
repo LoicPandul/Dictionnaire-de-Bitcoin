@@ -1,0 +1,1 @@
+Valeur qu'un mineur peut tirer en choisissant, en excluant ou en ordonnant les transactions d'un bloc, au-delà d'une simple sélection par taux de frais. Son exploitation risque de favoriser les gros mineurs.

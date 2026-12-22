@@ -1,0 +1,1 @@
+Règlement (UE) 2023/1114, qui encadre dans l'Union européenne l'émission de crypto-actifs et les services fournis sur ces actifs, notamment par l'agrément obligatoire des prestataires tels que les plateformes d'échange.

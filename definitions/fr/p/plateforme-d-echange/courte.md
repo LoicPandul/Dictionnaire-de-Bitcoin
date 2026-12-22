@@ -1,0 +1,1 @@
+Service qui permet d'acheter et de vendre des bitcoins contre une monnaie étatique ou d'autres crypto-actifs. Une plateforme centralisée détient les fonds de ses clients ; une plateforme pair-à-pair les met en relation pour qu'ils traitent directement entre eux.

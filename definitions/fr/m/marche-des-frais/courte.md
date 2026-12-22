@@ -1,0 +1,1 @@
+Enchère permanente par laquelle les utilisateurs de Bitcoin se disputent la place limitée des blocs. Les mineurs retiennent d'abord les transactions qui paient le plus par unité de taille, et le prix monte avec la demande.
