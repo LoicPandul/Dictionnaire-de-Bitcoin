@@ -1,4 +1,4 @@
-Scheduled event that cuts in half the reward given to miners for each block mined through the block subsidy. The reduction applies specifically to the part of the block subsidy made up of new bitcoin created ex nihilo. The halving was designed by Satoshi Nakamoto, the creator of Bitcoin, as a mechanism to control inflation and ensure a limited supply of bitcoin.
+Scheduled event that cuts in half the reward given to miners for each block mined through the block subsidy. The reduction applies specifically to the part of the block reward made up of new bitcoin created ex nihilo. The halving was designed by Satoshi Nakamoto, the creator of Bitcoin, as a mechanism to control inflation and ensure a limited supply of bitcoin.
 
 The initial block subsidy was 50 bitcoin, and a halving occurs every 210,000 mined blocks, which takes about four years. The halvings took place:
 * At block 210,000 on November 28, 2012, reducing the subsidy to 25 BTC;

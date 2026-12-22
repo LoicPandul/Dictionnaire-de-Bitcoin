@@ -1,7 +1,7 @@
 Metric that quantifies the total number of hashes expected to produce a given blockchain. Chainwork is the criterion for determining the valid chain: nodes always follow the chain with the greatest chainwork, not simply the one with the most blocks. The calculation relies on the difficulty target of each block. For a given block, the average number of hashes needed to obtain a hash less than or equal to the target is:
 $$\frac{2^{256}}{target\ +\ 1}$$
 
-The total chainwork of a chain is the sum of these values for every block, from the genesis block up to the block in question. Because difficulty varies over time, two chains of identical length can have very different chainwork: a chain mined under high difficulty has more chainwork than a longer chain built under an artificially low difficulty.
+The total chainwork of a chain is the sum of these values for every block, from the genesis block up to the block in question. Because difficulty varies over time, two chains of identical length can have very different chainwork: a chain mined under high difficulty can have more chainwork than a longer chain built under an artificially low difficulty.
 
 ![Two branches start from the same ancestor: the longer one has 6 low-difficulty blocks (chainwork 6), the shorter one 3 high-difficulty blocks (chainwork 12), and nodes follow the shorter one.](../../../fr/c/chainwork/assets/image-1.png)
 
