@@ -58,6 +58,11 @@ def _title(text: str) -> str:
     return titre(text).replace(FINE, INSECABLE)
 
 
+def _index_title(text: str) -> str:
+    """Titre dans un index : un tiret commence la ligne au lieu de la finir."""
+    return re.sub(r" ([–|]) ", rf" \1{INSECABLE}", _title(text))
+
+
 class _Converter:
     """Markdown du dictionnaire → XHTML (code, formules, liens et images protégés)."""
 
@@ -360,11 +365,11 @@ class EpubBuilder:
                 body.append(f'<h2 class="lettre" id="{g.id}">{E(g.label)}</h2>')
                 rows = []
                 for e in g.items:
-                    target = E(_title(e.renvoi)) if e.renvoi else ""
+                    target = E(_index_title(e.renvoi)) if e.renvoi else ""
                     if e.anglais:   # « BIP-0323 » ne se coupe pas
                         target = f'<span class="lie">{target}</span>'
-                    arrow = f' <span class="cible">→ {target}</span>' if e.renvoi else ""
-                    rows.append(f'<li><a href="{self._href(e.cible)}">{E(_title(e.texte))}{arrow}</a></li>')
+                    arrow = f' <span class="cible">→{INSECABLE}{target}</span>' if e.renvoi else ""
+                    rows.append(f'<li><a href="{self._href(e.cible)}">{E(_index_title(e.texte))}{arrow}</a></li>')
                 body.append('<ul class="index">' + "\n".join(rows) + "</ul>")
                 toc.append((2, g.label, g.id))
             docs.append(_Doc(f"index-{n:02d}.xhtml", "Index général",
@@ -377,7 +382,7 @@ class EpubBuilder:
             for cat, defs in cats:
                 n += 1
                 name = self._picto(cat) + E(self.book.taxonomy.display(cat))
-                links = "\n".join(f'<li><a href="{self._href(d.slug)}">{E(_title(d.title))}</a></li>' for d in defs)
+                links = "\n".join(f'<li><a href="{self._href(d.slug)}">{E(_index_title(d.title))}</a></li>' for d in defs)
                 body.append(f'<h3 class="categorie" id="categorie-{n}">{name}</h3>\n<ul class="index">{links}</ul>')
                 toc.append((2, self.book.taxonomy.display(cat), f"categorie-{n}"))
         docs.append(_Doc("categories.xhtml", "Index par catégorie",

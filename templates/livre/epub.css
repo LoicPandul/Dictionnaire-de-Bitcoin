@@ -45,7 +45,7 @@ h2.ligne { font-size: 1.2em; margin: 1.3em 0 0.1em; }
 h3.categorie { font-size: 1.05em; margin: 1.5em 0 0.3em; }
 ul.index { list-style: none; padding: 0; margin: 0.3em 0 1em; }
 ul.index a, nav.barre a { text-decoration: none; }   /* une liste de liens se passe de soulignement */
-.cible { opacity: 0.8; }
+.cible { opacity: 0.8; display: inline-block; text-indent: 0; }   /* un renvoi passe entier à la ligne */
 ul.index li { margin: 0; padding: 0.2em 0 0.2em 1em; text-indent: -1em; text-align: left; overflow-wrap: break-word;
   -webkit-hyphens: none; hyphens: none; }
 
