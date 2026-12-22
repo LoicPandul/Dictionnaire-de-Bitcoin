@@ -1,1 +1,1 @@
-Proposition de soft fork temporaire, d'environ un an, qui limite au niveau du consensus la taille des données arbitraires inscrites dans les transactions, pour freiner l'usage de Bitcoin comme support de stockage, notamment par les inscriptions Ordinals.
+Proposition de soft fork temporaire, d'environ un an, qui limite au niveau du consensus la taille des données arbitraires inscrites dans les transactions, pour freiner l'usage de Bitcoin comme support de stockage, notamment par les inscriptions Ordinals. Elle a été fermée en août 2026.
