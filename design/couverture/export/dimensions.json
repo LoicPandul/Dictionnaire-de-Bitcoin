@@ -1,65 +1,66 @@
-{
-  "broche": {
-    "titre_corps_pt": 63.9,
-    "annee_corps_pt": 19.8,
-    "quatrieme_haut_pt": 52.9,
-    "texte_corps_pt": 10.56,
-    "tranche_titre_pt": 41.2,
-    "tranche_deux_lignes": true,
-    "format": "KDP broché",
-    "coupe_po": [
-      5.5,
-      8.5
-    ],
-    "fond_perdu_po": 0.125,
-    "pages": 680,
-    "papier": "blanc",
-    "tranche_po": 1.5314,
-    "taille_fichier_po": [
-      12.7814,
-      8.75
-    ]
-  },
-  "relie": {
-    "titre_corps_pt": 84.8,
-    "annee_corps_pt": 26.3,
-    "quatrieme_haut_pt": 88.2,
-    "texte_corps_pt": 13.97,
-    "tranche_titre_pt": 54.5,
-    "tranche_deux_lignes": true,
-    "format": "KDP relié",
+[
+  {
+    "livre": "complet",
+    "scene": "couchant",
     "coupe_po": [
       7.0,
       10.0
     ],
-    "rabat_po": 0.51,
-    "zone_sure_po": 0.635,
-    "charniere_po": 0.4,
-    "pages": 520,
-    "tranche_po": 1.361,
-    "tranche_calculee": true,
-    "taille_fichier_po": [
-      16.936,
-      11.417
-    ]
+    "pages": 730,
+    "papier": "couleur-premium",
+    "epaisseur_page_po": 0.002347,
+    "dos_po": 1.7133,
+    "dos_mm": 43.52,
+    "fond_perdu_po": 0.125,
+    "fichier_po": [
+      15.9633,
+      10.25
+    ],
+    "chiffres": {
+      "definitions": 1536,
+      "courtes": 1268,
+      "schemas": 252,
+      "specifications": 247,
+      "evenements": 160
+    },
+    "bas_du_cadre": 284.97288,
+    "auteur_dans_le_sol": true,
+    "corps_texte_pt": 11.2,
+    "bas_texte_ciel": 284.97288,
+    "haut_du_pied": 618.0048,
+    "defauts": [],
+    "pages_lues_dans": "docs/edition-2027/kdp/README.md"
   },
-  "kindle": {
-    "titre_corps_pt": 63.3,
-    "annee_corps_pt": 19.6,
-    "format": "Kindle",
-    "pixels": [
-      1600,
-      2560
-    ]
-  },
-  "partage": {
-    "titre_corps_pt": 56.6,
-    "annee_corps_pt": 17.5,
-    "format": "Open Graph",
-    "pixels": [
-      1200,
-      630
-    ]
-  },
-  "arbre": "allee"
-}
+  {
+    "livre": "essentiel",
+    "scene": "couchant",
+    "coupe_po": [
+      5.0,
+      8.0
+    ],
+    "pages": 302,
+    "papier": "blanc",
+    "epaisseur_page_po": 0.002252,
+    "dos_po": 0.6801,
+    "dos_mm": 17.27,
+    "fond_perdu_po": 0.125,
+    "fichier_po": [
+      10.9301,
+      8.25
+    ],
+    "chiffres": {
+      "definitions": 1536,
+      "courtes": 1268,
+      "schemas": 252,
+      "specifications": 247,
+      "evenements": 160
+    },
+    "bas_du_cadre": 182.90914571428576,
+    "auteur_dans_le_sol": false,
+    "corps_texte_pt": 8.4,
+    "bas_texte_ciel": 282.29726000000005,
+    "haut_du_pied": 479.18331428571435,
+    "defauts": [],
+    "pages_lues_dans": "docs/edition-2027/kdp/README.md"
+  }
+]
