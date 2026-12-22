@@ -1,1 +1,1 @@
-Carte qui associe les adresses IP à leurs systèmes autonomes (ASN), utilisée par Bitcoin Core pour répartir ses connexions sortantes entre réseaux différents et compliquer les attaques Eclipse.
+Carte qui associe les adresses IP à leurs systèmes autonomes (ASN), utilisée en option par Bitcoin Core pour répartir ses connexions sortantes entre réseaux différents et compliquer les attaques Eclipse.
