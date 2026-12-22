@@ -3,7 +3,7 @@ Indicateur utilisé dans les pools de minage pour mesurer la performance d'une p
 En mettant en rapport la difficulté sur Bitcoin avec son nombre de shares produites chaque seconde et la difficulté de chaque share, la pool peut calculer le nombre de shares qui sont théoriquement nécessaires pour trouver un bloc valide. Par exemple, supposons que théoriquement, il faut 100 000 shares pour qu'une pool trouve un bloc. Si la pool en réalité en produit 200 000 avant de trouver un bloc, sa luck est de 50 % :
 
 ```text
-100 000 / 200 000 = 0.5 = 50 %
+100 000 / 200 000 = 0,5 = 50 %
 ```
 
 À l'inverse, si cette pool a trouvé un bloc valide après avoir seulement produit 50 000 shares, alors sa luck est de 200 % :

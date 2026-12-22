@@ -1,1 +1,1 @@
-Property of a mining algorithm that seeks to reduce the advantage of ASICs over consumer hardware, usually by demanding a lot of memory. Bitcoin never aimed for it: its SHA-256 algorithm suits ASICs well.
+Property of a mining algorithm that seeks to reduce the advantage of ASICs over consumer hardware, usually by demanding a lot of memory. Bitcoin never aimed for it: its `SHA256` algorithm suits ASICs well.
