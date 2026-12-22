@@ -13,7 +13,7 @@ Avec :
 * `r-length` (1 octet) : longueur de la valeur `r` suivante (généralement 32 ou 33 octets) ;
 * `r` (variable) : valeur `r` en tant qu'entier gros-boutiste (*big-endian*) ;
 * `0x02` (1 octet) : identifiant de donnée type `INTEGER` (nombre entier) ;
-* `s-length` (1 octet) : longueur de la valeur `s` suivante (généralement 32 ou 33 octets) ;
+* `s-length` (1 octet) : longueur de la valeur `s` suivante (généralement 32 octets, car la règle de relais `LOW_S` n'admet qu'un `s` bas) ;
 * `s` (variable) : valeur `s` en tant qu'entier gros-boutiste (*big-endian*).
 
 Dans une transaction Bitcoin, un octet est ajouté à la fin d'une signature DER pour indiquer le type de SigHash utilisé.

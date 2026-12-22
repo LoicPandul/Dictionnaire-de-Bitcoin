@@ -13,7 +13,7 @@ With:
 * `r-length` (1 byte): length of the following `r` value (usually 32 or 33 bytes);
 * `r` (variable): the `r` value as a big-endian integer;
 * `0x02` (1 byte): identifier of an `INTEGER` data type (whole number);
-* `s-length` (1 byte): length of the following `s` value (usually 32 or 33 bytes);
+* `s-length` (1 byte): length of the following `s` value (usually 32 bytes, because the `LOW_S` relay rule only allows a low `s`);
 * `s` (variable): the `s` value as a big-endian integer.
 
 In a Bitcoin transaction, one byte is added at the end of a DER signature to indicate the SigHash type used.
