@@ -178,6 +178,28 @@ const sansCredit = credits.filter(([slug, c]) => [['', slug], ['en', slugEn.get(
 }));
 (sansCredit.length === 0 ? ok : ko)(`${credits.length} image(s) créditée(s), crédit affiché sous l'image en français et en anglais${sansCredit.length ? ` ; manquant : ${sansCredit.map(([s]) => s).join(', ')}` : ''}`);
 
+// Version courte en tête : chaque entrée qui en a une la montre avant le texte long, ou montre un texte qui se lit seul.
+// Et les BIP numérotés, à leur page et plus à la lettre B : lettres et BIP font ensemble tout le dictionnaire.
+for (const [l, dico] of [['', loadDictionary(path.join(here, '..'), { lang: 'fr' })], ['en', loadDictionary(path.join(here, '..'), { lang: 'en' })]]) {
+  const nom = l || 'fr';
+  const avecCourte = dico.definitions.filter((d) => d.courte);
+  let seuls = 0;
+  const muettes = avecCourte.filter((d) => {
+    const html = lire(page(l, d.slug));
+    if (/<div class="chapo"[^>]*>\s*<p>[\s\S]*?<\/div>\s*<h2 class="prose-titre">[^<]+<\/h2>\s*<div class="prose"[^>]*>\s*</.test(html)) return false;
+    if (/class="mot[^"]* mot--bref/.test(html)) { seuls++; return false; }
+    return true;
+  });
+  (muettes.length === 0 ? ok : ko)(`version courte en tête (${nom}) : ${avecCourte.length - seuls} pages, plus ${seuls} dont le texte se lit seul${muettes.length ? ` ; sans tête : ${muettes.slice(0, 5).map((d) => d.slug).join(', ')}` : ''}`);
+  const enLettres = [...dico.letters.values()].reduce((n, x) => n + x.length, 0);
+  const pageB = lire(page(l ? 'en/letter' : 'lettre', 'b'));
+  const nBip = dico.bips.length;
+  const dansB = dico.bips.filter((d) => new RegExp(`class="entree" href="${l ? '/en' : ''}/${d.slug}/"`).test(pageB)).length;
+  const pageBip = lire(page(l ? 'en/category' : 'categorie', 'bip'));
+  const auxBip = dico.bips.filter((d) => pageBip.includes(`class="entree" href="${l ? '/en' : ''}/${d.slug}/"`)).length;
+  (enLettres + nBip === dico.definitions.length && !dansB && auxBip === nBip && pageB.includes('class="lettre-bip"') ? ok : ko)(`${enLettres} mots dans les lettres et ${nBip} BIP à leur page (${nom}), soit ${enLettres + nBip} pour ${dico.definitions.length} définitions ; ${dansB} BIP listé(s) à la lettre B`);
+}
+
 // 6. Liens internes : chaque href ou src qui commence par « / » mène à un fichier, et son ancre existe.
 console.log('Liens internes');
 const pages = [];

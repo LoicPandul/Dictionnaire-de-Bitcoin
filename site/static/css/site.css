@@ -380,9 +380,11 @@ p, li, figcaption { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) { .menu[open] { animation: glisser-menu 320ms var(--ease-out); } }
 @keyframes glisser-menu { from { transform: translateX(40px); opacity: 0; } }
 
-/* Alphabet : un seul composant (menu, pied, recherche, tranche sur téléphone). 7 colonnes, 13 dès 640 px. */
+/* Alphabet : un seul composant (menu, pied, recherche, tranche sur téléphone). 7 colonnes, 14 dès 640 px :
+   les 26 lettres et la case « BIP », large de deux, font des lignes pleines. */
 .abc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-@media (min-width: 640px) { .abc { grid-template-columns: repeat(13, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .abc { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
+.case-bip { grid-column: span 2; }
 .abc > a, .abc > li > a, .abc > li > span {
   display: grid;
   place-items: center;
@@ -512,6 +514,7 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
 }
 .blocs ol { display: flex; gap: 3px; }
 .blocs li { flex: 1 1 0; min-width: 30px; }
+.blocs .case-bip { flex-grow: 2; }
 .blocs a { display: grid; place-items: center; height: 56px; background: var(--surface); color: var(--texte); font: 900 22px/1 var(--archivo); font-stretch: 62%; text-decoration: none; transition: background-color var(--d-hover) ease, color var(--d-hover) ease; }
 .blocs a[aria-current='true'] { background: var(--choisi); color: var(--sur-choisi); }
 @media (hover: hover) { .blocs a:not([aria-current='true']):hover { background: var(--marque); color: var(--sur-marque); } }
@@ -539,7 +542,7 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
   .blocs a { height: 48px; }
   .bande { height: 132px; }
 }
-@media (min-width: 640px) { .blocs ol { grid-template-columns: repeat(13, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .blocs ol { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
 
 /* Index des catégories */
 .categories { background: var(--surface); padding-bottom: var(--section); margin-top: var(--section); }
@@ -631,6 +634,7 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
   .reperes a { white-space: normal; text-decoration: none; }
 }
 .reperes-lettre { display: grid; place-items: center; width: 44px; height: 44px; background: var(--choisi); color: var(--sur-choisi); font: 900 26px/1 var(--archivo); font-stretch: 62%; text-decoration: none; }
+.reperes-lettre--bip { width: auto; min-width: 44px; padding: 0 8px; }
 @media (hover: hover) { .reperes-lettre:hover { background: var(--lien-survol); color: var(--fond); } }
 
 .mot { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--m); }
@@ -650,7 +654,7 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
 .vedette--bas { line-height: 1.08; }
 .vedette-code { display: block; width: fit-content; margin-top: 0.3em; padding: 0.1em 0.35em; background: var(--surface); font: 700 max(16px, 0.3em) / 1.2 var(--mono); letter-spacing: 0; color: var(--texte); }
 .mot-marge { display: contents; }
-.mot-corps { order: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-content: start; min-width: 0; }
+.mot-corps { order: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-content: start; min-width: 0; }
 /* Sous 1 024 px, le mot lié suit le texte ; la place dans le livre ferme la page, juste avant « tourner la page ». */
 .signet { order: 6; margin: 64px 0 0; display: grid; gap: 22px; max-width: 520px; }
 .renvois { order: 4; margin-top: 56px; min-width: 0; }
@@ -664,10 +668,14 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
 .signet-legende sup { font-size: 0.7em; line-height: 0; }
 sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 
+/* La version courte, en tête : même corps que les énoncés, un cran plus grasse que le texte long, même largeur que lui. */
+.chapo { max-width: calc(34 * var(--t-lecture)); font-size: var(--t-enonce); font-weight: 500; line-height: 1.4; overflow-wrap: break-word; text-wrap: pretty; }
+.prose-titre { margin-bottom: -22px; font-size: var(--t-nom); font-weight: 700; line-height: 1.3; }
 .prose { min-width: 0; max-width: 34em; font-size: var(--t-lecture); line-height: 1.55; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: break-word; }
 .prose > * + * { margin-top: 1em; }
 /* Une définition de quelques lignes se lit au corps de l'énoncé : la page ne paraît pas vide. */
-.mot--bref .prose { font-size: var(--t-enonce); line-height: 1.45; }
+.mot--bref .prose { max-width: calc(34 * var(--t-lecture)); font-size: var(--t-enonce); font-weight: 500; line-height: 1.4; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty; }
+.mot--bref .prose code { font-size: 0.9em; }
 .prose a { text-decoration-thickness: 1px; hyphens: manual; }
 .prose a.renvoi-texte { color: var(--texte); text-decoration-color: var(--lien); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
 .prose a.renvoi-code { text-decoration-thickness: 1px; }
@@ -819,7 +827,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .index-az a { background: var(--surface); color: var(--texte); text-decoration: none; transition: background-color var(--d-hover) ease, color var(--d-hover) ease; }
 .index-az a[aria-current] { background: var(--choisi); color: var(--sur-choisi); }
 .index-az .absente { color: var(--doux); font-weight: 600; }
-.index-az a[aria-label^='BIP'] { min-width: 52px; padding: 0 8px; font: 700 var(--t-note) / 1 var(--archivo); font-variant-numeric: tabular-nums; }
+.index-az--bip a { min-width: 52px; padding: 0 8px; font: 700 var(--t-note) / 1 var(--archivo); font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .index-az a:not([aria-current]):hover { background: var(--marque); color: var(--sur-marque); } }
 .index-az a:active { background: var(--choisi); color: var(--sur-choisi); }
 
@@ -835,6 +843,14 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .lettre-tete { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   .grande-lettre { font-size: 104px; }
 }
+/* La lettre B mène d'abord à la page des BIP : une ligne pleine largeur, avant la liste des mots. */
+.lettre-bip { padding: 0 var(--m) 20px; }
+.lettre-bip a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 64px; padding: 14px 18px; background: var(--surface); color: var(--texte); text-decoration: none; transition: background-color var(--d-hover) ease; }
+.lettre-bip .picto { width: 24px; height: 24px; }
+.lettre-bip-nom { font: 900 var(--t-repere) / 1 var(--archivo); font-stretch: 62%; color: var(--lien); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.lettre-bip-n { font-size: var(--t-ui); line-height: 1.4; }
+.lettre-bip a:active { background: var(--marque); color: var(--sur-marque); }
+@media (hover: hover) { .lettre-bip a:hover { background: var(--marque); color: var(--sur-marque); } .lettre-bip a:hover .lettre-bip-nom { color: inherit; } }
 .sous-index ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .sous-index ul::-webkit-scrollbar { display: none; }
 .sous-index li { flex: none; }
@@ -873,7 +889,8 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .cat-debut ul { display: grid; gap: 2px; }
 @media (max-width: 1023px) { .cat-debut .renvoi-desc { display: none; } .cat-debut ul { display: flex; flex-wrap: wrap; gap: 6px; } .cat-debut li { min-width: 0; max-width: 100%; } .cat-debut .renvoi { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 44px; padding: 8px 12px; background: var(--surface); } }
 @media (min-width: 1024px) {
-  .cat-tete { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: start; }
+  /* La dernière ligne prend la hauteur que « Pour commencer » a en plus : le titre et sa note restent groupés. */
+  .cat-tete { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto auto 1fr; column-gap: var(--g); align-items: start; }
   .cat-tete > * { grid-column: 1 / 8; }
   .cat-tete > .cat-debut { grid-column: 9 / -1; grid-row: 1 / span 5; margin-top: 0; }
   .cat-debut .renvoi-desc { -webkit-line-clamp: 2; }
@@ -981,10 +998,10 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .cherche-tete > :not(.titre-page) { grid-column: 6 / -1; }
 }
 .cherche-tete .enonce { font-size: var(--t-lecture); }
-.cherche-form { display: flex; align-items: center; gap: 12px; max-width: 880px; padding: 0 18px; border: 2px solid var(--texte); background: var(--fond); }
-.cherche-form:focus-within { outline: 3px solid var(--anneau); outline-offset: 2px; }
-.cherche-form input { flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; font-size: 20px; outline: none; -webkit-appearance: none; appearance: none; }
-.cherche-form input::placeholder { color: var(--doux); opacity: 1; }
+.cherche-form, .specs-filtre-champ { display: flex; align-items: center; gap: 12px; max-width: 880px; padding: 0 18px; border: 2px solid var(--texte); background: var(--fond); }
+.cherche-form:focus-within, .specs-filtre-champ:has(input:focus) { outline: 3px solid var(--anneau); outline-offset: 2px; }
+.cherche-form input, .specs-filtre-champ input { flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; font-size: 20px; outline: none; -webkit-appearance: none; appearance: none; }
+.cherche-form input::placeholder, .specs-filtre-champ input::placeholder { color: var(--doux); opacity: 1; }
 .filtres { min-width: 0; border: 0; padding: 0; margin: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .filtres::-webkit-scrollbar { display: none; }
 .filtre { position: relative; flex: none; }
@@ -1046,7 +1063,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 @media (hover: hover) { .bouton-langue:hover { background: var(--surface); color: var(--texte); } }
 .avis-langue { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; max-width: 34em; padding: 14px 18px; background: var(--surface); border-left: 4px solid var(--lien); font-size: var(--t-ui); line-height: 1.5; }
 .avis-langue-cle { font-weight: 800; }
-.mot-corps .avis-langue { margin-bottom: -16px; }
+
 
 /* ---------------------------------------------------------------- Accueil : nouveautés 2027
    Un sommaire : une ligne par contenu, son nom à gauche, ce qu'il contient à droite. */
@@ -1136,7 +1153,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .evt-corps { display: grid; gap: 8px; max-width: 40em; }
 .evt-titre { font: 750 var(--t-nom) / 1.25 var(--archivo); font-stretch: 85%; }
 .evt-texte { font-size: var(--t-lecture); line-height: 1.55; text-wrap: pretty; }
-.evt-texte code, .spec-resume code { font: 400 0.9em/1.4 var(--mono); padding: 0.05em 0.3em; background: var(--surface); }
+.evt-texte code, .spec-resume code, .chapo code { font: 400 0.9em/1.4 var(--mono); padding: 0.05em 0.3em; background: var(--surface); }
 .evt-liens, .evt-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: var(--t-note); line-height: 1.5; }
 .evt-liens a { font-weight: 650; color: var(--texte); text-decoration-color: var(--lien); }
 .evt-sources a { color: var(--doux); text-decoration-color: currentColor; overflow-wrap: anywhere; }
@@ -1200,7 +1217,20 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .spec-liens a { font-weight: 650; color: var(--texte); text-decoration-color: var(--lien); }
 .spec-liens .spec-def { color: var(--lien); }
 .spec-liens .spec-source { color: var(--doux); }
-.filtres--statut { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Filtre d'une longue série : le champ, son compte sur la ligne de l'étiquette, puis les statuts. */
+.specs-tete { grid-template-columns: minmax(0, 1fr); }
+.specs-filtre { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 16px; width: 100%; max-width: 40rem; margin-top: 12px; }
+.specs-filtre-nom { font-size: var(--t-ui); font-weight: 700; }
+.specs-filtre-etat { font-size: var(--t-note); color: var(--doux); font-variant-numeric: tabular-nums; }
+.specs-filtre-champ { grid-column: 1 / -1; padding-right: 6px; }
+@media (max-width: 639px) { .specs-filtre-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+.filtres--statut { justify-self: stretch; }
+.specs.est-filtree { min-height: 100vh; }
+.specs-vide { display: grid; gap: 20px; padding: 20px 0 8px; }
+.specs-vide p { max-width: 34em; font-size: var(--t-enonce); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
+.specs-issues { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.specs-issues .lien, .lien-bouton { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-ui); font-weight: 600; overflow-wrap: anywhere; }
+.lien-bouton { padding: 8px 0; border: 0; background: none; color: var(--lien); text-align: left; text-decoration: underline; text-underline-offset: 0.2em; }
 @media (min-width: 1024px) {
   .spec { grid-template-columns: 9em minmax(0, 1fr); column-gap: 32px; }
   .spec > :not(.spec-tete) { grid-column: 2; }
@@ -1290,13 +1320,16 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
     color-scheme: light;
   }
   .barre, .dos, .tourner, .reperes, .recherche, .menu, .haut, .evitement, .signet, .carte-apercu, .loupe,
-  .figure-ouvrir, .index-az, .sous-index, .filtres, .cat-choix, .lire-suite, .cites, .colophon { display: none !important; }
+  .figure-ouvrir, .index-az, .sous-index, .filtres, .specs-filtre, .specs-issues, .cat-choix, .lire-suite, .cites, .colophon { display: none !important; }
   body { font-size: 11pt; }
   .mot-tete { padding: 0 0 20px; }
   .etiquette { padding-inline: 0 14px; }
   .prose code, .prose pre code { font-size: 10pt; }
   .vedette { font-size: 30pt; }
   .prose, .mot--bref .prose { max-width: none; font-size: 11pt; }
+  .chapo { max-width: none; font-size: 12.5pt; font-weight: 600; }
+  .mot-corps { gap: 14px; }
+  .prose-titre { margin-bottom: -8px; font-size: 11pt; }
   .prose .figure { margin: 1.2em 0; }
   .prose .figure img { max-height: 200mm; object-fit: contain; }
   .prose .figure-cadre a, :root[data-theme='dark'] .prose .figure-cadre a { padding: 0; }
@@ -1326,9 +1359,10 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .index-az a, .index-az .absente { min-width: 0; }
   .sous-index ul, .filtres { flex-wrap: wrap; overflow: visible; }
 }
-@media (min-width: 1280px) and (min-height: 501px) { .index-az ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(auto, 1fr); } }
+@media (min-width: 640px) and (min-height: 501px) { .p-lettre .index-az ol { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
+@media (min-width: 1280px) and (min-height: 501px) { .index-az ol, .p-lettre .index-az ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(auto, 1fr); } }
 /* Rien que des centaines de BIP : des étiquettes à leur largeur, comme l'index des lettres. */
-@media (min-width: 640px) { .index-az--bip ol { display: flex; } .index-az--bip li { flex: none; } .index-az--bip a[aria-label^='BIP'] { padding-inline: 14px; } }
+@media (min-width: 640px) { .index-az--bip ol { display: flex; } .index-az--bip li { flex: none; } .index-az--bip a { padding-inline: 14px; } }
 /* Années de la chronologie : des étiquettes de longueurs différentes (« Avant 2009 ») ; une seule ligne, chaque case à
    la largeur de la sienne, qui défile quand elle ne tient pas : sa hauteur ne change pas et les ancres restent justes. */
 .index-annees { padding-inline: 0; padding-block: 0; }

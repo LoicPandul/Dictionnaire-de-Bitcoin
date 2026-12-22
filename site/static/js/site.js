@@ -427,27 +427,29 @@
     }
     return prev[lb];
   };
-  // Chaque mot inconnu du dictionnaire, remplacé par le mot connu le plus proche.
+  // Chaque mot absent de connus (mot → poids), remplacé par le mot connu le plus proche.
+  const rapprocher = (mots, connus) => mots.map((m) => {
+    if (m.length < 3 || /^\d+$/.test(m) || VIDES.has(m) || connus.has(m)) return m;
+    const max = m.length < 5 ? 1 : m.length < 9 ? 2 : 3;
+    let choix = m;
+    let note = Infinity;
+    for (const [v, poids] of connus) {
+      const dist = lev(m, v, max);
+      if (dist > max) continue;
+      // À distance égale : la même initiale d'abord, puis le mot le plus cité.
+      const n = dist + (v[0] === m[0] ? 0 : 0.8) - Math.min(poids, 200) / 1000;
+      if (n < note) { note = n; choix = v; }
+    }
+    return choix;
+  });
+  // Le vocabulaire du dictionnaire : les mots de ses titres et de ses autres noms.
   let vocabulaire = null;
   const corriger = (mots) => {
     if (!vocabulaire) {
       vocabulaire = new Map();
       for (const t of index) for (const n of [t.titre, ...t.noms]) for (const m of n.split(' ')) if (m.length > 2) vocabulaire.set(m, Math.max(vocabulaire.get(m) || 0, t.poids));
     }
-    return mots.map((m) => {
-      if (m.length < 3 || /^\d+$/.test(m) || VIDES.has(m) || vocabulaire.has(m)) return m;
-      const max = m.length < 5 ? 1 : m.length < 9 ? 2 : 3;
-      let choix = m;
-      let note = Infinity;
-      for (const [v, poids] of vocabulaire) {
-        const dist = lev(m, v, max);
-        if (dist > max) continue;
-        // À distance égale : la même initiale d'abord, puis le mot le plus cité.
-        const n = dist + (v[0] === m[0] ? 0 : 0.8) - Math.min(poids, 200) / 1000;
-        if (n < note) { note = n; choix = v; }
-      }
-      return choix;
-    });
+    return rapprocher(mots, vocabulaire);
   };
 
   // Rang d'un terme, du plus fort au plus faible : nom exact (titre, terme anglais ou français), nom exact au
@@ -640,7 +642,7 @@
     const pool = ecrits.length ? ecrits : index || [];
     const n = pool.length ? pool[jour() % pool.length] : null;
     const h = index ? index[Math.floor(Math.random() * index.length)] : null;
-    const lettres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l) => `<a href="${B}/${T.lettre || 'lettre'}/${l.toLowerCase()}/">${l}</a>`).join('');
+    const lettres = `${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l) => `<a href="${B}/${T.lettre || 'lettre'}/${l.toLowerCase()}/">${l}</a>`).join('')}<a class="case-bip" href="${B}/${T.categorie || 'categorie'}/bip/">BIP</a>`;
     const derniers = lireDerniers().filter((m) => !motCourant || m[0] !== motCourant.dataset.mot).slice(0, 5);
     const cats = avecCategories && index?.categories ? `<p class="suggestions-sous">${tx('parCategorie')}</p><div class="cats-mini">${[...index.categories].sort((a, b) => a[0].localeCompare(b[0], d.documentElement.lang)).map(([label, slug, chemin]) => `<a href="${chemin}">${picto(slug)}${esc(label)}</a>`).join('')}</div>` : '';
     return `${derniers.length ? `<p>${tx('derniers')} ${derniers.map((m) => `<a class="lien" href="${B}/${esc(m[0])}/">${esc(m[1])}</a>`).join(', ')}${point(derniers.at(-1)[1])}</p>` : ''}${n ? `<p>${tx('motDuJour')} <a class="lien" href="${B}/${n.slug}/">${esc(affiche(n.title))}</a>${point(n.title)} ${tx('auHasard')} <a class="lien" href="${B}/${h.slug}/">${esc(affiche(h.title))}</a>${point(h.title)}</p>` : ''}<p class="suggestions-sous">${tx('parLettre')}</p><div class="abc">${lettres}</div>${cats}`;
@@ -966,20 +968,132 @@
     });
   }
 
-  // ------------------------------------------------------------ Spécifications : filtre par statut
+  // ------------------------------------------------------------ Spécifications : filtre par statut, par numéro et par mot
+  // Les fiches gardent l'ordre des numéros : le filtre masque, il ne reclasse pas.
   const filtreStatut = d.querySelector('[data-filtres-statut]');
   if (filtreStatut) {
     filtreStatut.hidden = false;
     const fiches = [...d.querySelectorAll('.spec[data-statut]')];
     const pucesSpecs = [...d.querySelectorAll('.sous-index--specs a')];
     const series = [...d.querySelectorAll('.serie-bloc')];
-    filtreStatut.addEventListener('change', (e) => {
-      const v = e.target.value;
-      for (const f of fiches) f.hidden = !!v && !f.dataset.statut.split(' ').includes(v);
+    const listeSpecs = d.getElementById('specs-liste');
+    const videSpecs = d.querySelector('[data-specs-vide]');
+    // Le champ, présent sur les longues séries seulement.
+    const formSpecs = d.querySelector('[data-filtre-specs]');
+    const champSpecs = formSpecs?.querySelector('input');
+    const effacerSpecs = formSpecs?.querySelector('[data-specs-effacer]');
+    const aStatut = (f, s) => !s || f.dataset.statut.split(' ').includes(s);
+
+    // Le texte de chaque fiche, lu une seule fois, à la première frappe : titre, résumé, auteurs, termes liés.
+    // graphies : chaque mot de la page sous sa forme cherchée, avec ses accents, pour les corrections.
+    let lues = null;
+    const graphies = new Map();
+    const poidsMots = new Map();
+    const lire = () => lues ||= fiches.map((el) => {
+      const brut = [...el.querySelectorAll('.spec-titre, .spec-resume, .spec-meta dd, .spec-liens a:not(.spec-source, .spec-def)')].map((x) => x.textContent).join(' ');
+      for (const m of brut.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []) {
+        const k = norm(m);
+        if (!graphies.has(k)) graphies.set(k, m);
+        poidsMots.set(k, (poidsMots.get(k) || 0) + 1);
+      }
+      const mots = simple(brut);
+      const numero = el.id.replace(/^\D+/, '');
+      return { el, numero, sansZeros: String(Number(numero)), mots: ` ${mots} ${racines(mots)} `, titre: compact(el.querySelector('.spec-titre').textContent) };
+    });
+    // Un mot tapé, au singulier comme au pluriel, et sa traduction : « wallet » trouve « portefeuille », et l'inverse.
+    const formes = (m) => [m, racine(m), ...[SYNONYMES[m], ...Object.keys(SYNONYMES).filter((k) => SYNONYMES[k] === m)].filter(Boolean).map(racine)];
+    const contient = (f, m) => formes(m).some((x) => f.mots.includes(` ${x}`));
+    // « 34 » : 34, 340, 341… ; « 0034 » : le numéro tel qu'il est écrit.
+    const estNombre = (m) => /^\d+$/.test(m);
+    const aNumero = (f, m) => (m[0] === '0' ? f.numero : f.sansZeros).startsWith(m);
+    const trouver = (q) => {
+      const toutes = lire();
+      // « BIP 340 », « bip-0340 » et « bip340 » : le numéro seul. « bip » sans numéro : toute la liste.
+      let mots = simple(q).replace(/\b(?:bip|bolt|blip|nip)s?(?= ?\d)/g, ' ').split(' ').filter((m) => m && !/^(?:bip|bolt|blip|nip)s?$/.test(m));
+      const utiles = mots.filter((m) => !VIDES.has(m));
+      if (utiles.length) mots = utiles;
+      if (!mots.length) return { trouvees: toutes };
+      if (mots.every(estNombre)) {
+        const parNumero = toutes.filter((f) => mots.some((m) => aNumero(f, m)));
+        if (parNumero.length) return { trouvees: parNumero };
+      }
+      const avec = (liste) => toutes.filter((f) => liste.every((m) => contient(f, m) || (estNombre(m) && aNumero(f, m))));
+      let trouvees = avec(mots);
+      // « opcat » : OP_CAT.
+      const colle = mots.join('');
+      if (!trouvees.length && colle.length > 3) trouvees = toutes.filter((f) => f.titre.includes(colle));
+      if (trouvees.length) return { trouvees };
+      const corriges = mots.map((m) => (toutes.some((f) => contient(f, m)) ? m : rapprocher([m], poidsMots)[0]));
+      trouvees = corriges.join() === mots.join() ? [] : avec(corriges);
+      return { trouvees, corrige: trouvees.length ? corriges.map((m) => graphies.get(m) || m).join(' ') : '' };
+    };
+
+    const filtrer = () => {
+      const q = champSpecs?.value.trim() || '';
+      const choix = filtreStatut.querySelector('input:checked');
+      const s = choix?.value || '';
+      const { trouvees, corrige } = q ? trouver(q) : {};
+      const gardees = trouvees && new Set(trouvees.map((f) => f.el));
+      let n = 0;
+      for (const f of fiches) { f.hidden = !aStatut(f, s) || !!gardees && !gardees.has(f); n += !f.hidden; }
       // La rangée des numéros et les séries suivent le filtre : aucune pastille ne mène à une fiche masquée.
       for (const a of pucesSpecs) a.parentElement.hidden = !!d.getElementById(a.hash.slice(1))?.hidden;
-      for (const s of series) s.hidden = !s.querySelector('.spec:not([hidden])');
-    });
+      for (const x of series) x.hidden = !x.querySelector('.spec:not([hidden])');
+      const rangeeSpecs = pucesSpecs[0]?.closest('nav');
+      if (rangeeSpecs) rangeeSpecs.hidden = !n;
+      // La page garde la hauteur d'un écran : le champ ne bouge pas quand la liste raccourcit.
+      listeSpecs.classList.toggle('est-filtree', !!(q || s));
+      if (!formSpecs) return;
+      effacerSpecs.hidden = !champSpecs.value;
+      formSpecs.querySelector('[data-specs-etat]').innerHTML = n && (q || s) ? tx('specsEtat', { n, doc: T.document?.[n > 1 ? 1 : 0], total: fiches.length }) : '';
+      const nomStatut = choix?.parentElement.textContent.trim();
+      videSpecs.hidden = !!n && !corrige;
+      videSpecs.innerHTML = n && !corrige ? '' : `<p>${tx(corrige ? 'specsCorrige' : s ? 'specsAucunStatut' : 'specsAucun', { q: esc(q), c: esc(corrige || ''), s: esc(nomStatut) })}</p>${n ? '' : `<div class="specs-issues"><button class="bouton" type="button" data-specs-tout>${tx('specsEffacer')}</button>${s && trouvees?.length ? `<button class="lien-bouton" type="button" data-specs-statuts>${tx('specsTousStatuts', { n: trouvees.length })}</button>` : ''}<a class="lien" href="${B}/${T.recherche || 'recherche'}/?q=${encodeURIComponent(q)}">${tx('specsChercher', { q: esc(q) })}</a></div>`}`;
+      // L'adresse garde la recherche : elle se partage, et le retour arrière la retrouve.
+      history.replaceState(history.state, '', `${location.pathname}${q ? `?q=${encodeURIComponent(q)}` : ''}${q || s ? '' : location.hash}`);
+    };
+    const tousStatuts = () => { const tous = filtreStatut.querySelector('input[value=""]'); if (tous) tous.checked = true; };
+    filtreStatut.addEventListener('change', filtrer);
+    if (formSpecs) {
+      formSpecs.hidden = false;
+      const vider = () => { champSpecs.value = ''; filtrer(); champSpecs.focus(); };
+      champSpecs.addEventListener('input', () => {
+        filtrer();
+        // Sur téléphone, le clavier prend la moitié de l'écran : le champ monte en haut, les fiches restent en vue.
+        const { top } = formSpecs.getBoundingClientRect();
+        if (!matchMedia('(max-width: 639px)').matches || top <= 80) return;
+        if (barre) { barre.classList.add('est-cachee'); root.style.setProperty('--haut', '0px'); }
+        dernierY = top + scrollY - 12;
+        scrollTo({ top: dernierY, behavior: 'instant' });
+      });
+      champSpecs.addEventListener('keydown', (e) => { if (e.key === 'Escape' && champSpecs.value) { e.preventDefault(); vider(); } });
+      effacerSpecs.addEventListener('click', vider);
+      videSpecs.addEventListener('click', (e) => {
+        if (e.target.closest('[data-specs-statuts]')) { tousStatuts(); filtrer(); champSpecs.focus(); }
+        else if (e.target.closest('[data-specs-tout]')) { tousStatuts(); vider(); }
+      });
+      // Entrée mène à la première fiche trouvée.
+      formSpecs.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const premiere = champSpecs.value.trim() && fiches.find((f) => !f.hidden);
+        if (!premiere) return;
+        premiere.setAttribute('tabindex', '-1');
+        premiere.focus({ preventScroll: true });
+        premiere.scrollIntoView({ block: 'start', behavior: 'auto' });
+      });
+      // « Remplacé par BIP-0340 » mène à une fiche que le filtre masque : le filtre s'efface.
+      addEventListener('hashchange', () => {
+        const f = d.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!f?.hidden || !fiches.includes(f)) return;
+        champSpecs.value = '';
+        tousStatuts();
+        filtrer();
+        f.scrollIntoView({ block: 'start', behavior: 'auto' });
+      });
+      champSpecs.value = new URLSearchParams(location.search).get('q') || champSpecs.value;
+    }
+    // Un filtre rétabli par l'adresse ou par le navigateur (retour arrière, rechargement).
+    if (champSpecs?.value || filtreStatut.querySelector('input:checked')?.value) filtrer();
   }
 
   // La hauteur de la rangée collante (une ou deux lignes selon la largeur) règle les en-têtes collants et les ancres,
