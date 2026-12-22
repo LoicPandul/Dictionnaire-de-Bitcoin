@@ -9,4 +9,4 @@ Si une seule de ces conditions n'est pas remplie, le script contenant l'`OP_CHEC
 
 ![Pour qu'un script contenant OP_CHECKLOCKTIMEVERIFY soit satisfait, sa valeur doit être inférieure ou égale au nLockTime de la transaction de dépense, et ce nLockTime doit être inférieur à la hauteur du bloc qui inclut cette transaction.](./assets/image-1.png)
 
-*Cet opcode est un remplaçant d'`OP_NOP`. Il a été placé sur l'`OP_NOP2`. Il est souvent appelé par son acronyme « CLTV ». Attention, `OP_CLTV` ne doit pas être confondu avec le champ `nLockTime` d'une transaction. Le premier utilise le second, mais leurs natures et leurs actions sont différentes.*
+*Cet opcode a pris la place de l'`OP_NOP2`, qui ne faisait rien jusque-là. Il est souvent appelé par son acronyme « CLTV ». Attention, `OP_CLTV` ne doit pas être confondu avec le champ `nLockTime` d'une transaction. Le premier utilise le second, mais leurs natures et leurs actions sont différentes.*

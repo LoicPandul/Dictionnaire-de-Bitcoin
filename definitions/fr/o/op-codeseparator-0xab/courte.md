@@ -1,1 +1,1 @@
-Opcode qui indique que seules les opérations situées après lui sont prises en compte dans la vérification des signatures, ce qui permet de découper un script en parties signées séparément.
+Opcode qui indique que, hors Tapscript, seule la partie du script située après lui est prise en compte dans le message signé, ce qui permet de découper un script en parties signées séparément.

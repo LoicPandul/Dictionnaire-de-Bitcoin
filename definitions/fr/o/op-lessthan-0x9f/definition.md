@@ -1,1 +1,1 @@
-Compare les deux éléments au sommet de la pile et vérifie si le second élément est inférieur au premier. Si le second élément est inférieur au premier, il pousse `1` (vrai) sur la pile, sinon, il pousse `0` (faux).
+Compare les deux éléments au sommet de la pile et vérifie si le second élément en partant du haut est strictement inférieur au premier (le sommet). Si c'est le cas, il pousse `1` (vrai) sur la pile, sinon, il pousse `0` (faux).

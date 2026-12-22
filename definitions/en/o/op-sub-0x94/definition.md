@@ -1,1 +1,1 @@
-Subtracts the top two items of the stack. It takes the two values at the top of the stack, subtracts them, and replaces them with the result.
+Subtracts the item at the top of the stack from the one just below it. It takes the two values at the top of the stack, computes their difference (the second minus the top), and replaces them with the result.
