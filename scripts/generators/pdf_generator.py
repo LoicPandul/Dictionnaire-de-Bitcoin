@@ -114,12 +114,12 @@ FORMATS = {
         trim=(177.8, 254.0), inner=20, outer=14.5, top=9.5, bottom=12, columns=2, gutter=6,
         code_chars=(40, 84), body=(9, 11.8), code_inline=8, code_block=(7.4, 9.6), vedette=(11, 12.6),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8.2, 10.4), table=(7.5, 9.5), legende=(7.4, 9.4),
-        index=(7.5, 9.2), index_columns=3, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=124,
+        index=(7.5, 9.2), index_columns=2, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=124,
         bandeau=50, partie=58, entry_gap="8.5pt", schema=(105, 92), picto="2.7mm",
     ),
     "poche": PdfFormat(
         id="poche", label="5 × 8 po, noir et blanc", color=False, isbn_key="",
-        trim=(127.0, 203.2), inner=16.2, outer=14.8, top=8.7, bottom=10.5, columns=1, gutter=5,
+        trim=(127.0, 203.2), inner=16.2, outer=14.8, top=8.7, bottom=10.5, columns=1, gutter=4,
         code_chars=(58, 58), body=(9, 11.5), code_inline=8, code_block=(7.4, 9.6), vedette=(10.5, 12),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8, 10), table=(7.5, 9.5), legende=(7.4, 9.4),
         index=(7.5, 9.1), index_columns=2, guide=(8.5, 10), folio=(9, 11), intertitre=(24, 25), lettre=91,
@@ -407,9 +407,11 @@ def _index_open(text: str, anchor: str, intro: str) -> str:
 
 
 def _index_title(text: str) -> str:
-    """Titre dans une colonne d'index : un mot plus long qu'elle se coupe après son « _ »."""
+    """Titre dans une colonne d'index : la ligne ne finit ni par un tiret ni par « | », et un mot plus long que
+    la colonne se coupe après son « _ »."""
     long = max(map(len, text.split()), default=0) > 24
-    return title(text).replace(r"\_", r"\_\allowbreak{}") if long else title(text)
+    latex = re.sub(r" ([–|]) ", r"\\signeindex{\1}", title(text))
+    return latex.replace(r"\_", r"\_\allowbreak{}") if long else latex
 
 
 def _index_general(book: Book, fmt: PdfFormat) -> str:
@@ -420,15 +422,15 @@ def _index_general(book: Book, fmt: PdfFormat) -> str:
     number = {k: ord(k) - 64 if k.isalpha() else "" for k, _ in letters}   # onglets comme au dictionnaire
     cells = "".join(rf"\navcase{{{number[k]}}}{{{k}}}{{idx-{k.lower()}}}" for k, _ in letters if k.isalpha())
     out.append(r"\gdef\navnombre{26}" + (rf"\gdef\navliens{{{cells}}}" if fmt.screen else r"\gdef\ongletcouleur{encre}"))
-    out.append(rf"\begin{{multicols}}{{{fmt.index_columns}}}\indexsize\raggedright\parskip=0pt")
+    out.append(rf"\begin{{multicols}}{{{fmt.index_columns}}}\lignesindex")
     for letter, entries in letters:
-        out.append(rf"\par\addpenalty{{-300}}\vspace{{7pt plus 2pt}}{{\noindent\couverturefont{_fs(15, 16)}\color{{foret}}\ancre{{idx-{letter.lower()}}}{letter}\par}}\nopagebreak\vspace{{1pt}}")
+        out.append(rf"\titreindex{{2}}{{3pt}}{{\dimexpr\topskip+\baselineskip}}{{\couverturefont{_fs(15, 16)}\color{{foret}}\ancre{{idx-{letter.lower()}}}{letter}}}{{}}")
         for e in entries:
-            text = rf"\textenglish{{{title(e.texte)}}}" if e.anglais else _index_title(e.texte)
+            text = rf"\textenglish{{{_index_title(e.texte)}}}" if e.anglais else _index_title(e.texte)
             tab = f"{{{number[letter]}}}{{{letter if number[letter] else ''}}}"
             mark = rf"\marque{tab}{{{title(e.texte)}}}"   # \textenglish ne passe pas dans une marque
             if e.renvoi:
-                out.append(rf"\idxr{{{e.cible}}}{{{text}{mark}}}{{{title(e.renvoi)}}}")
+                out.append(rf"\idxr{{{e.cible}}}{{{text}{mark}}}{{{_index_title(e.renvoi)}}}")
             else:
                 out.append(rf"\idx{{{e.cible}}}{{{text}{mark}}}")
     out.append(r"\end{multicols}")
@@ -441,13 +443,13 @@ def _index_categories(book: Book, fmt: PdfFormat) -> str:
                        "que dans le livre.")]
     for part, cats in reperes.index_categories(book):
         # Titre donné à multicols : il ne reste pas seul au bas d'une page (\endgraf : \par y est interdit).
-        heading = rf"\vspace{{8pt}}\noindent{{\titrefont{_fs(13, 15)}\color{{foret}}{escape(part.title)}\endgraf}}\vspace{{2pt}}"
-        out.append(rf"\begin{{multicols}}{{{fmt.index_columns}}}[{{{heading}}}][9\baselineskip]\indexsize\raggedright\parskip=0pt")
+        heading = rf"\vspace{{8pt}}\noindent{{\titrefont{_fs(13, 15)}\color{{foret}}{escape(part.title)}\endgraf}}\vspace{{4pt}}"
+        out.append(rf"\begin{{multicols}}{{{fmt.index_columns}}}[{{{heading}}}][9\baselineskip]\lignesindex")
         for cat, defs in cats:
             icon = book.taxonomy.pictogram(cat)
             picto = rf"\picto{{{icon}}}" if icon and (PICTOGRAMS_DIR / f"{icon}.pdf").exists() else ""
             name = escape(book.taxonomy.display(cat))
-            out.append(rf"\par\addpenalty{{-200}}\vspace{{6pt plus 2pt}}{{\categoriefont{_fs(8, 10)}{picto}{name}\marque{{}}{{}}{{{name}}}\par}}\nopagebreak\vspace{{1pt}}")
+            out.append(rf"\titreindex{{1}}{{1.5pt}}{{0.7\baselineskip}}{{\categoriefont{_fs(8, 10)}{picto}{name}}}{{\marque{{}}{{}}{{{name}}}}}")
             out += [rf"\idx{{{d.slug}}}{{{_index_title(d.title)}}}" for d in defs]
         out.append(r"\end{multicols}")
     return "\n".join(out)

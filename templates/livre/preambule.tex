@@ -216,10 +216,40 @@
   \else\ifnum\getpagerefnumber{fig:#3}=\getpagerefnumber{def:#2}\else\pageduschema{#3}\fi\fi}
 \newcommand{\entrygap}{\vspace{@@ECART_ENTREES@@ plus 1.5pt minus 0.5pt}}
 
-% Lignes d'index : entrée, puis autre nom suivi d'une flèche vers l'entrée
-\newcommand{\pageindex}[1]{\nobreak\hspace{0.7em}\hyperlink{#1}{\categoriefont\indexsize\pageref*{def:#1}}}
-\newcommand{\idx}[2]{\par\noindent\hangindent=2.5mm\hangafter=1\hyperlink{#1}{#2}\pageindex{#1}}
-\newcommand{\idxr}[3]{\par\noindent\hangindent=2.5mm\hangafter=1\hyperlink{#1}{\color{ecorce}#2~→ #3}\pageindex{#1}}
+% --- Index ----------------------------------------------------------------------------------
+% Le numéro de page s'aligne au bord droit de la colonne, sur la dernière ligne de l'entrée, et le
+% texte n'entre jamais dans sa place ; des points y mènent dans une colonne large. Une entrée trop
+% longue se coupe où il faut : un renvoi passe entier à la ligne, flèche en tête, et un tiret
+% commence la ligne au lieu de la finir.
+\newlength{\indexpage}\newlength{\indexretrait}\setlength{\indexretrait}{3mm}
+\newsavebox{\indexrenvoi}\newsavebox{\indexfleche}
+\newcommand{\lignesindex}{\indexsize\parskip=0pt\parindent=0pt
+  \settowidth{\indexpage}{\categoriefont\indexsize 000\ifdim\linewidth>55mm 0\else\kern3pt\fi}%
+  \sbox{\indexfleche}{→~}%
+  \rightskip=1\indexpage plus 1fil\relax \parfillskip=-1\indexpage\relax
+  \hyphenpenalty=10000 \exhyphenpenalty=200 \linepenalty=1000  % d'abord le moins de lignes possible
+  \lineskiplimit=-\maxdimen}  % lignes à pas constant, à la même hauteur d'une colonne à l'autre
+% Deux points par retrait : ils tombent à l'aplomb les uns des autres, même sur une deuxième ligne.
+\newcommand{\pointindex}{\hbox to 0.5\indexretrait{\hss\fontsize{4.5}{4.5}\selectfont.\hss}}
+\newcommand{\pointsindex}{\ifdim\linewidth>55mm \hskip 0.4em minus 0.4em
+  {\color{ecorce}\nobreak\leaders\hbox{\pointindex\pointindex}\hfill}\else\hfill\fi}
+\newcommand{\pageindex}[1]{\nobreak\pointsindex\nobreak\hbox to \indexpage{\hfil
+  \hyperlink{#1}{\categoriefont\indexsize\pageref*{def:#1}}}}
+\newcommand{\signeindex}[1]{\unskip\penalty100\ #1~}
+\newcommand{\ligneindex}{\par\noindent\hangindent=\indexretrait\hangafter=1\relax}
+\newcommand{\idx}[2]{\ligneindex\hyperlink{#1}{#2}\pageindex{#1}}
+% Autre nom d'une entrée, en gris, puis une flèche vers elle. Un renvoi plus long qu'une ligne en prend
+% plusieurs, alignées après la flèche.
+\newcommand{\idxr}[3]{\par\sbox{\indexrenvoi}{→~#3}%
+  \ifdim\wd\indexrenvoi>\dimexpr\linewidth-\indexretrait-\indexpage\relax
+    {\ligneindex\parfillskip=0pt plus 1fil\hyperlink{#1}{\color{ecorce}#2}\par}\nobreak
+    {\leftskip=\dimexpr\indexretrait+\wd\indexfleche\relax
+     \noindent\hyperlink{#1}{\llap{\usebox{\indexfleche}}#3}\pageindex{#1}\par}%
+  \else\ligneindex\hyperlink{#1}{{\color{ecorce}#2}\ \usebox{\indexrenvoi}}\pageindex{#1}\fi}
+% Titres dans l'index : lignes sautées avant, remontée, hauteur, texte, marque. Un nombre entier de lignes,
+% pour garder le pas ; en tête de colonne, un titre haut prend deux lignes au lieu de monter.
+\newcommand{\titreindex}[5]{\par\addpenalty{-300}\vspace{#1\baselineskip}%
+  \noindent\raisebox{#2}[#3][0.3\baselineskip]{#4}#5\par\nopagebreak}
 % Symbole ₿, absent d'Archivo : un B et deux traits en haut et en bas
 \newcommand{\btc}{\leavevmode\hbox{\rlap{\hskip0.17em\vrule width0.06em height0.80em depth-0.68em\hskip0.09em\vrule width0.06em height0.80em depth-0.68em}%
   \rlap{\hskip0.17em\vrule width0.06em height0.01em depth0.11em\hskip0.09em\vrule width0.06em height0.01em depth0.11em}B}}
