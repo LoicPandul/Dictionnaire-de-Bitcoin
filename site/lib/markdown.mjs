@@ -113,7 +113,9 @@ export function createRenderer({ linker = null, label = (x) => x, base = '', agr
         const svg = local.replace(/\.png$/, '.svg');
         const vectoriel = fichier && svg !== local && fs.existsSync(fichier.replace(/\.png$/, '.svg'));
         const src = `/${dossier}/${vectoriel ? svg : local}`;
-        return `<figure class="figure${credit ? ' figure--tiers' : ''}"><div class="figure-cadre"${credit ? '' : ' tabindex="0"'}><a href="${escapeHtml(src)}" aria-label="${escapeHtml(ouvrir)}"><img src="${escapeHtml(src)}" alt="${escapeHtml(text)}"${dims} loading="lazy" decoding="async"></a></div>${caption}<a class="figure-ouvrir" href="${escapeHtml(src)}">${escapeHtml(ouvrir)}</a></figure>`;
+        // L'image mène aussi à l'agrandissement, hors du chemin de Tab : le lien qui la suit fait le même travail, et son
+        // nom reste le texte alternatif du schéma, que les lecteurs d'écran lisent.
+        return `<figure class="figure${credit ? ' figure--tiers' : ''}"><div class="figure-cadre"${credit ? '' : ' tabindex="0"'}><a href="${escapeHtml(src)}" tabindex="-1"><img src="${escapeHtml(src)}" alt="${escapeHtml(text)}"${dims} loading="lazy" decoding="async"></a></div>${caption}<a class="figure-ouvrir" href="${escapeHtml(src)}">${escapeHtml(ouvrir)}</a></figure>`;
       },
       link({ href, title, tokens }) {
         const text = this.parser.parseInline(tokens);
