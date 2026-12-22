@@ -1,0 +1,9 @@
+uuid: "e28f45f4-144e-4332-8733-dc60a666763a"
+title: "BOLT CARD"
+slug: "bolt-card"
+category: "PAIEMENTS LIGHTNING"
+cross_references:
+  - "52153b66-22fb-4e2f-8176-5532f4335ab3"
+  - "479c7e36-dbd1-475b-90e0-a86572629741"
+  - "5169d872-cb3e-4bad-a934-6a448abaf1ca"
+version: "1"

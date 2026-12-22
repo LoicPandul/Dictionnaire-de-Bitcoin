@@ -1,0 +1,12 @@
+uuid: "0217722f-d34d-4d5b-9874-7b5b31449a39"
+title: "PAYMENT SECRET"
+slug: "payment-secret"
+category: "PAIEMENTS LIGHTNING"
+french_term: "SECRET DE PAIEMENT"
+cross_references:
+  - "5bfcb45e-7a25-4a11-98b6-8bd51b1f75b5"
+  - "0e7a1a88-0380-4058-83a0-efa7d8f3828e"
+  - "7b7cffc9-5562-449d-98fc-2877449883fe"
+  - "c54b2883-1aab-41b8-be01-f87deb67f3a8"
+  - "3324d1a5-005e-4453-809a-3c4ab2062282"
+version: "1"

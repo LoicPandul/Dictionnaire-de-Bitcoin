@@ -1,0 +1,13 @@
+uuid: "a8c8c301-accf-4795-b154-05776a423bb9"
+title: "FACTURE STATIQUE"
+slug: "facture-statique"
+category: "PAIEMENTS LIGHTNING"
+english_term: "STATIC INVOICE"
+cross_references:
+  - "dcc11d31-0350-4831-b2c9-d2ac081bf468"
+  - "7f92f5dd-c22e-4ea9-a2fd-fa42a897e11b"
+  - "f292cddc-9d6d-4fb9-a0ed-f263e94bb270"
+  - "7068dffb-5f16-4ad9-ab63-6581e745944d"
+  - "e1800b03-2ee9-4eee-8b3b-3dc4b6b4a103"
+  - "bddd07b1-ae8d-4a3c-af27-d325bec2ca14"
+version: "1"
