@@ -1,0 +1,1 @@
+Algorithme de cryptographie asymétrique de Rivest, Shamir et Adleman, qui permet de chiffrer et de signer grâce à la difficulté de factoriser de grands nombres. Bitcoin ne l'utilise pas : ses signatures reposent sur les courbes elliptiques.

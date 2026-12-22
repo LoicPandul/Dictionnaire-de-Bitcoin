@@ -1,0 +1,1 @@
+Schéma dans lequel un nombre minimal de participants, parmi un groupe, suffit à produire une signature unique, vérifiable avec une seule clé publique. La dépense ressemble alors à celle d'un portefeuille à clé unique.
