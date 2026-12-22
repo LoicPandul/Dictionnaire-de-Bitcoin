@@ -1,0 +1,1 @@
+Proposition de soft fork qui activerait ensemble `OP_TEMPLATEHASH`, `OP_CHECKSIGFROMSTACK` et `OP_INTERNALKEY` dans Tapscript, pour obtenir des signatures réattachables utiles aux surcouches comme LN-Symmetry.

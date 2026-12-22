@@ -1,0 +1,12 @@
+uuid: "222d668b-7f00-4963-bd50-71e4a48bb6b2"
+title: "BIP-0450"
+slug: "bip-0450"
+category: "BIP"
+cross_references:
+  - "da3bb49f-15b3-4613-8b1b-6fe164956ab0"
+  - "347c7ddf-f508-49d9-b773-5ff40eaaf775"
+  - "4eeab84e-7cb7-4de4-a3c4-ca35565fed65"
+  - "f77a8448-c9f7-42e9-8aad-c98b021d02d1"
+  - "bccb87c2-3cf6-4552-afd6-870130b962f9"
+  - "ab51af7f-85b2-4ac9-ac88-3b2217ff73cc"
+version: "1"

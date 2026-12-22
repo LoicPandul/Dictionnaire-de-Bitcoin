@@ -1,0 +1,5 @@
+Proposition de soft fork de Gregory Sanders, Antoine Poinsot et Steven Roose qui réunit 3 opcodes Tapscript en un seul déploiement : `OP_TEMPLATEHASH` (BIP-0446), `OP_CHECKSIGFROMSTACK` (BIP-0348) et `OP_INTERNALKEY` (BIP-0349).
+
+Leur combinaison permet des signatures réattachables, qui ne désignent pas l'UTXO dépensé et restent donc utilisables sur une autre sortie portant la même condition et la même clé interne. Les auteurs visent ainsi LN-Symmetry (Eltoo), de meilleurs *statechains*, des protocoles Ark moins interactifs et un passage plus simple de Lightning aux PTLC. Aucun nouveau drapeau SigHash n'est nécessaire, à la différence de l'approche de BIP-0118.
+
+L'ensemble rappelle le paquet LNHANCE, mais laisse de côté `OP_PAIRCOMMIT` (BIP-0442) et remplace `OP_CHECKTEMPLATEVERIFY` (BIP-0119) par `OP_TEMPLATEHASH`. Les auteurs préfèrent ce dernier, parce qu'il se limite à Tapscript, sans toucher aux contextes de script antérieurs, et reprend le calcul de signature de Taproot. En décembre 2026, BIP-0448 est un brouillon (*Draft*) et sa méthode d'activation reste à définir.

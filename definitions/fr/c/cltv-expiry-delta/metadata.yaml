@@ -1,0 +1,12 @@
+uuid: "833cfafa-b0e2-4f4c-8d67-6045f153fb38"
+title: "CLTV EXPIRY DELTA"
+slug: "cltv-expiry-delta"
+category: "PAIEMENTS LIGHTNING"
+cross_references:
+  - "6d6f32a0-761e-4ee4-a189-db65aebc23ef"
+  - "b9f5ce0a-baa4-4e12-8f4c-08c77ce82099"
+  - "0ff5943f-fb59-4b9b-b650-ffca2a5e82fb"
+  - "82a7f942-2049-4e83-8841-e88807cf61f4"
+  - "c514d1b9-8b58-47d2-a493-18d6e1e90a68"
+  - "1953c4ab-5d08-480c-9ede-ddc04ad4ab14"
+version: "1"

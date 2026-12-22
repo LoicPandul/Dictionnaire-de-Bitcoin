@@ -1,0 +1,11 @@
+uuid: "d52b6863-478e-4f58-826b-6fb9c4e70e82"
+title: "BIP-0445"
+slug: "bip-0445"
+category: "BIP"
+cross_references:
+  - "b3ffca6f-478c-4cb2-bbd7-bc5d47a7a6d6"
+  - "48c36e86-236f-4d8c-93f7-b3b4800c9240"
+  - "f0ac80de-658b-4cfc-ac53-f4d1e9553cb1"
+  - "48b21fa1-a1ab-4c4d-802c-1baeae4c7d41"
+  - "c5e6d0e7-7546-4f70-829b-c3618a56e9b0"
+version: "1"

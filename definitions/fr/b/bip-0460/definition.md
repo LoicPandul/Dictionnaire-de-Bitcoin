@@ -1,0 +1,5 @@
+Proposition de soft fork de Fabian Jahr qui crée la version 2 de témoin SegWit, dont les dépenses par chemin de clé, calquées sur Taproot, peuvent agréger leurs signatures entre les entrées d'une transaction (CISA). Une nouvelle version est nécessaire, car BIP-0341 impose à chaque dépense de ce type en version 1 sa propre signature.
+
+Chaque entrée choisit la demi-agrégation (BIP-0458), l'agrégation complète (BIP-0459) ou une signature ordinaire. La dernière entrée d'un groupe complète la signature agrégée, et son témoin se termine par un octet marqueur, `0xbc` ou `0xbd`. Avec 3 entrées en demi-agrégation, les 2 premières fournissent chacune 32 octets et la troisième 65, soit 129 octets, marqueur compris, au lieu de 192. Le message signé indique le mode choisi, ce qui empêche un tiers d'agréger une signature ordinaire sans l'accord de son auteur. Les dépenses par script ne sont pas agrégées.
+
+BIP-0460 est un brouillon (*Draft*) en décembre 2026. BIP-0360 visant lui aussi la version 2, ce numéro pourrait changer.

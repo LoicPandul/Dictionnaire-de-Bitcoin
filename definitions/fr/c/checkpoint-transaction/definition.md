@@ -1,0 +1,9 @@
+Transaction signée à l'avance et conservée hors chaîne, insérée entre un VTXO dépensé hors round et les nouveaux VTXO issus de ce paiement. Elle évite au serveur Ark d'avoir à publier une longue chaîne de transactions lorsqu'un utilisateur publie le début de cette chaîne après avoir cédé ce qui en découle.
+
+Sans elle, Alice pourrait se payer elle-même hors round des centaines de fois, rafraîchir tous les VTXO obtenus, puis lancer une sortie unilatérale limitée à son VTXO de départ. Pour faire valoir ses forfeit transactions, le serveur devrait publier toute la chaîne à ses frais, parfois plus de mille transactions, ou abandonner les fonds à Alice.
+
+Le paiement se fait donc en deux temps : la checkpoint transaction dépense le VTXO, puis une seconde transaction dépense la sortie du checkpoint et crée les nouveaux VTXO. Cette sortie conserve un chemin cosigné par l'utilisateur et le serveur, par lequel passe le paiement déjà signé, et ajoute un chemin que le serveur peut emprunter seul plus tard. Face à la sortie d'Alice, le serveur publie uniquement le checkpoint. Alice ne peut plus reprendre son ancien VTXO, et les bénéficiaires du paiement gardent leurs transactions.
+
+Les formes diffèrent. bark crée une sortie de checkpoint distincte pour le bénéficiaire et pour la monnaie rendue, que le serveur peut balayer seul à l'expiration. arkd construit pour chaque VTXO dépensé un checkpoint à une seule sortie de valeur, que le serveur peut reprendre après un délai relatif, d'environ sept jours sur le serveur principal d'Ark Labs en décembre 2026. Dans les deux cas, chaque paiement hors round allonge de deux transactions le chemin d'une sortie unilatérale.
+
+*En français, on peut parler de transaction de point de contrôle. Elle n'a aucun rapport avec les checkpoints autrefois codés en dur dans Bitcoin Core.*

@@ -1,0 +1,1 @@
+Valeur aléatoire que le destinataire d'un paiement Lightning place dans sa facture et que le payeur lui renvoie. Elle empêche un nœud intermédiaire de sonder le destinataire ou de lui faire accepter un paiement forgé.

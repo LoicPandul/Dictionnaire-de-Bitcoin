@@ -1,0 +1,1 @@
+Spécification du protocole de signature à seuil FROST pour les signatures Schnorr de BIP-0340 : un groupe suffisant de participants, sans qu'ils soient tous nécessaires, produit une signature ordinaire.

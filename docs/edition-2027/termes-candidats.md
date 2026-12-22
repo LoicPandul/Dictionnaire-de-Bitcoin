@@ -174,29 +174,48 @@ Candidats de cette liste qui ont désormais leur entrée :
 | Accumulateur cryptographique | `accumulateur-cryptographique` |
 | Agrégation de signatures | `agregation-de-signatures` |
 | Attaque par canal auxiliaire | `attaque-par-canal-auxiliaire` |
+| Attributable failures | `attributable-failures` |
 | Bridge | `bridge` |
 | Clé interne | `cle-interne` |
 | Clé NUMS | `nums-nothing-up-my-sleeve` |
+| CLTV expiry delta | `cltv-expiry-delta` |
 | CVE-2018-17144 | `cve-2018-17144` |
 | dbcache | `dbcache` |
 | Great Script Restoration | `great-script-restoration` |
 | Hashlock | `hashlock` |
+| Inbound fees | `inbound-fees` |
 | Introspection | `introspection` |
+| Low-R grinding | `bip-0461` |
 | MEV | `mev-miner-extractable-value` |
 | OP_CHECKCONTRACTVERIFY | `op-checkcontractverify-0xbb` |
+| OP_PAIRCOMMIT | `bip-0442` |
 | OP_TEMPLATEHASH | `op-templatehash-0xce` |
+| OP_TWEAKADD | `bip-0449` |
+| Payment secret | `payment-secret` |
+| Peer storage | `peer-storage` |
+| Pickhardt payments | `pickhardt-payments` |
 | Preuve de paiement | `preuve-de-paiement` |
 | Private broadcast | `private-broadcast` |
 | Reproducible builds | `reproducible-builds` |
 | Réutilisation de nonce | `reutilisation-de-nonce` |
 | Signature à seuil | `signature-a-seuil` |
+| SuperScalar | `superscalar` |
 | Taptree | `taptree` |
+| Timeout tree | `arbre-de-transactions` |
 | Transaction pré-signée | `transaction-pre-signee` |
 | Zero-fee commitments | `zero-fee-commitments` |
 
 Le canal zero-conf n'a pas d'entrée propre : `turbo-channel` le décrit déjà.
 
 18 autres termes, absents de cette liste, ont été rédigés en même temps : `bitcoin-org`, `crypto-anarchisme`, `cryptographie-asymetrique`, `firmware`, `gpu-graphics-processing-unit`, `handshake`, `hashprice`, `marche-des-frais`, `mica-markets-in-crypto-assets`, `mpc-multi-party-computation`, `not-your-keys-not-your-coins`, `pgp-pretty-good-privacy`, `plateforme-d-echange`, `reserve-de-valeur`, `rsa`, `signalement-obligatoire`, `sortie-unilaterale` et `testnet5`.
+
+Un second lot de 42 entrées couvre les BIP de 2025 et 2026, Ark et Lightning. Outre les termes du tableau, il ajoute :
+
+- BIP et bLIP : `bip-0128`, `bip-0138`, `bip-0139`, `bip-0323`, `bip-0332`, `bip-0333`, `bip-0361`, `bip-0376`, `bip-0392`, `bip-0393`, `bip-0394`, `bip-0445`, `bip-0448`, `bip-0450`, `bip-0451`, `bip-0460` et `blip-0042`.
+- Ark : `adresse-ark`, `arkade`, `bark`, `boarding`, `checkpoint-transaction`, `expiration-de-vtxo`, `hark-hash-lock-ark`, `offboarding`, `rafraichissement-de-vtxo` et `vhtlc-virtual-htlc`.
+- Lightning : `asset-group`, `bolt-card`, `facture-statique` et `routing-hint`.
+
+Les BIP-0095, 0391, 0440, 0441, 0446, 0458 et 0459 n'ont qu'un résumé dans la partie spécifications : une autre entrée explique déjà leur objet (`testnet5`, `bip-0393`, `great-script-restoration`, `op-templatehash-0xce`, `agregation-de-signatures`).
 
 ## Déjà couverts sous un autre nom
 

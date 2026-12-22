@@ -1,0 +1,12 @@
+uuid: "ffdb4a92-b67f-4d78-9b33-24f009ea3bdb"
+title: "BIP-0442"
+slug: "bip-0442"
+category: "BIP"
+cross_references:
+  - "8b83d40b-642e-41b1-b4ef-df25dc93d1c3"
+  - "c9cf3f68-6ddc-49f2-998d-0b11219e5b5b"
+  - "a066159b-a5a7-4e63-8e7e-fcf4c18611f1"
+  - "18060e03-d8e2-46d6-82fa-ce7949682cd6"
+  - "690901c5-0904-4da8-a5bd-4fea08588609"
+  - "99a3bd6d-d694-4ad9-8029-82d95b9a8ccf"
+version: "1"

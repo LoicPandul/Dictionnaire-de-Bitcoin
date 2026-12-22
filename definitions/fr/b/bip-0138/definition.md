@@ -1,0 +1,5 @@
+Spécification qui définit un chiffrement compact des données de portefeuille que la phrase mnémonique ne contient pas, en premier lieu les descripteurs et les politiques de portefeuille de BIP-0388, mais aussi les étiquettes. Pour un multisig, les clés seules ne suffisent pas à reconstruire les scripts. Ce chiffrement permet de répartir des copies du descripteur, y compris dans le cloud, sans révéler les adresses, les scripts ni le nombre de cosignataires.
+
+La clé de chiffrement se déduit des clés publiques du descripteur, et le détenteur d'une seule d'entre elles peut déchiffrer, sans mot de passe. Si Alice et Bob partagent un multisig, chacun ouvre la sauvegarde avec sa `xpub`. Le chiffrement emploie ChaCha20-Poly1305, et le contenu ne doit comporter aucune clé privée. Les clés qui apparaîtraient telles quelles sur la blockchain sont écartées, mais une `xpub` déjà connue d'un tiers, par exemple du serveur d'un logiciel, lui donne accès à la sauvegarde.
+
+Rédigé par Pyth, ce BIP est un brouillon (*Draft*) en décembre 2026. Liana écrit ses sauvegardes chiffrées de descripteur dans ce format depuis sa version 16.0.

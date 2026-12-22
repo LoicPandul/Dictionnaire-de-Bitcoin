@@ -1,0 +1,1 @@
+Nombre de blocs qu'un nœud Lightning exige entre l'expiration du HTLC reçu et celle du HTLC transmis. Cette marge lui laisse le temps de se faire payer en amont si un règlement a lieu sur la blockchain.

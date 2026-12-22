@@ -1,0 +1,5 @@
+Proposition d'un message pair-à-pair facultatif, `staletip`, par lequel un nœud signale à ses pairs les pointes de chaîne périmées récentes, c'est-à-dire le dernier en-tête d'une branche d'en-têtes valides restée hors de sa chaîne active. Ces branches renseignent sur la propagation des blocs : leur multiplication peut révéler un réseau congestionné, une partition ou du minage égoïste.
+
+Prenons 2 blocs trouvés à la même hauteur, dont le nœud d'Alice retient le premier. Elle envoie à Bob le haché du bloc d'où part la branche écartée, les en-têtes de cette branche et un indicateur précisant si elle peut fournir le bloc. Chaque en-tête omet le haché du précédent, que Bob reconstitue, et pèse 48 octets au lieu de 80. Bob vérifie ces en-têtes et peut télécharger le bloc, ce qui accélérerait une réorganisation vers cette branche.
+
+La prise en charge se négocie avec BIP-0434. Le texte recommande au plus 20 en-têtes par message et une profondeur maximale de 1 000 blocs. Signé Anthony Towns, w0xlt et Ram, BIP-0332 est un brouillon (*Draft*) en décembre 2026, que Bitcoin Core n'implémente pas.

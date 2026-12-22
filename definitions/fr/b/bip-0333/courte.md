@@ -1,0 +1,1 @@
+Proposition qui laisse chaque pair d'une connexion chiffrée BIP-0324 attribuer ses propres identifiants d'un octet aux messages qu'il envoie, afin d'économiser de la bande passante sans modifier la table commune.

@@ -1,0 +1,1 @@
+Proposition d'un message pair-à-pair facultatif, `staletip`, par lequel un nœud signale à ses pairs les branches périmées récentes, utiles pour observer la propagation des blocs et préparer une réorganisation.
