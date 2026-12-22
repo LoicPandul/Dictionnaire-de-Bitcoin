@@ -75,7 +75,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="secondaire" data-libelle="prof-titre" x="32" y="88">Profondeur</text>
     <rect class="structure" x="496" y="62" width="48" height="32"/>
     <text class="secondaire" x="560" y="88">= clé + code de chaîne</text>
-    <text class="secondaire" x="1248" y="88" text-anchor="end"><tspan class="mono" font-weight="700">'</tspan> = dérivation renforcée</text>
+    <text class="secondaire" x="1248" y="88" text-anchor="end"><tspan class="mono" font-weight="700">'</tspan> = dérivation endurcie</text>
     <!-- PROFONDEUR -->
     <g class="profondeurs" text-anchor="middle">
       <text class="etiquette" data-niveau="prof" x="68" y="179">0</text>

@@ -82,7 +82,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="flux" d="M792 176 H1100"/>
     <rect class="secret" x="840" y="144" width="216" height="64" rx="8"/>
     <text class="etiquette" x="948" y="187" text-anchor="middle">préimage s</text>
-    <text class="mono" x="948" y="256" text-anchor="middle">SHA-256(s) = h</text>
+    <text class="mono" x="948" y="256" text-anchor="middle">SHA256(s) = h</text>
     <circle class="acteur" cx="1176" cy="176" r="72"/>
     <text class="etiquette" x="1176" y="187" text-anchor="middle">Bob</text>
     <path class="flux" d="M608 304 V432 H220"/>

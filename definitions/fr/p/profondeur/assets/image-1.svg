@@ -75,7 +75,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     
     <rect class="structure" x="496" y="62" width="48" height="32"/>
     <text class="secondaire" x="560" y="88">= clé + code de chaîne</text>
-    <text class="secondaire" x="1248" y="88" text-anchor="end"><tspan class="mono" font-weight="700">'</tspan> = dérivation renforcée</text>
+    <text class="secondaire" x="1248" y="88" text-anchor="end"><tspan class="mono" font-weight="700">'</tspan> = dérivation endurcie</text>
     <path class="sujet" d="M32 52 H240 V120 H104 V896 H32 Z"/>
     <text class="nom-sujet" data-libelle="prof-titre" x="48" y="99">Profondeur</text>
     <g class="profondeurs" text-anchor="middle">

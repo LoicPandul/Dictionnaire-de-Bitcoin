@@ -166,6 +166,6 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 <text class="etiquette" x="785.0" y="848" text-anchor="middle">+</text>
 <path class="structure" style="fill:none" d="M32 872 H1248"/>
 <rect class="sujet" x="32" y="896" width="1216" height="88"/>
-<text class="nom-sujet" x="640.0" y="952" text-anchor="middle">Anonset prospectif : 13 UTXOs</text>
+<text class="nom-sujet" x="640.0" y="952" text-anchor="middle">Anonset prospectif : 13 UTXO</text>
   </g>
 </svg>

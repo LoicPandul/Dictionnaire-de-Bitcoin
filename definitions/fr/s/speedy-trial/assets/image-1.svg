@@ -73,7 +73,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   <g id="schema">
     <rect class="sujet" x="32" y="48" width="488" height="256"/>
     <text class="nom-sujet" x="56" y="104">Fenêtre de vote</text>
-    <text class="secondaire sur-sujet" x="56" y="148">3 mois au plus</text>
+    <text class="secondaire sur-sujet" x="56" y="148">environ 3 mois</text>
     <rect class="structure" x="56" y="184" width="136" height="96"/>
     <text class="secondaire" x="124" y="242" text-anchor="middle">&lt; 90 %</text>
     <rect class="structure" x="208" y="184" width="136" height="96"/>

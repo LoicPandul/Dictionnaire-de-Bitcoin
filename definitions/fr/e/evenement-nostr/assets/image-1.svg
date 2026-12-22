@@ -101,11 +101,11 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="mono" x="640" y="527">"gm"</text>
     <text class="mono" x="640" y="599">908a15e4…6c1d</text>
 
-    <!-- Hachage : accolade sur les cinq champs, SHA-256, retour vers id -->
+    <!-- Hachage : accolade sur les cinq champs, SHA256, retour vers id -->
     <path class="structure" fill="none" d="M976 200 H992 V536 H976"/>
     <path class="lien" d="M992 372 H1030"/>
     <rect class="structure" x="1032" y="332" width="216" height="80"/>
-    <text class="etiquette" x="1140" y="383" text-anchor="middle">SHA-256</text>
+    <text class="etiquette" x="1140" y="383" text-anchor="middle">SHA256</text>
     <path class="lien" d="M1140 332 V156 H962"/>
 
     <!-- Signature : id + clé privée -> sig -->
@@ -118,8 +118,8 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="etiquette" x="216" y="727" text-anchor="middle">Clé privée</text>
     <path class="lien" d="M216 680 V634"/>
 
-    <!-- Vérification par les relais -->
-    <text class="annotation" x="1248" y="712" text-anchor="end">vérifiée par les relais</text>
+    <!-- Vérification par les clients -->
+    <text class="annotation" x="1248" y="712" text-anchor="end">vérifiée par les clients</text>
     <path class="fleche-note" d="M1060 680 Q1030 620 966 604"/>
   </g>
 </svg>

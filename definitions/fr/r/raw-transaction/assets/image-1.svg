@@ -104,6 +104,6 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- TXID -->
     <rect class="structure" x="32" y="352" width="1216" height="88"/>
     <text class="etiquette" x="584" y="407" text-anchor="end">TXID</text>
-    <text class="mono" x="616" y="407">double SHA-256</text>
+    <text class="mono" x="616" y="407">double SHA256</text>
   </g>
 </svg>

@@ -156,7 +156,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="nom-sujet" x="640" y="82" text-anchor="middle">Racine de Merkle</text>
     <text class="secondaire sur-sujet" x="640" y="124" text-anchor="middle">HASH 1-2-3-4-5-6-7-8</text>
     <text class="annotation" x="40" y="64">paire concaténée,</text>
-    <text class="annotation" x="40" y="100">puis SHA-256 double</text>
+    <text class="annotation" x="40" y="100">puis double SHA256</text>
     <path class="fleche-note" d="M200 116 Q 230 176 326 184"/>
     <rect class="structure" x="968" y="56" width="272" height="64"/>
     <text class="etiquette" x="1104" y="99" text-anchor="middle">En-tête du bloc</text>

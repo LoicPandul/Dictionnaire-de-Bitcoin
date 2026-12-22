@@ -109,6 +109,6 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="etiquette" x="1076" y="235" text-anchor="middle">Filtre n</text>
 
     <path class="fleche-note" d="M920 640 Q 1000 636 1012 606"/>
-    <text class="annotation" x="904" y="650" text-anchor="end">double SHA-256 du hash du filtre et de l'en-tête précédent</text>
+    <text class="annotation" x="904" y="650" text-anchor="end">double SHA256 du hash du filtre et de l'en-tête précédent</text>
   </g>
 </svg>

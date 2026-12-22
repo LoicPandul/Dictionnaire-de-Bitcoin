@@ -74,7 +74,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- Sujet -->
     <rect class="sujet" x="104" y="32" width="800" height="128"/>
     <text class="nom-sujet" x="504" y="86" text-anchor="middle">Clé publique tweakée</text>
-    <text class="mono sur-sujet" x="504" y="134" text-anchor="middle">P' = P + tG</text>
+    <text class="mono sur-sujet" x="504" y="134" text-anchor="middle">Q = P + tG</text>
     <text class="annotation" x="960" y="84">dépensable :</text>
     <text class="annotation" x="960" y="120">signature Schnorr</text>
     <text class="annotation" x="960" y="156">ou script</text>

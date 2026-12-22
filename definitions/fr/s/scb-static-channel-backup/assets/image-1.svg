@@ -109,7 +109,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <rect class="structure" x="32" y="420" width="348" height="136"/>
     <text class="etiquette" x="206" y="478" text-anchor="middle">Portefeuille</text>
-    <text class="etiquette" x="206" y="518" text-anchor="middle">onchain</text>
+    <text class="etiquette" x="206" y="518" text-anchor="middle">on-chain</text>
 
     <!-- Limite -->
     <text class="annotation" x="1024" y="352" text-anchor="end">Pair hors ligne : fonds bloqués</text>

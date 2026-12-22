@@ -92,7 +92,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <text class="etiquette" x="800" y="424">Nœud élagué</text>
     <text class="secondaire" x="800" y="464">blocs récents</text>
-    <text class="etiquette" x="800" y="504">≥ 550 Mo</text>
+    <text class="etiquette" x="800" y="504">≥ 550 Mio</text>
 
     <text class="etiquette" x="1040" y="424">Nœud SPV</text>
     <text class="secondaire" x="1040" y="464">en-têtes seuls</text>

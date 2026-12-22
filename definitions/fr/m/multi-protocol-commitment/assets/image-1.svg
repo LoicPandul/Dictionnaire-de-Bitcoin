@@ -114,7 +114,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <rect class="structure" x="320" y="616" width="640" height="216"/>
     <rect class="structure" x="400" y="640" width="480" height="112"/>
     <text class="etiquette" x="640" y="688" text-anchor="middle">Sortie avec engagement</text>
-    <text class="mono" x="640" y="732" text-anchor="middle">a1b2c3d4…f9e0</text>
+    <text class="secondaire" x="640" y="732" text-anchor="middle">hash dérivé de la racine</text>
     <text class="etiquette" x="640" y="804" text-anchor="middle">Transaction Bitcoin</text>
     <path class="flux" d="M640 520 L640 638"/>
   </g>

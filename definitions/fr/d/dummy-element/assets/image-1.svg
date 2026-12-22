@@ -104,6 +104,6 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="1100" y="560">puis dépile</text>
     <text class="annotation" x="1100" y="600">1 de plus</text>
     <text class="annotation" x="556" y="784" text-anchor="middle">élément factice, jamais lu</text>
-    <text class="annotation" x="556" y="824" text-anchor="middle">doit être vide depuis BIP-147</text>
+    <text class="annotation" x="556" y="824" text-anchor="middle">doit être vide depuis BIP-0147</text>
   </g>
 </svg>

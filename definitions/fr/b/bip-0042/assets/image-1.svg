@@ -80,7 +80,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- Graduations des halvings -->
     <path class="lien" style="marker-end:none" d="M300 536 v12 M400 536 v12 M500 536 v12 M600 536 v12 M720 536 v12 M880 536 v12"/>
     <text class="etiquette" x="32" y="584">Halving</text>
-    <text class="etiquette" x="32" y="112">Récompense par bloc</text>
+    <text class="etiquette" x="32" y="112">Subvention par bloc</text>
     <text class="secondaire" x="300" y="584" text-anchor="middle">1</text>
     <text class="secondaire" x="400" y="584" text-anchor="middle">2</text>
     <text class="secondaire" x="500" y="584" text-anchor="middle">3</text>
