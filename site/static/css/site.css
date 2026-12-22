@@ -627,9 +627,8 @@ a.etiquette { text-decoration: underline; text-decoration-thickness: 1px; }
   .reperes-court { display: block; order: -1; font-size: 14px; font-weight: 600; font-stretch: 100%; color: var(--doux); }
   .reperes-prec .reperes-court::before { content: '← '; }
   .reperes-suiv .reperes-court::after { content: ' →'; }
-  .reperes-nom { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: break-word; font-size: 14px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .reperes-nom { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: break-word; font-size: 14px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   .reperes a { white-space: normal; text-decoration: none; }
-  .reperes a wbr { display: inline; }
 }
 .reperes-lettre { display: grid; place-items: center; width: 44px; height: 44px; background: var(--choisi); color: var(--sur-choisi); font: 900 26px/1 var(--archivo); font-stretch: 62%; text-decoration: none; }
 @media (hover: hover) { .reperes-lettre:hover { background: var(--lien-survol); color: var(--fond); } }
@@ -831,7 +830,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .lettre-info { display: grid; gap: 14px; align-content: end; justify-items: start; min-width: 0; }
 .lettre-titre { font-size: var(--t-titre); line-height: 0.95; }
 .lettre-info .enonce { max-width: 34ch; }
-@media (min-width: 1024px) { .lettre-tete { column-gap: clamp(28px, 3.5vw, 56px); padding-bottom: 36px; } }
+@media (min-width: 1024px) { .lettre-tete { column-gap: clamp(28px, 3.5vw, 56px); padding-bottom: 36px; align-items: last baseline; } }
 @media (max-width: 639px) {
   .lettre-tete { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   .grande-lettre { font-size: 104px; }
@@ -917,7 +916,7 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
 .recherche-champ .ico { flex: none; }
 .recherche-champ input { flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; font-size: 20px; outline: none; -webkit-appearance: none; appearance: none; }
 .recherche-champ input::placeholder { color: var(--doux); opacity: 1; }
-.recherche-champ:focus-within { outline: 3px solid var(--anneau); outline-offset: 2px; }
+.recherche-champ:focus-within { outline: 3px solid var(--anneau); outline-offset: 0; }
 .recherche-fermer { flex: none; height: 44px; padding: 0 12px; border: 0; background: var(--surface); color: var(--texte); font-size: var(--t-note); font-weight: 600; }
 .recherche-ligne { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 44px; margin-top: -8px; padding: 0 16px; flex: none; }
 .recherche-ligne:not(:has(.recherche-etat:not(:empty))) { display: none; }
@@ -1328,6 +1327,8 @@ sup.ordinal { font-size: 0.72em; line-height: 0; vertical-align: super; }
   .sous-index ul, .filtres { flex-wrap: wrap; overflow: visible; }
 }
 @media (min-width: 1280px) and (min-height: 501px) { .index-az ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(auto, 1fr); } }
+/* Rien que des centaines de BIP : des étiquettes à leur largeur, comme l'index des lettres. */
+@media (min-width: 640px) { .index-az--bip ol { display: flex; } .index-az--bip li { flex: none; } .index-az--bip a[aria-label^='BIP'] { padding-inline: 14px; } }
 /* Années de la chronologie : des étiquettes de longueurs différentes (« Avant 2009 ») ; une seule ligne, chaque case à
    la largeur de la sienne, qui défile quand elle ne tient pas : sa hauteur ne change pas et les ancres restent justes. */
 .index-annees { padding-inline: 0; padding-block: 0; }

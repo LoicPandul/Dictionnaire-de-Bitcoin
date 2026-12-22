@@ -113,3 +113,64 @@ Rien pour ces pages.
 - Contrastes sous 4,5:1 : 0, en clair et en sombre. Focus sans contour : 0.
 - Cibles sous 44 px : le script en compte sur la chronologie (« TOR », « BIP »…), mais ce sont des liens courts dont le `::after` donne déjà 44 px de large (mesuré : 44 px) ; le script mesure la boîte du texte.
 - `npm run check` : « Tout est conforme ».
+
+## Passe du 22 décembre 2026 : trouver, comprendre, passer au terme lié
+
+Nouvel audit à 390, 768 et 1 440 px, en français et en anglais, en clair et en sombre, trié par gêne réelle pour ces trois gestes. La direction ne change pas.
+
+### Trouver un terme
+
+| Largeur | Constat | Phase | Suite |
+| --- | --- | --- | --- |
+| Toutes | Sur 188 requêtes courantes, 39 ne plaçaient pas le bon terme en tête (« lightning », « ligthning », « noeuds », « 24 mots », « c'est quoi un utxo »). | 1 | **Corrigé** : pluriels, lettres inversées, mots vides, termes visés, synonymes anglais (« Moteur de recherche », section 19 de `direction.md`). 198 sur 198, dix requêtes ajoutées. |
+| Toutes | En 3G lente, la fenêtre de recherche restait vide pendant 4 s : l'index complet devait arriver avant le premier résultat. | 1 | **Corrigé** : les noms d'abord (28 Ko au lieu de 136), les résumés ensuite. |
+| Toutes | Un échec de chargement laissait la recherche muette. | 1 | **Corrigé** : un message, et un nouvel essai à la frappe suivante. |
+| Toutes | « BIP-0032 » seul en tête de page, dans les listes et dans les résultats ; son nom ne se cherchait pas. | 1 | **Corrigé** : le nom officiel suit le numéro partout, et la recherche le trouve. |
+| 390 | Cinq résultats par écran ; l'autre nom tantôt à côté de la catégorie, tantôt dessous. | 2 | **Corrigé** : trois lignes par résultat, dans le même ordre, six par écran. |
+| Toutes | Aucun passage de la fenêtre à la page de recherche et à ses filtres. | 2 | **Corrigé** : « Tout voir », dès huit résultats. |
+| Toutes | Page de recherche : les résultats poussaient la page en arrivant (décalage 0,305). | 2 | **Corrigé** : la place est tenue (0,000). |
+| Toutes, EN | Des résumés en français au milieu des résultats et des listes, sans le dire. | 2 | **Corrigé** : « In French » devant chacun. |
+| 1440 | Catégorie BIP : 22 lettres éteintes autour de quatre repères rognés (0000, 0100, 0300, 0400). | 2 | **Corrigé** : seulement les centaines, en toutes lettres (« 0000 à 0099 »). |
+| 390 | Catégorie BIP : « Pour commencer » ne montrait que des numéros. | 2 | **Corrigé** : le numéro et le nom. |
+| 390 | Champ de recherche actif : trois cadres l'un dans l'autre. | 3 | **Corrigé** : l'anneau de focus touche le cadre. |
+
+### Comprendre
+
+| Largeur | Constat | Phase | Suite |
+| --- | --- | --- | --- |
+| Papier | Imprimée depuis le thème sombre, une définition sortait en jaune et gris clair sur blanc. | 1 | **Corrigé** : toujours en clair, avec les termes liés et la référence à citer. |
+| 390 | Formules et tableaux larges coupés sans signe qu'il reste à voir. | 1 | **Corrigé** : comme les schémas, pleine largeur et filet vert à droite ; les flèches du clavier les font défiler. |
+| Toutes | Le texte sautait à l'arrivée des polices (décalage 0,346 sur `/signature-de-lamport/`). | 2 | **Corrigé** en partie : polices de repli aux mêmes proportions (0,190) ; quelques lignes se recoupent encore. |
+| Toutes | Lecteur d'écran : « Agrandir le schéma » remplaçait le texte alternatif, et le clavier s'y arrêtait deux fois. | 2 | **Corrigé**. |
+| Toutes | Résumés coupés à une fausse fin de phrase, ou réduits au sigle déplié. | 3 | **Corrigé**. |
+
+### Passer à un terme lié
+
+| Largeur | Constat | Phase | Suite |
+| --- | --- | --- | --- |
+| 390 et 768 | La place dans le livre passait avant les termes associés. | 1 | **Corrigé** : les termes associés suivent le texte, la place dans le livre ferme la page. |
+| 390 | Mots-repères : « OP_ / CHECKHASHVERIFY – / CHV », sur trois lignes. | 3 | **Corrigé** : deux lignes au plus, coupées entre les mots. |
+| 1440 | La grande lettre et son texte ne se posaient pas sur la même ligne. | 3 | **Corrigé** : même ligne de base. |
+
+### Laissé
+
+| Largeur | Constat | Raison |
+| --- | --- | --- |
+| 1440 | La colonne de droite se vide quand on défile. | Choix de la section 19 de `direction.md` : la marge ne colle plus. |
+| Toutes | « Renvoient ici » : des numéros de BIP sans leur nom. | Avec des noms de 30 à 85 signes, la liste tiendrait trois fois plus de place au téléphone. |
+| 390 | Les schémas larges défilent au lieu de tenir dans l'écran. | Réduits à 390 px, leurs textes tomberaient à 9 px ; « Agrandir le schéma » les montre en entier. Un tracé vertical relève des schémas eux-mêmes. |
+| Toutes, sombre | Les schémas sur une carte blanche. | Choix de la section 18 : ils sont dessinés sur blanc. |
+
+### À décider
+
+1. La définition courte en tête de page, avant le texte long.
+2. Un champ pour filtrer les BIP par numéro ou par mot sur `/specifications/bip/` : au téléphone, 219 pastilles à faire défiler.
+3. Un lien « Lettres » dans la barre sur ordinateur, où l'alphabet n'est qu'en pied de page.
+4. `/categorie/bip/` (194 définitions) et `/specifications/bip/` (219 documents) : deux pages « BIP » à distinguer par leur titre.
+
+### Contrôles
+
+- axe (WCAG 2.2 AA et bonnes pratiques) : 9 règles en défaut avant, 0 après.
+- Clavier : `/` et `Ctrl K`, flèches, Entrée, Échap, retour du focus, contour visible à chaque arrêt.
+- `npm run check` : « Tout est conforme », 0 lien cassé. Il contrôle aussi l'index de recherche (une page par terme, autant de résumés que de termes).
+- Poids compressé : CSS et `site.js` 30,6 → 30,0 Ko, `accueil.js` 5,9 → 4,8 Ko, index complet 135,6 → 132,7 Ko, `/utxo/` 10,3 → 10,4 Ko, `/lettre/b/` 33,2 → 35,0 Ko (le nom de 197 BIP).

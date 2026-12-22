@@ -629,15 +629,18 @@ export function categoryPage(cat, note, { assets, jsonLd, letters, total, catego
   const label = categoryLabel(cat.name);
   const groups = groupEntries(cat.defs, 'une');
   // Barre d'index collante : une entrée par groupe (lettres, et centaines pour les BIP).
-  // Toutes les lettres restent à leur place (les absentes, désactivées) ; les BIP ajoutent leurs centaines.
+  // Toutes les lettres restent à leur place (les absentes, désactivées) ; les BIP ajoutent leurs centaines,
+  // et une catégorie qui n'a que des BIP n'a que ces centaines, en toutes lettres.
+  const quedesBip = groups.length > 1 && groups.every((g) => g.key.startsWith('BIP-'));
   const ancres = new Map();
   groups.forEach((g, i) => (g.keys || [g.key]).forEach((k) => ancres.set(k, `#groupe-${i + 1}`)));
   const cases = [];
-  for (const l of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+  if (quedesBip) for (const g of groups) cases.push(`<li><a href="${ancres.get(g.key)}" aria-label="${h(g.label)}">${h(g.label.replace(/^BIP-/, ''))}</a></li>`);
+  else for (const l of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
     cases.push(ancres.has(l) ? `<li><a href="${ancres.get(l)}">${l}</a></li>` : `<li><span class="absente" aria-hidden="true">${l}</span></li>`);
     if (l === 'B') for (const g of groups) if (g.key.startsWith('BIP-')) cases.push(`<li><a href="${ancres.get(g.key)}" aria-label="${h(g.label)}">${g.key.slice(4)}</a></li>`);
   }
-  const indexGroupes = `<nav class="index-az" aria-label="${h(t.lettresCategorie(label))}"><ol>${cases.join('')}</ol></nav>`;
+  const indexGroupes = `<nav class="index-az${quedesBip ? ' index-az--bip' : ''}" aria-label="${h(t.lettresCategorie(label))}"><ol>${cases.join('')}</ol></nav>`;
   // Le rayon : les catégories de la même partie du livre.
   const voisines = part ? part.cats : categories;
   const rayon = `<nav class="rayon" aria-labelledby="rayon-titre"><h2 class="rayon-titre" id="rayon-titre">${part ? h(partieTitre(part)) : t.lesNCategories(categories.length)}</h2><ul>${voisines
