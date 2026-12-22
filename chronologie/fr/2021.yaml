@@ -104,7 +104,7 @@ events:
 
   - date: "2021-11-14"
     title: "Activation de Taproot"
-    text: "Le bloc 709 632, miné par F2Pool à 5 h 15 UTC, active Taproot : les signatures de Schnorr (BIP-0340), Taproot (BIP-0341) et Tapscript (BIP-0342) entrent en vigueur. Plusieurs grands pools n'incluent d'abord aucune dépense Taproot dans leurs blocs."
+    text: "Le bloc 709 632, miné par F2Pool à 5 h 15 UTC, active Taproot : les signatures de Schnorr (BIP-0340), Taproot (BIP-0341) et Tapscript (BIP-0342) entrent en vigueur. Plusieurs grandes pools n'incluent d'abord aucune dépense Taproot dans leurs blocs."
     related: ["taproot", "soft-fork", "bip-0340", "bip-0341", "bip-0342", "p2tr", "tapscript"]
     sources:
       - "https://mempool.space/block/709632"

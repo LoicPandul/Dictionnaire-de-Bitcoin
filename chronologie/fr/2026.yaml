@@ -48,7 +48,7 @@ events:
 
   - date: "2026-04-19"
     title: "Sortie de Bitcoin Core 31.0 et du *cluster mempool*"
-    text: "Bitcoin Core 31.0 réimplémente la mempool selon le modèle du *cluster mempool* : les limites d'ascendants et de descendants laissent place à des grappes de 64 transactions et 101 kvB au plus. La version ajoute l'option `-privatebroadcast` et relève le `-dbcache` par défaut à 1 024 Mio."
+    text: "Bitcoin Core 31.0 adopte le *cluster mempool* : les limites d'ancêtres et de descendants laissent place à des grappes de 64 transactions et 101 kvB au plus. La version ajoute l'option `-privatebroadcast` et relève le `-dbcache` par défaut à 1 024 Mio dès 4 Gio de mémoire vive."
     related: ["bitcoin-core", "cluster-mempool", "mempool", "politique-de-mempool"]
     sources:
       - "https://bitcoincore.org/en/2026/04/19/release-31.0/"
@@ -57,7 +57,7 @@ events:
 
   - date: "2026-05-22"
     title: "BIP-0054 (Consensus Cleanup) passe au statut Complete"
-    text: "BIP-0054, qui corrige l'attaque *timewarp*, la validation lente de certains scripts, les transactions de 64 octets et les coinbases en double, passe au statut *Complete*. C'est le soft fork le plus avancé de 2026, mais aucun paramètre d'activation n'est fixé au 25 octobre."
+    text: "BIP-0054, qui corrige l'attaque *timewarp*, la validation lente de certains scripts, les transactions de 64 octets et les coinbases en double, passe au statut *Complete*. En décembre 2026, ce soft fork n'a toujours aucun paramètre d'activation."
     related: ["bip-0054", "consensus-cleanup", "time-warp", "soft-fork"]
     sources:
       - "https://github.com/bitcoin/bips/pull/2172"
@@ -66,10 +66,35 @@ events:
 
   - date: "2026-08-08"
     title: "Échec de BIP-0110, ses nœuds partent sur une chaîne minoritaire"
-    text: "Au bloc 961 632, début de la signalisation obligatoire de BIP-0110, les nœuds qui l'appliquent rejettent un bloc d'AntPool sans le bit 4, alors que 2,53 % des blocs avaient signalé. Leur branche cale à deux blocs, et Luke Dashjr est retiré des éditeurs de BIP le 10 août."
+    text: "Au bloc 961 632, début du signalement obligatoire de BIP-0110, les nœuds qui l'appliquent rejettent un bloc d'AntPool sans le bit 4, alors que 2,53 % des blocs signalaient. Leur branche ne compte que 4 blocs le 12 août. Luke Dashjr est retiré des éditeurs de BIP dès le 10."
     related: ["bip-0110", "bitcoin-knots", "soft-fork", "fork"]
     sources:
       - "https://mempool.space/block/00000000000000000000d1e01392faa65ceeaed307f0a3159144b84146ff24ba"
       - "https://www.theblock.co/news/ecosystems/2026-08-08-bitcoins-bip-110-supporters-split-onto-minority-chain-as-main-network-pulls-ahead-411213"
       - "https://bitcoinmagazine.com/news/bip110-stalls-bitcoin-miners-do-not-follow"
       - "https://github.com/bitcoin/bips/pull/2248"
+
+  - date: "2026-09-02"
+    title: "Bitcoin Knots change de preuve de travail par un hard fork"
+    text: "Bitcoin Knots 29.4.1 remplace `SHA256` par `BLAKE2b` dans la preuve de travail de la chaîne minoritaire issue de BIP-0110. Ce hard fork s'applique depuis le bloc 961 640, miné le 30 août. Le logiciel de Luke Dashjr n'est plus compatible avec Bitcoin Core."
+    related: ["bitcoin-knots", "bip-0110", "hard-fork", "preuve-de-travail"]
+    sources:
+      - "https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508"
+      - "https://bitcoin-takeover.com/bitcoin-blake2b-the-fork-that-fired-the-miners/"
+      - "https://www.cryptolexicon.org/en/blog/bitcoin-blake2b-hard-fork-knots-29-4-1-what-miners-need-to-know/"
+
+  - date: "2026-12-03"
+    title: "Neuf développeurs donnent la priorité aux signatures post-quantiques"
+    text: "Neuf développeurs, dont Pieter Wuille, Matt Corallo et Tim Ruffing, font des signatures post-quantiques dans Bitcoin leur première priorité. Ils annoncent des propositions d'ici fin janvier 2027, signent à titre personnel et disent n'avoir connaissance d'aucune attaque concrète."
+    related: ["signature-post-quantique", "migration-post-quantique"]
+    sources:
+      - "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166"
+      - "https://bitcoinops.org/en/newsletters/2026/12/04/"
+
+  - date: "2026-12-17"
+    title: "Waystone, un projet de cryptographie plus forte pour Bitcoin"
+    text: "Pieter Wuille publie, au nom d'un groupe de développeurs, Waystone : une sortie P2MR dont les clés reposent sur la courbe P-521, sur les signatures SHRINCS à base de hachage ou sur les deux. La courbe secp256k1 peut s'y ajouter, mais jamais servir seule."
+    related: ["p2mr", "shrincs", "signature-post-quantique", "migration-post-quantique"]
+    sources:
+      - "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789"
+      - "https://bitcoinops.org/en/newsletters/2026/12/18/"

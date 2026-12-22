@@ -75,8 +75,8 @@ events:
       - "https://mempool.space/block/000000000021d821ec06be7173f413690bc5c4bc648dfa70b3b6763236f055b7"
 
   - date: "2010-11-27"
-    title: "Annonce du premier *pool* de minage, futur Slush Pool"
-    text: "Marek Palatinus, alias slush, annonce sur bitcointalk un serveur de minage coopératif qui s'appuie sur `getwork`. Les mineurs y mettent leur puissance en commun et se partagent chaque récompense de 50 BTC au prorata de leur travail. Ce *pool* deviendra Slush Pool, puis Braiins Pool."
+    title: "Annonce de la première *pool* de minage, future Slush Pool"
+    text: "Marek Palatinus, alias slush, annonce sur bitcointalk un serveur de minage coopératif qui s'appuie sur `getwork`. Les mineurs y mettent leur puissance en commun et se partagent chaque récompense de 50 BTC au prorata de leur travail. Cette *pool* deviendra Slush Pool, puis Braiins Pool."
     related: ["mining-pool", "braiins-pool", "getwork", "bpm-bitcoin-pooled-mining"]
     sources:
       - "https://bitcointalk.org/index.php?topic=1976.0"

@@ -24,7 +24,7 @@ events:
 
   - date: "2024-04-20"
     title: "Quatrième halving au bloc 840 000 et lancement des Runes"
-    text: "ViaBTC mine le bloc 840 000 à 00 h 09 UTC et la récompense passe de 6,25 à 3,125 BTC. Le protocole de jetons Runes de Casey Rodarmor démarre au même bloc : la course aux premières gravures y porte les frais au record de 37,6 BTC."
+    text: "ViaBTC mine le bloc 840 000 à 00 h 09 UTC et la subvention passe de 6,25 à 3,125 BTC. Le protocole de jetons Runes de Casey Rodarmor démarre au même bloc : la course aux premières gravures y porte les frais à 37,6 BTC, environ 2,4 millions de dollars."
     related: ["halving", "runes", "recompense-de-bloc"]
     sources:
       - "https://mempool.space/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5"

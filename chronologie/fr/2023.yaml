@@ -12,7 +12,7 @@ events:
       - "https://bitcoinops.org/en/newsletters/2023/01/18/"
 
   - date: "2023-01-20"
-    title: "Les inscriptions Ordinals arrivent sur le réseau principal"
+    title: "Les inscriptions Ordinals sont prêtes pour le réseau principal"
     text: "Casey Rodarmor publie ord 0.4.0 et annonce que les inscriptions sont prêtes pour le réseau principal. Le protocole Ordinals numérote les satoshis et permet d'y attacher un contenu (image, texte) placé dans le témoin d'une transaction Taproot. En quelques semaines, les inscriptions remplissent les blocs."
     related: ["ordinals-theory", "inscriptions", "ordinal-number", "taproot"]
     sources:

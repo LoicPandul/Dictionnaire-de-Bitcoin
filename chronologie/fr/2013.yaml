@@ -49,7 +49,7 @@ events:
       - "https://bitcoinops.org/en/topics/coinjoin/"
   - date: "2013-09-10"
     title: "Proposition du BIP-0039"
-    text: "Marek Palatinus (Slush) présente sur bitcoin-dev le BIP-0039, qui transforme la graine d'un portefeuille en une liste de mots facile à noter. Il veut standardiser un algorithme entre les logiciels et corriger les défauts de celui d'Electrum."
+    text: "Marek Palatinus (Slush) présente sur bitcoin-dev le BIP-0039, qui code un nombre aléatoire en une liste de mots facile à noter, d'où se dérive la graine du portefeuille. Il veut standardiser un algorithme entre les logiciels et corriger les défauts de celui d'Electrum."
     related: ["bip-0039", "phrase-de-recuperation", "graine", "electrum"]
     sources:
       - "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"

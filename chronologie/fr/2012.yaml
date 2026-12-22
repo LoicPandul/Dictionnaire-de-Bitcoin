@@ -5,7 +5,7 @@
 events:
   - date: "2012-03-15"
     title: "Activation du BIP-0030"
-    text: "Les nœuds refusent désormais les blocs horodatés après le 15 mars 2012 à 00 h 00 UTC qui contiennent une transaction de même identifiant qu'une transaction antérieure pas entièrement dépensée. Pieter Wuille avait retenu cette date avec les principaux pools de minage."
+    text: "Les nœuds refusent désormais les blocs horodatés après le 15 mars 2012 à 00 h 00 UTC qui contiennent une transaction de même identifiant qu'une transaction antérieure pas entièrement dépensée. Pieter Wuille avait retenu cette date avec les principales pools de minage."
     related: ["bip-0030", "soft-fork", "txid-transaction-identifier"]
     sources:
       - "https://github.com/bitcoin/bips/blob/master/bip-0030.mediawiki"
@@ -19,7 +19,7 @@ events:
       - "https://mailing-list.bitcoindevs.xyz/bitcoindev/CABsx9T3Hvx-A5+tdPi=-wMWXd_3mW6GbLoponZUjwBA_A=gMMA@mail.gmail.com/"
   - date: "2012-11-28"
     title: "Premier halving"
-    text: "Le bloc 210 000, miné à 15 h 24 UTC, ouvre la deuxième époque de l'émission : la récompense de bloc passe de 50 à 25 BTC."
+    text: "Le bloc 210 000, miné à 15 h 24 UTC, ouvre la deuxième époque de l'émission : la subvention de bloc passe de 50 à 25 BTC."
     related: ["halving"]
     sources:
       - "https://mempool.space/block/000000000000048b95347e83192f69cf0366076336c639f9b7228e9ba171342e"
