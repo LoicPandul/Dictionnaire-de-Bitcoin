@@ -1,0 +1,1 @@
+Ensemble de transactions signées à l'avance et conservées hors chaîne, qui divisent une sortie on-chain commune jusqu'aux VTXO. Il permet à de nombreux utilisateurs d'Ark de partager un UTXO tout en pouvant en extraire leur part.

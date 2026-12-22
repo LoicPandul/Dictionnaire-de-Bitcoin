@@ -1,0 +1,12 @@
+uuid: "1a7d0356-611d-4518-bfff-c4a769aafdb7"
+title: "BOARDING"
+slug: "boarding"
+category: "ARK"
+french_term: "EMBARQUEMENT"
+cross_references:
+  - "07f6f728-ea7c-4b2b-aec7-f98c199177ef"
+  - "e56889fa-5c23-4b94-b01b-9ba46a528cdf"
+  - "3a6ea6df-5ee4-4897-b6c6-8435c52a774e"
+  - "2cc2bc2a-2704-49dd-a1a0-31b3e99b7a54"
+  - "63fd0d9d-e075-40b9-a1be-ece6531c80f7"
+version: "1"

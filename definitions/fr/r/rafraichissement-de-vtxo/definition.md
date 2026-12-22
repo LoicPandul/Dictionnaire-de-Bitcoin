@@ -1,0 +1,9 @@
+Opération par laquelle un utilisateur échange des VTXO contre de nouveaux VTXO inscrits dans un round, avant leur expiration. bark parle de *refresh*, Arkade de *renewal*, réalisé par un *batch swap*.
+
+Elle sert d'abord à repousser l'échéance au-delà de laquelle le serveur peut reprendre les fonds. Lorsque l'utilisateur signe lui-même le nouvel arbre, elle rétablit aussi le modèle de confiance d'un VTXO reçu hors round, qui cesse de reposer sur l'absence de collusion entre l'expéditeur et le serveur. Elle raccourcit enfin la chaîne de transactions d'une sortie unilatérale, lorsque des paiements hors round l'ont allongée.
+
+Alice annonce les VTXO qu'elle veut remplacer, signe avec le serveur sa branche du nouvel arbre de transactions, puis une forfeit transaction pour chaque ancien VTXO. L'échange est atomique, grâce aux *hash-locks* chez bark et aux *connectors* chez Arkade. Le serveur avance les nouveaux fonds et peut facturer ce service.
+
+En pratique, le portefeuille s'en charge. En décembre 2026, bark lance par défaut un rafraîchissement sur le réseau principal lorsqu'il reste 216 blocs, environ 36 heures, et le SDK d'Arkade à trois jours de l'échéance, tant que l'application tourne.
+
+bark et Arkade documentent tous deux un rafraîchissement délégué, pour un appareil qui risque d'être éteint au mauvais moment. Avec bark, le serveur signe les nouvelles branches à la place de l'utilisateur, qui doit revenir signer sa forfeit transaction avant l'expiration de l'ancien VTXO et doit croire que ce serveur a détruit la clé avec laquelle il a signé à sa place. Avec Arkade, l'utilisateur place d'abord ses fonds dans un contrat délégué, qu'un exécuteur tiers peut renouveler près de l'échéance sans détenir ses clés. Une règle vérifiée par l'opérateur empêche cet exécuteur de détourner les fonds.
