@@ -2,4 +2,4 @@ Controversial hard fork attempt aiming to double the block size limit on Bitcoin
 
 Despite SegWit's activation in August 2017, the 2X project to double the block size failed to reach consensus, notably because of the "NO2X" opposition campaign, which led to its cancellation in early November. Many users and developers saw the episode as an attack on Bitcoin, in the context of the Blocksize War.
 
-*SegWit2x is sometimes also called "B2X" or "S2X". Its original name was "SegWit2Mb".*
+*SegWit2x is sometimes also called "B2X" or "S2X". It draws on an earlier proposal by Sergio Demian Lerner, "SegWit2Mb".*

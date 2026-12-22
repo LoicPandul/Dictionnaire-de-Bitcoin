@@ -1,1 +1,1 @@
-Term from the Bitcoin community for the act of regularly accumulating sats, often through recurring purchases (DCA), regardless of the market price.
+In the Bitcoin community, someone who regularly accumulates sats, often through recurring purchases (DCA), regardless of the market price.

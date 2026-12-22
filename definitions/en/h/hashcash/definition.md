@@ -2,7 +2,7 @@ Proof-of-work system designed by Adam Back in 1997 to fight spam and DoS attacks
 
 ![Hashcash: the sender tries about a million hashes to find one starting with 20 zero bits, and the recipient verifies it with a single hash.](../../../fr/h/hashcash/assets/image-1.png)
 
-Hashcash was quickly adopted by cypherpunks who were trying to develop an anonymous electronic money system with no intermediary. Adam Back's innovation introduced the notion of scarcity into the digital world for the first time. The concept of proof of work then appears in several electronic money systems that predate Bitcoin, including:
+The idea of requiring a computation to curb spam had already been described in 1992 by Cynthia Dwork and Moni Naor, whose work Adam Back was not aware of. Hashcash was quickly adopted by cypherpunks who were trying to develop an anonymous electronic money system with no intermediary, because a token that is costly to produce brings a form of scarcity to the digital world. The concept of proof of work then appears in several electronic money systems that predate Bitcoin, including:
 * b-money by Wei Dai, published in 1998;
 * RPOW by Hal Finney, published in 2004;
 * Bit Gold by Nick Szabo, published in 2005.
