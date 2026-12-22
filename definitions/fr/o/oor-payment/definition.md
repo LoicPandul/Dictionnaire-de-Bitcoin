@@ -1,4 +1,4 @@
-Mécanisme de paiement instantané au sein du protocole Ark permettant de transférer des VTXO entre utilisateurs sans attendre le prochain round. Les rounds Ark étant peu fréquents (15 à 60 minutes) et nécessitant de la liquidité de la part de l'ASP, les paiements OOR offrent une alternative rapide et moins coûteuse pour les transferts courants.
+Mécanisme de paiement instantané au sein du protocole Ark permettant de transférer des VTXO entre utilisateurs sans attendre le prochain round. Les rounds Ark étant peu fréquents (un par heure sur le serveur de Second en 2026) et nécessitant de la liquidité de la part de l'ASP, les paiements OOR offrent une alternative rapide et moins coûteuse pour les transferts courants.
 
 Pour effectuer un paiement OOR, l'expéditeur crée une transaction réutilisant la clause de forfait (*forfeit clause*) de la politique du VTXO, ce qui redirige celui-ci vers un nouveau VTXO appartenant au destinataire. L'ASP co-signe cette transaction, puis l'expéditeur la transmet au receveur. Le VTXO OOR obtenu possède les mêmes propriétés qu'un VTXO classique : il peut être utilisé comme entrée dans un round ou servir à un nouveau paiement OOR.
 
