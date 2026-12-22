@@ -31,17 +31,18 @@ from ..config import (BASE_DIR, BUILD_DIR, DEFINITIONS_DIR, FONTS_DIR, PICTOGRAM
                       find_tex_engine)
 from ..core.book import Book, Edition, Section
 from ..core.chronology import MOIS_FR
-from . import images, reperes
+from . import images, marges, reperes
 from .latex import SCHEMA_RE, bookmark, clean_content, escape, inline, lien, markdown_to_latex, title
 from .typographie import ordinaux
 
-# Marge intérieure minimale d'un broché KDP selon le nombre de pages (marge extérieure, haute et
-# basse : 6,4 mm au moins depuis la coupe ; avec fond perdu, la page livrée gagne 3,2 mm en largeur
-# et 6,4 mm en hauteur). Source : aide KDP, « Set Trim Size, Bleed, and Margins »,
-# https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6
+# Marge intérieure minimale d'un broché KDP selon le nombre de pages. Les trois autres demandent
+# 0,375 po (9,6 mm) avec fond perdu, comptés ici depuis la coupe : c'est la lecture la plus stricte.
+# Avec fond perdu, la page livrée gagne 3,2 mm en largeur et 6,4 mm en hauteur. Source : aide KDP,
+# « Set Trim Size, Bleed, and Margins », https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6
 KDP_GUTTER_MM = ((150, 9.6), (300, 12.7), (500, 15.9), (700, 19.1), (828, 22.3))
 KDP_MIN_PAGES, KDP_MAX_PAGES = 24, 828
 BLEED = 3.175
+SAFE = 9.6               # rien d'utile plus près de la coupe (mm) ; vérifié sur le PDF par marges.py
 
 VARIANTS = ("impression", "ecran")
 MAX_PASSES = 9           # passes LaTeX au plus, pour stabiliser les numéros de page des renvois
@@ -113,16 +114,16 @@ FORMATS = {
         trim=(177.8, 254.0), inner=20, outer=14.5, top=9.5, bottom=12, columns=2, gutter=6,
         code_chars=(40, 84), body=(9, 11.8), code_inline=8, code_block=(7.4, 9.6), vedette=(11, 12.6),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8.2, 10.4), table=(7.5, 9.5), legende=(7.4, 9.4),
-        index=(7.5, 9.2), index_columns=3, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=128,
+        index=(7.5, 9.2), index_columns=3, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=124,
         bandeau=50, partie=58, entry_gap="8.5pt", schema=(105, 92), picto="2.7mm",
     ),
     "poche": PdfFormat(
         id="poche", label="5 × 8 po, noir et blanc", color=False, isbn_key="",
-        trim=(127.0, 203.2), inner=16.2, outer=13, top=8, bottom=10.5, columns=1, gutter=5,
+        trim=(127.0, 203.2), inner=16.2, outer=14.8, top=8.7, bottom=10.5, columns=1, gutter=5,
         code_chars=(58, 58), body=(9, 11.5), code_inline=8, code_block=(7.4, 9.6), vedette=(10.5, 12),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8, 10), table=(7.5, 9.5), legende=(7.4, 9.4),
-        index=(7.5, 9.1), index_columns=2, guide=(8.5, 10), folio=(9, 11), intertitre=(24, 25), lettre=96,
-        bandeau=38, partie=42, entry_gap="8.5pt", schema=(97, 85), picto="2.7mm",
+        index=(7.5, 9.1), index_columns=2, guide=(8.5, 10), folio=(9, 11), intertitre=(24, 25), lettre=91,
+        bandeau=40, partie=42, entry_gap="8.5pt", schema=(95, 85), picto="2.7mm",
     ),
 }
 
@@ -174,28 +175,36 @@ def _tabs(fmt: PdfFormat) -> str:
     if fmt.screen:
         size = 7.5
         return rf"""\newcommand{{\navcase}}[3]{{\pgfmathsetmacro{{\navy}}{{{top}-(#1-0.5)*min(({top - bottom})/\navnombre,8.4)}}%
-  \edef\navici{{#1}}\ifx\navici\ongletno
-    \fill[mandarine] (\papierl-9.2,\navy-3.1) rectangle (\papierl,\navy+3.1);\fi
+  \ifx\ongletno\empty\else\ifnum#1<\ongletno\else\ifnum#1>\ongletfin\else
+    \fill[mandarine] (\papierl-9.2,\navy-3.1) rectangle (\papierl,\navy+3.1);\fi\fi\fi
   \node[anchor=center] at (\papierl-4.6,\navy) {{\hyperlink{{#3}}{{\makebox[8mm]{{\strut\categoriefont{_fs(size, size)}\color{{encre}}#2}}}}}};}}
 \newcommand{{\dessineonglets}}{{\ifx\navliens\empty\else\dessin{{%
   \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 5}) {{\hyperlink{{sommaire}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}Sommaire}}}};
   \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 9}) {{\hyperlink{{index}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}Index}}}};
   \navliens}}\fi}}"""
-    # Une année ou un numéro de BIP est plus long qu'une lettre : corps réduit, pour rester à
-    # distance du texte et de la coupe.
+    # Une année ou un numéro de BIP est plus long qu'une lettre : écrit debout, le long de l'onglet,
+    # il tient entre la zone que l'imprimeur peut rogner et le texte. Sur une page où commencent
+    # plusieurs lettres, les onglets vont de la première à la dernière, toutes deux nommées.
+    size = 9.5 if fmt.columns == 2 else 8
+    label = SAFE + 0.05
     return rf"""\gdef\ongletcouleur{{foret}}
-\newcommand{{\ongletlettre}}{{\sbox{{\guidebox}}{{\categoriefont{_fs(9.5, 9.5)}\ongletnom}}%
-  \ifdim\wd\guidebox>5mm \categoriefont{_fs(6.8, 6.8)}\else\categoriefont{_fs(9.5, 9.5)}\fi\color{{encre}}\ongletnom}}
+\newcommand{{\ongletlettre}}[1]{{\color{{encre}}\sbox{{\guidebox}}{{\categoriefont{_fs(size, size)}#1}}%
+  \ifdim\wd\guidebox>4mm \rotatebox{{90}}{{\raisebox{{1.6pt}}[\dimexpr\height+3.4pt\relax]{{\categoriefont{_fs(7, 7)}#1}}}}\else\usebox{{\guidebox}}\fi}}
+\newcommand{{\ongleta}}[1]{{\pgfmathsetmacro{{\navy}}{{{top}-(#1-0.5)*({top - bottom})/\navnombre}}}}
+\newcommand{{\nommeonglet}}[2]{{\ongleta{{#1}}\ifodd\value{{page}}
+    \node[anchor=east] at (\papierl-\perdu-{label},\navy) {{\ongletlettre{{#2}}}};
+  \else
+    \node[anchor=west] at (\perdu+{label},\navy) {{\ongletlettre{{#2}}}};
+  \fi}}
 \newcommand{{\dessineonglets}}{{\ifx\ongletno\empty\else\dessin{{%
   \pgfmathsetmacro{{\navh}}{{min(({top - bottom})/\navnombre,10)/2-0.4}}%
-  \pgfmathsetmacro{{\navy}}{{{top}-(\ongletno-0.5)*({top - bottom})/\navnombre}}%
-  \ifodd\value{{page}}
+  \foreach \n in {{\ongletno,...,\ongletfin}} {{\ongleta{{\n}}\ifodd\value{{page}}
     \fill[\ongletcouleur] (\papierl-\perdu-4.2,\navy-\navh) rectangle (\papierl,\navy+\navh);
-    \node[anchor=east] at (\papierl-\perdu-6.4,\navy) {{\ongletlettre}};
   \else
     \fill[\ongletcouleur] (0,\navy-\navh) rectangle (\perdu+4.2,\navy+\navh);
-    \node[anchor=west] at (\perdu+6.4,\navy) {{\ongletlettre}};
-  \fi}}\fi}}"""
+  \fi}}
+  \nommeonglet{{\ongletno}}{{\ongletnom}}
+  \ifnum\ongletfin>\ongletno \nommeonglet{{\ongletfin}}{{\ongletfinnom}}\fi}}\fi}}"""
 
 
 def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
@@ -241,8 +250,7 @@ def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
     if fmt.screen:  # folio toujours à droite, du côté de l'alphabet
         text = text.replace(r"\fancyhead[LE]", r"\fancyhead[RE]").replace(
             r"\fancyhead[CE]{\hspace*{9mm}\titrecourant}", r"\fancyhead[CE]{\titrecourant\hspace*{9mm}}").replace(
-            r"\makebox[9mm][l]{\foliofont\thepage}", r"\makebox[9mm][r]{\foliofont\thepage}").replace(
-            r"\ifodd\value{page}\leftmark\else\rightmark\fi", r"\leftmark")   # pages lues une à une
+            r"\makebox[9mm][l]{\foliofont\thepage}", r"\makebox[9mm][r]{\foliofont\thepage}")
     if fmt.columns == 1:  # une colonne : les blocs « pleine largeur » n'ont rien à interrompre
         text += "\n".join([
             r"\renewcommand{\schema}[3]{\preparebande{#1}{#2}{#3}\par\vspace{5pt}\noindent\usebox{\figbande}\par\vspace{2pt}}",
@@ -514,9 +522,11 @@ def _letter_opener(section: Section, group, fmt: PdfFormat, index: int, total: i
     base = h - fmt.bleed - fmt.bandeau
     radius = fmt.bandeau * 0.25
     t = index / max(total - 1, 1)
-    x0, x1 = 0.36, 0.90
-    sun_x = w * (x0 + (x1 - x0) * t)
-    sun_y = base + fmt.bandeau * (0.34 + 0.24 * sin(pi * t))
+    # Le soleil reste dans les marges et passe au-dessus du nombre d'entrées.
+    x0, x1 = w * 0.36, w - max(fmt.outer + fmt.bleed, fmt.inner) - radius
+    low, high = fmt.bandeau * 0.43, fmt.bandeau - SAFE - radius - 0.1
+    sun_x = x0 + (x1 - x0) * t
+    sun_y = base + low + (high - low) * sin(pi * t)
     n = len(group.items)
     return rf"""
 \clearpage\thispagestyle{{ouverture}}
@@ -601,8 +611,22 @@ def _body(content: str, d, fmt: PdfFormat, mentions, see_also: str = "") -> str:
     if (see_also and not note and figures and not body[figures[-1].end():].strip()
             and figures[-1].group(1).startswith(r"\schema")):
         cut = figures[-1].start()
-        return body[:cut].rstrip() + "\n" + see_also + "\n\n" + body[cut:]
-    return body + note + ("\n" + see_also if see_also else "")
+        return _tied(body[:cut]) + "\n" + see_also + "\n\n" + body[cut:]
+    if note or not see_also:
+        return body + note + ("\n" + see_also if see_also else "")
+    return _tied(body) + "\n" + see_also
+
+
+def _tied(body: str) -> str:
+    """Une liste, une citation, un bloc de code ou une formule qui termine l'entrée garde ses renvois
+    avec elle : LaTeX permettrait sinon de couper la page entre les deux."""
+    body = body.rstrip()
+    body = re.sub(r"(\\end\{(?:itemize|enumerate|quote)\})$", r"\\listeliee\1", body)
+    if body.endswith(r"\end{codeblock}"):
+        head, _, block = body.rpartition(r"\begin{codeblock}")
+        return head + r"\liersuite\begin{codeblock}" + block
+    head, sep, last = body.rpartition("\n")
+    return head + sep + r"\liersuite" + last if last.startswith(r"\formule{") else body
 
 
 def _head(anchor: str, text: str, tab: int, tab_label: str, first: bool) -> str:
@@ -812,11 +836,15 @@ def generate(book: Book, output_dir: Optional[Path] = None, variant: str = "impr
             continue
         break
 
+    for problem in _log_problems(workdir / f"{name}.log"):
+        print(f"[ATTENTION] {problem}")
+    # Un contenu trop près de la coupe serait rogné à l'impression : le livre n'est pas livré.
+    if not marges.rapport(pdf, None if screen else fmt.trim):
+        print(f"[ERREUR] PDF non livré ; à examiner ici : {pdf}")
+        return None
     final = output_dir / f"{name}.pdf"
     shutil.move(str(pdf), final)
     print(f"[OK] PDF : {final} ({pages} pages, {fmt.label})")
-    for problem in _log_problems(workdir / f"{name}.log"):
-        print(f"[ATTENTION] {problem}")
     if screen:
         return final
     marker.write_text(f"{base.inner}\n")
