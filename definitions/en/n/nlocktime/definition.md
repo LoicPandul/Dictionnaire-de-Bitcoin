@@ -6,8 +6,8 @@ The `nLockTime` is enforced only if at least one input of the transaction has an
 
 `OP_CHECKLOCKTIMEVERIFY` complements this mechanism by making it possible to impose a timelock from a `scriptPubKey`. The opcode checks 4 conditions:
 * the value at the top of the stack and the transaction's `nLockTime` are of the same type (block height or timestamp),
-* the value at the top of the stack is not negative,
+* the stack is not empty and the value at the top of the stack is not negative,
 * the value at the top of the stack is less than or equal to the transaction's `nLockTime`,
 * the `nSequence` of the input being evaluated is not `0xFFFFFFFF`.
 
-CLTV therefore never checks time or height directly: it delegates this check by forcing the spending transaction to declare an `nLockTime` less than or equal to the value wanted by the script.
+CLTV therefore never checks time or height directly: it delegates this check by forcing the spending transaction to declare an `nLockTime` greater than or equal to the value wanted by the script.
