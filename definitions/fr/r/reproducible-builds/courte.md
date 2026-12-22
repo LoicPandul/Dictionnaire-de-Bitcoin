@@ -1,0 +1,1 @@
+Compilations qui, à partir du même code source, du même environnement et des mêmes instructions, donnent à quiconque des fichiers identiques au bit près. Elles permettent de vérifier qu'un binaire distribué correspond bien au code publié.

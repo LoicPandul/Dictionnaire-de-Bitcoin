@@ -1,0 +1,7 @@
+Revenu qu'un mineur peut espérer d'une quantité donnée de puissance de calcul sur une durée donnée. Il s'exprime en bitcoins ou en dollars, par exemple par PH/s et par jour, un PH/s valant $10^{15}$ hachages par seconde.
+
+L'entreprise Luxor, qui publie un indice de cette mesure, indique avoir forgé le terme en 2019. En bitcoins, le hashprice dépend de 3 données : la subvention de bloc, les frais de transaction et la difficulté. Il monte avec les frais, baisse quand la difficulté augmente et, à frais égaux, recule à chaque halving. En dollars, il suit aussi le cours du bitcoin.
+
+Prenons un calcul en bitcoins. Supposons un réseau de 1 000 EH/s qui trouve 144 blocs par jour, avec une subvention de 3,125 BTC et 0,025 BTC de frais en moyenne par bloc. Les mineurs se partagent alors $144 \times 3{,}15 = 453{,}6$ BTC par jour. Un PH/s représente un millionième de ce réseau et peut donc espérer 0,0004536 BTC, soit 45 360 sats par jour. Une machine de 200 TH/s, soit un cinquième de PH/s, peut en attendre 9 072. Avec une subvention de 1,5625 BTC et tout le reste inchangé, le hashprice tomberait à 22 860 sats par PH/s et par jour.
+
+Ce chiffre est une espérance. Un mineur seul touche une récompense entière ou rien, tandis qu'une pool en FPPS lui verse un montant calculé à partir de cette espérance, qu'elle trouve un bloc ou non. Le hashprice ne dit rien des coûts : la rentabilité se juge en le comparant à la dépense d'électricité et de matériel nécessaire pour fournir cette puissance.

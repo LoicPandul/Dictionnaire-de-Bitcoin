@@ -1,0 +1,9 @@
+Branche de la cryptographie dans laquelle chaque utilisateur détient 2 clés mathématiquement liées, une clé privée qu'il garde secrète et une clé publique qu'il peut diffuser. Connaître la seconde ne permet pas, en pratique, de retrouver la première, car ce calcul revient à résoudre un problème réputé difficile, comme la factorisation de grands entiers pour RSA ou le logarithme discret sur courbe elliptique pour Bitcoin.
+
+Elle a 2 grands usages. Pour une signature numérique, Alice signe un message avec sa clé privée et n'importe qui vérifie la signature avec sa clé publique. Pour un chiffrement, Bob chiffre un message avec la clé publique d'Alice, qui seule peut le déchiffrer. La cryptographie symétrique emploie au contraire un secret commun, qu'il faut avoir partagé au préalable. Une clé publique ne dit cependant pas à qui elle appartient : un attaquant qui réussit à faire passer la sienne pour celle d'Alice reçoit ce qui lui était destiné.
+
+Bitcoin s'en sert d'abord pour signer : une transaction dépense en général des bitcoins en présentant des signatures ECDSA ou Schnorr. Les transactions ne sont pas chiffrées, puisque chaque nœud doit les lire pour les vérifier. Le chiffrement protège en revanche des communications. Avec le transport du BIP-0324, 2 nœuds tirent d'un échange ECDH les clés symétriques qui chiffrent leur connexion, et les nœuds Lightning chiffrent aussi leurs échanges.
+
+James Ellis conçoit le principe en 1970 au GCHQ britannique, dans des travaux restés secrets jusqu'en 1997. Whitfield Diffie et Martin Hellman le publient en 1976, puis RSA en donne une réalisation pratique, parue en 1978. L'algorithme de Shor, exécuté sur un ordinateur quantique de taille suffisante, menacerait RSA comme les courbes elliptiques.
+
+*On parle aussi de cryptographie à clé publique, en anglais « public-key cryptography ».*

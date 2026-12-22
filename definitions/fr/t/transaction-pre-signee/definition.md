@@ -1,0 +1,7 @@
+Transaction Bitcoin signée à l'avance et conservée hors chaîne, pour être diffusée plus tard ou seulement si une situation prévue survient. Elle fixe dès la signature une issue possible, sans rien inscrire sur la blockchain.
+
+Alice et Bob veulent verser des fonds dans un multisig 2-sur-2 sans que l'un puisse bloquer ceux de l'autre. Avant de signer la transaction de financement, ils préparent et signent une seconde transaction, verrouillée dans le temps, qui en dépense la sortie et rend à chacun sa part. Ce n'est qu'ensuite qu'ils financent le multisig. SegWit rend cette construction fiable : la seconde transaction désigne la première par son `txid`, et les signatures n'entrent plus dans le calcul de cet identifiant. Les transactions d'engagement de Lightning, les sorties unilatérales d'Ark, les vaults sans covenant et les ponts BitVM reposent sur ce principe.
+
+Le procédé a ses limites. Les frais sont choisis à la signature, parfois des mois avant la diffusion : il faut alors prévoir une sortie d'ancrage pour un CPFP, ou des drapeaux `SIGHASH` permettant d'ajouter une entrée. La transaction devient invalide si l'UTXO qu'elle consomme est dépensé autrement, ce qui reste possible tant que les clés existent. Pour l'interdire sans covenant, les signataires peuvent supprimer leurs clés après avoir signé, et les autres doivent leur faire confiance sur ce point. Enfin, la perte de la transaction signée fait perdre le chemin de dépense qu'elle offrait, sauf s'il est possible de la signer à nouveau.
+
+*On écrit aussi « transaction présignée ».*

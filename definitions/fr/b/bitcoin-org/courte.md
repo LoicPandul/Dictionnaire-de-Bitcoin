@@ -1,0 +1,1 @@
+Site web d'information sur Bitcoin, en ligne depuis les débuts du projet, dont le domaine a été enregistré en août 2008. Il a hébergé le livre blanc dès sa publication et reste un projet distinct du site de Bitcoin Core.

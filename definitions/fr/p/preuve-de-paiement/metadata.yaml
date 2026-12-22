@@ -1,0 +1,13 @@
+uuid: "e1800b03-2ee9-4eee-8b3b-3dc4b6b4a103"
+title: "PREUVE DE PAIEMENT"
+slug: "preuve-de-paiement"
+category: "PAIEMENTS LIGHTNING"
+english_term: "PROOF OF PAYMENT"
+cross_references:
+  - "c54b2883-1aab-41b8-be01-f87deb67f3a8"
+  - "0e7a1a88-0380-4058-83a0-efa7d8f3828e"
+  - "7b7cffc9-5562-449d-98fc-2877449883fe"
+  - "7068dffb-5f16-4ad9-ab63-6581e745944d"
+  - "7f92f5dd-c22e-4ea9-a2fd-fa42a897e11b"
+  - "0410ee8c-dd1a-449a-a868-0e4d63e43f62"
+version: "1"

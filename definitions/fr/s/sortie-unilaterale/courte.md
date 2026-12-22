@@ -1,0 +1,1 @@
+Récupération de ses bitcoins sur la blockchain principale par l'utilisateur d'une surcouche, sans l'accord ni l'aide de l'opérateur ou de ses partenaires. Elle repose sur des transactions signées à l'avance.

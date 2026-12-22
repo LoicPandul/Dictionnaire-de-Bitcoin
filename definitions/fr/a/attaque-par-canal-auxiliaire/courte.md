@@ -1,0 +1,1 @@
+Attaque qui retrouve un secret, comme une clé privée, en mesurant les effets physiques de son traitement : durée d'un calcul, consommation électrique ou rayonnement. Elle vise notamment les hardware wallets.

@@ -1,0 +1,1 @@
+Revenu qu'un mineur peut espérer d'une quantité donnée de puissance de calcul sur une durée donnée. Il dépend de la subvention de bloc, des frais, de la difficulté et, en dollars, du cours du bitcoin.

@@ -1,0 +1,12 @@
+uuid: "2b22e518-b302-4f41-8cd6-da298085fbcb"
+title: "OP_CHECKCONTRACTVERIFY - 0XBB"
+slug: "op-checkcontractverify-0xbb"
+category: "COVENANTS"
+cross_references:
+  - "d3caf2d7-84cc-479b-b829-02c32d22ddf8"
+  - "e458a1a2-0bb9-4ce0-9d01-7f32dc344577"
+  - "84e637ac-b1a3-45c3-ab91-8960fe5f9b50"
+  - "d3b546c8-0c98-413f-bf30-8bc3fb91e573"
+  - "f12549ab-f64f-4320-906d-7dec0c302d07"
+  - "d8cdd8c2-7859-4e3b-9686-383f9f7c3ba7"
+version: "1"

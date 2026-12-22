@@ -1,0 +1,9 @@
+Attaque qui retrouve un secret en observant les effets physiques de son traitement, comme la durée d'un calcul, la consommation électrique ou le rayonnement électromagnétique, sans casser l'algorithme lui-même.
+
+Si un programme effectue une opération de plus lorsqu'un bit de la clé vaut 1, un attaquant qui mesure assez finement son exécution peut reconstituer la clé. Paul Kocher le montre en 1996 en chronométrant des opérations à clé privée, notamment RSA et Diffie-Hellman. Avec Joshua Jaffe et Benjamin Jun, il étend ensuite la méthode à l'analyse de la consommation électrique.
+
+Les hardware wallets sont exposés, puisque l'attaquant peut avoir l'appareil en main. En 2015, Jochen Hoenicke place une résistance sur le câble USB d'un Trezor et mesure le courant avec un oscilloscope à 62 euros pendant le calcul d'une clé publique. Il retrouve ainsi 128 bits d'une clé privée, à titre de démonstration. Le firmware 1.3.3, publié en avril 2015, demande le code PIN avant ce calcul et réduit les fuites d'information pendant les calculs.
+
+Contre les mesures de temps, la principale parade est le code à temps constant, qui exécute les mêmes instructions et les mêmes accès à la mémoire quelle que soit la valeur secrète. La bibliothèque libsecp256k1, qu'utilise Bitcoin Core, l'applique à la signature et au calcul des clés publiques. Elle permet aussi un masquage (*blinding*) : un aléa fourni par le programme appelant, ce que fait Bitcoin Core, brouille les valeurs intermédiaires de la multiplication par le point générateur. La vigilance reste nécessaire, car un compilateur peut réintroduire une fuite : la version 0.3.1 en corrige une, en avril 2023, apparue avec Clang 14.
+
+*En anglais, on parle de « side-channel attack ». Un canal caché (« covert channel ») est autre chose : un appareil compromis s'en sert volontairement pour faire sortir un secret, par exemple en choisissant ses nonces, ce que contre l'anti-exfil signing.*
