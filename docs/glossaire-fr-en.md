@@ -310,7 +310,6 @@ Les notes ne sont données que s'il y a un piège. « (titre) » = le terme est 
 | Français | Anglais | Note |
 |---|---|---|
 | étiquette (Nostr) | tag | **Piège** : *étiquette* Nostr = *tag* ; *étiquette* de portefeuille = *label* |
-| message privé | private direct message | NIP-17 |
 | schéma | schema | **Piège** : *schema* (RGB) ≠ *diagram*. Un schéma graphique d'illustration = *diagram*. *Schéma de signature* / *schéma commit-reveal* = *scheme* |
 | consignation | consignment | Orthographe *consignment* |
 | genèse (RGB) | genesis | À distinguer de *bloc de genèse* = *genesis block* |

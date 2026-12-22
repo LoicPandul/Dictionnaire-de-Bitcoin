@@ -1,1 +1,0 @@
-Gestionnaire de clés Nostr en application web, qui garde la `nsec` de l'utilisateur dans son navigateur et signe à distance, par NIP-46, pour les autres applications. Il a été développé par l'équipe de Nostr.Band, et son relais ne répond plus en décembre 2026.

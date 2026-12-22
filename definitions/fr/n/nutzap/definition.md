@@ -2,13 +2,13 @@ Paiement Nostr défini par NIP-61 : un jeton Cashu verrouillé pour son destinat
 
 Le jeton est un jeton de CASHU, émis par un *mint*. Le verrou est celui de P2PK : en l'absence de condition supplémentaire (clés additionnelles, date d'expiration), seule la clé privée associée à une clé publique donnée peut dépenser la preuve.
 
-Pour recevoir des nutzaps, le destinataire publie un événement de kind `10019`. Il y indique par des tags `relay` les relais où il lira les paiements, par des tags `mint` les mints dont il accepte les jetons, et par un tag `pubkey` la clé P2PK sur laquelle verrouiller. Cette clé ne doit pas être sa clé Nostr principale : elle correspond à une clé privée gardée, chiffrée, dans son portefeuille Cashu de NIP-60, un portefeuille dont l'état est stocké sur des relais pour le suivre d'une application à l'autre.
+Pour recevoir des nutzaps, le destinataire publie un événement de kind `10019` (le *kind* est le numéro qui donne la nature d'un événement Nostr). Il y indique, dans des étiquettes appelées *tags*, les relais où il lira les paiements (`relay`), les mints dont il accepte les jetons (`mint`) et la clé P2PK sur laquelle verrouiller (`pubkey`). Cette clé ne doit pas être sa clé Nostr principale : elle correspond à une clé privée gardée, chiffrée, dans son portefeuille Cashu de NIP-60, un portefeuille dont l'état est stocké sur des relais pour le suivre d'une application à l'autre.
 
-Prenons un exemple. Alice aime une note de Bob et veut lui envoyer 1 sat.
+Prenons un exemple. Alice aime une publication de Bob et veut lui envoyer 1 sat.
 
 * Son client lit le kind `10019` de Bob et y trouve ses mints.
 * Alice crée un jeton de 1 sat chez l'un de ces mints, ou échange des jetons qu'elle détient déjà chez lui, verrouillé sur la clé P2PK de Bob. Le client ajoute le préfixe `02` à cette clé, pour la compatibilité entre Nostr et Cashu.
-* Elle publie un événement de kind `9321` sur les relais de Bob. Ses tags `proof` contiennent les preuves, chacune accompagnée de sa preuve DLEQ, `u` donne l'URL du mint, `unit` l'unité (`sat` par défaut), `e` la note concernée et `p` la clé Nostr de Bob. Le `content` peut porter un commentaire.
+* Elle publie un événement de kind `9321` sur les relais de Bob. Ses tags `proof` contiennent les preuves, chacune accompagnée de sa preuve DLEQ, `u` donne l'URL du mint, `unit` l'unité (`sat` par défaut), `e` la publication concernée et `p` la clé Nostr de Bob. Le `content` peut porter un commentaire.
 * Le client de Bob lit les kinds `9321` qui le citent et échange les jetons dans un portefeuille NIP-60, un portefeuille Lightning ou un autre. Il publie en retour, de préférence, un événement de kind `7376`, qui note que le nutzap est réclamé.
 
 Contrairement au zap, le destinataire n'émet aucune facture Lightning et aucun serveur LNURL n'intervient de son côté : le zap de NIP-57 passe par une requête LNURL-pay et par un reçu que ce serveur publie. Le nutzap tient entièrement dans l'événement `9321`, dont les preuves sont à la fois le paiement et le reçu.

@@ -1,5 +1,7 @@
 # Termes à ajouter : informatique quantique et Nostr
 
+> Document de travail d'octobre 2026. Les entrées Nostr qu'il propose ont été retirées le 23 décembre 2026, sauf `nostr`, `zap`, `nutzap`, `nwc-nostr-wallet-connect` et `mostro` : voir `entrees-retirees.tsv`.
+
 Liste des entrées à rédiger pour l'édition 2027 sur deux sujets que le dictionnaire couvre mal, avec pour chaque terme les sources primaires qui serviront à l'écrire et à le vérifier. Aucune définition n'est rédigée ici : la colonne « Ce que la définition doit dire » fixe seulement le contenu minimal.
 
 Méthode et état des sources (25 octobre 2026) :

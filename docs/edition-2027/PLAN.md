@@ -55,7 +55,7 @@ Ces choix conditionnent tout le reste. Chacun est réversible, mais il faut le c
 - [x] Analyse des 1 408 entrées et nouvelle taxonomie : 55 catégories (technique 33, écosystème 12, personnes 6, spécifications 4), aucune au-dessus de 80. Détail et cas limites : `docs/edition-2027/taxonomie.md`, reclassement ligne à ligne : `docs/edition-2027/reclassement.tsv`.
 - [x] Retouche de l'orchestrateur : catégorie ECASH (Cashu, Fedimint) créée dès 2027, Loïc les cite expressément.
 - [x] Reclassement appliqué (697 métadonnées modifiées).
-- [x] Pictogrammes des 56 catégories redessinés à la charte (section 7), y compris APPLICATION NOSTR.
+- [x] Pictogrammes des 56 catégories redessinés à la charte (section 7), y compris APPLICATION NOSTR (catégorie retirée le 23/12).
 
 ## Phase 3 — Versions courtes
 
@@ -163,7 +163,6 @@ Le site (`feat/site-dictionnaire`) lit `definitions/fr` avec un parseur YAML min
 - Fiche de Mara van der Laan : pronom à choisir (aujourd'hui sans pronom).
 - Points « à trancher » des lots de corrections et de fiches : listés dans les journaux `~/.local/share/dico-2027/ed2027/corrections/C*-journal.md` et les rapports `verification-*.md` (dates à source unique, positions éditoriales comme BIP-0148).
 - Le titre du poche `essentiel` et son ISBN (aujourd'hui : même titre, sous-titre « L'essentiel en définitions courtes », sans ISBN) ; nouvel ISBN du complet en 7 × 10 po.
-- Notions de Nostr (catégories « Nostr » et « Application Nostr ») : les NIP sont retirés, mais ces fiches restent ; à garder ou à retirer ?
 - Fiches et événements retirés à repêcher éventuellement : `docs/edition-2027/personnes-retirees.md`, `docs/edition-2027/chronologie-retiree.md`.
 
 ## Journal
@@ -173,3 +172,4 @@ Le site (`feat/site-dictionnaire`) lit `definitions/fr` avec un parseur YAML min
 - 2026-10-27 : deux limites d'usage, tâches relancées. Schémas A4 à A8 et R1 à R4, 152 fiches de personnes, 18 termes candidats, corrections C10 et C11, `pending_terms.yaml`. Charte passée au baobab sur `feat/couverture-2027` (`8ea661ec`) : section 6 des schémas inchangée, copie du skill mise à jour.
 - 2026-10-27 (retour de Loïc) : NIP retirés ; personnes de 155 à 48 et chronologie de 696 à 160 événements (listes dans `docs/edition-2027/`) ; note de l'auteur et introductions réécrites ; mise en page couleur à la charte ; un broché couleur 7 × 10 po de 730 pages et un poche « essentiel » de 302 pages ; relié et tomes supprimés ; logos de tiers crédités.
 - 2026-10-27 (fusion) : `feat/schemas-2027` (PDF couleur vectoriels des 112 schémas, 140 nouveaux) et `feat/english-2027` (`definitions/en/`, synchro FR/EN) fusionnées ; aucune traduction orpheline ; complet 736 pages, poche 302 pages.
+- 2026-12-23 : Nostr réduit aux cinq entrées liées à Bitcoin (`nostr`, `zap`, `nutzap`, `nwc-nostr-wallet-connect`, `mostro`) ; 38 entrées retirées, listées dans `docs/edition-2027/entrees-retirees.tsv`, dont les adresses redirigent vers `nostr` sur le site. Doutes de la relecture corrigés, renvois vers les nouvelles entrées posés.

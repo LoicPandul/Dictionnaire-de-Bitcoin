@@ -1,0 +1,39 @@
+slug	slug_en	titre	categorie	remplacee_par
+amber		AMBER	APPLICATION NOSTR	nostr
+amethyst		AMETHYST	APPLICATION NOSTR	nostr
+blossom	blossom	BLOSSOM	NOSTR	nostr
+bunker-nostr	nostr-bunker	BUNKER NOSTR	NOSTR	nostr
+chiffrement-nip-44	nip-44-encryption	CHIFFREMENT NIP-44	NOSTR	nostr
+client-nostr	nostr-client	CLIENT NOSTR	NOSTR	nostr
+contenu-long-nostr	nostr-long-form-content	CONTENU LONG NOSTR	NOSTR	nostr
+coracle		CORACLE	APPLICATION NOSTR	nostr
+damus		DAMUS	APPLICATION NOSTR	nostr
+dvm-data-vending-machine	dvm-data-vending-machine	DVM - DATA VENDING MACHINE	NOSTR	nostr
+evenement-adressable	addressable-event	ÉVÉNEMENT ADRESSABLE	NOSTR	nostr
+evenement-nostr	nostr-event	ÉVÉNEMENT NOSTR	NOSTR	nostr
+evenement-remplacable	replaceable-event	ÉVÉNEMENT REMPLAÇABLE	NOSTR	nostr
+gift-wrap	gift-wrap	GIFT WRAP	NOSTR	nostr
+gossip-client-nostr		CLIENT GOSSIP	APPLICATION NOSTR	nostr
+identifiant-nip-05	nip-05-identifier	IDENTIFIANT NIP-05	NOSTR	nostr
+kind-nostr	nostr-kind	KIND NOSTR	NOSTR	nostr
+message-prive-nostr	nostr-private-direct-message	MESSAGE PRIVÉ NOSTR	NOSTR	nostr
+modele-outbox	outbox-model	MODÈLE OUTBOX	NOSTR	nostr
+naddr	naddr	NADDR	NOSTR	nostr
+ncryptsec	ncryptsec	NCRYPTSEC	NOSTR	nostr
+nevent	nevent	NEVENT	NOSTR	nostr
+nip	nip	NIP	NOSTR	nostr
+nos2x		NOS2X	APPLICATION NOSTR	nostr
+nostrudel		NOSTRUDEL	APPLICATION NOSTR	nostr
+note-nostr	nostr-text-note	NOTE NOSTR	NOSTR	nostr
+nprofile	nprofile	NPROFILE	NOSTR	nostr
+npub	npub	NPUB	NOSTR	nostr
+nsec	nsec	NSEC	NOSTR	nostr
+nsec-app		NSEC.APP	APPLICATION NOSTR	nostr
+preuve-de-travail-nostr	nostr-proof-of-work	PREUVE DE TRAVAIL NOSTR	NOSTR	nostr
+primal		PRIMAL	APPLICATION NOSTR	nostr
+relais-nostr	nostr-relay	RELAIS NOSTR	NOSTR	nostr
+signataire-nostr	nostr-signer	SIGNATAIRE NOSTR	NOSTR	nostr
+signature-d-evenement-nostr	nostr-event-signature	SIGNATURE D'ÉVÉNEMENT NOSTR	NOSTR	nostr
+tag-nostr	nostr-tag	TAG NOSTR	NOSTR	nostr
+web-of-trust	web-of-trust	WEB OF TRUST	NOSTR	nostr
+white-noise		WHITE NOISE	APPLICATION NOSTR	nostr

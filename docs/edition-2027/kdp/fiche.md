@@ -1,6 +1,6 @@
 # Fiche KDP — Dictionnaire de Bitcoin, édition 2027
 
-Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche « essentiel ») et leurs deux ebooks. Les chiffres du livre (entrées, pages) sont ceux du dépôt au 27 octobre 2026 : les mettre à jour après le dernier build.
+Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche « essentiel ») et leurs deux ebooks. Les nombres d'entrées sont ceux du dépôt au 23 décembre 2026, les nombres de pages ceux du 27 octobre 2026 : les mettre à jour après le dernier build.
 
 ## Métadonnées
 
@@ -20,17 +20,17 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 
 ### Broché complet (7 × 10 po, couleur premium, 730 pages)
 
-> Bitcoin a son vocabulaire : UTXO, mempool, Taproot, HTLC, preuve de travail, *seed*, Lightning, Nostr. Ce dictionnaire le définit, terme par terme, sans jargon inutile et sans promesse marketing.
+> Bitcoin a son vocabulaire : UTXO, mempool, Taproot, HTLC, preuve de travail, *seed*, Lightning. Ce dictionnaire le définit, terme par terme, sans jargon inutile et sans promesse marketing.
 >
 > Chaque terme technique a une définition développée, qui explique le fonctionnement pas à pas avec des exemples concrets, des schémas en couleur et l'histoire de chaque mécanisme.
 >
 > Le livre réunit cinq parties :
 >
-> - le dictionnaire technique, 1 060 entrées : protocole, transactions, mempool, minage, portefeuilles et clés, cryptographie, confidentialité, Lightning Network, Ark, Liquid, RGB, ecash, Nostr, informatique quantique ;
-> - les entreprises, applications et logiciels de l'écosystème, 208 entrées ;
+> - le dictionnaire technique, 1 091 entrées : protocole, transactions, mempool, minage, portefeuilles et clés, cryptographie, confidentialité, Lightning Network, Ark, Liquid, RGB, ecash, informatique quantique ;
+> - les entreprises, applications et logiciels de l'écosystème, 201 entrées ;
 > - 48 personnes qui ont fait Bitcoin et ses précurseurs : cypherpunks, cryptographes, économistes, développeurs ;
-> - une chronologie de 160 événements, de la cryptographie à clé publique de 1976 à aujourd'hui ;
-> - les spécifications : 219 BIP, 13 BOLT et 15 bLIP, avec leur statut et un résumé en français.
+> - une chronologie de 163 événements, de la cryptographie à clé publique de 1976 à aujourd'hui ;
+> - les spécifications : 220 BIP, 13 BOLT et 15 bLIP, avec leur statut et un résumé en français.
 >
 > Les définitions s'appuient sur les sources primaires : le code de Bitcoin Core, les BIP, les spécifications des protocoles et les discussions des développeurs.
 >
@@ -38,9 +38,9 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 
 ### Poche « essentiel » (5 × 8 po, noir et blanc, 302 pages)
 
-> Bitcoin a son vocabulaire : UTXO, mempool, Taproot, HTLC, preuve de travail, *seed*, Lightning, Nostr. Cette édition de poche le résume en définitions courtes, une ou deux phrases par terme, pour comprendre vite et garder le livre sous la main.
+> Bitcoin a son vocabulaire : UTXO, mempool, Taproot, HTLC, preuve de travail, *seed*, Lightning. Cette édition de poche le résume en définitions courtes, une ou deux phrases par terme, pour comprendre vite et garder le livre sous la main.
 >
-> Elle réunit les 1 060 termes du dictionnaire technique et les 208 entrées des entreprises, applications et logiciels de l'écosystème. Les définitions développées, les personnes, la chronologie et les spécifications se trouvent dans l'édition complète.
+> Elle réunit les 1 091 termes du dictionnaire technique et les 201 entrées des entreprises, applications et logiciels de l'écosystème. Les définitions développées, les personnes, la chronologie et les spécifications se trouvent dans l'édition complète.
 >
 > Le dictionnaire est un projet ouvert, publié en accès libre sur GitHub sous licence CC BY-NC-SA 4.0 (les logos de tiers en sont exclus et portent leur crédit). Acheter le livre imprimé, c'est soutenir son auteur, Loïc Morel (pandul.fr), et la suite de ce travail.
 

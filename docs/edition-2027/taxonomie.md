@@ -260,10 +260,10 @@ fonctionnement, séquenceurs, ponts et réseaux déployés comme Citrea.
 
 ### NOSTR
 
-Pictogramme : `nostr` (nouveau). Entrées : 9 (environ 20 termes à venir en phase 5).
+Pictogramme : `nostr` (nouveau). Entrées : 5.
 
-Toutes les définitions spécifiques au protocole Nostr : événements, relais, clés et leurs encodages,
-le terme générique NIP, et les usages liés à Bitcoin (zaps, Nostr Wallet Connect).
+Le protocole Nostr lui-même et ses usages liés à Bitcoin : zaps, nutzaps, Nostr Wallet Connect et
+Mostro. Les autres notions de Nostr ont été retirées le 23 décembre 2026 (`entrees-retirees.tsv`).
 
 ### COUCHE SUPÉRIEURE
 
