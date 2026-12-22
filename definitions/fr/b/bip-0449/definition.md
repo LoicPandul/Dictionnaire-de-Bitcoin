@@ -1,0 +1,5 @@
+Proposition de soft fork de Jeremy Rubin qui ajoute à Tapscript l'opcode `OP_TWEAKADD`, avec `0xbe` comme numéro envisagé. Il retire de la pile une clé publique *x-only* $P$ et un nombre $t$ de 32 octets, puis pousse la clé publique *x-only* correspondant à $P + tG$. Le script échoue notamment si $t$ atteint l'ordre de la courbe ou si le résultat est le point à l'infini.
+
+C'est l'opération qui relie, dans Taproot, la clé interne à la clé de sortie, rendue ici disponible pendant l'exécution d'un script. Prenons `OP_SHA256 OP_INTERNALKEY OP_TWEAKADD OP_CHECKSIG`, où `OP_INTERNALKEY` est lui aussi un opcode proposé (BIP-0349). Alice fournit une signature et une donnée : le nœud hache la donnée, ajoute à la clé interne le point correspondant, puis vérifie la signature avec la clé obtenue. Ce genre de construction peut servir à déléguer un droit de signature ou à prouver un ordre de signature.
+
+L'opcode ne suffit pas à lui seul pour recalculer sur la chaîne une clé de sortie à partir d'un taptree. BIP-0449 est un brouillon (*Draft*) en décembre 2026.

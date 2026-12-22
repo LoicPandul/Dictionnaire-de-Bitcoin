@@ -1,0 +1,12 @@
+uuid: "99a3bd6d-d694-4ad9-8029-82d95b9a8ccf"
+title: "BIP-0448"
+slug: "bip-0448"
+category: "BIP"
+cross_references:
+  - "27dba688-4ca6-497e-9d07-84537ed7aeb4"
+  - "461d9b9e-2b9e-4367-a0cd-649c6be43c3c"
+  - "b6dd4e18-1c00-47ae-8b06-9950372a9c84"
+  - "8b83d40b-642e-41b1-b4ef-df25dc93d1c3"
+  - "d6c9951a-94ae-4700-aa31-9a9561b3bfc4"
+  - "ffdb4a92-b67f-4d78-9b33-24f009ea3bdb"
+version: "1"

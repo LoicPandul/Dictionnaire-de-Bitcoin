@@ -1,0 +1,5 @@
+Spécification d'un algorithme de signature ECDSA dont le résultat dépend uniquement de la clé privée et du message, rédigée par Liam Gilligan. Le nonce est dérivé selon la RFC 6979. Tant que la valeur $r$ atteint ou dépasse $2^{255}$, le signataire recommence avec un compteur ajouté à la dérivation : c'est le *low-R grinding*, qui demande 2 essais en moyenne. La valeur $s$ est ensuite ramenée dans la moitié basse de l'ordre de la courbe (*low-S*).
+
+Comme $r$ et $s$ restent alors sous $2^{255}$, aucun des deux ne reçoit l'octet nul que l'encodage DER ajoute lorsque le premier bit vaut 1 : la signature tient en 70 octets au plus, contre 72, hors drapeau SigHash. Surtout, 2 signataires indépendants chargés de la même clé doivent produire la même signature pour un même message : un écart révèle que l'un d'eux s'éloigne de la norme, peut-être pour faire fuiter la clé par ses nonces.
+
+Bitcoin Core applique ce *grinding* depuis la version 0.17.0. Aucune règle de consensus ne change. BIP-0461 a le statut *Complete* depuis novembre 2026.

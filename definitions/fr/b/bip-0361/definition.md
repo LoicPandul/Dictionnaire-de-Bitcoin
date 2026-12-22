@@ -1,0 +1,5 @@
+Proposition de Jameson Lopp et 5 coauteurs qui fixe un calendrier, par soft forks successifs, pour quitter les signatures ECDSA et Schnorr face à la menace d'un ordinateur quantique. Elle suppose qu'un autre BIP définisse au préalable une signature et un type de sortie post-quantiques.
+
+La phase A, 160 000 blocs (environ 3 ans) après l'activation, interdirait tout envoi vers une adresse vulnérable. La phase B, 2 ans plus tard, restreindrait les dépenses ECDSA et Schnorr en leur imposant un protocole de sauvetage post-quantique, que le texte ne définit pas. Pour les sorties P2PK, où aucun sauvetage de ce genre n'est connu, les auteurs soutiennent une règle de type Hourglass.
+
+Leur but est de donner à chaque détenteur un intérêt personnel à migrer avant une échéance connue. Restreindre des dépenses aujourd'hui valides pose toutefois la question d'une confiscation, que le texte juge au plus légère si le sauvetage couvre la majorité des bitcoins. BIP-0361, de type *Informational*, est un brouillon (*Draft*) en décembre 2026, sans activation décidée.

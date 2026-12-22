@@ -1,0 +1,5 @@
+Spécification du protocole de signature à seuil FROST adapté aux clés et aux signatures Schnorr de BIP-0340, rédigée par Sivaram Dhakshinamoorthy. La RFC 9591, qui spécifie FROST, produit des signatures incompatibles avec BIP-0340 et ne traite pas le *tweaking* des clés.
+
+Le BIP retient la variante FROST3, en 2 tours. Au moins $t$ des $n$ participants envoient chacun un nonce public à un coordinateur, qui les agrège. Chacun renvoie ensuite une signature partielle, et leur combinaison donne une signature Schnorr ordinaire. Un coordinateur malveillant peut faire échouer la session, sans pouvoir forger de signature. Un coordinateur honnête peut identifier l'auteur d'une contribution invalide. Les *tweaks* pris en charge permettent de dériver des clés non endurcies selon BIP-0032 et de créer des sorties Taproot avec des scripts. Le nombre de participants est limité à 128, et un nonce secret ne doit jamais servir 2 fois.
+
+La génération des clés reste hors du document : distributeur de confiance ou génération distribuée (DKG). En décembre 2026, BIP-0445 est un brouillon (*Draft*).
