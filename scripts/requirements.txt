@@ -5,7 +5,7 @@ PyYAML>=6.0
 # EPUB : conversion du markdown et des formules LaTeX en MathML
 Markdown>=3.5
 latex2mathml>=3.77
-# EPUB : images allégées
+# Images de l'EPUB allégées, logos du livre imprimé aplatis
 Pillow>=10
 # Schémas du livre couleur : conversion dans les encres CMJN de la charte
 pypdf>=5.0

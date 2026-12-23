@@ -29,6 +29,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Iterable, Optional
 
+from PIL import Image
+
 from ..config import BUILD_DIR, FONTS_DIR
 
 CACHE_DIR = BUILD_DIR / "cache" / "schemas"
@@ -58,6 +60,44 @@ _FONT_FACES = [
     ("Atkinson Hyperlegible Mono", 700, "normal", "AtkinsonHyperlegibleMono-Bold.ttf"),
 ]
 
+# Chrome imprime un motif de remplissage (les hachures de la charte) en image à 232 ppp. La page le
+# remplace avant l'impression par de vraies lignes, découpées à la forme.
+_HACHURES = """
+for (const [i, forme] of [...document.querySelectorAll('svg :is(rect, circle, ellipse, path, polygon)')].entries()) {
+  const m = getComputedStyle(forme).fill.match(/url\\("?#([^")]+)"?\\)/);
+  const motif = m && document.getElementById(m[1]);
+  if (!motif || forme.closest('defs, pattern, clipPath')) continue;
+  const cree = (nom, attributs) => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', nom);
+    for (const [k, v] of Object.entries(attributs)) e.setAttribute(k, v);
+    return e;
+  };
+  const pas = motif.width.baseVal.value, trait = getComputedStyle(motif.querySelector('line'));
+  const largeur = parseFloat(trait.strokeWidth) / 2;     // le bord du motif coupe chaque trait en deux
+  const decoupe = cree('clipPath', { id: `hachures-${i}` });
+  const contour = forme.cloneNode(), fond = forme.cloneNode();
+  for (const e of [contour, fond]) e.removeAttribute('id');
+  decoupe.append(forme.cloneNode());
+  decoupe.firstChild.removeAttribute('id');
+  const b = forme.getBBox(), r = Math.SQRT1_2;
+  const coins = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]];
+  const us = coins.map(([x, y]) => (x + y) * r), vs = coins.map(([x, y]) => (y - x) * r);
+  let d = '';
+  for (let k = Math.floor(Math.min(...us) / pas); k * pas <= Math.max(...us); k++)
+    d += `M${k * pas + largeur / 2} ${Math.min(...vs) - 1}V${Math.max(...vs) + 1}`;
+  const lignes = cree('path', { d, transform: 'rotate(45)', style: `fill:none;stroke:${trait.stroke};stroke-width:${largeur}` });
+  const groupe = cree('g', { 'clip-path': `url(#hachures-${i})` });
+  groupe.append(lignes);
+  if (forme.hasAttribute('transform')) {                  // la forme porte le repère du motif
+    groupe.setAttribute('transform', forme.getAttribute('transform'));
+    decoupe.firstChild.removeAttribute('transform');
+  }
+  fond.style.cssText += ';fill:#fff;stroke:none';
+  contour.style.cssText += ';fill:none';
+  forme.replaceWith(decoupe, fond, groupe, contour);
+}
+"""
+
 _chrome: Optional[str] = None
 _chrome_searched = False
 
@@ -80,7 +120,7 @@ def find_chrome() -> Optional[str]:
 
 
 def _cached_pdf(svg: Path) -> Path:
-    digest = hashlib.sha256(svg.read_bytes()).hexdigest()[:20]
+    digest = hashlib.sha256(svg.read_bytes() + _HACHURES.encode()).hexdigest()[:20]
     return CACHE_DIR / f"{digest}.pdf"
 
 
@@ -101,7 +141,7 @@ def _convert(svg: Path) -> Optional[Path]:
         for family, weight, style, name in _FONT_FACES)
     page = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>\n{faces}\n'
             f"@page {{ size: {width}px {height}px; margin: 0 }} html, body {{ margin: 0 }} svg {{ display: block }}\n"
-            f"</style></head><body>{source}</body></html>")
+            f"</style></head><body>{source}<script>{_HACHURES}</script></body></html>")
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=CACHE_DIR) as tmp:
         html = Path(tmp) / "schema.html"
@@ -167,7 +207,26 @@ def for_print(image_path: Path, color: bool = True, cmyk: bool = False) -> Path:
     En noir et blanc (livre de poche), les versions « -nb » passent en premier. `cmyk` : schéma
     vectoriel converti dans les encres du livre imprimé en couleur."""
     found = _find(image_path, color)
-    return to_inks(found) if color and cmyk and found.suffix == ".pdf" else found
+    if not (color and cmyk):
+        return found
+    return to_inks(found) if found.suffix == ".pdf" else opaque(found)
+
+
+def opaque(png: Path) -> Path:
+    """Copie d'une image transparente (un logo) aplatie sur blanc, comme KDP le demande (en cache)."""
+    with Image.open(png) as im:
+        if "A" not in im.getbands() and "transparency" not in im.info:
+            return png
+        target = INKS_DIR / f"{hashlib.sha256(png.read_bytes()).hexdigest()[:20]}.png"
+        if not target.exists():
+            INKS_DIR.mkdir(parents=True, exist_ok=True)
+            im = im.convert("RGBA")
+            flat = Image.new("RGBA", im.size, "white")
+            flat.alpha_composite(im)
+            tmp = target.with_suffix(f".{os.getpid()}.part")
+            flat.convert("RGB").save(tmp, "PNG", dpi=(300, 300))
+            tmp.replace(target)
+    return target
 
 
 def _find(image_path: Path, color: bool) -> Path:
