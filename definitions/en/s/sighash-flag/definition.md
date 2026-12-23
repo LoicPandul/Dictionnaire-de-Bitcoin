@@ -14,6 +14,6 @@ In addition to these three sighash flags, the `SIGHASH_ANYONECANPAY` modifier (`
 
 * `SIGHASH_SINGLE | SIGHASH_ANYONECANPAY` (`0x83`): The signature applies to a single input and only to the output with the same index as that input.
 
-![The six sighash flag combinations (ALL, NONE, SINGLE, alone or with ANYONECANPAY) and, for each, the inputs and outputs of the transaction that the signature of an input freezes.](../../../fr/s/sighash-flag/assets/image-1.png)
+![The six sighash flag combinations (ALL, NONE, SINGLE, alone or with ANYONECANPAY) and, for each, the inputs and outputs of the transaction that the signature of an input freezes.](./assets/image-1.png)
 
 *A synonym sometimes used for "sighash" is "signature hash types".*

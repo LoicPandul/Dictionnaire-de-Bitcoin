@@ -8,7 +8,7 @@ The combination of these two elements identifies a transaction output precisely.
 abc...123:0
 ```
 
-![The outpoint a1b2c3d4…f9e0:1 placed in the input of a new transaction designates, by its txid, the previous transaction, then, by its vout index, output 1 of that transaction.](../../../fr/o/outpoint/assets/image-1.png)
+![The outpoint a1b2c3d4…f9e0:1 placed in the input of a new transaction designates, by its txid, the previous transaction, then, by its vout index, output 1 of that transaction.](./assets/image-1.png)
 
 The outpoint is used in the inputs (`vin`) of a new transaction to indicate which UTXO is being spent.
 
