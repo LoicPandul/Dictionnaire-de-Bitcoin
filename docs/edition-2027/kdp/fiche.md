@@ -1,6 +1,6 @@
 # Fiche KDP — Dictionnaire de Bitcoin, édition 2027
 
-Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche « essentiel ») et leurs deux ebooks. Les nombres d'entrées sont ceux du dépôt au 23 décembre 2026, les nombres de pages ceux du 27 octobre 2026 : les mettre à jour après le dernier build.
+Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche « essentiel ») et leurs deux ebooks. Les nombres d'entrées et de pages sont ceux des fichiers construits le 23 décembre 2026 : les mettre à jour après toute nouvelle construction.
 
 ## Métadonnées
 
@@ -8,17 +8,17 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 |---|---|
 | Langue | Français |
 | Titre | Dictionnaire de Bitcoin |
-| Sous-titre | Tout le vocabulaire technique de Bitcoin (pour le poche : à décliner, par exemple « L'essentiel », à trancher par Loïc) |
+| Sous-titre | complet : Tout le vocabulaire technique de Bitcoin ; poche : L'essentiel en définitions courtes (les mêmes que sur les couvertures, KDP l'exige) |
 | Numéro d'édition | 2 (la première édition est celle de 2026) |
 | Auteur | Loïc Morel |
 | Contributeurs | aucun (les contributeurs GitHub sont remerciés dans le livre) |
 | Public | adulte : non ; « contenu pour un public adulte » : non |
-| ISBN | un ISBN par livre imprimé (broché complet, poche essentiel), à obtenir pour l'édition 2027 (question pour Loïc : ISBN gratuits KDP ou ISBN propres) ; les reporter dans `templates/fr/legal.yaml` |
+| ISBN | un par livre imprimé, à attribuer : ceux de l'édition 2026 ne resservent pas ([règle KDP](https://kdp.amazon.com/en_US/help/topic/G201834170)). Une fois connus, les reporter dans `templates/fr/legal.yaml` (`isbn_paperback`, `isbn_pocket`) et reconstruire les livres pour les imprimer dans la page légale. Ebooks : pas d'ISBN |
 | Date de publication | celle de la mise en ligne (ne pas en saisir une à l'avance) |
 
 ## Description (4 000 caractères au plus ; saisie en texte simple, KDP accepte quelques balises HTML)
 
-### Broché complet (7 × 10 po, couleur premium, 730 pages)
+### Broché complet (7 × 10 po, couleur standard, 572 pages)
 
 > Bitcoin a son vocabulaire : UTXO, mempool, Taproot, HTLC, preuve de travail, *seed*, Lightning. Ce dictionnaire le définit, terme par terme, sans jargon inutile et sans promesse marketing.
 >
@@ -26,7 +26,7 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 >
 > Le livre réunit cinq parties :
 >
-> - le dictionnaire technique, 1 091 entrées : protocole, transactions, mempool, minage, portefeuilles et clés, cryptographie, confidentialité, Lightning Network, Ark, Liquid, RGB, ecash, informatique quantique ;
+> - le dictionnaire technique, 1 092 entrées : protocole, transactions, mempool, minage, portefeuilles et clés, cryptographie, confidentialité, Lightning Network, Ark, Liquid, RGB, ecash, informatique quantique ;
 > - les entreprises, applications et logiciels de l'écosystème, 200 entrées ;
 > - 48 personnes qui ont fait Bitcoin et ses précurseurs : cypherpunks, cryptographes, économistes, développeurs ;
 > - une chronologie de 163 événements, de la cryptographie à clé publique de 1976 à aujourd'hui ;
@@ -36,11 +36,11 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 >
 > Le dictionnaire est un projet ouvert, publié en accès libre sur GitHub sous licence CC BY-NC-SA 4.0 (les logos de tiers en sont exclus et portent leur crédit). Acheter le livre imprimé, c'est soutenir son auteur, Loïc Morel (pandul.fr), et la suite de ce travail.
 
-### Poche « essentiel » (5 × 8 po, noir et blanc, 302 pages)
+### Poche « essentiel » (5 × 8 po, noir et blanc, 276 pages)
 
 > Bitcoin a son vocabulaire : UTXO, mempool, Taproot, HTLC, preuve de travail, *seed*, Lightning. Cette édition de poche le résume en définitions courtes, une ou deux phrases par terme, pour comprendre vite et garder le livre sous la main.
 >
-> Elle réunit les 1 091 termes du dictionnaire technique et les 200 entrées des entreprises, applications et logiciels de l'écosystème. Les définitions développées, les personnes, la chronologie et les spécifications se trouvent dans l'édition complète.
+> Elle réunit les 1 092 termes du dictionnaire technique et les 200 entrées des entreprises, applications et logiciels de l'écosystème. Les définitions développées, les personnes, la chronologie et les spécifications se trouvent dans l'édition complète.
 >
 > Le dictionnaire est un projet ouvert, publié en accès libre sur GitHub sous licence CC BY-NC-SA 4.0 (les logos de tiers en sont exclus et portent leur crédit). Acheter le livre imprimé, c'est soutenir son auteur, Loïc Morel (pandul.fr), et la suite de ce travail.
 
@@ -68,39 +68,47 @@ Les libellés exacts dépendent de l'arborescence affichée par KDP ; viser, par
 
 ## Prix conseillés
 
-### Barèmes utilisés (aide KDP, lue le 27 octobre 2026)
+### Règles et barèmes (aide KDP, lue le 23 décembre 2026)
 
-- **Format** : KDP appelle « standard » un livre jusqu'à 6,12 × 9 po et « grand » au-delà. Le 7 × 10 po du complet est « grand » ; le 5 × 8 po de l'essentiel est « standard » ([formats et pages](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6)).
-- **Complet, broché en couleur premium, papier blanc, format grand, marchés en euros** : 0,75 € par livre + 0,0715 € par page (de 42 à 828 pages) ([coûts d'impression](https://kdp.amazon.com/fr_FR/help/topic/G201834340)). Pour mémoire, le barème « standard » en couleur premium est de 0,0525 € par page, et la couleur standard (0,035 € par page en format grand) ne va que de 72 à 600 pages : elle ne convient pas à 730 pages.
-- **Essentiel, broché en noir et blanc, papier blanc, format standard, marchés en euros** : 0,75 € par livre + 0,012 € par page, de 110 à 828 pages (même page).
-- **Redevance papier sur Amazon.fr** : 60 % du prix pour un prix public d'au moins 9,99 €, 50 % à 9,98 € et en dessous (changement du 10 juin 2025), moins le coût d'impression. Formule de KDP : (taux × prix public) − coût d'impression ; prix public minimum = coût d'impression ÷ taux. Distribution étendue : 40 % ([redevances](https://kdp.amazon.com/en_US/help/topic/G201834330)). Prix public maximal en euros : 250 €.
-- **Ebook** : option 70 % pour un prix compris entre 2,69 € et 12,99 €, moins les frais de livraison au Mo ; option 35 % au-delà. TVA du livre (numérique et papier) en France : 5,5 %.
+- **Coût d'impression du complet**, couleur standard, grand format (plus de 6,12 × 9 po), marchés en euros : 0,75 € par livre + 0,035 € par page, de 72 à 600 pages ([coûts d'impression](https://kdp.amazon.com/fr_FR/help/topic/G201834340)). Le fond perdu et la finition de la couverture ne changent rien au coût.
+- **Coût d'impression du poche**, noir et blanc, papier blanc, format standard, marchés en euros : 0,75 € par livre + 0,012 € par page, de 110 à 828 pages (même page).
+- **Redevance papier** : (taux × prix public hors taxe) − coût d'impression. Le taux est de 60 % à partir de 9,99 € hors taxe, de 50 % en dessous, de 40 % en distribution étendue ([redevances](https://kdp.amazon.com/en_US/help/topic/G201834330)).
+- **TVA papier** : le prix saisi dans KDP est hors taxe. Amazon ajoute la TVA du pays, 5,5 % en France, et la redevance se calcule sur le prix hors taxe ([TVA et prix du papier](https://kdp.amazon.com/en_US/help/topic/GPQL5W3J6WNRCZTV)).
+- **Ebook** : le prix saisi comprend la TVA (5,5 % en France). L'option 70 % demande un prix de 2,69 € à 12,99 € ([prix des ebooks](https://kdp.amazon.com/en_US/help/topic/G200634560)). Redevance : 70 % × (prix hors taxe − frais de livraison), avec 0,12 € par Mo sur Amazon.fr ([barème des ebooks](https://kdp.amazon.com/en_US/help/topic/G200634500)).
 
-Le prix HT ci-dessous est le prix public divisé par 1,055. La page d'aide de KDP n'indique pas si le taux de redevance s'applique au prix TTC ou HT : le calcul avec TVA est le plus prudent, et le calculateur de KDP tranche.
+### Coût d'impression et prix plancher
 
-### Prix minimum
-
-| Livre | Pages | Coût d'impression | Prix minimum, formule KDP (coût ÷ taux) | Prix minimum, TVA 5,5 % comprise |
+| Livre | Pages | Coût d'impression | Prix minimum hors taxe (KDP) | Avec la TVA à 5,5 % |
 |---|---|---|---|---|
-| Complet (couleur premium, 7 × 10 po) | 730 | 0,75 + 0,0715 × 730 = 52,945 € | 52,945 ÷ 0,60 = 88,24 € | 93,10 € |
-| Essentiel (noir et blanc, 5 × 8 po) | 302 | 0,75 + 0,012 × 302 = 4,374 € | 4,374 ÷ 0,50 = 8,75 € (tranche 50 %, sous 9,99 €) | 9,23 € |
+| Complet (couleur standard, 7 × 10 po) | 572 | 0,75 + 0,035 × 572 = 20,77 € | 20,770 ÷ 0,60, arrondi au centime supérieur : 34,62 € | 36,52 € |
+| Essentiel (noir et blanc, 5 × 8 po) | 276 | 0,75 + 0,012 × 276 = 4,06 € | 4,062 ÷ 0,50, arrondi au centime supérieur : 8,13 € | 8,58 € |
 
-### Propositions de prix et redevance
+La couleur premium, au même nombre de pages, coûterait 41,65 € par exemplaire.
 
-| Livre | Prix public proposé | Prix HT | Redevance par exemplaire |
+### Propositions de prix et redevance (Amazon.fr)
+
+| Livre | Prix public, TVA comprise | Prix hors taxe à saisir | Redevance par exemplaire |
 |---|---|---|---|
-| Complet | 99,00 € | 93,84 € | 0,60 × 93,84 − 52,945 = 3,36 € |
-| **Complet** | **109,00 €** | 103,32 € | 0,60 × 103,32 − 52,945 = **9,05 €** |
-| Complet | 119,00 € | 112,80 € | 0,60 × 112,80 − 52,945 = 14,73 € |
-| Essentiel | 12,90 € | 12,23 € | 0,60 × 12,23 − 4,374 = 2,96 € |
-| **Essentiel** | **14,90 €** | 14,12 € | 0,60 × 14,12 − 4,374 = **4,10 €** |
-| Essentiel | 16,90 € | 16,02 € | 0,60 × 16,02 − 4,374 = 5,24 € |
-| Ebook complet | 9,99 € | 9,47 € | 0,70 × (9,47 − 3 × 0,10) ≈ 6,42 € pour un fichier de 3 Mo |
-| Ebook essentiel | 4,99 € | 4,73 € | 0,70 × (4,73 − 2 × 0,10) ≈ 3,17 € pour un fichier de 2 Mo |
+| Complet | 45,00 € | 42,65 € | 0,60 × 42,65 − 20,77 = 4,82 € |
+| **Complet** | **49,00 €** | 46,45 € | 0,60 × 46,45 − 20,77 = **7,10 €** |
+| Complet | 55,00 € | 52,13 € | 0,60 × 52,13 − 20,77 = 10,51 € |
+| Essentiel | 12,90 € | 12,23 € | 0,60 × 12,23 − 4,06 = 3,28 € |
+| **Essentiel** | **14,90 €** | 14,12 € | 0,60 × 14,12 − 4,06 = **4,41 €** |
+| Essentiel | 16,90 € | 16,02 € | 0,60 × 16,02 − 4,06 = 5,55 € |
 
-Les lignes en gras sont ma proposition ; le prix reste à décider par Loïc. Sur les ebooks, les frais de livraison (l'aide KDP prend l'exemple de 0,10 €/Mo en Espagne) et les poids de fichier sont des hypothèses : le tarif français n'est pas lu et les EPUB ne sont pas pesés ici. Le coût du complet est dominé par la couleur premium (52,945 € d'impression pour 730 pages) : chaque euro de prix public en plus rapporte environ 0,57 € de redevance. Le prix est à comparer avec celui de l'édition 2026 en librairie.
+| Ebook | Prix public à saisir, TVA comprise | Prix hors taxe | Redevance (option 70 %) |
+|---|---|---|---|
+| **Complet (8,1 Mo)** | **9,99 €** | 9,47 € | 0,70 × (9,47 − 0,97) = **5,95 €** |
+| Complet (8,1 Mo) | 12,99 € | 12,31 € | 0,70 × (12,31 − 0,97) = 7,94 € |
+| **Essentiel (0,7 Mo)** | **4,99 €** | 4,73 € | 0,70 × (4,73 − 0,08) = **3,26 €** |
+
+Les lignes en gras sont une proposition ; le prix reste à décider. Le poids de l'ebook est celui de l'EPUB : KDP affiche le sien après conversion.
+
+- **Distribution étendue** (40 %) : le prix hors taxe doit couvrir le coût d'impression, soit au moins 51,93 € pour le complet (54,79 € avec la TVA) et 10,16 € pour l'essentiel (10,72 €). Aux prix proposés, elle est fermée au complet et rapporterait 1,59 € par poche.
+- **Marchés sans couleur standard** : l'aide KDP ne donne aucun barème pour Amazon.com.au et la dit indisponible sur Amazon.co.jp. Le complet n'y serait pas vendu en papier.
+- **Prix unique du livre** : en France, le prix public est le même chez tous les libraires ; celui du complet vaut aussi pour la vente hors d'Amazon.
 
 ## Questions ouvertes pour Loïc
 
-- ISBN 2027 : un ISBN par livre imprimé (complet et essentiel), gratuits KDP ou propres ?
+- ISBN 2027 : deux, un par livre imprimé. Gratuits chez KDP (utilisables sur Amazon seulement, éditeur « Independently published ») ou propres.
 - Prix définitifs des deux livres imprimés et des deux ebooks.
