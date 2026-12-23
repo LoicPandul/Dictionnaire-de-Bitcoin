@@ -27,7 +27,7 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 > Le livre réunit cinq parties :
 >
 > - le dictionnaire technique, 1 091 entrées : protocole, transactions, mempool, minage, portefeuilles et clés, cryptographie, confidentialité, Lightning Network, Ark, Liquid, RGB, ecash, informatique quantique ;
-> - les entreprises, applications et logiciels de l'écosystème, 201 entrées ;
+> - les entreprises, applications et logiciels de l'écosystème, 200 entrées ;
 > - 48 personnes qui ont fait Bitcoin et ses précurseurs : cypherpunks, cryptographes, économistes, développeurs ;
 > - une chronologie de 163 événements, de la cryptographie à clé publique de 1976 à aujourd'hui ;
 > - les spécifications : 220 BIP, 13 BOLT et 15 bLIP, avec leur statut et un résumé en français.
@@ -40,7 +40,7 @@ Valeurs à saisir dans KDP, pour deux livres imprimés (le complet et le poche �
 
 > Bitcoin a son vocabulaire : UTXO, mempool, Taproot, HTLC, preuve de travail, *seed*, Lightning. Cette édition de poche le résume en définitions courtes, une ou deux phrases par terme, pour comprendre vite et garder le livre sous la main.
 >
-> Elle réunit les 1 091 termes du dictionnaire technique et les 201 entrées des entreprises, applications et logiciels de l'écosystème. Les définitions développées, les personnes, la chronologie et les spécifications se trouvent dans l'édition complète.
+> Elle réunit les 1 091 termes du dictionnaire technique et les 200 entrées des entreprises, applications et logiciels de l'écosystème. Les définitions développées, les personnes, la chronologie et les spécifications se trouvent dans l'édition complète.
 >
 > Le dictionnaire est un projet ouvert, publié en accès libre sur GitHub sous licence CC BY-NC-SA 4.0 (les logos de tiers en sont exclus et portent leur crédit). Acheter le livre imprimé, c'est soutenir son auteur, Loïc Morel (pandul.fr), et la suite de ce travail.
 

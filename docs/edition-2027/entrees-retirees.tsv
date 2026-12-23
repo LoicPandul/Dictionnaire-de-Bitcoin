@@ -20,6 +20,7 @@ message-prive-nostr	nostr-private-direct-message	MESSAGE PRIVÉ NOSTR	NOSTR	nost
 modele-outbox	outbox-model	MODÈLE OUTBOX	NOSTR	nostr
 naddr	naddr	NADDR	NOSTR	nostr
 ncryptsec	ncryptsec	NCRYPTSEC	NOSTR	nostr
+ndk-nostr-development-kit		NDK - NOSTR DEVELOPMENT KIT	OUTIL DE DÉVELOPPEMENT	nostr
 nevent	nevent	NEVENT	NOSTR	nostr
 nip	nip	NIP	NOSTR	nostr
 nos2x		NOS2X	APPLICATION NOSTR	nostr
