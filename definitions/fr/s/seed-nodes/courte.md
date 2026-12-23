@@ -1,1 +1,1 @@
-Liste statique de nœuds Bitcoin publics inscrite dans le code de Bitcoin Core. Un nouveau nœud s'y connecte pour obtenir ses premières adresses de pairs lorsque les DNS seeds ne répondent pas.
+Liste statique de nœuds Bitcoin publics inscrite dans le code de Bitcoin Core. Un nouveau nœud s'y connecte pour obtenir ses premières adresses de pairs s'il n'en a toujours aucune au bout de 60 secondes, par exemple quand les DNS seeds ne répondent pas.
