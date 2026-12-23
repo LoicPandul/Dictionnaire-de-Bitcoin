@@ -2,7 +2,7 @@ Opération par laquelle un utilisateur échange des VTXO contre de nouveaux VTXO
 
 Elle sert d'abord à repousser l'échéance au-delà de laquelle le serveur peut reprendre les fonds. Lorsque l'utilisateur signe lui-même le nouvel arbre, elle rétablit aussi le modèle de confiance d'un VTXO reçu hors round, qui cesse de reposer sur l'absence de collusion entre l'expéditeur et le serveur. Elle raccourcit enfin la chaîne de transactions d'une sortie unilatérale, lorsque des paiements hors round l'ont allongée.
 
-Alice annonce les VTXO qu'elle veut remplacer, signe avec le serveur sa branche du nouvel arbre de transactions, puis une forfeit transaction pour chaque ancien VTXO. L'échange est atomique, grâce aux *hash-locks* chez Bark et aux *connectors* chez Arkade. Le serveur avance les nouveaux fonds et peut facturer ce service.
+Alice annonce les VTXO qu'elle veut remplacer, signe avec le serveur sa branche du nouvel arbre de transactions, puis une forfeit transaction pour chaque ancien VTXO. L'échange est atomique, grâce aux *hashlocks* chez Bark et aux *connectors* chez Arkade. Le serveur avance les nouveaux fonds et peut facturer ce service.
 
 En pratique, le portefeuille s'en charge. En décembre 2026, Bark lance par défaut un rafraîchissement sur le réseau principal lorsqu'il reste 216 blocs, environ 36 heures, et le SDK d'Arkade à trois jours de l'échéance, tant que l'application tourne.
 
