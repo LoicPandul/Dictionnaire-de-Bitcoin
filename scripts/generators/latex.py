@@ -75,6 +75,9 @@ def lien(url: str) -> str:
     """Lien imprimé sans « https:// », que personne ne recopie, et sans barre finale."""
     url = url.replace(r"\_", "_")
     shown = re.sub(r"^https?://(www\.)?|/$", "", url)
+    m = re.match(r"([^/]+/.*/)([\w-]{20,})$", shown) if langue.code() == "en" else None
+    if m:   # l'adresse du dépôt se coupe avant le nom du projet, pas dedans
+        return r"\coupurelien ".join(rf"\lien{{{escape_url(url)}}}{{{escape_url(x)}}}" for x in m.groups())
     return rf"\lien{{{escape_url(url)}}}{{{escape_url(shown)}}}"
 
 
@@ -142,7 +145,8 @@ def inline_code(code: str) -> str:
             number = ch in ".,:" and word[i - 1:i].isdigit() and word[i + 1:i + 2].isdigit()
             separateur = n > 9 and ch in SEPARATEURS and not number
             if i >= 2 and left >= 3 and (separateur or n > 26):
-                out.append(r"\cb{}" if separateur else _coupure(word, i))
+                tient = 26 < n < 36 and langue.code() == "en"   # il tient sur une ligne : mieux vaut couper avant lui
+                out.append((r"\penalty500 " if tient else r"\cb{}") if separateur else _coupure(word, i))
         words.append("".join(out))
     montant = MONTANT_RE.fullmatch(code) or re.fullmatch(r"\d[\d.,]* [\w/]{1,6}", code)
     space = "~" if montant else " "   # « 15 000 sats » tient sur une ligne
@@ -259,6 +263,8 @@ def markdown_to_latex(content: str, folder: Optional[Path] = None, code_chars: t
                          lambda m: keep(code_block(m.group(2).rstrip("\n"), *code_chars)), content, flags=re.DOTALL)
 
     # 2. Code inline. Avant un identifiant long, la ligne peut finir court plutôt que s'étirer.
+    if langue.code() == "en":   # y compris dans les résumés de BIP
+        content = re.sub(r"(?<=[\w:,;)])[ \u00a0](\(?)(?=`[^`\s]{27,}`)", lambda m: keep(r"\lignetrescourte ") + m.group(1), content)
     if not inline_only:
         # Une puce ou un numéro de liste suivi d'un code reste tel quel : c'est du balisage, pas du texte.
         content = re.sub(r"(?m)(^[ \t]*(?:[*+-]|\d+\.)[ \t]+)|(?<=[^\s|])[ \u00a0](\(?)(?=`[^`\n]{9,}`)",
