@@ -60,7 +60,7 @@ La page d'aide sur le [manuscrit](https://kdp.amazon.com/en_US/help/topic/G20185
 | `favicon.svg`, `favicon-32.png`, `-180.png`, `-512.png` | Favicon du site : le baobab en silhouette Encre sur un carré Mandarine |
 | `apercus/` | Première, vignette de 160 px, tranche, et quatrième avec un faux code-barres |
 | `dimensions.json` | Dimensions et paramètres de chaque fichier |
-| `en/` | Les mêmes fichiers pour les livres anglais, nommés `couverture-2027-en-<livre>…`, sans l'image de partage ni le favicon |
+| `en/` | Les mêmes fichiers pour les livres anglais, nommés `couverture-2027-en-<livre>…`, sans la variante du pied de quatrième, l'image de partage ni le favicon |
 
 ## Avant de publier chez KDP
 

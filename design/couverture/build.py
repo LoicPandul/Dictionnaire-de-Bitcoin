@@ -26,8 +26,8 @@ Sorties dans design/couverture/export/, pour <livre> = complet ou essentiel :
   couverture-2027-<livre>-kindle.jpg   première de l'ebook (1 600 × 2 560)
   couverture-2027-partage.png (1 200 × 630), favicon.svg et favicon-32/180/512.png,
   apercus/, dimensions.json
-Une traduction a les mêmes fichiers, nommés couverture-2027-<langue>-…, sans l'image de partage
-ni le favicon, qui sont ceux du site.
+Une traduction a les mêmes fichiers, nommés couverture-2027-<langue>-…, sans la variante du pied
+de quatrième, ni l'image de partage et le favicon, qui sont ceux du site.
 
 Dépendances système : pdftoppm et pdfinfo (poppler).  Aucune police installée
 n'est nécessaire : les textes sont convertis en tracés depuis assets/fonts/.
@@ -76,7 +76,8 @@ LIVRES = {
 }
 # Ce que la couverture écrit, par langue.  `titre` : les mots de chacune des deux lignes.  Les
 # sous-titres sont ceux de templates/editions.yaml et de templates/<langue>/book.yaml.
-# `licence_ouverte` : la formule du pied de la quatrième (quatrieme-*.md), et sa variante.
+# `licence_ouverte` : la formule du pied de la quatrième (quatrieme-*.md), et sa variante ; sans
+# cette clé, la langue n'a pas de variante.
 TEXTES = {
     "fr": {
         "titre": (("DICTIONNAIRE",), ("DE", "BITCOIN")),
@@ -94,8 +95,6 @@ TEXTES = {
         "edition": f"{YEAR} edition",
         "document": f"Bitcoin Dictionary, {YEAR} edition: cover",
         "site": "dictionnaire-bitcoin.com/en",
-        "licence_ouverte": ("An open project under the CC\u00a0BY-NC-SA\u00a04.0 license:",
-                            "A project under an open license, CC\u00a0BY-NC-SA\u00a04.0:"),
         "complet": {"sous_titre": "The complete technical vocabulary of Bitcoin", "quatrieme": "quatrieme-complet-en.md",
                     "pdf": "build/en/complete/bitcoin-dictionary.pdf"},
         "essentiel": {"sous_titre": "The essentials in short definitions", "quatrieme": "quatrieme-essentiel-en.md",
@@ -924,6 +923,8 @@ def build(args):
         with_isbn(big, L, 200, prev / f"{name}-dos-isbn.png")
         crop(big, Box(L.spine.x0 - 6, L.spine.y0, L.spine.x1 + 6, L.spine.y1), 200, prev / f"{name}-tranche.png")
         print(f"{name} : {pdf.name}  {manifest[name]}")
+        if "licence_ouverte" not in textes():
+            continue
         # variante du pied de la quatrième
         V = paperback(name, page_count(name, pages[name]), licence_ouverte=True)
         ops, _ = compose(V)
