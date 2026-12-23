@@ -2,7 +2,7 @@
 
 Dossier de publication du *Dictionnaire de Bitcoin*, édition 2027, pour Kindle (ebook) et broché. Deux livres imprimés : le complet (broché en couleur standard) et le poche « essentiel » (broché en noir et blanc). Loïc publie lui-même : rien n'est envoyé à Amazon depuis ce dépôt.
 
-Fiche des livres (titre, description, mots-clés, catégories, prix) : [fiche.md](fiche.md).
+Fiche des livres (titre, description, mots-clés, catégories, prix) : [fiche.md](fiche.md) pour le français, [fiche-en.md](fiche-en.md) pour l'anglais. Les fichiers et les réglages propres au livre anglais sont dans la partie 7.
 
 Les règles et barèmes KDP cités ici ont été lus sur les pages d'aide de KDP le 23 décembre 2026 ; ces pages ne sont pas datées. **Le calculateur de redevances et l'onglet « Droits et tarification » de KDP font foi** : vérifier chaque prix dans l'interface avant de publier.
 
@@ -78,3 +78,46 @@ Même procédure que le broché complet, avec `build/essentiel/dictionnaire-de-b
 - Mettre à jour les liens d'achat du `README.md` et le badge de version.
 - Remplacer, si Loïc le décide, les PDF de la racine du dépôt par les PDF 2027 et publier une *release* GitHub avec PDF et EPUB.
 - Vérifier chaque fiche Amazon (aperçu « Feuilleter », catégories retenues, prix dans chaque marché).
+
+## 7. Livre anglais
+
+*Bitcoin Dictionary*, première édition en anglais : les mêmes deux livres imprimés et les mêmes deux ebooks, avec les mêmes formats et les mêmes réglages d'impression. Les parties 3 à 6 valent aussi pour lui, avec la fiche [fiche-en.md](fiche-en.md).
+
+```bash
+python3 scripts/main.py sync --strict                               # aucune traduction en retard
+python3 scripts/main.py build --lang en                             # les deux livres, dans build/en/
+uv run design/couverture/build.py --lang en                         # couvertures, tranche au nombre de pages réel
+```
+
+| Fichier | Usage KDP |
+|---|---|
+| `build/en/complete/bitcoin-dictionary.pdf` | intérieur du broché complet (537 pages, comptées 538 : KDP arrondit au nombre pair) |
+| `design/couverture/export/en/couverture-2027-en-complet-cmjn.pdf` | sa couverture (tranche de 1,212 po, soit 30,8 mm) |
+| `build/en/essentiel/bitcoin-dictionary-essentials.pdf` | intérieur du poche « essentiel » (264 pages) |
+| `design/couverture/export/en/couverture-2027-en-essentiel-cmjn.pdf` | sa couverture (tranche de 0,595 po, soit 15,1 mm) |
+| `build/en/complete/bitcoin-dictionary.epub` | ebook Kindle du complet (7,9 Mo) |
+| `build/en/essentiel/bitcoin-dictionary-essentials.epub` | ebook Kindle de l'essentiel (0,6 Mo) |
+| `design/couverture/export/en/couverture-2027-en-<livre>-kindle.jpg` | couverture de chaque ebook (1 600 × 2 560 px) |
+
+`build/en/complete/bitcoin-dictionary-ecran.pdf` est le PDF à lire à l'écran.
+
+| Règle KDP (sources : partie 2) | Complet | Essentiel |
+|---|---|---|
+| Pages : 72 à 600 en couleur standard, 24 à 828 en noir sur papier blanc | 538 | 264 |
+| Page avec fond perdu | 7,125 × 10,25 po | 5,125 × 8,25 po |
+| Marge intérieure minimale selon les pages | 19,1 mm (501 à 700 pages) : 20 mm | 12,7 mm (151 à 300 pages) : 16,2 mm |
+| Texte à 0,375 po (27 pt) au moins de la coupe | 27,4 pt au plus près | 27,2 pt au plus près |
+| Polices intégrées | toutes | toutes |
+| Texte à 7 pt au moins | seuls des exposants et des indices sont plus petits | aucun caractère plus petit |
+| Images à 300 ppp au moins | schémas vectoriels ; logos à 592 ppp au moins | aucune image matricielle |
+| Ni signet, ni annotation, ni métadonnée, ni transparence, ni protection | retirés à la construction | retirés à la construction |
+| Moins de 650 Mo | 7,9 Mo | 0,7 Mo |
+| Couverture : un PDF d'une page, tranche de pages × 0,002252 po | 15,462 × 10,25 po | 10,845 × 8,25 po |
+| Couverture d'ebook : JPEG RVB, 1 600 × 2 560 px, moins de 50 Mo | conforme | conforme |
+| EPUB valide (epubcheck 5.4.0) | 0 erreur | 0 erreur |
+
+Dans KDP, trois réglages changent :
+
+- **Langue** : English. **Marché principal** : Amazon.com.
+- **ISBN** : les ISBN gratuits de KDP, un par livre imprimé, distincts de ceux du livre français. La page légale n'en imprime aucun pour l'instant. KDP les attribue à la création de chaque livre ; pour les imprimer, les reporter ensuite dans `templates/en/legal.yaml` et reconstruire les livres.
+- **Traduction** : KDP demande l'auteur et le traducteur dans les contributeurs ([règle](https://kdp.amazon.com/en_US/help/topic/G201097560)).
