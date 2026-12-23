@@ -1,6 +1,6 @@
 # Index du Dictionnaire de Bitcoin
 
-Ce fichier liste les 1536 entrées du dictionnaire, partie par partie.
+Ce fichier liste les 1580 entrées du dictionnaire, partie par partie.
 Chaque entrée a une version développée (`definition.md`) et une version courte (`courte.md`).
 
 [Dictionnaire technique](#dictionnaire-technique) | [Entreprises, applications et logiciels](#entreprises-applications-et-logiciels) | [Personnes](#personnes) | [Spécifications](#spécifications)
@@ -9,12 +9,13 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 
 ## Dictionnaire technique
 
-1060 entrées.
+1092 entrées.
 
 ### Dictionnaire technique : A
 
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
+| [ACCUMULATEUR CRYPTOGRAPHIQUE](definitions/fr/a/accumulateur-cryptographique/definition.md) | CRYPTOGRAPHIE | `4699b093-4cfc-4ab1-ab61-c2ee13b813ca` |
 | [ACTIF AU PORTEUR](definitions/fr/a/actif-au-porteur/definition.md) | ÉCONOMIE ET RÉGULATION | `0cda73d6-8c4a-4d18-bd03-1d56a12154dd` |
 | [ADAPTOR SIGNATURE](definitions/fr/a/adaptor-signature/definition.md) | CRYPTOGRAPHIE | `e364544e-c4e3-4646-b0d8-e62c45d3d301` |
 | [ADDR](definitions/fr/a/addr/definition.md) | RÉSEAU | `c209440f-1f9e-4044-ab66-87ebb3804617` |
@@ -22,10 +23,12 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ADDRESS SPOOFING](definitions/fr/a/address-spoofing/definition.md) | ATTAQUE | `0efe56fe-c80b-445a-8791-7e6f00db32ca` |
 | [ADDRMAN](definitions/fr/a/addrman/definition.md) | RÉSEAU | `b7c3e8a1-5d42-4f9b-a1e6-3c8d7f2b9e04` |
 | [ADDRV2](definitions/fr/a/addrv2/definition.md) | RÉSEAU | `b9596734-9906-48ab-87c9-93abea4f23c6` |
+| [ADRESSE ARK](definitions/fr/a/adresse-ark/definition.md) | ARK | `4edd2430-f8fc-42ac-a0f6-526c658edaf6` |
 | [ADRESSE DE RÉCEPTION](definitions/fr/a/adresse-de-reception/definition.md) | CLÉS ET DÉRIVATION | `fc722a57-45f7-4263-b2a1-6d3bf7b8c060` |
 | [ADRESSE STATIQUE](definitions/fr/a/adresse-statique/definition.md) | CONFIDENTIALITÉ | `74ab67f5-ddda-4261-8a62-08b96a2d3ac9` |
 | [AEZEED](definitions/fr/a/aezeed/definition.md) | CLÉS ET DÉRIVATION | `784502ed-b436-4c2f-8681-f29df18f11ad` |
 | [AGORISME](definitions/fr/a/agorisme/definition.md) | ÉCONOMIE ET RÉGULATION | `8edc2ca4-ee02-42e0-bb0e-1685ca749da2` |
+| [AGRÉGATION DE SIGNATURES](definitions/fr/a/agregation-de-signatures/definition.md) | CRYPTOGRAPHIE | `390d4a9a-4132-4b32-9652-1ecb9e36e7e0` |
 | [AIR COOLING](definitions/fr/a/air-cooling/definition.md) | MINAGE | `43712217-e80b-4c66-a512-adaae753612c` |
 | [AIR-GAPPED](definitions/fr/a/air-gapped/definition.md) | PORTEFEUILLE | `600be69c-5a75-4f1d-88b2-e5b836e15d00` |
 | [AJUSTEMENT DE LA DIFFICULTÉ](definitions/fr/a/ajustement-de-la-difficulte/definition.md) | PROTOCOLE | `eb4746cd-64d5-45b2-a766-35ba7e8da9e2` |
@@ -49,6 +52,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [APO - ANYPREVOUT](definitions/fr/a/apo-anyprevout/definition.md) | COVENANTS | `02ea6b8a-aa60-4bd0-aa13-b9e8b07323b1` |
 | [ARBITRAGE](definitions/fr/a/arbitrage/definition.md) | ÉCONOMIE ET RÉGULATION | `084d8c57-0a1a-4ad0-bb70-923445573908` |
 | [ARBRE DE MERKLE](definitions/fr/a/arbre-de-merkle/definition.md) | CRYPTOGRAPHIE | `37a83a88-5744-44df-862a-a68dadb160cf` |
+| [ARBRE DE TRANSACTIONS](definitions/fr/a/arbre-de-transactions/definition.md) | ARK | `eb05976c-9415-473a-9d6a-d2f83ad0e54f` |
 | [ARK](definitions/fr/a/ark/definition.md) | ARK | `07f6f728-ea7c-4b2b-aec7-f98c199177ef` |
 | [ASCII](definitions/fr/a/ascii/definition.md) | INFORMATIQUE | `103cbfe8-53b6-48f7-876d-3e3bb99e2794` |
 | [ASIC](definitions/fr/a/asic/definition.md) | MINAGE | `d84e3fd5-7c72-4820-b388-261cb1961330` |
@@ -56,6 +60,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ASICBOOST](definitions/fr/a/asicboost/definition.md) | MINAGE | `76d2128c-d780-4358-abbe-a33418c85da5` |
 | [ASMAP](definitions/fr/a/asmap/definition.md) | RÉSEAU | `26c554cc-92a8-4686-83d6-4a8e2185a2a0` |
 | [ASP - ARK SERVICE PROVIDER](definitions/fr/a/asp-ark-service-provider/definition.md) | ARK | `000f67a6-4594-47b4-b88b-3341a6bf9255` |
+| [ASSET GROUP](definitions/fr/a/asset-group/definition.md) | ACTIFS SUR BITCOIN | `f88a7ff5-cd92-40e1-bb3b-62edd25f75b8` |
 | [ASSET ID](definitions/fr/a/asset-id/definition.md) | ACTIFS SUR BITCOIN | `03e70701-8eaf-4384-916b-f5039cba82f5` |
 | [ASSET MERGE](definitions/fr/a/asset-merge/definition.md) | ACTIFS SUR BITCOIN | `d54e6872-878a-43fa-a7a1-db62d921a606` |
 | [ASSET PROOF](definitions/fr/a/asset-proof/definition.md) | ACTIFS SUR BITCOIN | `bcaa0b20-9dcd-4ea2-a64d-e35e1a97eb78` |
@@ -72,6 +77,8 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ATTAQUE À EXPOSITION LONGUE](definitions/fr/a/attaque-a-exposition-longue/definition.md) | INFORMATIQUE QUANTIQUE | `fa779709-553f-416c-9516-55959b0d6554` |
 | [ATTAQUE DE FINNEY](definitions/fr/a/attaque-de-finney/definition.md) | ATTAQUE | `63d59b18-492d-4503-9ea8-5d17be756ab1` |
 | [ATTAQUE DES 51%](definitions/fr/a/attaque-des-51-pour-cent/definition.md) | ATTAQUE | `514f838b-ca24-4319-8595-508adb708d7f` |
+| [ATTAQUE PAR CANAL AUXILIAIRE](definitions/fr/a/attaque-par-canal-auxiliaire/definition.md) | ATTAQUE | `0f3c4d50-b23f-4dd4-b30d-bdca25d8d696` |
+| [ATTRIBUTABLE FAILURES](definitions/fr/a/attributable-failures/definition.md) | PAIEMENTS LIGHTNING | `6baa943e-4b11-49fc-b2b4-2c6ed4d2dfd2` |
 | [AUTOLOOP](definitions/fr/a/autoloop/definition.md) | LIGHTNING NETWORK | `637c9440-ef72-484f-bc48-370832be9294` |
 | [AVERAGE ROUND DURATION](definitions/fr/a/avg-round-duration/definition.md) | POOLS DE MINAGE | `abecb775-62a8-43f1-8230-bacceb878150` |
 
@@ -128,8 +135,9 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BLOCKSIGNERS](definitions/fr/b/blocksigners/definition.md) | SIDECHAIN | `eefc35f8-7b36-4cf0-a095-a4e353b6342f` |
 | [BLOCKSIZE WAR](definitions/fr/b/blocksize-war/definition.md) | HISTOIRE ET CULTURE | `5e8e92ec-5848-47bb-b47e-92f655ee1c7f` |
 | [BLOOM FILTER](definitions/fr/b/bloom-filter/definition.md) | RÉSEAU | `b365a328-efd9-4bf5-861c-4cab3cfbf9af` |
-| [BLOSSOM](definitions/fr/b/blossom/definition.md) | NOSTR | `30c76061-c76e-4403-a464-41a8f5ff8590` |
+| [BOARDING](definitions/fr/b/boarding/definition.md) | ARK | `1a7d0356-611d-4518-bfff-c4a769aafdb7` |
 | [BOLT](definitions/fr/b/bolt/definition.md) | LIGHTNING NETWORK | `b80ec0d7-d56f-46c4-a0b3-45a3144de0e5` |
+| [BOLT CARD](definitions/fr/b/bolt-card/definition.md) | PAIEMENTS LIGHTNING | `e28f45f4-144e-4332-8733-dc60a666763a` |
 | [BORROMEAN RING SIGNATURES](definitions/fr/b/borromean-ring-signatures/definition.md) | CRYPTOGRAPHIE | `92d2e0f8-9f00-473b-8e39-279eed39973e` |
 | [BOUNTY](definitions/fr/b/bounty/definition.md) | ÉVOLUTION DU PROTOCOLE | `4bb65831-8540-4c8d-be14-1f834fe1afd8` |
 | [BPM - BITCOIN POOLED MINING](definitions/fr/b/bpm-bitcoin-pooled-mining/definition.md) | POOLS DE MINAGE | `b41b2435-727a-42b8-a0c3-16d49a7a6d9f` |
@@ -139,6 +147,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BRANCHE - BITCOIN](definitions/fr/b/branche-bitcoin/definition.md) | PROTOCOLE | `0192b056-c5ab-4396-b1e2-18cffaa1ea8d` |
 | [BRANCHE - GIT](definitions/fr/b/branche-git/definition.md) | INFORMATIQUE | `9276123d-4b4b-4d8b-9689-3cc562636220` |
 | [BRC-20](definitions/fr/b/brc-20/definition.md) | ACTIFS SUR BITCOIN | `bfddd138-88b4-42bc-81fb-bbbc0e0097d3` |
+| [BRIDGE](definitions/fr/b/bridge/definition.md) | ROLLUPS ET BITVM | `747c6c12-f087-4e51-bfe7-a4d6974d9ad3` |
 | [BROLLUPS](definitions/fr/b/brollups/definition.md) | ROLLUPS ET BITVM | `4d035973-1c9b-49f9-8fa7-681dd7b5f07b` |
 | [BSMS](definitions/fr/b/bsms/definition.md) | PORTEFEUILLE | `a78b1bd4-6e09-491e-830b-75a3841bd08c` |
 | [BSV - BITCOIN SATOSHI VISION](definitions/fr/b/bsv-bitcoin-satoshi-vision/definition.md) | ALTCOINS ET FORKS | `12ffc664-30e0-4401-b10c-6d3aba5d24ed` |
@@ -150,7 +159,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BULL MARKET](definitions/fr/b/bull-market/definition.md) | ÉCONOMIE ET RÉGULATION | `c0ae585c-1a11-451c-9324-b4e45792fbb8` |
 | [BULL RUN](definitions/fr/b/bull-run/definition.md) | ÉCONOMIE ET RÉGULATION | `d100a604-1b22-446d-872f-2dd642d6c81f` |
 | [BULLETPROOFS](definitions/fr/b/bulletproofs/definition.md) | CRYPTOGRAPHIE | `98218fd1-053e-45ac-8152-41e92e5ffb2b` |
-| [BUNKER NOSTR](definitions/fr/b/bunker-nostr/definition.md) | NOSTR | `21b226c3-4342-421b-9da4-cfecede2212a` |
 | [BURN ADDRESS](definitions/fr/b/burn-address/definition.md) | TRANSACTIONS | `c47a5a69-25e3-4600-b1ee-99e7c8ae53d1` |
 | [BUSINESS LOGIC](definitions/fr/b/business-logic/definition.md) | RGB | `e3b030f5-20e4-40f5-ba3f-3a5cbc376105` |
 
@@ -188,11 +196,11 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CHANNEL.DB](definitions/fr/c/channel-db/definition.md) | LIGHTNING NETWORK | `71c6ca7d-a47c-4cef-bd3d-673392c58006` |
 | [CHARGE UTILE](definitions/fr/c/charge-utile/definition.md) | INFORMATIQUE | `ef70aa4a-7364-4b70-8d04-f628c67b1404` |
 | [CHAUMIAN COINJOIN](definitions/fr/c/chaumian-coinjoin/definition.md) | CONFIDENTIALITÉ | `9895ea98-7345-45d8-b96a-ac61ebd334e9` |
+| [CHECKPOINT TRANSACTION](definitions/fr/c/checkpoint-transaction/definition.md) | ARK | `403e1fe4-6f0c-414f-a1c2-47475dce2998` |
 | [CHECKPOINTS](definitions/fr/c/checkpoints/definition.md) | PROTOCOLE | `a1e6ab88-6b66-46a1-9846-d59fa9072a89` |
 | [CHEMIN DE DÉRIVATION](definitions/fr/c/chemin-de-derivation/definition.md) | CLÉS ET DÉRIVATION | `080efa61-7f74-4d60-9ee4-4fa10920b967` |
 | [CHEMIN DE RÉCUPÉRATION](definitions/fr/c/chemin-de-recuperation/definition.md) | PORTEFEUILLE | `9415129d-01e2-4e94-9bbd-49bb7b13e3ee` |
 | [CHEMIN PRIMAIRE](definitions/fr/c/chemin-primaire/definition.md) | PORTEFEUILLE | `b64a302d-cfea-4808-8ad2-68cf4ba5313f` |
-| [CHIFFREMENT NIP-44](definitions/fr/c/chiffrement-nip-44/definition.md) | NOSTR | `b80f0547-bc77-4ab1-9ce1-963095360db7` |
 | [CHIFFRER - CHIFFREMENT](definitions/fr/c/chiffrer-chiffrement/definition.md) | CRYPTOGRAPHIE | `d26600df-84f3-4dbf-8b3d-5822dd19f949` |
 | [CIBLE DE DIFFICULTÉ](definitions/fr/c/cible-de-difficulte/definition.md) | MINAGE | `c6775cf9-b4bd-404e-bd93-71dda95b0358` |
 | [CIOH](definitions/fr/c/cioh/definition.md) | ANALYSE DE CHAÎNE | `769b9c1b-03b7-4b00-8ed6-b2d8a0729506` |
@@ -202,6 +210,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CLARK - COVENANTLESS ARK](definitions/fr/c/clark-covenantless-ark/definition.md) | ARK | `ac6fe449-7feb-42a7-9956-647c4797b14c` |
 | [CLÉ DE RÉVOCATION](definitions/fr/c/cle-de-revocation/definition.md) | LIGHTNING NETWORK | `f8e4e565-f041-45d1-a058-ae9441283d79` |
 | [CLÉ ÉTENDUE](definitions/fr/c/cle-etendue/definition.md) | CLÉS ET DÉRIVATION | `3b1dd060-9cee-4c26-8c25-5d8150cf77ab` |
+| [CLÉ INTERNE](definitions/fr/c/cle-interne/definition.md) | SCRIPT | `843f7c4a-94cf-4a7a-8a05-9e5ee4886263` |
 | [CLÉ MAÎTRESSE](definitions/fr/c/cle-maitresse/definition.md) | CLÉS ET DÉRIVATION | `83b0060e-baa1-4096-9c79-f9c84f33268a` |
 | [CLÉ PRIVÉE](definitions/fr/c/cle-privee/definition.md) | CLÉS ET DÉRIVATION | `b89d1435-f776-4305-a743-c2d95ebcdf91` |
 | [CLÉ PUBLIQUE](definitions/fr/c/cle-publique/definition.md) | CLÉS ET DÉRIVATION | `aa1fee82-5009-41ce-9821-614fb59dfef3` |
@@ -210,9 +219,9 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CLEARNET](definitions/fr/c/clearnet/definition.md) | RÉSEAU | `35e24419-afc6-4800-b48c-8233dcee342e` |
 | [CLEMENTINE](definitions/fr/c/clementine/definition.md) | ROLLUPS ET BITVM | `a3913f01-8ccd-4b0e-9e5d-bb5d3acc1289` |
 | [CLI](definitions/fr/c/cli/definition.md) | INFORMATIQUE | `2428e622-5cc7-40da-af61-d9df91119234` |
-| [CLIENT NOSTR](definitions/fr/c/client-nostr/definition.md) | NOSTR | `4a1d50aa-b7fd-498c-af70-318426d8e8c9` |
 | [CLIENT-SIDE VALIDATION](definitions/fr/c/client-side-validation/definition.md) | RGB | `853da785-8ace-4349-9a4e-8b8c5dcba606` |
 | [CLONE](definitions/fr/c/clone/definition.md) | INFORMATIQUE | `f642e13b-424f-415f-9e2f-39a0065a629d` |
+| [CLTV EXPIRY DELTA](definitions/fr/c/cltv-expiry-delta/definition.md) | PAIEMENTS LIGHTNING | `833cfafa-b0e2-4f4c-8d67-6045f153fb38` |
 | [CLUSTER](definitions/fr/c/cluster/definition.md) | ANALYSE DE CHAÎNE | `fe3088e7-4183-4b62-8f88-da30dec601e3` |
 | [CLUSTER MEMPOOL](definitions/fr/c/cluster-mempool/definition.md) | MEMPOOL ET FRAIS | `ae922c94-0926-40a0-af0f-817dd7b4f88e` |
 | [CODE DE CHAÎNE](definitions/fr/c/code-de-chaine/definition.md) | CLÉS ET DÉRIVATION | `54025d93-966c-474f-b652-cb8c5d13e2fc` |
@@ -248,7 +257,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CONSIGNMENT](definitions/fr/c/consignment/definition.md) | RGB | `6d0005b3-5163-47fc-827d-6f842eaa00b2` |
 | [CONSOLIDATION](definitions/fr/c/consolidation/definition.md) | TRANSACTIONS | `d1af921f-2a71-4f7a-a6ae-ee425e64b289` |
 | [CONTENEUR](definitions/fr/c/conteneur/definition.md) | MINAGE | `2df24da2-a435-459a-8476-b00c90cd8a82` |
-| [CONTENU LONG NOSTR](definitions/fr/c/contenu-long-nostr/definition.md) | NOSTR | `79be120c-1622-4af1-9589-9a453dcfe746` |
 | [CONTRACT OPERATION](definitions/fr/c/contract-operation/definition.md) | RGB | `927b5e3d-e290-41e1-b6c0-ec86da69de6f` |
 | [CONTRACT PARTICIPANT](definitions/fr/c/contract-participant/definition.md) | RGB | `1c5cfca6-88b1-4560-a570-01fe897636a5` |
 | [CONTRACT RIGHTS](definitions/fr/c/contract-rights/definition.md) | RGB | `a63da214-1470-4dd7-aa04-8009088924d1` |
@@ -274,14 +282,17 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CRYPTANALYSE](definitions/fr/c/cryptanalyse/definition.md) | CRYPTOGRAPHIE | `32d6a370-e949-47b2-9797-ad5ef02e5348` |
 | [CRYPTER](definitions/fr/c/crypter/definition.md) | CRYPTOGRAPHIE | `4c067582-2915-41f1-87ae-dc5bad8da68e` |
 | [CRYPTO-ACTIF](definitions/fr/c/crypto-actif/definition.md) | ÉCONOMIE ET RÉGULATION | `1b6687a6-aba7-4f55-aceb-ba44b553ea5d` |
+| [CRYPTO-ANARCHISME](definitions/fr/c/crypto-anarchisme/definition.md) | HISTOIRE ET CULTURE | `8874b1fb-5e9d-48b1-8733-88eda2e1407f` |
 | [CRYPTOGRAPHIE](definitions/fr/c/cryptographie/definition.md) | CRYPTOGRAPHIE | `8459c610-f4ef-49e8-8d2e-ba70c1eb8082` |
 | [CRYPTOGRAPHIE À BASE DE RÉSEAUX EUCLIDIENS](definitions/fr/c/cryptographie-a-base-de-reseaux-euclidiens/definition.md) | INFORMATIQUE QUANTIQUE | `aee88be7-5b14-4dea-b088-9d74fffeefed` |
+| [CRYPTOGRAPHIE ASYMÉTRIQUE](definitions/fr/c/cryptographie-asymetrique/definition.md) | CRYPTOGRAPHIE | `6b9a4aa4-a5f9-404f-874d-c9be878b89f5` |
 | [CRYPTOGRAPHIE POST-QUANTIQUE](definitions/fr/c/cryptographie-post-quantique/definition.md) | INFORMATIQUE QUANTIQUE | `0692b4b4-d80c-4f67-a837-ae63662942dc` |
 | [CRYPTOLOGIE](definitions/fr/c/cryptologie/definition.md) | CRYPTOGRAPHIE | `8166f422-ece4-415d-8b40-c1c3f7038c3a` |
 | [CRYPTOMONNAIE](definitions/fr/c/cryptomonnaie/definition.md) | ÉCONOMIE ET RÉGULATION | `2f2e8b29-fe87-41c5-bfe5-88b0f255916a` |
 | [CTUSD - CITREA USD](definitions/fr/c/ctusd-citrea-usd/definition.md) | ROLLUPS ET BITVM | `78cf6aab-46b8-4549-8831-c25aaa6e48b0` |
 | [CURTAILMENT](definitions/fr/c/curtailment/definition.md) | MINAGE | `9c675486-f054-45d7-9a81-6a847eee9e12` |
 | [CUSTODY](definitions/fr/c/custody/definition.md) | ÉCONOMIE ET RÉGULATION | `ffe49b3b-d7d7-4859-a54a-4aeef9bb2570` |
+| [CVE-2018-17144](definitions/fr/c/cve-2018-17144/definition.md) | HISTOIRE ET CULTURE | `7e75b4ce-3573-4f17-ae7e-ebaede8b6c06` |
 | [CYPHERPUNKS](definitions/fr/c/cypherpunks/definition.md) | HISTOIRE ET CULTURE | `d0eb74f6-c28b-400e-865c-8e205c2425c7` |
 
 ### Dictionnaire technique : D
@@ -295,6 +306,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [DATACARRIERSIZE](definitions/fr/d/datacarriersize/definition.md) | MEMPOOL ET FRAIS | `8a4c7726-1e42-4f41-bfc8-b999d9d7817d` |
 | [DB.LOG](definitions/fr/d/db-log/definition.md) | FONCTIONNEMENT DU NŒUD | `88128b2b-eec6-48aa-88da-f8469e794901` |
 | [DBC](definitions/fr/d/dbc/definition.md) | RGB | `df05b4b2-cb87-4cfb-8562-d66b0f56ce91` |
+| [DBCACHE](definitions/fr/d/dbcache/definition.md) | FONCTIONNEMENT DU NŒUD | `7df4a06e-a322-4fcc-87b7-7b255d63a242` |
 | [DCA - DOLLAR COST AVERAGING](definitions/fr/d/dca-dollar-cost-averaging/definition.md) | ÉCONOMIE ET RÉGULATION | `184f83b4-5047-4eef-863f-552dd94a1302` |
 | [DDOS](definitions/fr/d/ddos/definition.md) | ATTAQUE | `502bca8f-c772-4aad-b397-4816442dfa1b` |
 | [DEBUG.LOG](definitions/fr/d/debug-log/definition.md) | FONCTIONNEMENT DU NŒUD | `73556b14-4bb3-49d7-ad72-291f14c84993` |
@@ -332,7 +344,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [DUST LIMIT](definitions/fr/d/dust-limit/definition.md) | MEMPOOL ET FRAIS | `e7264cc5-e0b9-4056-a9c2-4e82c658b4f9` |
 | [DUSTING ATTACK](definitions/fr/d/dusting-attack/definition.md) | ATTAQUE | `93cc6a17-c784-4674-b714-fe31d94db987` |
 | [DUSTRELAYFEE](definitions/fr/d/dustrelayfee/definition.md) | MEMPOOL ET FRAIS | `fcc6b84e-16b3-4b18-911e-da0abcad2845` |
-| [DVM - DATA VENDING MACHINE](definitions/fr/d/dvm-data-vending-machine/definition.md) | NOSTR | `6df54420-1fbc-4904-aef1-24a4c616a649` |
 | [DYNAFED - DYNAMIC FEDERATIONS](definitions/fr/d/dynamic-federations/definition.md) | SIDECHAIN | `d007d392-ba8d-431c-8efb-0d2049a1a122` |
 
 ### Dictionnaire technique : E
@@ -365,10 +376,8 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ESTIMATION DES FRAIS](definitions/fr/e/estimation-des-frais/definition.md) | MEMPOOL ET FRAIS | `8089d4d6-bfae-48ae-9810-200c0abcc968` |
 | [ETF](definitions/fr/e/etf/definition.md) | ÉCONOMIE ET RÉGULATION | `376ea445-dbe9-4705-90fd-ee999096e9bd` |
 | [ÉTIQUETAGE](definitions/fr/e/etiquetage/definition.md) | PORTEFEUILLE | `589b71e6-7efb-41db-9186-5ad56e686a08` |
-| [ÉVÉNEMENT ADRESSABLE](definitions/fr/e/evenement-adressable/definition.md) | NOSTR | `512b870b-dd9a-4828-adb3-fd29975ae639` |
-| [ÉVÉNEMENT NOSTR](definitions/fr/e/evenement-nostr/definition.md) | NOSTR | `8c84c99c-fc27-4a7f-bdf7-b731df6adb01` |
-| [ÉVÉNEMENT REMPLAÇABLE](definitions/fr/e/evenement-remplacable/definition.md) | NOSTR | `b2a20a54-82b5-41a4-bad3-d584f4b0f714` |
 | [EXIT TRANSACTION](definitions/fr/e/exit-transaction/definition.md) | SPARK ET STATECHAINS | `ae239b0e-5722-4280-a3fa-7e41c73d6331` |
+| [EXPIRATION DE VTXO](definitions/fr/e/expiration-de-vtxo/definition.md) | ARK | `63fd0d9d-e075-40b9-a1be-ece6531c80f7` |
 | [EXPLORATEUR DE BLOC](definitions/fr/e/explorateur-de-bloc/definition.md) | FONCTIONNEMENT DU NŒUD | `bd2933e9-ee46-4cb5-925a-69f18c0f8eb7` |
 | [EXTENSION BLOCK](definitions/fr/e/extension-block/definition.md) | ÉVOLUTION DU PROTOCOLE | `f6f1e02f-a08f-4522-9312-02c99ac21fbd` |
 | [EXTRA TRANSACTION PROOF](definitions/fr/e/extra-transaction-proof/definition.md) | RGB | `311c7cff-9d41-44ec-a272-cd3d6c96eda9` |
@@ -378,6 +387,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
+| [FACTURE STATIQUE](definitions/fr/f/facture-statique/definition.md) | PAIEMENTS LIGHTNING | `a8c8c301-accf-4795-b154-05776a423bb9` |
 | [FAUCET](definitions/fr/f/faucet/definition.md) | HISTOIRE ET CULTURE | `f6b44559-b2cd-4ef6-b02f-d3315198122d` |
 | [FÉDÉRATION](definitions/fr/f/federation/definition.md) | SIDECHAIN | `66678830-dfda-4c6e-92f7-abba944b766a` |
 | [FEDIMINT](definitions/fr/f/fedimint/definition.md) | ECASH | `fb6c88ad-769d-4730-b3bd-e4fe07817fb5` |
@@ -392,6 +402,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [FIBRE](definitions/fr/f/fibre/definition.md) | RÉSEAU | `3d7fbc3d-cd09-44e5-aae3-d9e1a920851a` |
 | [FIDELITY BOND](definitions/fr/f/fidelity-bond/definition.md) | CONFIDENTIALITÉ | `adf5dcb7-c068-487e-971a-fb6da9266717` |
 | [FINALITÉ DE TRANSACTION](definitions/fr/f/finalite-de-transaction/definition.md) | TRANSACTIONS | `d4e1458f-9eac-462c-926a-fa98fea825b0` |
+| [FIRMWARE](definitions/fr/f/firmware/definition.md) | INFORMATIQUE | `8a23acd4-a324-4cd1-a9c4-1a6598589993` |
 | [FLAG DAY](definitions/fr/f/flag-day/definition.md) | ÉVOLUTION DU PROTOCOLE | `bcda76f1-8daf-4d1e-bab2-431fe6991f83` |
 | [FLOOD AND LOOT](definitions/fr/f/flood-and-loot/definition.md) | ATTAQUE | `a7c3e1f2-8d4b-4a6e-9f01-3c5d7e8b2a49` |
 | [FN-DSA](definitions/fr/f/fn-dsa/definition.md) | INFORMATIQUE QUANTIQUE | `5321fc2b-230c-4d61-8f2c-6c2f72efaafe` |
@@ -423,7 +434,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [GENESIS](definitions/fr/g/genesis/definition.md) | RGB | `a64c6263-b1aa-423a-a1b4-3faeefb3decf` |
 | [GETBLOCKTEMPLATE](definitions/fr/g/getblocktemplate/definition.md) | MINAGE | `712e0d37-e2ec-400b-812b-15ce5211edca` |
 | [GETWORK](definitions/fr/g/getwork/definition.md) | MINAGE | `6d187b5f-46d2-4f57-be37-fab3fb93dfdf` |
-| [GIFT WRAP](definitions/fr/g/gift-wrap/definition.md) | NOSTR | `8b521c3e-a800-4e35-8738-399205900727` |
 | [GIT](definitions/fr/g/git/definition.md) | INFORMATIQUE | `684e2c16-bab8-402c-9c29-2fd6d214c92e` |
 | [GITHUB](definitions/fr/g/github/definition.md) | INFORMATIQUE | `6913b5ed-5b2f-448f-8e1e-b3399d321e45` |
 | [GITLAB](definitions/fr/g/gitlab/definition.md) | INFORMATIQUE | `6425380f-3375-4de1-9230-1415d23131b0` |
@@ -433,8 +443,10 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [GOLDFINGER](definitions/fr/g/goldfinger/definition.md) | ATTAQUE | `0579af44-0bfc-4d18-9cc7-86b0421aa56d` |
 | [GOSSIP](definitions/fr/g/gossip/definition.md) | PAIEMENTS LIGHTNING | `e2b26fa2-39a2-4159-8424-929f5ba634d6` |
 | [GPL](definitions/fr/g/gpl/definition.md) | INFORMATIQUE | `77d0f8fc-f8fe-48d1-8d5b-defb8fb6795e` |
+| [GPU - GRAPHICS PROCESSING UNIT](definitions/fr/g/gpu-graphics-processing-unit/definition.md) | MINAGE | `76a4f780-2913-478d-a444-3416943450dd` |
 | [GRAFTROOT](definitions/fr/g/graftroot/definition.md) | ÉVOLUTION DU PROTOCOLE | `d9b36e70-8762-42fd-85f9-dcec678261ed` |
 | [GRAINE](definitions/fr/g/graine/definition.md) | CLÉS ET DÉRIVATION | `ab51af7f-85b2-4ac9-ac88-3b2217ff73cc` |
+| [GREAT SCRIPT RESTORATION](definitions/fr/g/great-script-restoration/definition.md) | ÉVOLUTION DU PROTOCOLE | `b71cef92-973f-46ef-b510-365106dcbbc0` |
 | [GREEN ADDRESSES](definitions/fr/g/green-addresses/definition.md) | PORTEFEUILLE | `541e12ba-975f-4c95-a040-2fc8b8a3b636` |
 | [GRIEFING ATTACK](definitions/fr/g/griefing-attack/definition.md) | ATTAQUE | `529f418f-23c0-45ff-b320-abb8588e558d` |
 | [GROTH16](definitions/fr/g/groth16/definition.md) | CRYPTOGRAPHIE | `1933e339-01fe-47d4-bb17-8fa3945af373` |
@@ -448,12 +460,16 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 |-------|-----------|------|
 | [HACHEUR](definitions/fr/h/hacheur/definition.md) | POOLS DE MINAGE | `feb36d7f-0654-4621-b1d8-78a00f0e652b` |
 | [HALVING](definitions/fr/h/halving/definition.md) | PROTOCOLE | `8bb02eb3-92a6-4720-8b52-782bfe0517f2` |
+| [HANDSHAKE](definitions/fr/h/handshake/definition.md) | RÉSEAU | `2816162c-84c2-4090-982d-518af65ddb9a` |
 | [HARD FORK](definitions/fr/h/hard-fork/definition.md) | ÉVOLUTION DU PROTOCOLE | `6d901ba9-bd35-4f90-b8ef-6a56caef18b6` |
 | [HARDWARE WALLET](definitions/fr/h/hardware-wallet/definition.md) | PORTEFEUILLE | `2fc3ec2b-e4c3-4ecd-a661-6ebf8411be7a` |
+| [HARK - HASH-LOCK ARK](definitions/fr/h/hark-hash-lock-ark/definition.md) | ARK | `71edff31-a97f-4ee3-ba89-5b9ffcc963e0` |
 | [HASH160](definitions/fr/h/hash160/definition.md) | CRYPTOGRAPHIE | `df9ddf49-9ace-4519-bda5-1f56e713feff` |
 | [HASH256](definitions/fr/h/hash256/definition.md) | CRYPTOGRAPHIE | `aa3c50f9-1f4f-4c1b-87b8-de1777bcb707` |
 | [HASHBOARD](definitions/fr/h/hashboard/definition.md) | MINAGE | `6f032960-9a37-48d6-a4a6-ba393333061d` |
 | [HASHCASH](definitions/fr/h/hashcash/definition.md) | HISTOIRE ET CULTURE | `14740648-aa8c-4405-81fd-063c44928336` |
+| [HASHLOCK](definitions/fr/h/hashlock/definition.md) | SCRIPT | `0410ee8c-dd1a-449a-a868-0e4d63e43f62` |
+| [HASHPRICE](definitions/fr/h/hashprice/definition.md) | MINAGE | `9016ed6d-c469-496a-a507-26701fe4eefb` |
 | [HASHRATE](definitions/fr/h/hashrate/definition.md) | MINAGE | `70691eee-3b25-4dac-a6f3-26a2b5f00ffd` |
 | [HASHRATE HIJACKING](definitions/fr/h/hashrate-hijacking/definition.md) | ATTAQUE | `ec3d467e-865e-48e7-ae89-4574dac9d270` |
 | [HAUTEUR DE BLOC](definitions/fr/h/hauteur-de-bloc/definition.md) | PROTOCOLE | `514096e6-7730-4652-aaba-e7523dc3e8e1` |
@@ -484,10 +500,10 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 |-------|-----------|------|
 | [I2P](definitions/fr/i/i2p/definition.md) | RÉSEAU | `fd043cb1-d219-4448-a4c8-ebe1de19a3f8` |
 | [IBD - INITIAL BLOCK DOWNLOAD](definitions/fr/i/ibd-initial-block-download/definition.md) | FONCTIONNEMENT DU NŒUD | `7a208ac3-224a-44c8-bf82-ac227941ae5d` |
-| [IDENTIFIANT NIP-05](definitions/fr/i/identifiant-nip-05/definition.md) | NOSTR | `68a71ac8-81b2-4c4d-a52f-8040656177a3` |
 | [IMMERSION COOLING](definitions/fr/i/immersion-cooling/definition.md) | MINAGE | `498eeb2f-8171-43dc-a934-02eeb8300459` |
 | [IMPLÉMENTATION DE BITCOIN](definitions/fr/i/implementation-de-bitcoin/definition.md) | PROTOCOLE | `dae51823-888b-4bef-bc16-e58cbb916b29` |
 | [INBOUND CAPACITY](definitions/fr/i/inbound-capacity/definition.md) | LIGHTNING NETWORK | `2b1186cb-b885-410f-983d-d2040a2f11ce` |
+| [INBOUND FEES](definitions/fr/i/inbound-fees/definition.md) | PAIEMENTS LIGHTNING | `5fd4c11f-350f-494f-be77-d32ebadb9695` |
 | [INDEX - KEY](definitions/fr/i/index-key/definition.md) | CLÉS ET DÉRIVATION | `dd8a0980-99d7-4dbf-9711-80471aa250c2` |
 | [INDEXES/TXINDEX/](definitions/fr/i/indexes-txindex/definition.md) | FONCTIONNEMENT DU NŒUD | `3eaaa599-9e26-4ff8-aab1-3834cdc9b6bc` |
 | [INFLATION](definitions/fr/i/inflation/definition.md) | ÉCONOMIE ET RÉGULATION | `d8576541-d8ef-4de0-b57e-305db884dc84` |
@@ -495,6 +511,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [INSCRIPTIONS](definitions/fr/i/inscriptions/definition.md) | ACTIFS SUR BITCOIN | `9e63fb0e-b53a-4bf1-9a34-a373d2f0d422` |
 | [INTERFACE](definitions/fr/i/interface/definition.md) | RGB | `75fde292-fef3-46ef-bd10-0a0643141233` |
 | [INTERFACE IMPLEMENTATION](definitions/fr/i/interface-implementation/definition.md) | RGB | `f798a1a9-516c-49f9-8e6a-22f3b7e6e017` |
+| [INTROSPECTION](definitions/fr/i/introspection/definition.md) | COVENANTS | `f12549ab-f64f-4320-906d-7dec0c302d07` |
 | [INVOICE LIGHTNING](definitions/fr/i/invoice-lightning/definition.md) | PAIEMENTS LIGHTNING | `0e7a1a88-0380-4058-83a0-efa7d8f3828e` |
 | [INVOICE RGB](definitions/fr/i/invoice-rgb/definition.md) | RGB | `e93696eb-4043-400a-8336-0b57fe5b2236` |
 | [IOU](definitions/fr/i/iou/definition.md) | ÉCONOMIE ET RÉGULATION | `5c25c54e-4f92-4a24-8091-3200624a84da` |
@@ -521,7 +538,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [KEYNÉSIANISME](definitions/fr/k/keynesianisme/definition.md) | ÉCONOMIE ET RÉGULATION | `d46c6972-591f-4b70-95d8-fa7e9584fd0e` |
 | [KEYSEND](definitions/fr/k/keysend/definition.md) | PAIEMENTS LIGHTNING | `7068dffb-5f16-4ad9-ab63-6581e745944d` |
 | [KEYSTORE](definitions/fr/k/keystore/definition.md) | PORTEFEUILLE | `9796a556-9f66-4a90-9295-d11042814c50` |
-| [KIND NOSTR](definitions/fr/k/kind-nostr/definition.md) | NOSTR | `364fa984-765c-4d66-9383-2ecdfadf124a` |
 | [KNAPSACK SOLVER](definitions/fr/k/knapsack-solver/definition.md) | PORTEFEUILLE | `3bded62b-9686-41e8-8f04-b0903f8d9482` |
 | [KYC - KNOW YOUR CUSTOMER](definitions/fr/k/kyc-know-your-customer/definition.md) | ÉCONOMIE ET RÉGULATION | `501e3e0a-3d9d-447b-82be-991828b5f05e` |
 
@@ -565,13 +581,13 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 |-------|-----------|------|
 | [M-OF-N](definitions/fr/m/m-of-n/definition.md) | PORTEFEUILLE | `7d07c133-6a37-4f05-a218-b8225bf8eafe` |
 | [MACAROON](definitions/fr/m/macaroon/definition.md) | INFORMATIQUE | `61102e30-eafb-4279-8213-b3208f6b2126` |
-| [MAGIC NETWORK](definitions/fr/m/magic-network/definition.md) | RÉSEAU | `dd1dceac-0112-4dcb-ab1c-37348b5c9a2e` |
 | [MAINNET](definitions/fr/m/mainnet/definition.md) | RÉSEAU | `6f7b355d-e8a5-45ee-9373-29822adfb117` |
 | [MAINTENEUR - CORE](definitions/fr/m/mainteneur-core/definition.md) | ÉVOLUTION DU PROTOCOLE | `6ee54ec0-ccf1-4a3e-a497-528b24b71911` |
 | [MAINTENEUR PRINCIPAL - CORE](definitions/fr/m/mainteneur-principal-core/definition.md) | ÉVOLUTION DU PROTOCOLE | `9d7ce4f7-c1a7-4b42-8031-d2d7b7f2a240` |
 | [MAJORITÉ ÉCONOMIQUE](definitions/fr/m/majorite-economique/definition.md) | ÉVOLUTION DU PROTOCOLE | `fa2c274c-9fb6-4591-8842-862b8c65c2d1` |
 | [MALLÉABILITÉ - TRANSACTION](definitions/fr/m/malleabilite-transaction/definition.md) | TRANSACTIONS | `9b22b406-2cf6-4ff0-9bad-d1ab5a0c8f38` |
 | [MAPPER](definitions/fr/m/mapper/definition.md) | INFORMATIQUE | `814369ec-51cd-4bb2-a2ed-f4295ccd5760` |
+| [MARCHÉ DES FRAIS](definitions/fr/m/marche-des-frais/definition.md) | MEMPOOL ET FRAIS | `9e5a4751-47db-44ef-9eea-915f93a0e619` |
 | [MARKET CAP](definitions/fr/m/market-cap/definition.md) | ÉCONOMIE ET RÉGULATION | `628f7a20-c45a-42c6-831d-a498ca2e7a10` |
 | [MASF](definitions/fr/m/masf/definition.md) | ÉVOLUTION DU PROTOCOLE | `1ba93ca0-7a7c-44a0-b5bf-12234b37d344` |
 | [MAST](definitions/fr/m/mast/definition.md) | SCRIPT | `38c18734-0ae2-4645-9992-a6396a631f08` |
@@ -585,11 +601,12 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [MERGE](definitions/fr/m/merge/definition.md) | INFORMATIQUE | `5118f3a7-1b37-456f-9347-adf42a6e87dd` |
 | [MERKLE BLOCK](definitions/fr/m/merkle-block/definition.md) | RÉSEAU | `32b6f51a-5dfb-4897-ba70-ede0c158c719` |
 | [MERKLE SUM TREE](definitions/fr/m/merkle-sum-tree/definition.md) | INFORMATIQUE | `2c0377ac-5255-43f8-b437-22280380a4ea` |
-| [MESSAGE PRIVÉ NOSTR](definitions/fr/m/message-prive-nostr/definition.md) | NOSTR | `248b7420-32ab-4426-8687-8e8e097cde0e` |
 | [MESURE À LA PRISE](definitions/fr/m/mesure-a-la-prise/definition.md) | MINAGE | `c5465ec6-2f26-45f5-910b-a9dee66a2bd3` |
 | [MÉTADONNÉES](definitions/fr/m/metadonnees/definition.md) | INFORMATIQUE | `868a3dc9-9013-43e9-b79a-0264681c2689` |
 | [MÉTHODE D'ACTIVATION](definitions/fr/m/methode-d-activation/definition.md) | ÉVOLUTION DU PROTOCOLE | `40382fe3-b848-4e45-bfaa-1438b187b3ea` |
 | [MÉTHODE GÉOMÉTRIQUE](definitions/fr/m/methode-geometrique/definition.md) | POOLS DE MINAGE | `84c26c89-abcb-447e-a562-1823e94658af` |
+| [MEV - MINER EXTRACTABLE VALUE](definitions/fr/m/mev-miner-extractable-value/definition.md) | MINAGE | `150239f1-c84d-44db-a0e5-3290452a959e` |
+| [MICA - MARKETS IN CRYPTO-ASSETS](definitions/fr/m/mica-markets-in-crypto-assets/definition.md) | ÉCONOMIE ET RÉGULATION | `aa3dadef-089e-4ff4-87e0-e6b88024c5d8` |
 | [MIGRATION POST-QUANTIQUE](definitions/fr/m/migration-post-quantique/definition.md) | INFORMATIQUE QUANTIQUE | `ef4f4614-f9d0-482d-b4c9-896efbbace10` |
 | [MILLIBITCOIN](definitions/fr/m/millibitcoin/definition.md) | PROTOCOLE | `6e0893eb-c23c-484c-bc98-8a0001c86211` |
 | [MILLISATOSHI](definitions/fr/m/millisatoshi/definition.md) | PAIEMENTS LIGHTNING | `b356cf75-a40c-4869-b2bb-f30885832e02` |
@@ -610,9 +627,9 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ML-KEM](definitions/fr/m/ml-kem/definition.md) | INFORMATIQUE QUANTIQUE | `1cd99a57-6435-4764-90cf-106585bcd02f` |
 | [MODÈLE DE SCRIPT](definitions/fr/m/modele-de-script/definition.md) | SCRIPT | `a523b34d-5c65-4d56-9c60-e0117e659efc` |
 | [MODÈLE DE TRANSACTION](definitions/fr/m/modele-de-transaction/definition.md) | ANALYSE DE CHAÎNE | `11de35b9-e665-44db-808a-6133d55d209f` |
-| [MODÈLE OUTBOX](definitions/fr/m/modele-outbox/definition.md) | NOSTR | `026376cc-7ac1-4ce6-8815-67bb51271541` |
 | [MODÈLE TEMPOREL](definitions/fr/m/modele-temporel/definition.md) | ANALYSE DE CHAÎNE | `47d3dd40-f2cb-43b8-95b0-dff812552ad7` |
 | [MOSTRO](definitions/fr/m/mostro/definition.md) | NOSTR | `c5ad62f5-34ac-4692-aca9-f414370c3f48` |
+| [MPC - MULTI-PARTY COMPUTATION](definitions/fr/m/mpc-multi-party-computation/definition.md) | CRYPTOGRAPHIE | `81fd9a27-8792-4f8c-91b7-bb6ee73a810f` |
 | [MPP - MULTI-PATH PAYMENTS](definitions/fr/m/mpp-multi-path-payments/definition.md) | PAIEMENTS LIGHTNING | `3324d1a5-005e-4453-809a-3c4ab2062282` |
 | [MS-SMT](definitions/fr/m/ms-smt/definition.md) | INFORMATIQUE | `d52a8910-78e2-42e2-82d0-3844ce5b202e` |
 | [MTP - MEDIAN TIME PAST](definitions/fr/m/mtp-median-time-past/definition.md) | PROTOCOLE | `a4857ce4-9b8e-4e26-9310-14acd52d1851` |
@@ -621,33 +638,29 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [MUSIG](definitions/fr/m/musig/definition.md) | CRYPTOGRAPHIE | `f0affa56-0c9f-4271-9f50-518f84496f47` |
 | [MUSIG-DN](definitions/fr/m/musig-dn/definition.md) | CRYPTOGRAPHIE | `62d42032-9afd-4fba-b7e0-bd6e5527ef86` |
 | [MUSIG2](definitions/fr/m/musig2/definition.md) | CRYPTOGRAPHIE | `a629be3a-115c-4c34-9c8a-cc67f611b0ff` |
+| [MVMS - MULTI-VENDOR MULTISIG](definitions/fr/m/mvms-multi-vendor-multisig/definition.md) | PORTEFEUILLE | `370aabe1-e468-49a9-8cf0-2abe23abcb26` |
 | [MYSTERY SHOPPER PAYMENTS](definitions/fr/m/mystery-shopper-payments/definition.md) | ATTAQUE | `9991eb82-08e7-4151-8582-d382fb30a31c` |
 
 ### Dictionnaire technique : N
 
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
-| [NADDR](definitions/fr/n/naddr/definition.md) | NOSTR | `4d51823f-cfe9-4cbc-beee-f807c0803296` |
 | [NAMECOIN](definitions/fr/n/namecoin/definition.md) | ALTCOINS ET FORKS | `b45aaf58-7966-498d-aa66-37cbe79ef4ce` |
 | [NAT - NETWORK-ADJUSTED TIME](definitions/fr/n/nat-network-adjusted-time/definition.md) | PROTOCOLE | `5fc25ff3-922c-45b4-b717-cba463da9db1` |
 | [NBITS](definitions/fr/n/nbits/definition.md) | PROTOCOLE | `40d2f421-ceb0-4747-969a-39cfbf0089f7` |
-| [NCRYPTSEC](definitions/fr/n/ncryptsec/definition.md) | NOSTR | `bb945e15-d700-4e48-b17d-7ee82ae88918` |
 | [NESTED SEGWIT](definitions/fr/n/nested-segwit/definition.md) | SCRIPT | `cddd7a63-8d9c-4ca1-a782-3ce020275816` |
-| [NEVENT](definitions/fr/n/nevent/definition.md) | NOSTR | `e0a4c1ee-5117-4d83-8252-931cb01f52e6` |
+| [NETWORK MAGIC](definitions/fr/n/network-magic/definition.md) | RÉSEAU | `dd1dceac-0112-4dcb-ab1c-37348b5c9a2e` |
 | [NFT](definitions/fr/n/nft/definition.md) | ACTIFS SUR BITCOIN | `61fed473-5d33-4ccd-b002-211472e796e7` |
-| [NIP](definitions/fr/n/nip/definition.md) | NOSTR | `5cb70b76-85fd-4db6-b48f-fcd610e7fef8` |
 | [NLOCKTIME](definitions/fr/n/nlocktime/definition.md) | TRANSACTIONS | `176da554-3dd4-41c2-bc3e-5b7f7a2bf34a` |
 | [NO2X](definitions/fr/n/no2x/definition.md) | HISTOIRE ET CULTURE | `d6599e15-5ee2-4069-9cef-913159ac2b90` |
 | [NOISE](definitions/fr/n/noise/definition.md) | LIGHTNING NETWORK | `70c5818e-8783-406d-9bee-b6aea486e260` |
 | [NONCE](definitions/fr/n/nonce/definition.md) | CRYPTOGRAPHIE | `01676c23-17d9-48c4-8817-bf7be488b5e0` |
 | [NOSTR](definitions/fr/n/nostr/definition.md) | NOSTR | `02b92c71-1e90-4093-bb95-e26cba03d2e6` |
-| [NOTE NOSTR](definitions/fr/n/note-nostr/definition.md) | NOSTR | `faabbedc-2ab7-4e45-828e-e4f0220e534f` |
-| [NPROFILE](definitions/fr/n/nprofile/definition.md) | NOSTR | `e8afb6f4-6b55-4119-a1c8-856b129e42e7` |
-| [NPUB](definitions/fr/n/npub/definition.md) | NOSTR | `951960ee-7969-48b2-bde6-30ff3079ebc3` |
-| [NSEC](definitions/fr/n/nsec/definition.md) | NOSTR | `acd9c2e0-892d-47ee-b9cf-086ba4509aa8` |
+| [NOT YOUR KEYS, NOT YOUR COINS](definitions/fr/n/not-your-keys-not-your-coins/definition.md) | HISTOIRE ET CULTURE | `f2f21194-4918-4ed4-a210-6fa179116220` |
 | [NSEQUENCE](definitions/fr/n/nsequence/definition.md) | TRANSACTIONS | `5a7fbfe3-ae1e-4275-83b6-dc07e0c8d2fe` |
 | [NULL DATA](definitions/fr/n/null-data/definition.md) | TRANSACTIONS | `61d08245-d158-41d5-a122-aff73bb866d5` |
 | [NULLDUMMY](definitions/fr/n/nulldummy/definition.md) | TRANSACTIONS | `f1764fe0-499b-42fa-8a51-aa8f7391178a` |
+| [NUMS - NOTHING UP MY SLEEVE](definitions/fr/n/nums-nothing-up-my-sleeve/definition.md) | CRYPTOGRAPHIE | `315351a8-db01-4192-9d18-8c98b7cd962f` |
 | [NUTZAP](definitions/fr/n/nutzap/definition.md) | NOSTR | `2f8fbe59-2b83-446b-b198-86311acc1f4b` |
 | [NVERSION](definitions/fr/n/nversion/definition.md) | TRANSACTIONS | `a0570a67-2fb2-4cf7-8311-9e940fa93414` |
 | [NWC - NOSTR WALLET CONNECT](definitions/fr/n/nwc-nostr-wallet-connect/definition.md) | NOSTR | `762aca44-1acb-4dc6-b612-c334577ae902` |
@@ -670,6 +683,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [OCTET](definitions/fr/o/octet/definition.md) | INFORMATIQUE | `c2901a6f-397f-4b80-b7f9-1d25e4eeb4fe` |
 | [OFF-CHAIN](definitions/fr/o/off-chain/definition.md) | COUCHE SUPÉRIEURE | `0ea95d38-c720-40b8-bc31-36fcbd3ea268` |
 | [OFF-GRID](definitions/fr/o/off-grid/definition.md) | MINAGE | `e41cfbc4-6dca-4121-9900-9763c304c936` |
+| [OFFBOARDING](definitions/fr/o/offboarding/definition.md) | ARK | `3a6ea6df-5ee4-4897-b6c6-8435c52a774e` |
 | [OFFER](definitions/fr/o/offer/definition.md) | PAIEMENTS LIGHTNING | `f292cddc-9d6d-4fb9-a0ed-f263e94bb270` |
 | [OMNI](definitions/fr/o/omni/definition.md) | ACTIFS SUR BITCOIN | `04fc27ec-693a-4e17-aea6-5c3a1f732c8b` |
 | [ON-CHAIN](definitions/fr/o/on-chain/definition.md) | PROTOCOLE | `545f74d5-7598-45a0-92db-364c50fd576a` |
@@ -700,6 +714,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [OP_BOOLAND - 0X9A](definitions/fr/o/op-booland-0x9a/definition.md) | OPCODES | `e10cbddb-2925-437b-a2bb-39d124a200b5` |
 | [OP_BOOLOR - 0X9B](definitions/fr/o/op-boolor-0x9b/definition.md) | OPCODES | `c5cae2fe-f24f-4bd2-b9b2-3ae826d7e838` |
 | [OP_CAT - 0X7E](definitions/fr/o/op-cat-0x7e/definition.md) | COVENANTS | `c9cf3f68-6ddc-49f2-998d-0b11219e5b5b` |
+| [OP_CHECKCONTRACTVERIFY - 0XBB](definitions/fr/o/op-checkcontractverify-0xbb/definition.md) | COVENANTS | `2b22e518-b302-4f41-8cd6-da298085fbcb` |
 | [OP_CHECKHASHVERIFY - CHV](definitions/fr/o/op-checkhashverify-chv/definition.md) | OPCODES | `19bf3530-6e38-416d-ae7d-72e6092197d9` |
 | [OP_CHECKLOCKTIMEVERIFY - 0XB1](definitions/fr/o/op-checklocktimeverify-0xb1/definition.md) | OPCODES | `0ff5943f-fb59-4b9b-b650-ffca2a5e82fb` |
 | [OP_CHECKMULTISIG - 0XAE](definitions/fr/o/op-checkmultisig-0xae/definition.md) | OPCODES | `3e290a3e-846b-464e-bb20-1449e8d8a045` |
@@ -755,6 +770,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [OP_SUB - 0X94](definitions/fr/o/op-sub-0x94/definition.md) | OPCODES | `eeced097-5ca4-4e4b-9d6b-71809a504616` |
 | [OP_SUCCESS](definitions/fr/o/op-success/definition.md) | OPCODES | `d1f05b25-df3d-4075-afcc-7cc4699b1c5c` |
 | [OP_SWAP - 0X7C](definitions/fr/o/op-swap-0x7c/definition.md) | OPCODES | `d491965e-9cd1-4bd5-9c97-3c6a5e04b142` |
+| [OP_TEMPLATEHASH - 0XCE](definitions/fr/o/op-templatehash-0xce/definition.md) | COVENANTS | `27dba688-4ca6-497e-9d07-84537ed7aeb4` |
 | [OP_TOALTSTACK - 0X6B](definitions/fr/o/op-toaltstack-0x6b/definition.md) | OPCODES | `2741f23e-1d27-41ee-9947-7820f58abde6` |
 | [OP_TRUE - 0X51](definitions/fr/o/op-true-0x51/definition.md) | OPCODES | `28402114-7ee7-4370-8f92-5758a6143259` |
 | [OP_TUCK - 0X7D](definitions/fr/o/op-tuck-0x7d/definition.md) | OPCODES | `d1db2a05-5a20-431e-b425-3c06b6b578f6` |
@@ -812,22 +828,27 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [PAY-TO-CONTRACT](definitions/fr/p/pay-to-contract/definition.md) | CRYPTOGRAPHIE | `046f1460-1594-43bf-805c-7e6c33360c61` |
 | [PAYJOIN](definitions/fr/p/payjoin/definition.md) | CONFIDENTIALITÉ | `a749f19c-ac51-4565-a219-feaabe89eb56` |
 | [PAYMENT HASH](definitions/fr/p/payment-hash/definition.md) | PAIEMENTS LIGHTNING | `7b7cffc9-5562-449d-98fc-2877449883fe` |
+| [PAYMENT SECRET](definitions/fr/p/payment-secret/definition.md) | PAIEMENTS LIGHTNING | `0217722f-d34d-4d5b-9874-7b5b31449a39` |
 | [PAYNYM](definitions/fr/p/paynym/definition.md) | CONFIDENTIALITÉ | `0b435ec2-9ebf-4110-94ba-bc6cba923aac` |
 | [PBKDF2](definitions/fr/p/pbkdf2/definition.md) | CRYPTOGRAPHIE | `bccb87c2-3cf6-4552-afd6-870130b962f9` |
 | [PEDERSEN COMMITMENT](definitions/fr/p/pedersen-commitment/definition.md) | CRYPTOGRAPHIE | `d6a97280-ac95-482f-86d7-123aabccd83a` |
 | [PEELING CHAIN](definitions/fr/p/peeling-chain/definition.md) | ANALYSE DE CHAÎNE | `9e510056-14ea-470c-94b8-9e58f133980a` |
 | [PEER DISCOVERY](definitions/fr/p/peer-discovery/definition.md) | RÉSEAU | `05b099c7-97e6-4478-b169-00e34e9477cf` |
+| [PEER STORAGE](definitions/fr/p/peer-storage/definition.md) | LIGHTNING NETWORK | `3d7058c7-8505-48fd-9141-9d5e14c64163` |
 | [PEERS.DAT](definitions/fr/p/peers-dat/definition.md) | FONCTIONNEMENT DU NŒUD | `9b5e1149-7abc-41f2-a38e-29757ffcc4ce` |
 | [PEG-IN](definitions/fr/p/peg-in/definition.md) | SIDECHAIN | `d34497aa-4b7c-4af1-85a5-cbf2a932818d` |
 | [PEG-OUT](definitions/fr/p/peg-out/definition.md) | SIDECHAIN | `b03b485c-02b0-49b7-8dfa-748d9168c996` |
 | [PERCOLATION](definitions/fr/p/percolation/definition.md) | INFORMATIQUE | `71ed89d7-be93-4aa0-845d-a13260a82a59` |
 | [PÉRIMÉ - BLOC](definitions/fr/p/perime-bloc/definition.md) | PROTOCOLE | `0489415f-d009-441f-9a7b-248541cc24a4` |
 | [PÉRIODE DE MATURITÉ](definitions/fr/p/periode-de-maturite/definition.md) | PROTOCOLE | `c74d5b45-8034-4cd3-92d9-a57d9c849c30` |
+| [PGP - PRETTY GOOD PRIVACY](definitions/fr/p/pgp-pretty-good-privacy/definition.md) | CRYPTOGRAPHIE | `e8ffc8a0-ef29-4534-85ff-5be91a95b042` |
 | [PHRASE DE RÉCUPÉRATION](definitions/fr/p/phrase-de-recuperation/definition.md) | CLÉS ET DÉRIVATION | `347c7ddf-f508-49d9-b773-5ff40eaaf775` |
+| [PICKHARDT PAYMENTS](definitions/fr/p/pickhardt-payments/definition.md) | PAIEMENTS LIGHTNING | `4535669f-6c14-4fb6-bb78-59a5bb9bc430` |
 | [PIÈCES DE SATOSHI](definitions/fr/p/pieces-de-satoshi/definition.md) | INFORMATIQUE QUANTIQUE | `d2b2ec46-90c4-4072-9a91-e2bf1a7db4b1` |
 | [PILE](definitions/fr/p/pile/definition.md) | SCRIPT | `ac60e08d-4d7b-4f43-8837-5f93f80d2369` |
 | [PILULE ORANGE](definitions/fr/p/pilule-orange/definition.md) | HISTOIRE ET CULTURE | `82ad621f-1e3f-4524-83a2-6a3cf4c873dd` |
 | [PIZZA DAY](definitions/fr/p/pizza-day/definition.md) | HISTOIRE ET CULTURE | `c1417266-bb82-4aec-9d71-84a9020a4384` |
+| [PLATEFORME D'ÉCHANGE](definitions/fr/p/plateforme-d-echange/definition.md) | ÉCONOMIE ET RÉGULATION | `dbb71c11-8def-4f9f-8fb4-06f98f9770c2` |
 | [POINT D'ENTRÉE](definitions/fr/p/point-d-entree/definition.md) | ANALYSE DE CHAÎNE | `fd28eb68-d1b8-4e2b-aa85-500480c7f8d4` |
 | [POINT GÉNÉRATEUR](definitions/fr/p/point-generateur/definition.md) | CRYPTOGRAPHIE | `3dcc6cb1-dc1e-44c7-9662-2754c0158a24` |
 | [POLICY - MINISCRIPT](definitions/fr/p/policy-miniscript/definition.md) | SCRIPT | `c41c8a9d-0141-4559-ac23-7295e954f3e1` |
@@ -852,10 +873,11 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [PREMIUM](definitions/fr/p/premium/definition.md) | ÉCONOMIE ET RÉGULATION | `7dc4ec0f-1939-47c2-aa93-30ea0b716734` |
 | [PREMIX](definitions/fr/p/premix/definition.md) | CONFIDENTIALITÉ | `44082609-5a9a-4b30-a140-6296c691406f` |
 | [PREUVE DE MERKLE](definitions/fr/p/preuve-de-merkle/definition.md) | CRYPTOGRAPHIE | `a757c7ff-611c-462e-8c3a-924aca2a2274` |
+| [PREUVE DE PAIEMENT](definitions/fr/p/preuve-de-paiement/definition.md) | PAIEMENTS LIGHTNING | `e1800b03-2ee9-4eee-8b3b-3dc4b6b4a103` |
 | [PREUVE DE RÉSERVES](definitions/fr/p/preuve-de-reserves/definition.md) | ÉCONOMIE ET RÉGULATION | `67af30fd-2325-4ade-8db2-99bdc0370c0c` |
 | [PREUVE DE TRAVAIL](definitions/fr/p/preuve-de-travail/definition.md) | PROTOCOLE | `5cdf5d24-69b0-47c1-a25e-c929dccdcbb2` |
-| [PREUVE DE TRAVAIL NOSTR](definitions/fr/p/preuve-de-travail-nostr/definition.md) | NOSTR | `9e3f141b-b39a-46d3-ab61-83dbc5d5b660` |
 | [PRIME DE PROXIMITÉ](definitions/fr/p/prime-de-proximite/definition.md) | MINAGE | `e9b040b4-a7a7-4241-8b5e-a2b23a94c127` |
+| [PRIVATE BROADCAST](definitions/fr/p/private-broadcast/definition.md) | CONFIDENTIALITÉ | `c42d12ac-4b73-429e-8561-a37d87660662` |
 | [PRIVATE CHANNEL](definitions/fr/p/private-channel/definition.md) | LIGHTNING NETWORK | `9ab60958-f206-42d9-8ad1-c902aeef62c3` |
 | [PROBING](definitions/fr/p/probing/definition.md) | PAIEMENTS LIGHTNING | `ab0ee3fe-8543-4ff3-afd6-1e5d79c3765e` |
 | [PROBLÈME DES GÉNÉRAUX BYZANTINS](definitions/fr/p/prob-des-generaux-byzantins/definition.md) | INFORMATIQUE | `88aede57-688d-497e-a78c-64189019c9c8` |
@@ -889,6 +911,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 |-------|-----------|------|
 | [RACE ATTACK](definitions/fr/r/race-attack/definition.md) | ATTAQUE | `627ea50a-a23d-4ad8-91dd-55a90a3b13b3` |
 | [RACINE DE MERKLE](definitions/fr/r/racine-de-merkle/definition.md) | CRYPTOGRAPHIE | `2f329b85-fc19-43e1-b904-e7644daf3659` |
+| [RAFRAÎCHISSEMENT DE VTXO](definitions/fr/r/rafraichissement-de-vtxo/definition.md) | ARK | `a09c519d-5dbb-4fcf-813a-dcf375e5e8b8` |
 | [RANGEPROOFS](definitions/fr/r/rangeproofs/definition.md) | CRYPTOGRAPHIE | `34ece2fc-6213-4f0e-b9cc-abfda06c7504` |
 | [RAPID GOSSIP SYNC](definitions/fr/r/rapid-gossip-sync/definition.md) | PAIEMENTS LIGHTNING | `85ce43a4-0206-4d90-9410-cc164fb1f8d1` |
 | [RAW TRANSACTION](definitions/fr/r/raw-transaction/definition.md) | TRANSACTIONS | `44552511-eb19-4d7a-a3bb-c9d13b3fee50` |
@@ -901,11 +924,12 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [RÈGLES DE STANDARDISATION](definitions/fr/r/regles-de-standardisation/definition.md) | MEMPOOL ET FRAIS | `b7d0c86b-a0d1-4863-b72e-fb257b66d962` |
 | [REGTEST](definitions/fr/r/regtest/definition.md) | RÉSEAU | `028ffb5d-98f6-46c0-9d3e-317e7f06e03a` |
 | [RELAIS](definitions/fr/r/relais/definition.md) | MINAGE | `39b93449-45b4-4aea-818e-19de91e53578` |
-| [RELAIS NOSTR](definitions/fr/r/relais-nostr/definition.md) | NOSTR | `a9574625-3857-4ab8-b865-d10cb56ffab1` |
 | [RENDEZ-VOUS ROUTING](definitions/fr/r/rendez-vous-routing/definition.md) | PAIEMENTS LIGHTNING | `63f88ad6-90d1-4d06-a5f0-5a18f656b394` |
 | [REPLACEMENT CYCLING](definitions/fr/r/replacement-cycling/definition.md) | ATTAQUE | `82a7f942-2049-4e83-8841-e88807cf61f4` |
 | [REPLAY ATTACK](definitions/fr/r/replay-attack/definition.md) | ATTAQUE | `7224352d-189a-481e-98e6-6647b38010b7` |
+| [REPRODUCIBLE BUILDS](definitions/fr/r/reproducible-builds/definition.md) | INFORMATIQUE | `71234f9a-92c6-44ef-b3ac-f5f92b17406c` |
 | [RÉSEAU BITCOIN](definitions/fr/r/reseau-bitcoin/definition.md) | RÉSEAU | `0c245a43-10da-465f-afd3-4389c5b9a305` |
+| [RÉSERVE DE VALEUR](definitions/fr/r/reserve-de-valeur/definition.md) | ÉCONOMIE ET RÉGULATION | `b6a1bcb0-a5d2-489e-aea8-9fb948fe7dab` |
 | [RÉSERVES FRACTIONNAIRES](definitions/fr/r/reserves-fractionnaires/definition.md) | ÉCONOMIE ET RÉGULATION | `426fb65c-f80b-4552-93a7-32367615ba12` |
 | [RÉSISTANCE AU PARTITIONNEMENT](definitions/fr/r/resistance-au-partitionnement/definition.md) | RÉSEAU | `8f650347-c872-4bcd-a960-d2aafeeb68f7` |
 | [RESYNCHRONISATION](definitions/fr/r/resynchronisation/definition.md) | PROTOCOLE | `8a892c0f-ae57-4660-8503-6b2de283a801` |
@@ -913,6 +937,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [RÉUTILISATION D'ADRESSE](definitions/fr/r/reutilisation-d-adresse/definition.md) | ANALYSE DE CHAÎNE | `7b4c45cc-e0ea-4806-a4a7-0bcb50322c99` |
 | [RÉUTILISATION D'ADRESSE - EXTERNE](definitions/fr/r/reutilisation-d-adresse-ext/definition.md) | ANALYSE DE CHAÎNE | `dadbcc81-325e-4dbb-be52-96817ed8d520` |
 | [RÉUTILISATION D'ADRESSE - INTERNE](definitions/fr/r/reutilisation-d-adresse-int/definition.md) | ANALYSE DE CHAÎNE | `05d7c716-626f-4382-8b0f-47e21b151447` |
+| [RÉUTILISATION DE NONCE](definitions/fr/r/reutilisation-de-nonce/definition.md) | CRYPTOGRAPHIE | `2f39dec8-f11f-47a3-9a35-7872e0f0e047` |
 | [REVAULT](definitions/fr/r/revault/definition.md) | PORTEFEUILLE | `e6c0942d-5f54-4c84-b7bf-f1bae92a6267` |
 | [REVOKEANDACK](definitions/fr/r/revokeandack/definition.md) | LIGHTNING NETWORK | `603601a4-8661-4162-95e6-0bbfc3d40ce1` |
 | [RGB](definitions/fr/r/rgb/definition.md) | RGB | `3a14cd4f-59a9-4b45-bb92-5370d7b50480` |
@@ -923,8 +948,10 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ROLLUP](definitions/fr/r/rollup/definition.md) | ROLLUPS ET BITVM | `e5135b7d-ad1e-4587-9ae1-461c906d1eff` |
 | [ROUND ARK](definitions/fr/r/round-ark/definition.md) | ARK | `2cc2bc2a-2704-49dd-a1a0-31b3e99b7a54` |
 | [ROUTAGE EN OIGNON](definitions/fr/r/routage-en-oignon/definition.md) | RÉSEAU | `2f4d359a-10f3-497b-8ae9-1323c82622d6` |
+| [ROUTING HINT](definitions/fr/r/routing-hint/definition.md) | PAIEMENTS LIGHTNING | `41eff3e1-2503-457e-b8aa-7a96180fd703` |
 | [RPC - REMOTE PROCEDURE CALL](definitions/fr/r/rpc-remote-procedure-call/definition.md) | INFORMATIQUE | `fd644fe9-2c34-46a0-b40c-f9d3f2920661` |
 | [RPOW](definitions/fr/r/rpow/definition.md) | HISTOIRE ET CULTURE | `2eb81a61-aa97-446a-a346-ca24d8f9ed94` |
+| [RSA](definitions/fr/r/rsa/definition.md) | CRYPTOGRAPHIE | `97d56ba1-8566-482c-9022-148791535560` |
 | [RSK](definitions/fr/r/rsk/definition.md) | SIDECHAIN | `7fadb20f-961a-468c-a1c2-c6b7194bfe37` |
 | [RSMPPS](definitions/fr/r/rsmpps/definition.md) | POOLS DE MINAGE | `486310e9-83da-48ae-8978-a516346c432b` |
 | [RUNES](definitions/fr/r/runes/definition.md) | ACTIFS SUR BITCOIN | `2c101ec0-f616-46c2-97e9-fad4e433d857` |
@@ -990,11 +1017,11 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [SIGHASH_SINGLE - 0X03](definitions/fr/s/sighash-single-0x03/definition.md) | TRANSACTIONS | `31378cec-23f0-47bb-aa54-f58351853ac5` |
 | [SIGHASH_SINGLE | SIGHASH_ACP](definitions/fr/s/sighash-single-sighash-acp/definition.md) | TRANSACTIONS | `2be92fa8-c7ad-4835-ba7f-2794b0e38765` |
 | [SIGN-TO-CONTRACT](definitions/fr/s/sign-to-contract/definition.md) | CRYPTOGRAPHIE | `a3559e0e-4bda-402c-8e4e-754d35e2eb1f` |
+| [SIGNALEMENT OBLIGATOIRE](definitions/fr/s/signalement-obligatoire/definition.md) | ÉVOLUTION DU PROTOCOLE | `c438a82c-2a2c-4293-8a3a-b9c3fecbaaac` |
 | [SIGNALING](definitions/fr/s/signaling/definition.md) | ÉVOLUTION DU PROTOCOLE | `75770553-020d-4fbd-a072-694b31afd60b` |
-| [SIGNATAIRE NOSTR](definitions/fr/s/signataire-nostr/definition.md) | NOSTR | `fd6f119c-86ad-4d1c-be41-26d2884a3378` |
 | [SIGNATURE À BASE DE HACHAGE](definitions/fr/s/signature-a-base-de-hachage/definition.md) | INFORMATIQUE QUANTIQUE | `6baabd20-b51a-451d-8ec5-4770572121cc` |
+| [SIGNATURE À SEUIL](definitions/fr/s/signature-a-seuil/definition.md) | CRYPTOGRAPHIE | `48c36e86-236f-4d8c-93f7-b3b4800c9240` |
 | [SIGNATURE AVEUGLE](definitions/fr/s/signature-aveugle/definition.md) | CRYPTOGRAPHIE | `51015851-5323-43ca-8d32-c7c1c1d9847f` |
-| [SIGNATURE D'ÉVÉNEMENT NOSTR](definitions/fr/s/signature-d-evenement-nostr/definition.md) | NOSTR | `861f834d-581b-4007-9df1-c069a625ca09` |
 | [SIGNATURE DE LAMPORT](definitions/fr/s/signature-de-lamport/definition.md) | INFORMATIQUE QUANTIQUE | `d1a7cd47-b06e-448c-a7dc-88643dbab42e` |
 | [SIGNATURE NUMÉRIQUE](definitions/fr/s/signature-numerique/definition.md) | CRYPTOGRAPHIE | `b24f7ccf-965a-4b03-b046-c3d74a0dca31` |
 | [SIGNATURE POST-QUANTIQUE](definitions/fr/s/signature-post-quantique/definition.md) | INFORMATIQUE QUANTIQUE | `532c9b4c-fdba-4324-97ad-28a232562945` |
@@ -1020,6 +1047,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [SOROBAN](definitions/fr/s/soroban/definition.md) | CONFIDENTIALITÉ | `abac8bae-cc00-4335-9f65-a85a4db349d6` |
 | [SORTIE LA PLUS GRANDE](definitions/fr/s/sortie-la-plus-grande/definition.md) | ANALYSE DE CHAÎNE | `46983665-e82e-477e-81b4-bbef5a8cd244` |
 | [SORTIE NON RENTABLE](definitions/fr/s/sortie-non-rentable/definition.md) | TRANSACTIONS | `9e25f457-ebb3-4e15-90d2-bea9130eeec5` |
+| [SORTIE UNILATÉRALE](definitions/fr/s/sortie-unilaterale/definition.md) | COUCHE SUPÉRIEURE | `952e9523-3687-4e6d-a109-af2368b850b0` |
 | [SOURCEFORGE](definitions/fr/s/sourceforge/definition.md) | INFORMATIQUE | `e28e5bec-b6ca-4a29-8455-de45ccc326cc` |
 | [SPAM](definitions/fr/s/spam/definition.md) | MEMPOOL ET FRAIS | `de450073-e9e1-43a7-bc4c-cc668eddc395` |
 | [SPARK](definitions/fr/s/spark/definition.md) | SPARK ET STATECHAINS | `e8c68391-61f7-4de1-9f59-ff242c35f501` |
@@ -1053,6 +1081,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [STUCKLESS PAYMENT](definitions/fr/s/stuckless-payment/definition.md) | PAIEMENTS LIGHTNING | `012a6fa2-e437-4f13-82ac-002bc44bf738` |
 | [SUBMARINE SWAP](definitions/fr/s/submarine-swap/definition.md) | LIGHTNING NETWORK | `3fcc50a7-2d25-4512-bdd0-ed6ab5c964d9` |
 | [SUBVENTION DE BLOC](definitions/fr/s/subvention-de-bloc/definition.md) | PROTOCOLE | `7ff8a419-1f3b-47b1-9175-32be6fe2ad55` |
+| [SUPERSCALAR](definitions/fr/s/superscalar/definition.md) | LIGHTNING NETWORK | `933f6b30-0514-4910-a3a9-4c8449b5179b` |
 | [SURCOUCHE](definitions/fr/s/surcouche/definition.md) | COUCHE SUPÉRIEURE | `acdcbd6a-29fe-42b8-a01d-3dd55b6a21c9` |
 | [SURFACE D'ATTAQUE](definitions/fr/s/surface-d-attaque/definition.md) | INFORMATIQUE | `20f8ab5d-0912-498c-9491-581b873760bc` |
 | [SWAP-IN POTENTIAM](definitions/fr/s/swap-in-potentiam/definition.md) | LIGHTNING NETWORK | `aaaac5c5-d29d-4cb6-86ec-413e06934b10` |
@@ -1064,19 +1093,20 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
-| [TAG NOSTR](definitions/fr/t/tag-nostr/definition.md) | NOSTR | `b5e6b9d2-e250-4713-94d7-c38c9fabc38d` |
 | [TAIL EMISSION](definitions/fr/t/tail-emission/definition.md) | PROTOCOLE | `b36f431e-8a5f-4d46-83f5-c2aee91b70b7` |
 | [TAPROOT](definitions/fr/t/taproot/definition.md) | ÉVOLUTION DU PROTOCOLE | `df9c07aa-a8ae-485a-8dfb-cd45d73ccdf6` |
 | [TAPROOT ASSETS PROTOCOL](definitions/fr/t/taproot-assets-protocol/definition.md) | ACTIFS SUR BITCOIN | `7e06f113-180b-4d77-abda-2a5be7fa9a25` |
 | [TAPROOT CHANNEL](definitions/fr/t/taproot-channel/definition.md) | LIGHTNING NETWORK | `5c3693c8-b0de-42d5-adb6-73850405f996` |
 | [TAPSCRIPT](definitions/fr/t/tapscript/definition.md) | SCRIPT | `d332c8d7-5475-45ca-89d4-cf750ce2385b` |
+| [TAPTREE](definitions/fr/t/taptree/definition.md) | SCRIPT | `d8cdd8c2-7859-4e3b-9686-383f9f7c3ba7` |
 | [TARO](definitions/fr/t/taro/definition.md) | ACTIFS SUR BITCOIN | `9cec86a0-2874-4fc7-83a8-9ad1bb984360` |
 | [TCP](definitions/fr/t/tcp/definition.md) | RÉSEAU | `3b58d9e0-bb4d-4a52-902f-484c5ca34353` |
 | [TÉMOIN DE TRANSACTION](definitions/fr/t/temoin-de-transaction/definition.md) | TRANSACTIONS | `8a746586-6b6c-4e67-9721-44abfae97ddd` |
-| [TERMINAL CONSIGNEMENT](definitions/fr/t/terminal-consignement/definition.md) | RGB | `b30dfb76-5daa-464f-9db9-7e436e45f4b4` |
+| [TERMINAL CONSIGNMENT](definitions/fr/t/terminal-consignement/definition.md) | RGB | `b30dfb76-5daa-464f-9db9-7e436e45f4b4` |
 | [TESTNET](definitions/fr/t/testnet/definition.md) | RÉSEAU | `3d4aaf2c-33d4-40d6-9baa-1a097a72c83c` |
 | [TESTNET RESET](definitions/fr/t/testnet-reset/definition.md) | RÉSEAU | `10234a66-11f7-40c6-b13a-8c68b10debd9` |
 | [TESTNET4](definitions/fr/t/testnet4/definition.md) | RÉSEAU | `200e6da3-a68c-4b58-a926-e0af0520e209` |
+| [TESTNET5](definitions/fr/t/testnet5/definition.md) | RÉSEAU | `796a4341-a5f7-4d92-92f2-c4f9c9eeae5b` |
 | [THE DAO](definitions/fr/t/the-dao/definition.md) | HISTOIRE ET CULTURE | `42e3bd23-0ba3-4206-9265-c5f73abd9841` |
 | [TIDES](definitions/fr/t/tides/definition.md) | POOLS DE MINAGE | `923ba2d7-6da1-452c-aaa2-bd4fd7ec0cae` |
 | [TIME WARP](definitions/fr/t/time-warp/definition.md) | ATTAQUE | `184d6a47-640a-401a-aa03-bbc1f06a0519` |
@@ -1095,6 +1125,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [TRANSACTION NON CONFIRMÉE](definitions/fr/t/transaction-non-confirmee/definition.md) | MEMPOOL ET FRAIS | `626b8bf7-467a-496d-ba81-63cdc8d5f058` |
 | [TRANSACTION ORPHELINE](definitions/fr/t/transaction-orpheline/definition.md) | MEMPOOL ET FRAIS | `be777a8d-f80d-4a97-9e76-8ae45dd62afa` |
 | [TRANSACTION PINNING](definitions/fr/t/transaction-pinning/definition.md) | ATTAQUE | `16b25d54-8880-4f6f-a424-c3792093c26a` |
+| [TRANSACTION PRÉ-SIGNÉE](definitions/fr/t/transaction-pre-signee/definition.md) | TRANSACTIONS | `c121654d-9397-45d5-8041-4f175979a7ab` |
 | [TRANSACTION STANDARD](definitions/fr/t/transaction-standard/definition.md) | MEMPOOL ET FRAIS | `7e28ef78-21c7-4b7e-894e-ba67271d00dd` |
 | [TRANSITION BUNDLE](definitions/fr/t/transition-bundle/definition.md) | RGB | `5b688ef0-b5ba-4910-a954-8eda9e3d282d` |
 | [TRIMMED HTLC](definitions/fr/t/trimmed-htlc/definition.md) | LIGHTNING NETWORK | `af8e0007-4649-4416-861b-3824e29b2cbc` |
@@ -1135,6 +1166,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [VAULT](definitions/fr/v/vault/definition.md) | PORTEFEUILLE | `d3b546c8-0c98-413f-bf30-8bc3fb91e573` |
 | [VBYTES](definitions/fr/v/vbytes/definition.md) | TRANSACTIONS | `abcafb03-d107-46eb-92af-dcc66a28cd36` |
 | [VERSIONNAGE](definitions/fr/v/versionnage/definition.md) | INFORMATIQUE | `c89cc132-125a-4dce-88f7-265ac5e50021` |
+| [VHTLC - VIRTUAL HTLC](definitions/fr/v/vhtlc-virtual-htlc/definition.md) | ARK | `e0245d2c-d62b-41a5-bd67-cbe3eb1cb258` |
 | [VIN](definitions/fr/v/vin/definition.md) | TRANSACTIONS | `2c81d29e-66ab-4a84-8ecc-69805aa39e85` |
 | [VIRGIN BITCOIN](definitions/fr/v/virgin-bitcoin/definition.md) | CONFIDENTIALITÉ | `2fccd32d-63d2-469b-9f9f-8b220e2bdaa5` |
 | [VOLATILITÉ](definitions/fr/v/volatilite/definition.md) | ÉCONOMIE ET RÉGULATION | `b4d089e8-2c52-4ad4-84e3-7cc0372d753f` |
@@ -1154,7 +1186,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [WATCH-ONLY WALLET](definitions/fr/w/watch-only-wallet/definition.md) | PORTEFEUILLE | `a3e9c07b-1076-4ab9-9695-c27cb52fe42f` |
 | [WATCHMEN](definitions/fr/w/watchmen/definition.md) | SIDECHAIN | `b0c41084-126c-4966-b40c-d1800cda9e4e` |
 | [WATCHTOWER](definitions/fr/w/watchtower/definition.md) | LIGHTNING NETWORK | `ffbbd17a-e7f1-4fe4-bc0b-3d9db3cf4a78` |
-| [WEB OF TRUST](definitions/fr/w/web-of-trust/definition.md) | NOSTR | `959495b8-3b60-49c0-a9ce-64ba7bde0ca3` |
 | [WEIGHT UNIT - WU](definitions/fr/w/weight-unit/definition.md) | TRANSACTIONS | `c42a4dc7-6cf2-4464-8898-ec512b10f4e2` |
 | [WHALE](definitions/fr/w/whale/definition.md) | ÉCONOMIE ET RÉGULATION | `54290c9a-e310-4935-88b4-e9db8f100845` |
 | [WHIRLPOOL](definitions/fr/w/whirlpool/definition.md) | CONFIDENTIALITÉ | `34d344e0-ddb8-4e09-828f-f5820377e360` |
@@ -1192,6 +1223,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
 | [ZAP](definitions/fr/z/zap/definition.md) | NOSTR | `2f74b661-7b6d-4718-9076-697e7984eef3` |
+| [ZERO-FEE COMMITMENTS](definitions/fr/z/zero-fee-commitments/definition.md) | LIGHTNING NETWORK | `2e379be5-75a5-4c77-9062-5c1fb902c761` |
 | [ZEROCONF](definitions/fr/z/zeroconf/definition.md) | MEMPOOL ET FRAIS | `3509bb0a-1f57-4784-905f-e08a03bd2d2a` |
 | [ZEROLINK](definitions/fr/z/zerolink/definition.md) | CONFIDENTIALITÉ | `ca5ac0f5-9195-41ba-b6dc-bfc0fc6f4f00` |
 | [ZEROSYNC](definitions/fr/z/zerosync/definition.md) | FONCTIONNEMENT DU NŒUD | `9fa0c2d1-1763-4c3b-a8c7-a6cb7db1fda0` |
@@ -1203,7 +1235,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 
 ## Entreprises, applications et logiciels
 
-208 entrées.
+200 entrées.
 
 ### Entreprises, applications et logiciels : A
 
@@ -1212,18 +1244,18 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ACINQ](definitions/fr/a/acinq/definition.md) | ENTREPRISE | `c2643951-dea0-4c8b-8e49-40cf36218630` |
 | [ALBY](definitions/fr/a/alby/definition.md) | ENTREPRISE | `09891220-1ce7-4437-849c-1d3fd4f10f88` |
 | [ALBY HUB](definitions/fr/a/alby-hub/definition.md) | LOGICIEL LIGHTNING | `d2fb1930-f9b3-47f3-867b-527ba1a24d33` |
-| [AMBER](definitions/fr/a/amber/definition.md) | APPLICATION NOSTR | `d21eebdf-6cde-4d6c-b655-fe1311db3d9d` |
 | [AMBOSS](definitions/fr/a/amboss/definition.md) | LOGICIEL LIGHTNING | `ba33538f-40a4-41a6-8335-d13dec0df50a` |
-| [AMETHYST](definitions/fr/a/amethyst/definition.md) | APPLICATION NOSTR | `2d52885f-6ad4-454c-b0ec-3671bcc26503` |
 | [ANTPOOL](definitions/fr/a/antpool/definition.md) | ACTEURS DU MINAGE | `fe221820-ee07-4e49-a1a7-4a16b188bb33` |
 | [APERTURE](definitions/fr/a/aperture/definition.md) | LOGICIEL LIGHTNING | `f5d53aa0-c0e9-42c2-8795-80acdb50ddcb` |
 | [AQUA](definitions/fr/a/aqua/definition.md) | PORTEFEUILLE LOGICIEL | `a9e4c058-f48b-469d-880f-6f4fdfede65f` |
+| [ARKADE](definitions/fr/a/arkade/definition.md) | IMPLÉMENTATION | `6430a810-64c9-468f-a063-2613c61c78d2` |
 | [ASHIGARU](definitions/fr/a/ashigaru/definition.md) | PORTEFEUILLE LOGICIEL | `4154ba49-41e5-4a8b-9a27-02d3dfa9fdcf` |
 
 ### Entreprises, applications et logiciels : B
 
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
+| [BARK](definitions/fr/b/bark/definition.md) | IMPLÉMENTATION | `037a324e-b1c4-474e-b169-b275790762c0` |
 | [BCOIN](definitions/fr/b/bcoin/definition.md) | IMPLÉMENTATION | `0a52830a-b5dc-4237-8062-4201cdda11dd` |
 | [BDK - BITCOIN DEV KIT](definitions/fr/b/bdk-bitcoin-dev-kit/definition.md) | OUTIL DE DÉVELOPPEMENT | `1311f432-f526-4003-940d-ed2ff3e0ae82` |
 | [BISQ](definitions/fr/b/bisq/definition.md) | PLATEFORME D'ÉCHANGE | `663689c9-c7df-4dc9-9a82-6abb0bf9b0eb` |
@@ -1245,6 +1277,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BITCOIN XT](definitions/fr/b/bitcoin-xt/definition.md) | IMPLÉMENTATION | `bffbeb5c-437c-4a34-9a81-4b7664332b5a` |
 | [BITCOIN-CLI](definitions/fr/b/bitcoin-cli/definition.md) | IMPLÉMENTATION | `653e2413-a720-41ad-ae91-c82f36d8891f` |
 | [BITCOIN-DEV](definitions/fr/b/bitcoin-dev/definition.md) | COMMUNAUTÉ ET FONDATION | `d2d99060-3757-428b-ac6d-a18cd5e800bd` |
+| [BITCOIN.ORG](definitions/fr/b/bitcoin-org/definition.md) | COMMUNAUTÉ ET FONDATION | `00274a01-8f5b-4bf1-8d44-4f483849ca61` |
 | [BITCOIND](definitions/fr/b/bitcoind/definition.md) | IMPLÉMENTATION | `b3f59e7b-5f94-46d6-92fe-77d76176e816` |
 | [BITCOINJ](definitions/fr/b/bitcoinj/definition.md) | OUTIL DE DÉVELOPPEMENT | `3f1e3903-ed47-4e72-bc65-8fca6e1aa69d` |
 | [BITCOINTALK](definitions/fr/b/bitcointalk/definition.md) | COMMUNAUTÉ ET FONDATION | `4eb80ccd-11e0-45cc-ad72-32065d22601a` |
@@ -1280,7 +1313,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [CHAINCODE LABS](definitions/fr/c/chaincode-labs/definition.md) | COMMUNAUTÉ ET FONDATION | `2ad92c38-f85f-41c7-bbc8-f6eae56d88b9` |
 | [CHAINWAY LABS](definitions/fr/c/chainway-labs/definition.md) | ENTREPRISE | `ca4db974-f81c-4549-9ffb-4a97bd2832a2` |
 | [CHANTOOLS](definitions/fr/c/chantools/definition.md) | LOGICIEL LIGHTNING | `e6a04aad-5739-4b4b-85b0-d34036dcb728` |
-| [CLIENT GOSSIP](definitions/fr/g/gossip-client-nostr/definition.md) | APPLICATION NOSTR | `031ff079-aed5-4a55-9f05-d1c7443ab8db` |
 | [CLN - C-LIGHTNING](definitions/fr/c/cln-c-lightning/definition.md) | LOGICIEL LIGHTNING | `d65d6315-3cc2-4a3c-9473-3de32166f3cc` |
 | [CLN - CORE-LIGHTNING](definitions/fr/c/cln-core-lightning/definition.md) | LOGICIEL LIGHTNING | `453e3869-5a5c-4c62-a91a-460806590d7a` |
 | [COINJUMBLE](definitions/fr/c/coinjumble/definition.md) | OUTIL DE CONFIDENTIALITÉ | `27df859c-9af1-41c5-a9aa-161383ef616a` |
@@ -1288,13 +1320,11 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [COINMUX](definitions/fr/c/coinmux/definition.md) | OUTIL DE CONFIDENTIALITÉ | `06f855c0-b100-46f5-a5d1-fe43617968e1` |
 | [COINOS](definitions/fr/c/coinos/definition.md) | PORTEFEUILLE LOGICIEL | `86bd9870-a392-4090-8d80-818ac0f1265a` |
 | [COLDCARD](definitions/fr/c/coldcard/definition.md) | PORTEFEUILLE MATÉRIEL | `e58b2f20-6f9a-45e2-988c-e572f41ade0f` |
-| [CORACLE](definitions/fr/c/coracle/definition.md) | APPLICATION NOSTR | `fd64635e-5351-4f09-9e91-fa86e7091512` |
 
 ### Entreprises, applications et logiciels : D
 
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
-| [DAMUS](definitions/fr/d/damus/definition.md) | APPLICATION NOSTR | `6525a7cf-4a98-4a2c-b1b5-b94754ea1769` |
 | [DARKWALLET](definitions/fr/d/darkwallet/definition.md) | PORTEFEUILLE LOGICIEL | `d4f54026-f93e-4a4c-9fc9-4aa546a1dbd3` |
 | [DELVING BITCOIN](definitions/fr/d/delving-bitcoin/definition.md) | COMMUNAUTÉ ET FONDATION | `24a2f7e8-0f76-4115-8646-54837a4e93b7` |
 | [DIGICASH](definitions/fr/d/digicash/definition.md) | ENTREPRISE | `b72a1cc0-9029-4bd8-b5ea-853e5c445b6d` |
@@ -1405,13 +1435,9 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 
 | Terme | Catégorie | UUID |
 |-------|-----------|------|
-| [NDK - NOSTR DEVELOPMENT KIT](definitions/fr/n/ndk-nostr-development-kit/definition.md) | OUTIL DE DÉVELOPPEMENT | `5a651454-a2ee-4fd9-85b0-343c9387907a` |
 | [NERDMINER](definitions/fr/n/nerdminer/definition.md) | ACTEURS DU MINAGE | `9f43fce7-aa0b-4b65-86e0-44b56c0c2135` |
 | [NEUTRINO](definitions/fr/n/neutrino/definition.md) | IMPLÉMENTATION | `027690a7-0005-4df0-ab40-0524604a91e5` |
 | [NODL](definitions/fr/n/nodl/definition.md) | ENTREPRISE | `4ea626f7-7f38-4581-b65a-0390b89fbc6c` |
-| [NOS2X](definitions/fr/n/nos2x/definition.md) | APPLICATION NOSTR | `a4ca65d4-9696-4860-9b47-76dd2f56ab82` |
-| [NOSTRUDEL](definitions/fr/n/nostrudel/definition.md) | APPLICATION NOSTR | `61d25f57-86b3-420e-8953-15b1b36183a5` |
-| [NSEC.APP](definitions/fr/n/nsec-app/definition.md) | APPLICATION NOSTR | `3f89f2e0-6b0e-48fa-9ae5-9c5e1c16fe10` |
 | [NUNCHUK](definitions/fr/n/nunchuk/definition.md) | PORTEFEUILLE LOGICIEL | `aa8d186e-25bc-4e88-be07-82d3477e1bca` |
 
 ### Entreprises, applications et logiciels : O
@@ -1435,7 +1461,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [POLAR](definitions/fr/p/polar/definition.md) | LOGICIEL LIGHTNING | `4efe0522-8f70-4263-abbd-5ad6116c3d46` |
 | [POOL - LIGHTNING](definitions/fr/p/pool-lightning/definition.md) | LOGICIEL LIGHTNING | `823330ef-0599-47fa-b4b9-dc7206206888` |
 | [PORTAL](definitions/fr/p/portal/definition.md) | PORTEFEUILLE MATÉRIEL | `bdb50a85-22c0-426c-9cb0-2083abb80255` |
-| [PRIMAL](definitions/fr/p/primal/definition.md) | APPLICATION NOSTR | `5f7af6f8-ff6f-4683-b2fa-94bffd9c0a66` |
 | [PROTON WALLET](definitions/fr/p/proton-wallet/definition.md) | PORTEFEUILLE LOGICIEL | `c9108dfb-a248-42dc-9f46-80e97c0592f4` |
 | [PUBLIC POOL](definitions/fr/p/public-pool/definition.md) | ACTEURS DU MINAGE | `92add8cd-72b6-4c34-a509-7276f202da78` |
 
@@ -1512,7 +1537,6 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [WALLET OF SATOSHI](definitions/fr/w/wallet-of-satoshi/definition.md) | PORTEFEUILLE LOGICIEL | `2694e488-f505-4a76-9378-a55767b465ef` |
 | [WASABI WALLET](definitions/fr/w/wasabi-wallet/definition.md) | PORTEFEUILLE LOGICIEL | `230bebec-3a8b-4d46-9258-0e61e9674829` |
 | [WHIRLPOOL STAT TOOL](definitions/fr/w/whirlpool-stat-tool/definition.md) | OUTIL DE CONFIDENTIALITÉ | `7d7ea0c6-ff89-4f9f-9b31-c0f264739516` |
-| [WHITE NOISE](definitions/fr/w/white-noise/definition.md) | APPLICATION NOSTR | `b153ebb5-85b0-4077-8282-57a798a13884` |
 | [WIZARDSARDINE](definitions/fr/w/wizardsardine/definition.md) | ENTREPRISE | `ab9cf26b-816e-4718-b839-75bf7b9c132e` |
 
 ### Entreprises, applications et logiciels : Z
@@ -1677,7 +1701,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 
 ## Spécifications
 
-220 entrées.
+240 entrées.
 
 ### Spécifications : B
 
@@ -1784,6 +1808,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BIP-0125](definitions/fr/b/bip-0125/definition.md) | BIP | `771919cf-9e7a-47c5-82fc-c729a36c16db` |
 | [BIP-0126](definitions/fr/b/bip-0126/definition.md) | BIP | `5ec445aa-30a7-434e-af7b-43b63cded76c` |
 | [BIP-0127](definitions/fr/b/bip-0127/definition.md) | BIP | `ab464d7e-8423-4d1b-a481-b4c982ace69c` |
+| [BIP-0128](definitions/fr/b/bip-0128/definition.md) | BIP | `3fc965fc-d5b0-4399-858b-50349e5a3138` |
 | [BIP-0129](definitions/fr/b/bip-0129/definition.md) | BIP | `bc063b54-5a9c-4e63-a7ad-09dd21916273` |
 | [BIP-0130](definitions/fr/b/bip-0130/definition.md) | BIP | `0c32601c-1d9e-4ed1-ae6b-3118fe887d46` |
 | [BIP-0131](definitions/fr/b/bip-0131/definition.md) | BIP | `110f88cc-321d-4a0d-88db-3f6dc049a366` |
@@ -1793,6 +1818,8 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BIP-0135](definitions/fr/b/bip-0135/definition.md) | BIP | `bcfce645-505b-494b-afd5-03ec043ecad3` |
 | [BIP-0136](definitions/fr/b/bip-0136/definition.md) | BIP | `723f931b-3487-4cfb-a275-0f4b4e7c88c9` |
 | [BIP-0137](definitions/fr/b/bip-0137/definition.md) | BIP | `c7eb659d-8283-44ba-aea9-bbb99c0e0f41` |
+| [BIP-0138](definitions/fr/b/bip-0138/definition.md) | BIP | `ca4be1e1-540e-43f6-8759-2ca5b2a1b289` |
+| [BIP-0139](definitions/fr/b/bip-0139/definition.md) | BIP | `c42f60a6-1a0a-47c1-8e8c-70e2f9b6935b` |
 | [BIP-0140](definitions/fr/b/bip-0140/definition.md) | BIP | `3f3bd5a3-666a-4465-a056-289aa3bfc804` |
 | [BIP-0141](definitions/fr/b/bip-0141/definition.md) | BIP | `a073c884-0f6a-49f4-bdc9-fa5b8cc37133` |
 | [BIP-0142](definitions/fr/b/bip-0142/definition.md) | BIP | `8963c5d3-5902-46d0-b7a0-5e0d9c5a3872` |
@@ -1830,6 +1857,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BIP-0320](definitions/fr/b/bip-0320/definition.md) | BIP | `e6bf1808-1631-44a8-a421-ec8174e974fd` |
 | [BIP-0321](definitions/fr/b/bip-0321/definition.md) | BIP | `2062f223-15aa-4022-b447-677332268d3b` |
 | [BIP-0322](definitions/fr/b/bip-0322/definition.md) | BIP | `ab4e00c3-f6bb-4973-a5fe-66ee75f3bb50` |
+| [BIP-0323](definitions/fr/b/bip-0323/definition.md) | BIP | `0270557c-65bb-415d-b5ec-f3f84161582f` |
 | [BIP-0324](definitions/fr/b/bip-0324/definition.md) | BIP | `7aadb49e-5adc-4010-a269-fd7d6fabda46` |
 | [BIP-0325](definitions/fr/b/bip-0325/definition.md) | BIP | `cda5df8c-50b1-4876-9625-9cf8713b1748` |
 | [BIP-0326](definitions/fr/b/bip-0326/definition.md) | BIP | `9ba3165a-b72c-41be-96b2-221a576821d2` |
@@ -1838,6 +1866,8 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BIP-0329](definitions/fr/b/bip-0329/definition.md) | BIP | `38de0e00-1143-4387-8517-e890f7228b17` |
 | [BIP-0330](definitions/fr/b/bip-0330/definition.md) | BIP | `2f0c7362-0127-4575-9b0a-b43f435905b5` |
 | [BIP-0331](definitions/fr/b/bip-0331/definition.md) | BIP | `b6e373f4-f327-4951-99a2-739c01e6efa8` |
+| [BIP-0332](definitions/fr/b/bip-0332/definition.md) | BIP | `7d4374e4-b124-4ba3-9759-10c440215933` |
+| [BIP-0333](definitions/fr/b/bip-0333/definition.md) | BIP | `63ea6dcb-6029-4ac2-9f64-6a137d481431` |
 | [BIP-0337](definitions/fr/b/bip-0337/definition.md) | BIP | `d3155ae4-d8fb-40fa-94d0-c6eada07659f` |
 | [BIP-0338](definitions/fr/b/bip-0338/definition.md) | BIP | `6a1d368d-73c8-4d39-93ea-f0506a16675e` |
 | [BIP-0339](definitions/fr/b/bip-0339/definition.md) | BIP | `c2f2c7b3-50e1-4d83-a9c6-dc87fb35c761` |
@@ -1855,12 +1885,14 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BIP-0352](definitions/fr/b/bip-0352/definition.md) | BIP | `57d578b1-202e-4f63-96e4-ba3819713b33` |
 | [BIP-0353](definitions/fr/b/bip-0353/definition.md) | BIP | `88f94710-2b5f-4f14-ad8a-7fd43565366a` |
 | [BIP-0360](definitions/fr/b/bip-0360/definition.md) | BIP | `a9ac33b3-8ef6-4cbe-afdc-31ea80b61dc6` |
+| [BIP-0361](definitions/fr/b/bip-0361/definition.md) | BIP | `7bff725b-2e34-4e70-a784-97aac8f9ec51` |
 | [BIP-0370](definitions/fr/b/bip-0370/definition.md) | BIP | `b133b70c-2f9a-4d80-a41d-a39e898618d7` |
 | [BIP-0371](definitions/fr/b/bip-0371/definition.md) | BIP | `521cec31-764c-4aba-8aea-0b71b1615a42` |
 | [BIP-0372](definitions/fr/b/bip-0372/definition.md) | BIP | `771f79ad-3cab-4ffb-b586-ca86ec37ca2e` |
 | [BIP-0373](definitions/fr/b/bip-0373/definition.md) | BIP | `94f17f89-70e7-411a-bf2b-0f10da5518d6` |
 | [BIP-0374](definitions/fr/b/bip-0374/definition.md) | BIP | `085a9c2f-9791-4030-89fb-418018e89ca6` |
 | [BIP-0375](definitions/fr/b/bip-0375/definition.md) | BIP | `2c8338d8-1ad6-4912-a4a9-4f40d66b6b0f` |
+| [BIP-0376](definitions/fr/b/bip-0376/definition.md) | BIP | `5802724d-78c7-4114-a2c1-a9b6c3d32cd2` |
 | [BIP-0379](definitions/fr/b/bip-0379/definition.md) | BIP | `0e79fcd1-68f1-41eb-8aab-7a4f4d648597` |
 | [BIP-0380](definitions/fr/b/bip-0380/definition.md) | BIP | `f951d721-85ca-4196-8bb8-75cc81306bb6` |
 | [BIP-0381](definitions/fr/b/bip-0381/definition.md) | BIP | `4b7235b1-f0dc-441d-ad80-bc41f1ebff5f` |
@@ -1873,10 +1905,21 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BIP-0388](definitions/fr/b/bip-0388/definition.md) | BIP | `2cf3a022-82c4-4a91-b299-269421a13f62` |
 | [BIP-0389](definitions/fr/b/bip-0389/definition.md) | BIP | `8e0e1e56-256c-40d8-a7b0-6502a8e92c51` |
 | [BIP-0390](definitions/fr/b/bip-0390/definition.md) | BIP | `09591bbb-0b18-43db-a2b6-70f6742a2be7` |
+| [BIP-0392](definitions/fr/b/bip-0392/definition.md) | BIP | `ba90da25-23ec-4f5e-ac8d-7791faf4a3f8` |
+| [BIP-0393](definitions/fr/b/bip-0393/definition.md) | BIP | `22681abf-1218-4022-8783-e5916ee3bd90` |
+| [BIP-0394](definitions/fr/b/bip-0394/definition.md) | BIP | `6a7b1aba-e18b-4a77-bc67-46470c6210f0` |
 | [BIP-0431](definitions/fr/b/bip-0431/definition.md) | BIP | `a8484022-ce46-47ef-ad43-7b896394da2c` |
 | [BIP-0433](definitions/fr/b/bip-0433/definition.md) | BIP | `695b5769-7870-4795-8a6d-54b09375c32b` |
 | [BIP-0434](definitions/fr/b/bip-0434/definition.md) | BIP | `0f7c38e2-f939-4b65-87c8-8b33c25bff0a` |
+| [BIP-0442](definitions/fr/b/bip-0442/definition.md) | BIP | `ffdb4a92-b67f-4d78-9b33-24f009ea3bdb` |
 | [BIP-0443](definitions/fr/b/bip-0443/definition.md) | BIP | `d3caf2d7-84cc-479b-b829-02c32d22ddf8` |
+| [BIP-0445](definitions/fr/b/bip-0445/definition.md) | BIP | `d52b6863-478e-4f58-826b-6fb9c4e70e82` |
+| [BIP-0448](definitions/fr/b/bip-0448/definition.md) | BIP | `99a3bd6d-d694-4ad9-8029-82d95b9a8ccf` |
+| [BIP-0449](definitions/fr/b/bip-0449/definition.md) | BIP | `cb9143e9-f2eb-469d-91be-5e7f9602c792` |
+| [BIP-0450](definitions/fr/b/bip-0450/definition.md) | BIP | `222d668b-7f00-4963-bd50-71e4a48bb6b2` |
+| [BIP-0451](definitions/fr/b/bip-0451/definition.md) | BIP | `f3f09e55-90f2-4997-b470-11debcdf6425` |
+| [BIP-0460](definitions/fr/b/bip-0460/definition.md) | BIP | `a8d7135b-abdb-46a4-93ec-0994f20a2485` |
+| [BIP-0461](definitions/fr/b/bip-0461/definition.md) | BIP | `6fb346f1-d5f8-4ba3-9977-f943440c896f` |
 | [BLIP-0001](definitions/fr/b/blip-0001/definition.md) | BLIP | `cf636265-0f74-495f-b7b6-e59afdec3855` |
 | [BLIP-0002](definitions/fr/b/blip-0002/definition.md) | BLIP | `6b083227-dc89-49b0-b168-79b3bdc79fa2` |
 | [BLIP-0003](definitions/fr/b/blip-0003/definition.md) | BLIP | `ce1964cb-ef67-49c0-ba06-62a45dd67e91` |
@@ -1887,6 +1930,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [BLIP-0025](definitions/fr/b/blip-0025/definition.md) | BLIP | `5944742e-7018-406c-b3d5-4634f5a86320` |
 | [BLIP-0032](definitions/fr/b/blip-0032/definition.md) | BLIP | `7fa80378-46ba-480a-b371-9d8a94c5bdfb` |
 | [BLIP-0039](definitions/fr/b/blip-0039/definition.md) | BLIP | `36f69474-d71c-4090-9af5-6a2896bf879b` |
+| [BLIP-0042](definitions/fr/b/blip-0042/definition.md) | BLIP | `267ab65d-ffde-4c2a-9a89-ab699226ed47` |
 | [BLIP-0050](definitions/fr/b/blip-0050/definition.md) | BLIP | `9312e260-64de-4ca1-99a5-853f3b932aea` |
 | [BLIP-0051](definitions/fr/b/blip-0051/definition.md) | BLIP | `9b250f78-2063-4c30-a742-affe781e4368` |
 | [BLIP-0052](definitions/fr/b/blip-0052/definition.md) | BLIP | `48c74d71-fd0e-4ea1-9b9c-118eb45fd875` |
