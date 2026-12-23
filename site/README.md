@@ -11,6 +11,7 @@ cd site
 npm ci
 npm run build      # écrit le site dans site/dist, français puis anglais (environ 45 s)
 npm run check      # pages, contrat d'URL, sitemap, JSON-LD, anglais, crédits des images, et tous les liens internes (ancres comprises)
+npm run schemas    # textes des schémas dans un vrai navigateur : aucun hors de son cadre, aucun chevauchement (environ 1 min)
 npm run serve      # aperçu local sur http://127.0.0.1:4318/
 ```
 

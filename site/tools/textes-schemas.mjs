@@ -111,22 +111,29 @@ const cdp = (method, params = {}, sessionId) => new Promise((ok, non) => {
   ws.send(JSON.stringify({ id: numero, method, params, sessionId }));
 });
 
-// Le navigateur arrondit-il les chasses ? Dix « i » y mesurent alors un multiple de 10 px.
-async function arrondit() {
-  document.body.innerHTML = '<svg width="200" height="40"><text y="20" style="font:15px sans-serif">iiiiiiiiii</text></svg>';
-  return Math.abs(document.querySelector('text').getComputedTextLength() % 10) < 0.01;
+// Le navigateur arrondit-il les chasses ? Un schéma sans la règle geometricPrecision n'y a alors pas la même longueur de texte.
+async function arrondit(source, largeur) {
+  const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
+  const [, , L, H] = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+  svg.setAttribute('width', largeur);
+  svg.setAttribute('height', (largeur * H) / L);
+  document.body.replaceChildren(svg);
+  await Promise.all([...document.fonts].map((f) => f.load()));
+  const longueurs = (rendu) => [...svg.querySelectorAll('text')].map((t) => { t.style.textRendering = rendu; return t.getComputedTextLength(); });
+  const exactes = longueurs('geometricPrecision');
+  return longueurs('auto').some((l, i) => Math.abs(l - exactes[i]) > 0.5);
 }
 
 const resultats = [];
-let severe = true;
+let severe = false;
 const file = fichiers.flatMap((f) => largeurs.map((l) => [f, l]));
 async function onglet() {
   const { targetId } = await cdp('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true });
-  severe &&= (await cdp('Runtime.evaluate', { expression: `(${arrondit})()`, awaitPromise: true, returnByValue: true }, sessionId)).result.value;
   for (let t = file.shift(); t; t = file.shift()) {
     const [fichier, largeur] = t;
     const source = fs.readFileSync(path.join(dist, fichier), 'utf8').replace(/<\?[\s\S]*?\?>/g, '');
+    severe ||= (await cdp('Runtime.evaluate', { expression: `(${arrondit})(${JSON.stringify(source)}, ${largeur})`, awaitPromise: true, returnByValue: true }, sessionId)).result.value === true;
     const r = await cdp('Runtime.evaluate', { expression: `(${mesurer})(${JSON.stringify(source)}, ${largeur})`, awaitPromise: true, returnByValue: true }, sessionId);
     if (r.exceptionDetails) throw new Error(`${fichier} : ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
     resultats.push({ fichier, largeur, ...r.result.value });
