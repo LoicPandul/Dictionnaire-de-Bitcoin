@@ -282,6 +282,10 @@ def compose_front(L):
 
     # sous-titre et auteur alignés à l'œil sur l'encre de la première lettre du titre, pas sur la chasse
     x0 = T.x0 + ink_left(ft, textes()["titre"][0][0], size)
+    if LANGUE != "fr":                     # une traduction s'arrête à l'encre de la dernière lettre du titre
+        droite = max(p[0] for g in g1 + g2 for poly in g[4] for p in poly)
+        encre = [p[0] for g in sub_f.glyphs(L.subtitle, sub_size, 0, 0) for poly in g[4] for p in poly]
+        sub_size *= min(1, (droite - x0) / (max(encre) - min(encre)))
     x_sub, x_au = x0 - ink_left(sub_f, L.subtitle, sub_size), x0 - ink_left(au_f, AUTHOR, au_size)
     ops = [op([" ".join(g[3] for g in g1 + g2)]), op([year]),
            op([sub_f.path(L.subtitle, sub_size, x_sub, base_sub)]),
