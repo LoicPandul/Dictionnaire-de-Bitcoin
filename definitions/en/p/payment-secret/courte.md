@@ -1,0 +1,1 @@
+Random value that a Lightning invoice carries and that the payer returns to the recipient with the payment. It stops an intermediate node from probing the recipient or getting them to accept a forged payment.

@@ -1,0 +1,7 @@
+Set of Bitcoin transactions signed in advance and kept off-chain, which divide a shared on-chain output into smaller and smaller shares down to the VTXOs of the users of an Ark server. It allows many people to share a single UTXO, each keeping the means of extracting their share from it.
+
+Normally, the root is the only published transaction: it is the round transaction, broadcast by the server. Its output is spent by a first off-chain transaction, whose outputs are in turn spent by others, down to the leaves, which create the VTXOs. Take a tree with four branches per node and 256 users: to make her VTXO appear on-chain, Alice publishes the five transactions of her branch, one after the other. The others' shares remain off-chain.
+
+The branches are signed before the root is broadcast (in bark, the leaf transactions are only signed after it is confirmed), which fixes the distribution of the funds in advance without any covenant being necessary. Each signature, aggregated with MuSig2, brings together the server and those of the users located under the branch who take part in the signing. Each internal output also includes a path reserved for the server, usable at expiry.
+
+Arkade calls this structure the virtual transaction tree, bark the transaction tree or VTXO tree. In December 2026, bark divides each node into at most four branches and arkd into two. It is a form of timeout tree, a tree of transactions whose protection expires, a notion described by John Law from 2021 in work on soft fork proposals.

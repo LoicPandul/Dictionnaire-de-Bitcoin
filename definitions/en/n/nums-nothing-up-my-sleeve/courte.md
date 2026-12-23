@@ -1,0 +1,1 @@
+Said of a value produced by a public, verifiable process, so that its author could not have rigged it. In Taproot, a NUMS point, whose private key is unknown to everyone, is used to disable the key path.

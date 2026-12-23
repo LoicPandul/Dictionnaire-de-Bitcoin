@@ -1,0 +1,7 @@
+BOLT-12 invoice with neither a payment hash nor an amount, signed in advance by a recipient who is often offline and served on their behalf by an always-connected node. It is used for async payments.
+
+With an ordinary offer, the recipient must be online to answer the invoice request, then to reveal the preimage. Suppose that Bob, whose node runs on a phone, entrusts a static invoice to a server, and that the blinded paths of his offer lead to that server. When Alice requests an invoice, the server sends her Bob's. Since it contains no hash, Alice draws the preimage at random herself, as in a keysend payment. Alice then notifies Bob, through an onion message, that a payment is waiting for him, and only sends the HTLC after he replies. If she expects to disconnect, she first entrusts the HTLC to her LSP, which holds it, and her message asks Bob to reply to that LSP: when Bob reconnects, his reply releases the payment, even if Alice has gone offline again.
+
+This way of working has a cost: Alice knows the preimage from the start, and she obtains no proof of payment.
+
+In December 2026, the static invoice is not in the merged BOLTs: it belongs to a proposal open since March 2024 (PR 1149 of the BOLTs repository). LDK has implemented it since version 0.2, of December 2025, and announced at the time that it was the only one able to pay it. Other BOLT-12 payers are supposed to be able to use the same offer when Bob is online, since he then replies to them with an ordinary invoice.

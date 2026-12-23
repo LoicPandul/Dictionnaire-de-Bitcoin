@@ -1,0 +1,7 @@
+System that makes it possible to use the value of bitcoin on another network (sidechain, rollup, or other blockchain). The BTC is locked on Bitcoin, an asset representing it is issued on the other side, then destroyed when a holder wants to return.
+
+Alice sends 1 BTC to the address designated by the bridge and receives an equivalent token on the other network. She transfers it to Bob, who destroys it to obtain bitcoin on the main blockchain. These two crossings are the peg-in and the peg-out. The decisive question is who can spend the locked bitcoin, because Bitcoin's Script cannot look up the state of the other network on its own.
+
+In the custodial model, a single entity holds the keys: one has to count on its honesty and solvency. A federation distributes signing among several members through a threshold multisig. On Liquid, more than two thirds of the functionaries must thus sign, and a sufficient majority of colluding members could divert the funds.
+
+In bridges based on BitVM2, a committee signs in advance the only authorized spends, then its members delete their keys. On withdrawal, an operator advances the bitcoin to the user and then reimburses themselves, and anyone can challenge a fraudulent claim. Protection against theft assumes at least one honest signer at setup time and attentive challengers; withdrawals require at least one active operator. This model reduces the trust required without removing it.
