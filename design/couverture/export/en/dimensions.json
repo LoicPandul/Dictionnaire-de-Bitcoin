@@ -1,0 +1,67 @@
+{
+  "arbre": "allee",
+  "complet": {
+    "format": "KDP broché",
+    "coupe_po": [
+      7.0,
+      10.0
+    ],
+    "fond_perdu_po": 0.125,
+    "pages": 538,
+    "papier": "couleur standard",
+    "tranche_po": 1.2116,
+    "taille_fichier_po": [
+      15.4616,
+      10.25
+    ],
+    "titre_corps_pt": 81.3,
+    "titre_chasse": 74.1,
+    "annee_corps_pt": 25.2,
+    "quatrieme_haut_pt": 73.6,
+    "texte_corps_pt": 12.42,
+    "tranche_titre_pt": 50.2,
+    "tranche_deux_lignes": true
+  },
+  "essentiel": {
+    "format": "KDP broché",
+    "coupe_po": [
+      5.0,
+      8.0
+    ],
+    "fond_perdu_po": 0.125,
+    "pages": 264,
+    "papier": "blanc",
+    "tranche_po": 0.5945,
+    "taille_fichier_po": [
+      10.8445,
+      8.25
+    ],
+    "titre_corps_pt": 57.3,
+    "titre_chasse": 74.1,
+    "annee_corps_pt": 17.8,
+    "quatrieme_haut_pt": 55.9,
+    "texte_corps_pt": 9.6,
+    "tranche_titre_pt": 29.1,
+    "tranche_deux_lignes": false
+  },
+  "complet-kindle": {
+    "format": "Kindle",
+    "pixels": [
+      1600,
+      2560
+    ],
+    "titre_corps_pt": 63.3,
+    "titre_chasse": 74.1,
+    "annee_corps_pt": 19.6
+  },
+  "essentiel-kindle": {
+    "format": "Kindle",
+    "pixels": [
+      1600,
+      2560
+    ],
+    "titre_corps_pt": 63.3,
+    "titre_chasse": 74.1,
+    "annee_corps_pt": 19.6
+  }
+}
