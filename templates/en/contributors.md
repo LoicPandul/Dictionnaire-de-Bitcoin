@@ -34,11 +34,14 @@ Thank you also to everyone who helped me write my other content, on which the *B
 * Marc VALLEE (https://x.com/marcvallee13)
 * Meyga Vox (https://x.com/meygavox)
 * Mill3sim3 (https://x.com/Mill3sim3)
+* Kevin Loaec (https://x.com/KLoaec)
 * Jean-Luc and Marco from Bitcoin.fr (https://bitcoin.fr/)
 * The Découvre Bitcoin team (https://decouvrebitcoin.fr/)
 * The Plan ₿ Academy team (https://planb.academy/)
 * The Bitstack team (https://www.bitstack-app.com/)
 * The Parlons Bitcoin team (https://x.com/parlonsbitcoin)
+* The Wizardsardine team (https://wizardsardine.com/)
+* The Second team (https://second.tech/)
 
 Thank you as well to everyone who contributed to my various projects and chose to remain anonymous.
 
