@@ -76,7 +76,7 @@ Chaque entrée a une version développée (`definition.md`) et une version court
 | [ATTAQUE À EXPOSITION COURTE](definitions/fr/a/attaque-a-exposition-courte/definition.md) | INFORMATIQUE QUANTIQUE | `6e0a3748-232f-4da2-b1ea-e9ed844134d5` |
 | [ATTAQUE À EXPOSITION LONGUE](definitions/fr/a/attaque-a-exposition-longue/definition.md) | INFORMATIQUE QUANTIQUE | `fa779709-553f-416c-9516-55959b0d6554` |
 | [ATTAQUE DE FINNEY](definitions/fr/a/attaque-de-finney/definition.md) | ATTAQUE | `63d59b18-492d-4503-9ea8-5d17be756ab1` |
-| [ATTAQUE DES 51%](definitions/fr/a/attaque-des-51-pour-cent/definition.md) | ATTAQUE | `514f838b-ca24-4319-8595-508adb708d7f` |
+| [ATTAQUE DES 51 %](definitions/fr/a/attaque-des-51-pour-cent/definition.md) | ATTAQUE | `514f838b-ca24-4319-8595-508adb708d7f` |
 | [ATTAQUE PAR CANAL AUXILIAIRE](definitions/fr/a/attaque-par-canal-auxiliaire/definition.md) | ATTAQUE | `0f3c4d50-b23f-4dd4-b30d-bdca25d8d696` |
 | [ATTRIBUTABLE FAILURES](definitions/fr/a/attributable-failures/definition.md) | PAIEMENTS LIGHTNING | `6baa943e-4b11-49fc-b2b4-2c6ed4d2dfd2` |
 | [AUTOLOOP](definitions/fr/a/autoloop/definition.md) | LIGHTNING NETWORK | `637c9440-ef72-484f-bc48-370832be9294` |

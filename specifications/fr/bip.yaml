@@ -72,7 +72,7 @@ entries:
       - "Greg Maxwell"
       - "Rusty Russell"
     created: "2015-10-04"
-    summary: "Méthode d'activation des soft forks qui lit le champ `nVersion` comme une suite de bits : chaque bit signale le soutien des mineurs à un changement, ce qui permet d'en déployer plusieurs à la fois. Sur le *mainnet*, un changement se verrouille quand 95 % des 2016 blocs d'une période le signalent, ou échoue à l'expiration."
+    summary: "Méthode d'activation des soft forks qui lit le champ `nVersion` comme une suite de bits : chaque bit signale le soutien des mineurs à un changement, ce qui permet d'en déployer plusieurs à la fois. Sur le *mainnet*, un changement se verrouille quand 95 % des 2 016 blocs d'une période le signalent, ou échoue à l'expiration."
     definition: "bip-0009"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0009.mediawiki"
   - number: 10
@@ -193,7 +193,7 @@ entries:
     authors:
       - "Luke Dashjr"
     created: "2012-01-30"
-    summary: "Variante des transactions multisignatures M-of-N qui remplace `OP_CHECKMULTISIG` par une suite de `OP_CHECKSIG`. Luke Dashjr cherchait à contourner le décompte de 20 opérations de signature par `OP_CHECKMULTISIG`, qui limitait un bloc à 1000 transactions multisignatures."
+    summary: "Variante des transactions multisignatures M-of-N qui remplace `OP_CHECKMULTISIG` par une suite de `OP_CHECKSIG`. Luke Dashjr cherchait à contourner le décompte de 20 opérations de signature par `OP_CHECKMULTISIG`, qui limitait un bloc à 1 000 transactions multisignatures."
     definition: "bip-0019"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0019.mediawiki"
   - number: 20
@@ -305,7 +305,7 @@ entries:
     authors:
       - "Gavin Andresen"
     created: "2012-07-06"
-    summary: "Version 2 des blocs, qui oblige chaque mineur à inscrire la hauteur du bloc au début du `scriptSig` de la coinbase et rend ainsi chaque coinbase unique. Quand 750 des 1000 derniers blocs sont en version 2, les blocs version 2 invalides sont rejetés, puis tous les blocs version 1 à partir de 950."
+    summary: "Version 2 des blocs, qui oblige chaque mineur à inscrire la hauteur du bloc au début du `scriptSig` de la coinbase et rend ainsi chaque coinbase unique. Quand 750 des 1 000 derniers blocs sont en version 2, les blocs version 2 invalides sont rejetés, puis tous les blocs version 1 à partir de 950."
     definition: "bip-0034"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0034.mediawiki"
   - number: 35
@@ -520,7 +520,7 @@ entries:
       - "Antoine Poinsot"
       - "Matt Corallo"
     created: "2025-04-11"
-    summary: "Soft fork qui regroupe 4 corrections du consensus : il bloque l'attaque *time warp* en encadrant l'horodatage des blocs aux bornes des périodes de difficulté, plafonne à 2500 les opérations de signature hors témoin par transaction, invalide les transactions de 64 octets et fixe le `nLockTime` de la coinbase, ce qui rend inutiles les vérifications du BIP-0030."
+    summary: "Soft fork qui regroupe 4 corrections du consensus : il bloque l'attaque *time warp* en encadrant l'horodatage des blocs aux bornes des périodes de difficulté, plafonne à 2 500 les opérations de signature hors témoin par transaction, invalide les transactions de 64 octets et fixe le `nLockTime` de la coinbase, ce qui rend inutiles les vérifications du BIP-0030."
     definition: "bip-0054"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0054.md"
   - number: 60
@@ -869,7 +869,7 @@ entries:
     authors:
       - "Suhas Daftuar"
     created: "2016-11-08"
-    summary: "Simplification qui remplace le déclenchement des soft forks BIP-0034, BIP-0065 et BIP-0066, fondé sur la version des 1000 blocs précédents, par les hauteurs de bloc où ces règles sont devenues actives. Valider un bloc ne demande plus de remonter l'historique de la chaîne, et le code d'activation devenu inutile disparaît."
+    summary: "Simplification qui remplace le déclenchement des soft forks BIP-0034, BIP-0065 et BIP-0066, fondé sur la version des 1 000 blocs précédents, par les hauteurs de bloc où ces règles sont devenues actives. Valider un bloc ne demande plus de remonter l'historique de la chaîne, et le code d'activation devenu inutile disparaît."
     definition: "bip-0090"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0090.mediawiki"
   - number: 91
@@ -959,7 +959,7 @@ entries:
       - "Tom Harding"
       - "Dagur Valberg Johannsson"
     created: "2015-06-11"
-    summary: "Proposition de Jeff Garzik qui remplace la limite fixe de 1 Mo par une taille maximale votée par les mineurs dans la coinbase. À chaque période de 2016 blocs, la limite peut monter ou baisser de 5 % au plus si 75 % des blocs (1512) votent en ce sens. Ce changement demandait un hard fork."
+    summary: "Proposition de Jeff Garzik qui remplace la limite fixe de 1 Mo par une taille maximale votée par les mineurs dans la coinbase. À chaque période de 2 016 blocs, la limite peut monter ou baisser de 5 % au plus si 75 % des blocs (1 512) votent en ce sens. Ce changement demandait un hard fork."
     definition: "bip-0100"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0100.mediawiki"
   - number: 101
@@ -971,7 +971,7 @@ entries:
     authors:
       - "Gavin Andresen"
     created: "2015-06-22"
-    summary: "Proposition de Gavin Andresen qui remplace la limite de 1 Mo par une taille maximale de 8 Mo au 11 janvier 2016, doublée tous les 2 ans jusqu'à 8192 Mo en 2036. La limite augmente de façon linéaire entre 2 doublements. Ce changement demandait un hard fork."
+    summary: "Proposition de Gavin Andresen qui remplace la limite de 1 Mo par une taille maximale de 8 Mo au 11 janvier 2016, doublée tous les 2 ans jusqu'à 8 192 Mo en 2036. La limite augmente de façon linéaire entre 2 doublements. Ce changement demandait un hard fork."
     definition: "bip-0101"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0101.mediawiki"
   - number: 102
@@ -983,7 +983,7 @@ entries:
     authors:
       - "Jeff Garzik"
     created: "2015-06-23"
-    summary: "Proposition de Jeff Garzik qui porte la taille maximale des blocs de 1 Mo à 2 Mo en une seule fois, par un hard fork. Le changement s'active à une date fixée, à condition que 95 % des 1000 derniers blocs le signalent, et la limite d'opérations de signature augmente dans la même proportion."
+    summary: "Proposition de Jeff Garzik qui porte la taille maximale des blocs de 1 Mo à 2 Mo en une seule fois, par un hard fork. Le changement s'active à une date fixée, à condition que 95 % des 1 000 derniers blocs le signalent, et la limite d'opérations de signature augmente dans la même proportion."
     definition: "bip-0102"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0102.mediawiki"
   - number: 103
@@ -1007,7 +1007,7 @@ entries:
     authors:
       - "t.khan"
     created: "2017-01-13"
-    summary: "Proposition surnommée « Block75 » qui ajuste la taille maximale des blocs à chaque période de 2016 blocs, sur le modèle de la difficulté, pour que les blocs restent pleins à 75 % en moyenne. La limite suit ainsi l'usage réel du réseau sans décision humaine. Ce changement demandait un hard fork."
+    summary: "Proposition surnommée « Block75 » qui ajuste la taille maximale des blocs à chaque période de 2 016 blocs, sur le modèle de la difficulté, pour que les blocs restent pleins à 75 % en moyenne. La limite suit ainsi l'usage réel du réseau sans décision humaine. Ce changement demandait un hard fork."
     definition: "bip-0104"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0104.mediawiki"
   - number: 105
@@ -1019,7 +1019,7 @@ entries:
     authors:
       - "BtcDrak"
     created: "2015-08-21"
-    summary: "Proposition d'ajustement de la taille maximale des blocs par vote des mineurs dans la coinbase, à raison de 10 % de hausse ou de baisse au plus par période de 2016 blocs. Un mineur qui vote pour une hausse doit trouver un bloc sous une cible de difficulté plus exigeante, ce qui donne un coût à son vote."
+    summary: "Proposition d'ajustement de la taille maximale des blocs par vote des mineurs dans la coinbase, à raison de 10 % de hausse ou de baisse au plus par période de 2 016 blocs. Un mineur qui vote pour une hausse doit trouver un bloc sous une cible de difficulté plus exigeante, ce qui donne un coût à son vote."
     definition: "bip-0105"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0105.mediawiki"
   - number: 106
@@ -1043,7 +1043,7 @@ entries:
     authors:
       - "Washington Y. Sanchez"
     created: "2015-09-11"
-    summary: "Proposition de hausse de la taille maximale des blocs en 2 phases : 2 Mo en 2016 et 2017, 4 Mo en 2018 et 2019, puis 6 Mo en 2020. Ensuite, tous les 4032 blocs, la limite augmente de 10 % si au moins 3025 de ces blocs sont pleins à 60 %, sans jamais baisser."
+    summary: "Proposition de hausse de la taille maximale des blocs en 2 phases : 2 Mo en 2016 et 2017, 4 Mo en 2018 et 2019, puis 6 Mo en 2020. Ensuite, tous les 4 032 blocs, la limite augmente de 10 % si au moins 3 025 de ces blocs sont pleins à 60 %, sans jamais baisser."
     definition: "bip-0107"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0107.mediawiki"
   - number: 109
@@ -1055,7 +1055,7 @@ entries:
     authors:
       - "Gavin Andresen"
     created: "2016-01-28"
-    summary: "Proposition de Gavin Andresen qui porte la taille maximale des blocs de 1 Mo à 2 Mo par un hard fork, en comptant précisément les opérations de signature et en limitant les données hachées par bloc. L'activation demande que 75 % des 1000 derniers blocs la signalent, suivis d'une période de grâce de 28 jours."
+    summary: "Proposition de Gavin Andresen qui porte la taille maximale des blocs de 1 Mo à 2 Mo par un hard fork, en comptant précisément les opérations de signature et en limitant les données hachées par bloc. L'activation demande que 75 % des 1 000 derniers blocs la signalent, suivis d'une période de grâce de 28 jours."
     definition: "bip-0109"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0109.mediawiki"
   - number: 110

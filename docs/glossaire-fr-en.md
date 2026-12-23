@@ -99,7 +99,7 @@ Les notes ne sont données que s'il y a un piège. « (titre) » = le terme est 
 | pool de minage | mining pool | La *pool* est féminin en français, neutre en anglais |
 | ferme de minage | mining farm | |
 | part (*share*) | share | **Piège** : *part* dans le sens courant = *part, portion* ; *share* seulement pour le minage en pool |
-| attaque des 51% | 51% attack | (titre) |
+| attaque des 51 % | 51% attack | (titre) |
 | minage égoïste | selfish mining | |
 | minage fusionné | merged mining | (titre) |
 | rétention de bloc | block withholding | |
