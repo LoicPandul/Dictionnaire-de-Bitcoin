@@ -320,7 +320,7 @@ def _legal_lines(book: Book, legal: dict, fmt: PdfFormat) -> List[str]:
         rf"Version du {_date_fr(now)}",
         lien(legal.get("github_url", "")),
         f"Texte sous licence {escape(legal.get('license', ''))} : {lien(legal.get('license_url', ''))}",
-        "Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image.",
+        *(["Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image."] if e.illustrated else []),
         rf"Lightning : {escape(legal.get('lightning_address', ''))}",
         rf"E-mail : {escape(legal.get('email', ''))}",
         f"Site web : {lien(legal.get('website', ''))}",

@@ -54,6 +54,11 @@ class Edition:
     year: str = ""                # millésime imprimé sur la page de titre
     cover: str = ""               # première de couverture des versions numériques, depuis la racine du dépôt
 
+    @property
+    def illustrated(self) -> bool:
+        """Les images sont dans les définitions développées ; les courtes n'en ont pas."""
+        return any(s.kind == "dictionary" and s.version == "developpee" for s in self.sections)
+
 
 def load_editions(templates_dir: Optional[Path] = None) -> Dict[str, dict]:
     path = (templates_dir or TEMPLATES_DIR) / "editions.yaml"

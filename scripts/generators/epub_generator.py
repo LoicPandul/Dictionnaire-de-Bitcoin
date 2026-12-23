@@ -421,7 +421,7 @@ class EpubBuilder:
                  f"{e.title}{f', édition {e.year}' if e.year else ''} : {e.subtitle}",
                  f"Version du {reperes.date_fr(now.strftime('%Y-%m-%d'))}",
                  f"Texte sous licence {legal.get('license', '')} : {legal.get('license_url', '')}",
-                 "Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image.",
+                 *(["Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image."] if self.book.edition.illustrated else []),
                  legal.get("github_url", ""), f"Lightning : {legal.get('lightning_address', '')}",
                  f"Site web : {legal.get('website', '')}"]
         body = "\n".join(self.convert(l) for l in lines if l)
