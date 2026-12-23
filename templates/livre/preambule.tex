@@ -1,0 +1,369 @@
+% Préambule du livre (XeLaTeX ou Tectonic), commun au broché couleur, au poche et au PDF
+% numérique. Les repères entre doubles arobases sont remplis par scripts/generators/pdf_generator.py.
+\documentclass[9pt,twoside,openright]{extbook}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setotherlanguage{english}
+
+\usepackage[@@GEOMETRIE@@, includehead]{geometry}
+
+% --- Polices : instances statiques d'Archivo et d'Atkinson Hyperlegible Mono -------------
+% L'espace d'Archivo est étroite (0,2 em) : un peu élargie, et qui se resserre peu à la justification.
+\setmainfont{ArchivoTexte}[Path=@@POLICES@@, Extension=.ttf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold, WordSpace={1.12,1.5,0.6}]
+\setsansfont{ArchivoTexte}[Path=@@POLICES@@, Extension=.ttf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold]
+\setmonofont{AtkinsonHyperlegibleMono}[Path=@@POLICES@@, Extension=.ttf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold]
+\newfontfamily\vedettefont{ArchivoVedette-Regular}[Path=@@POLICES@@, Extension=.ttf, LetterSpace=1, Ligatures=TeX]
+\newfontfamily\categoriefont{ArchivoCategorie-Regular}[Path=@@POLICES@@, Extension=.ttf, Numbers=Tabular, Ligatures=TeX]
+\newfontfamily\titrefont{ArchivoTitre-Regular}[Path=@@POLICES@@, Extension=.ttf, Ligatures=TeX]
+\newfontfamily\couverturefont{ArchivoCouverture-Regular}[Path=@@POLICES@@, Extension=.ttf, Ligatures=TeX]
+
+% Formules : Fira Math, seule exception aux deux familles (charte, section 3)
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}
+
+\renewcommand{\normalsize}{@@CORPS@@}
+\normalsize
+\newcommand{\inlinecodesize}{@@CORPS_CODE@@}
+\newcommand{\codeblocksize}{@@CORPS_BLOC@@}
+\newcommand{\notesize}{@@CORPS_NOTE@@}
+\newcommand{\creditsize}{\fontsize{6.5}{7.8}\selectfont}
+\newcommand{\legendesize}{@@CORPS_LEGENDE@@}
+\newcommand{\tablesize}{@@CORPS_TABLE@@\addfontfeature{Numbers=Tabular}}
+\newcommand{\indexsize}{@@CORPS_INDEX@@\addfontfeature{Numbers=Tabular}}
+
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\usepackage{ragged2e}
+\justifying
+\hyphenpenalty=50
+\exhyphenpenalty=50
+\doublehyphendemerits=8000
+% Dernière ligne d'un paragraphe : ni fin de mot coupé, ni moins de 18 pt de texte
+\finalhyphendemerits=50000000
+\setlength{\parfillskip}{0pt plus \dimexpr@@COLONNE@@-18pt\relax}
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000  % pas de mot coupé d'une colonne ou d'une page à l'autre
+\displaywidowpenalty=10000
+% Une fraction ou un exposant dans une phrase écarte les lignes au lieu de les toucher.
+\setlength{\lineskiplimit}{1.2pt}\setlength{\lineskip}{1.6pt}
+\raggedbottom
+
+\usepackage{xcolor}
+@@COULEURS@@
+
+% Liens sans couleur propre : chaque élément porte la couleur que lui donne la charte.
+\usepackage{xurl}
+\usepackage[hidelinks, pdfborder={0 0 0}, unicode, pdflang=fr, pdfdisplaydoctitle=true,
+  bookmarksopen=false, bookmarksnumbered=false, pdfpagelayout=@@AFFICHAGE@@, pdfpagemode=UseOutlines,
+  pdftitle={@@TITRE_PDF@@}, pdfauthor={@@AUTEUR@@},
+  pdfsubject={@@SUJET@@}, pdfkeywords={@@MOTS_CLES@@}]{hyperref}
+\urlstyle{same}
+
+\usepackage{graphicx}
+\graphicspath{{@@PICTOS@@}}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tabularx}
+
+% --- Colonnes ---------------------------------------------------------------------------
+\usepackage{multicol}
+\setlength{\multicolsep}{0pt}
+\setlength{\columnsep}{@@GOUTTIERE@@}
+\setlength{\columnseprule}{0pt}
+\setlength{\premulticols}{3\baselineskip}
+\setlength{\postmulticols}{0pt}
+\raggedcolumns
+\multicolpretolerance=200
+\multicoltolerance=2500
+% Un identifiant long (OP_CHECKLOCKTIMEVERIFY) ne se coupe pas : mieux vaut une ligne lâche qu'un
+% débord dans la gouttière. La réserve ne sert qu'aux paragraphes que TeX ne sait pas composer sans.
+\newcommand{\souplesse}{\tolerance=2500\emergencystretch=5em\relax}
+\souplesse
+\renewcommand{\setemergencystretch}[2]{\emergencystretch=5em\relax}  % multicol la ramène sinon à 8 pt
+% Un bloc insécable (titre, catégorie et premières lignes d'une entrée, bloc de code…) plus haut que
+% la place qui reste sous une bande pleine largeur : multicol le pose quand même, et il descend sous
+% la marge, jusqu'à la coupe. Ici, la colonne qui déborderait reste vide et le bloc passe à la suivante.
+% Sous une bande, si la place est basse, tout passe à la page suivante : pas de colonne isolée.
+\maxbalancingoverflow=0pt  % multicol tolère sinon 12 pt de dépassement en équilibrant
+\newlength{\colonnesbasses}\setlength{\colonnesbasses}{9\baselineskip}
+\makeatletter
+\newif\ifcolonnedeborde
+\newcount\colonnesafaire
+\newbox\colonnesreste\newbox\colonnesavant\newbox\colonnespretes\newbox\colonneessai
+\newcommand{\colonnevide}{\null\penalty-\@M}
+\newcommand{\repartircolonnes}{\begingroup
+  \vbadness\@M \vfuzz\maxdimen
+  \splittopskip\topskip \splitmaxdepth\@maxdepth \boxmaxdepth\@maxdepth
+  \colonnedebordefalse
+  \setbox\colonnesreste\copy\@cclv
+  \setbox\colonnespretes\vbox{}%
+  \colonnesafaire\col@number
+  \loop\ifnum\colonnesafaire>\z@
+    \setbox\colonnesavant\copy\colonnesreste
+    \setbox\colonneessai\vsplit\colonnesreste to\@colroom
+    \ifnum\badness>\@M  % débord : 1 000 000
+      \colonnedebordetrue
+      \setbox\colonnesreste\box\colonnesavant
+      \setbox\colonnespretes\vbox{\unvbox\colonnespretes\colonnevide}%
+    \else
+      \setbox\colonnespretes\vbox{\unvbox\colonnespretes\unvbox\colonneessai\penalty-\@M}%
+    \fi
+    \advance\colonnesafaire\m@ne
+  \repeat
+  \ifcolonnedeborde
+    \ifdim\@colroom<\colonnesbasses
+      \setbox\colonnespretes\vbox{\colonnesafaire\col@number
+        \loop\ifnum\colonnesafaire>\z@ \colonnevide\advance\colonnesafaire\m@ne\repeat}%
+      \setbox\colonnesreste\box\@cclv
+    \fi
+    \global\setbox\@cclv\vbox{\unvbox\colonnespretes\unvbox\colonnesreste}%
+  \fi
+  \endgroup}
+% Sur une page entière, la place ne sera pas plus grande ailleurs : multicol fait comme il peut, et le
+% contrôle des marges (scripts/generators/marges.py) refuse le livre s'il y a débord.
+% Titres courants et onglets : multicol annonçait parfois une entrée, ou une lettre, qui commence une
+% page plus loin. Deux causes, chacune corrigée ici.
+% 1. Avant d'équilibrer, il relève les marques de toute la matière. S'il renonce et compose une page
+%    normale, celles du texte renvoyé à la page suivante restent : on rétablit celles d'avant l'essai.
+% 2. Au début des colonnes, il garde la primitive \firstmark au lieu de sa valeur. Sur une page où ne
+%    commence aucune entrée, elle donne plus tard la première marque du texte en attente.
+\newcommand{\marquehaut}{{}{}}
+\let\preparermarques\prep@keptmarks
+\def\prep@keptmarks{\preparermarques
+  \expandafter\gdef\expandafter\marquehaut\expandafter{\firstmark}}
+\newif\ifequilibrage
+\let\equilibrerlescolonnes\balance@columns@out
+\def\balance@columns@out{%
+  \global\let\marquepremiere\kept@firstmark \global\let\marquederniere\kept@botmark
+  \global\equilibragetrue \equilibrerlescolonnes \global\equilibragefalse}
+\let\poserlescolonnes\multi@column@out
+\def\multi@column@out{%
+  \ifnum\outputpenalty<-\@M\else
+    \ifx\kept@topmark\firstmark \global\let\kept@topmark\marquehaut \fi
+    \ifequilibrage \global\equilibragefalse
+      \global\let\kept@firstmark\marquepremiere \global\let\kept@botmark\marquederniere \fi
+    \ifdim\@colroom<\textheight\repartircolonnes\fi
+  \fi
+  \poserlescolonnes}
+\makeatother
+
+% Listes : puce, retrait de 4 mm, 2 pt entre les éléments
+\usepackage{enumitem}
+\setlist{beginpenalty=10000}  % la phrase qui annonce la liste reste avec elle
+\setlist[itemize]{label=•, topsep=2pt, itemsep=2pt, parsep=0pt, leftmargin=3.6mm, labelsep=1.6mm, before=\vspace{-\parskip}}
+\newcommand{\listeserree}{\setlist[itemize]{label=•, topsep=2pt, itemsep=0.6pt, parsep=0pt, leftmargin=3.6mm, labelsep=1.6mm, before=\vspace{-\parskip}}}
+\setlist[enumerate]{topsep=2pt, itemsep=2pt, parsep=0pt, leftmargin=5mm, before=\vspace{-\parskip}}
+% Dernier élément d'une entrée, suivi de « Voir aussi » : la page ne se coupe pas entre les deux.
+% \listeliee avant la fin d'une liste ou d'une citation ; \liersuite avant un bloc de code ou une formule.
+\makeatletter\newcommand{\listeliee}{\@endparpenalty=\@M}\makeatother
+\newif\ifsuiteliee
+\newcommand{\liersuite}{\global\suitelieetrue}
+\newcommand{\blancapres}[1]{\ifsuiteliee\nobreak\global\suitelieefalse\fi\vspace{#1}}
+\renewenvironment{quote}{\list{}{\leftmargin=4mm\rightmargin=0pt\topsep=2pt}\item\relax\itshape}{\endlist}
+
+% --- Code -------------------------------------------------------------------------------
+% En ligne : la police à chasse fixe suffit à le distinguer. Pas de fond gris, qui mouchetait
+% la page (2 400 occurrences) et décollait la ponctuation. \cb : coupure permise, sans tiret.
+\newcommand{\cb}{\discretionary{}{}{}}
+\newcommand{\code}[1]{{\ttfamily\inlinecodesize #1}}
+% Espace avant un identifiant long : si la ligne se coupe là, elle finit court au lieu de s'étirer.
+\newcommand{\lignecourte}{\nobreak\hskip 0pt plus 4em\penalty150\hskip 0.22em plus -3.85em minus 0.04em\relax}
+\usepackage{tcolorbox}
+\newtcolorbox{codeblock}{colback=codebg, colframe=codebg, boxrule=0pt, arc=0pt, boxsep=0pt,
+  left=1.6mm, right=1mm, top=1.6mm, bottom=1.6mm, before skip=4pt, after={\par\blancapres{5pt}},
+  fontupper={\ttfamily\codeblocksize\raggedright\setlength{\parskip}{0pt}}}
+
+\usepackage{refcount}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+
+% --- Mots vedettes, catégories, renvois ---------------------------------------------------
+\newcommand{\vedette}[1]{{\vedettefont@@CORPS_VEDETTE@@\color{foret}#1}}
+\newcommand{\lien}[2]{{\color{foret}\textenglish{\href{#1}{\nolinkurl{#2}}}}}
+\newcommand{\metafont}{@@CORPS_META@@\color{ecorce}}
+\newcommand{\renvoisize}{@@CORPS_RENVOI@@}
+\newcommand{\picto}[1]{\raisebox{-0.55mm}{\includegraphics[height=@@PICTO@@]{#1.pdf}}\hspace{1mm}}
+% Ancre au-dessus du mot vedette : le lien montre l'entrée, pas sa deuxième ligne.
+\newcommand{\ancre}[1]{\raisebox{12pt}[0pt][0pt]{\hypertarget{#1}{}}}
+\newcommand{\page}[1]{{\color{ecorce}\addfontfeature{Numbers=Tabular}\pageref*{def:#1}}}
+% Renvoi : titre lié, puis le numéro de sa page
+\newcommand{\renvoi}[2]{{\vedettefont\renvoisize\color{foret}\hyperlink{#1}{#2}}~\page{#1}}
+% Le même renvoi dans une phrase, à la taille du texte ; la page n'est donnée que la première fois
+\newcommand{\mentionsuite}[2]{{\vedettefont\fontsize{@@CORPS_MENTION@@}{\baselineskip}\selectfont\color{foret}\hyperlink{#1}{#2}}}
+\newcommand{\mention}[2]{\mentionsuite{#1}{#2}~{\fontsize{@@CORPS_MENTION@@}{\baselineskip}\selectfont\page{#1}}}
+% Ligne sous le mot vedette (#1), avec la page du schéma s'il a dû passer sur une autre que celle de
+% l'entrée. Cette mention peut demander une ligne de plus, qui déplace l'entrée, ce qui peut ramener
+% le schéma sur sa page : à partir de la troisième passe, une mention apparue reste (note dans le
+% .aux), sinon les numéros de page ne se fixeraient jamais.
+\newcommand{\separemeta}{\nobreakspace\enspace·\enspace\space}
+\newcount\numpasse
+\providecommand{\passe}{0}
+\makeatletter
+\AtBeginDocument{\numpasse=\passe\relax \ifnum\numpasse<3 \advance\numpasse 1 \fi
+  \immediate\write\@auxout{\string\gdef\string\passe{\the\numpasse}}}
+\newcommand{\pageduschema}[1]{\ifnum\numpasse<3 \else
+    \immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space schemavu:#1\string\endcsname{}}\fi
+  \separemeta\hyperlink{fig:#1}{schéma p.~\pageref*{fig:#1}}}
+\makeatother
+\newcommand{\metaschema}[3]{#1\ifcsname schemavu:#3\endcsname \pageduschema{#3}%
+  \else\ifnum\getpagerefnumber{fig:#3}=\getpagerefnumber{def:#2}\else\pageduschema{#3}\fi\fi}
+\newcommand{\entrygap}{\vspace{@@ECART_ENTREES@@ plus 1.5pt minus 0.5pt}}
+
+% --- Index ----------------------------------------------------------------------------------
+% Le numéro de page s'aligne au bord droit de la colonne, sur la dernière ligne de l'entrée, et le
+% texte n'entre jamais dans sa place ; des points y mènent dans une colonne large. Une entrée trop
+% longue se coupe où il faut : un renvoi passe entier à la ligne, flèche en tête, et un tiret
+% commence la ligne au lieu de la finir.
+\newlength{\indexpage}\newlength{\indexretrait}\setlength{\indexretrait}{3mm}
+\newsavebox{\indexrenvoi}\newsavebox{\indexfleche}
+\newcommand{\lignesindex}{\indexsize\parskip=0pt\parindent=0pt
+  \settowidth{\indexpage}{\categoriefont\indexsize 000\ifdim\linewidth>55mm 0\else\kern3pt\fi}%
+  \sbox{\indexfleche}{→~}%
+  \rightskip=1\indexpage plus 1fil\relax \parfillskip=-1\indexpage\relax
+  \hyphenpenalty=10000 \exhyphenpenalty=200 \linepenalty=1000  % d'abord le moins de lignes possible
+  \lineskiplimit=-\maxdimen}  % lignes à pas constant, à la même hauteur d'une colonne à l'autre
+% Deux points par retrait : ils tombent à l'aplomb les uns des autres, même sur une deuxième ligne.
+\newcommand{\pointindex}{\hbox to 0.5\indexretrait{\hss\fontsize{4.5}{4.5}\selectfont.\hss}}
+\newcommand{\pointsindex}{\ifdim\linewidth>55mm \hskip 0.4em minus 0.4em
+  {\color{ecorce}\nobreak\leaders\hbox{\pointindex\pointindex}\hfill}\else\hfill\fi}
+\newcommand{\pageindex}[1]{\nobreak\pointsindex\nobreak\hbox to \indexpage{\hfil
+  \hyperlink{#1}{\categoriefont\indexsize\pageref*{def:#1}}}}
+\newcommand{\signeindex}[1]{\unskip\penalty100\ #1~}
+\newcommand{\ligneindex}{\par\noindent\hangindent=\indexretrait\hangafter=1\relax}
+\newcommand{\idx}[2]{\ligneindex\hyperlink{#1}{#2}\pageindex{#1}}
+% Autre nom d'une entrée, en gris, puis une flèche vers elle. Un renvoi plus long qu'une ligne en prend
+% plusieurs, alignées après la flèche.
+\newcommand{\idxr}[3]{\par\sbox{\indexrenvoi}{→~#3}%
+  \ifdim\wd\indexrenvoi>\dimexpr\linewidth-\indexretrait-\indexpage\relax
+    {\ligneindex\parfillskip=0pt plus 1fil\hyperlink{#1}{\color{ecorce}#2}\par}\nobreak
+    {\leftskip=\dimexpr\indexretrait+\wd\indexfleche\relax
+     \noindent\hyperlink{#1}{\llap{\usebox{\indexfleche}}#3}\pageindex{#1}\par}%
+  \else\ligneindex\hyperlink{#1}{{\color{ecorce}#2}\ \usebox{\indexrenvoi}}\pageindex{#1}\fi}
+% Titres dans l'index : lignes sautées avant, remontée, hauteur, texte, marque. Un nombre entier de lignes,
+% pour garder le pas ; en tête de colonne, un titre haut prend deux lignes au lieu de monter.
+\newcommand{\titreindex}[5]{\par\addpenalty{-300}\vspace{#1\baselineskip}%
+  \noindent\raisebox{#2}[#3][0.3\baselineskip]{#4}#5\par\nopagebreak}
+% Symbole ₿, absent d'Archivo : un B et deux traits en haut et en bas
+\newcommand{\btc}{\leavevmode\hbox{\rlap{\hskip0.17em\vrule width0.06em height0.80em depth-0.68em\hskip0.09em\vrule width0.06em height0.80em depth-0.68em}%
+  \rlap{\hskip0.17em\vrule width0.06em height0.01em depth0.11em\hskip0.09em\vrule width0.06em height0.01em depth0.11em}B}}
+
+% Entrée : ancre, titre, repère d'onglet, libellé d'onglet, signet
+\newcommand{\entree}[5]{%
+  \par\addpenalty{-150}\entrygap\entreesuite{#1}{#2}{#3}{#4}{#5}}
+% Première entrée après un intertitre : jamais séparée de lui
+\newcommand{\entreesuite}[5]{%
+  \noindent\ancre{#1}\label{def:#1}\pdfbookmark[2]{#5}{s-#1}%
+  {\raggedright\vedette{#2}\marque{#3}{#4}{#2}\par}\nopagebreak}
+\newcommand{\intertitre}[2]{\par\addpenalty{-300}\vspace{14pt plus 3pt}%
+  \noindent{\couverturefont@@CORPS_INTERTITRE@@\color{foret}\ancre{#1}\label{nav:#1}#2\par}\nopagebreak\vspace{2pt}}
+
+% --- Titres courants ----------------------------------------------------------------------
+% Chaque entrée pose une marque : numéro d'onglet, libellé d'onglet, mot vedette. La page montre
+% la première et la dernière entrée qui y commencent, chacune au-dessus de sa colonne.
+\protected\def\marquedonnees#1#2#3{}
+\newcommand{\marque}[3]{\markboth{\marquedonnees{#1}{#2}{#3}}{\marquedonnees{#1}{#2}{#3}}}
+\newcommand{\premierepage}{{\protected\def\marquedonnees##1##2##3{##3}\rightmark}}
+\newcommand{\dernierepage}{{\protected\def\marquedonnees##1##2##3{##3}\leftmark}}
+% Onglet : du premier au dernier groupe (lettre, année, série) commencé sur la page, comme les titres
+% courants. Un groupe sans onglet (les signes en tête de l'index) laisse la place au suivant.
+\newcommand{\onglet}{\gdef\ongletno{}\gdef\ongletfin{}%
+  {\protected\def\marquedonnees##1##2##3{\gdef\ongletfin{##1}\gdef\ongletfinnom{##2}}\leftmark
+   \protected\def\marquedonnees##1##2##3{\gdef\ongletno{##1}\gdef\ongletnom{##2}}\rightmark}%
+  \ifx\ongletno\empty \global\let\ongletno\ongletfin \global\let\ongletnom\ongletfinnom \fi}
+\gdef\ongletno{}\gdef\ongletnom{}\gdef\ongletfin{}\gdef\ongletfinnom{}
+\newsavebox{\guidebox}
+\newcommand{\guide}[2]{\sbox{\guidebox}{\guidefont\color{foret}#2}%
+  \ifdim\wd\guidebox>#1\resizebox{#1}{\height}{\usebox{\guidebox}}\else\usebox{\guidebox}\fi}
+\newcommand{\guidefont}{\vedettefont@@CORPS_GUIDE@@}
+\newcommand{\foliofont}{\categoriefont@@CORPS_FOLIO@@}
+\newlength{\guidelarg}
+\setlength{\guidelarg}{\dimexpr0.5\textwidth-0.5\columnsep-9mm\relax}
+\newcommand{\titrecourant}{\leavevmode\hbox to \dimexpr\textwidth-9mm\relax{\onglet
+  \edef\premier{\rightmark}\edef\dernier{\leftmark}%
+  \guide{\guidelarg}{\premierepage}\hfill
+  \ifx\premier\dernier\else\guide{\guidelarg}{\dernierepage}\fi}}
+\fancypagestyle{dictionary}{\fancyhf{}%
+  \fancyhead[LE]{\makebox[9mm][l]{\foliofont\thepage}}
+  \fancyhead[RO]{\makebox[9mm][r]{\foliofont\thepage}}
+  \fancyhead[CE]{\hspace*{9mm}\titrecourant}
+  \fancyhead[CO]{\titrecourant\hspace*{9mm}}
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{frontmatter}{\fancyhf{}%
+  \fancyhead[LE]{\foliofont\gdef\ongletno{}\thepage}\fancyhead[RO]{\foliofont\gdef\ongletno{}\thepage}
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+% Page d'une nouvelle lettre : l'onglet et le folio, sans titre courant (le bandeau prend sa place)
+\fancypagestyle{ouverture}{\fancyhf{}\fancyhead[C]{\onglet}%
+  \fancyhead[LE]{\makebox[9mm][l]{\foliofont\thepage}}\fancyhead[RO]{\makebox[9mm][r]{\foliofont\thepage}}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+% Couverture, page de titre, mentions légales : rien
+\fancypagestyle{partie}{\fancyhf{}\fancyhead[C]{\gdef\ongletno{}}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+
+\makeatletter
+@@PAGE_DROITE@@
+% Hauteur encore libre si l'on fermait les colonnes ici. Dans multicols, \pagetotal compte la
+% matière des deux colonnes mises bout à bout et \@colroom la hauteur offerte aux colonnes.
+\newlength{\resteapres}
+\newcommand{\mesurereste}{\par
+  \setlength{\resteapres}{\@colroom}%
+  \addtolength{\resteapres}{-0.5\pagetotal}\addtolength{\resteapres}{-2.5\baselineskip}}
+\makeatother
+\renewcommand{\dbltopfraction}{0.95}\setcounter{dbltopnumber}{2}\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.03}\setcounter{topnumber}{2}\setcounter{totalnumber}{3}
+\renewcommand{\dblfloatpagefraction}{0.7}\renewcommand{\floatpagefraction}{0.7}
+\setlength{\dbltextfloatsep}{9pt}\setlength{\textfloatsep}{9pt}
+\setlength{\dblfloatsep}{9pt}\setlength{\floatsep}{9pt}
+
+% --- Schémas ------------------------------------------------------------------------------
+% Bande pleine largeur : schéma à gauche, légende à droite, un filet dessus et dessous. Elle se
+% pose à sa place s'il y a la hauteur ; sinon elle passe en tête de la page suivante et le texte
+% continue, sans trou en bas de page.
+\newlength{\figw}\setlength{\figw}{@@SCHEMA_LARGEUR@@}
+\newlength{\figh}\setlength{\figh}{@@SCHEMA_HAUTEUR@@}
+\newsavebox{\figimg}\newsavebox{\figbande}\newlength{\leglarg}
+\newcommand{\preparebande}[3]{% image, entrée, légende
+  \sbox{\figimg}{\includegraphics[width=\figw,height=\figh,keepaspectratio]{#1}}%
+  \setlength{\leglarg}{\dimexpr\textwidth-\wd\figimg-5mm\relax}%
+  \ifdim\leglarg>46mm \setlength{\leglarg}{46mm}\fi
+  \global\setbox\figbande=\vbox{\hsize=\textwidth\parskip=0pt\parindent=0pt
+    \begingroup\color{galet}\hrule height 0.4pt\endgroup\vskip 2.4mm
+    \noindent\hbox to \textwidth{\raisebox{-\height}{\usebox{\figimg}}\hfil
+      \parbox[t]{\leglarg}{\vspace{0pt}\raggedright\hyphenpenalty=400\legendesize
+        \renewcommand{\inlinecodesize}{\fontsize{6.6}{\baselineskip}\selectfont}%
+        {\vedettefont\color{foret}#2\par}\vspace{1.5pt}{\color{ecorce}#3\par}}}%
+    \vskip 2.4mm\begingroup\color{galet}\hrule height 0.4pt\endgroup}}
+\newcommand{\bandeici}{\end{multicols}\vspace{5pt}\noindent\usebox{\figbande}\par\vspace{2pt}\begin{multicols}{2}}
+\newcommand{\bandeflottante}{\begin{figure*}[t]\noindent\usebox{\figbande}\end{figure*}}
+\newcommand{\schema}[3]{\preparebande{#1}{#2}{#3}\mesurereste
+  \ifdim\resteapres>\dimexpr\ht\figbande+\dp\figbande+8pt\relax \let\posebande\bandeici
+  \else \let\posebande\bandeflottante\fi \posebande}
+% Logo de tiers : petit, dans la colonne, avec sa légende et son crédit
+\newcommand{\logo}[3]{\par\nopagebreak\vspace{4pt}\noindent\begin{minipage}{\linewidth}\raggedright
+  \includegraphics[width=0.8\linewidth,height=17mm,keepaspectratio]{#1}\par\vspace{3pt}%
+  {\legendesize\color{ecorce}#2\par}\vspace{1pt}{\color{ecorce}#3}\end{minipage}\par\vspace{2pt}}
+% Bloc trop large pour une colonne (code structuré) : toujours à sa place, en pleine largeur
+\newcommand{\debutlarge}{\end{multicols}\vspace{3pt}\noindent\begin{minipage}{\textwidth}}
+\newcommand{\finlarge}{\end{minipage}\par\vspace{3pt}\begin{multicols}{2}}
+
+% Formule hors texte : centrée, réduite à la largeur de la colonne si elle dépasse
+\newsavebox{\formulebox}
+\newcommand{\formule}[1]{\par\vspace{1.5pt}\sbox{\formulebox}{$\displaystyle #1$}%
+  {\centering\ifdim\wd\formulebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\formulebox}}\else\usebox{\formulebox}\fi\par}\blancapres{1.5pt}}
+
+% --- Repères au bord des pages, bandeaux des lettres et ouvertures de partie ----------------
+% Coordonnées en mm depuis le coin inférieur gauche du papier livré (fond perdu compris).
+\newcommand{\papierl}{@@PAPIER_L@@}\newcommand{\papierh}{@@PAPIER_H@@}
+\newcommand{\perdu}{@@FOND_PERDU@@}
+\newcommand{\margeg}{@@MARGE_INT@@}\newcommand{\marged}{@@MARGE_EXT@@}
+\gdef\navnombre{1}\gdef\navliens{}\gdef\decor{}
+\newcommand{\dessin}[1]{\AtPageLowerLeft{\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \useasboundingbox (0,0) rectangle (0,0);#1\end{tikzpicture}}}
+@@ONGLETS@@
+\AddToShipoutPictureBG{\ifx\decor\empty\else\dessin{\decor}\gdef\decor{}\fi\dessineonglets@@BOITES@@}

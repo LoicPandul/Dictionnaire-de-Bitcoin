@@ -51,6 +51,8 @@ class Edition:
     file: str
     sections: list
     format: str = "couleur"       # format du PDF imprimé : couleur (7 × 10 po) ou poche (5 × 8 po, N&B)
+    year: str = ""                # millésime imprimé sur la page de titre
+    cover: str = ""               # première de couverture des versions numériques, depuis la racine du dépôt
 
 
 def load_editions(templates_dir: Optional[Path] = None) -> Dict[str, dict]:
@@ -99,6 +101,8 @@ class Book:
             file=cfg.get("file", f"dictionnaire-de-bitcoin-{edition_id}"),
             sections=[],
             format=cfg.get("format", "couleur"),
+            year=str(cfg.get("year", "") or ""),
+            cover=cfg.get("cover", ""),
         )
         self.warnings: List[str] = []
         all_series = specs_mod.load_all()

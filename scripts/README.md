@@ -5,18 +5,50 @@ EPUB, pour deux éditions décrites dans `templates/editions.yaml` :
 
 | Édition | Contenu | PDF imprimé (Amazon KDP, broché) |
 |---|---|---|
-| `complete` | définitions développées, personnes, chronologie, BIP, BOLT et bLIP | 7 × 10 po, intérieur couleur premium, papier blanc |
-| `essentiel` | définitions courtes des parties technique et écosystème | 5 × 8 po (poche), intérieur noir et blanc |
+| `complete` | définitions développées, personnes, chronologie, BIP, BOLT et bLIP | 7 × 10 po, intérieur couleur, fond perdu, papier blanc |
+| `essentiel` | définitions courtes des parties technique et écosystème | 5 × 8 po (poche), intérieur noir et blanc, fond perdu |
 
-Le format vient de la clé `format` de l'édition (`couleur` par défaut, ou `poche`). La mise en
-page suit la charte graphique 2027 : polices Archivo et Atkinson Hyperlegible Mono (`assets/fonts/`),
-couleurs de la charte en recettes CMJN pour le livre couleur (Forêt pour les titres, les mots
-vedettes, les renvois et les titres courants ; texte courant en noir). Le livre couleur prend les
-schémas en couleur : le SVG de chaque schéma est converti en PDF vectoriel par Chrome sans
-interface (cache dans `build/cache/schemas/`), à défaut le PNG couleur ; le poche prend les
-versions noir et blanc (`image-N-nb.pdf`). La marge intérieure est relevée si le nombre de pages
-dépasse le seuil KDP (19,1 mm de 501 à 700 pages, 22,3 mm de 701 à 828), et `build` signale un
-livre hors des 24 à 828 pages acceptées par KDP.
+Chaque édition sort en trois formats, à choisir avec `--format` :
+
+| Format | Fichier | Usage |
+|---|---|---|
+| `pdf` | `<nom>.pdf` | impression : pages au format fini plus le fond perdu, marges alternées, sans couverture |
+| `ecran` | `<nom>-ecran.pdf` | lecture à l'écran : couverture, format fini, marges égales, retour au sommaire et à l'index sur chaque page |
+| `epub` | `<nom>.epub` | liseuses et téléphones |
+
+## Mise en page
+
+Le format vient de la clé `format` de l'édition (`couleur` par défaut, ou `poche`), le millésime de
+`year`, la première de couverture des versions numériques de `cover`. Les réglages communs (polices,
+couleurs, intervalles, en-têtes) sont dans `templates/livre/preambule.tex` pour les PDF et dans
+`templates/livre/epub.css` pour l'EPUB ; les dimensions de chaque format sont en tête de
+`generators/pdf_generator.py`.
+
+- **Trouver un terme** : les mots vedettes de la page en titre courant, un onglet au bord de chaque
+  page (lettre, année ou numéro de BIP), un sommaire d'une page en tête, un index général et un
+  index par catégorie en fin de volume. Les titres anglais des définitions entrent dans l'index
+  général, les renvois « Voir aussi » donnent la page. Les PDF ont des signets jusqu'à l'entrée.
+- **EPUB** : la même matière sans numéros de page. La table des matières descend jusqu'à l'entrée,
+  chaque lettre s'ouvre sur une barre alphabétique et une ligne « Cité par » donne les renvois
+  inverses. La feuille de style n'impose ni couleur de texte ni fond : la liseuse garde les siens.
+- **Charte 2027** : polices Archivo et Atkinson Hyperlegible Mono (`assets/fonts/`), couleurs en
+  recettes CMJN dans le livre couleur (Forêt pour les titres, les mots vedettes et les renvois,
+  Mandarine pour les filets et les onglets, texte courant en noir).
+- **Schémas** : le livre couleur prend le SVG de chaque schéma, converti en PDF vectoriel par Chrome
+  sans interface et ramené aux encres de la charte (cache dans `build/cache/schemas/`), à défaut le
+  PNG couleur ; le poche prend les versions noir et blanc (`image-N-nb.pdf`).
+- **Seuils KDP** : la marge intérieure est relevée si le nombre de pages le demande (19,1 mm de 501
+  à 700 pages, 22,3 mm de 701 à 828), et `build` signale un livre hors des 24 à 828 pages acceptées.
+  Le papier couleur standard, moins cher que le premium, s'arrête à 600 pages.
+- **Marges** : `build` mesure chaque PDF page par page et échoue, sans livrer le fichier, si un texte,
+  une image ou un trait se trouve à moins de 0,375 po (27 pt) de la coupe. Seuls passent les aplats à
+  fond perdu, la couverture et, dans le PDF à lire à l'écran, la navigation de la marge. Le même
+  contrôle se lance sur un PDF déjà construit :
+  `python3 -m scripts.generators.marges build/complete/dictionnaire-de-bitcoin.pdf`.
+
+Dans `templates/<langue>/introduction.md`, un passage placé entre `<!-- pour: … -->` et
+`<!-- fin -->` ne sort que dans l'édition (`complete`, `essentiel`) et le support (`pdf`, `epub`)
+nommés ; deux étiquettes séparées par une espace doivent être vraies ensemble.
 
 ## Prérequis
 
@@ -39,7 +71,7 @@ livre hors des 24 à 828 pages acceptées par KDP.
 python3 scripts/main.py check                     # tout valider, sans rien modifier
 python3 scripts/main.py fix                       # corrections automatiques (listes, renvois invalides)
 python3 scripts/main.py build                     # toutes les éditions, tous les formats
-python3 scripts/main.py build --edition complete --format pdf,epub
+python3 scripts/main.py build --edition complete --format pdf,ecran,epub
 python3 scripts/main.py index                     # INDEX.md
 python3 scripts/main.py stats                     # stats.md et badge du README
 python3 scripts/main.py sync                      # état de la traduction anglaise (voir docs/traduction.md)
@@ -77,7 +109,10 @@ fichiers sortent dans `build/<édition>/` (ignoré par git), avec les sources La
 | Dossier | Rôle |
 |---|---|
 | `core/` | modèle : définitions, taxonomie (parties et catégories), spécifications, chronologie, livre |
-| `generators/` | PDF (`pdf_generator.py`, conversion markdown dans `latex.py`), EPUB, INDEX.md, stats.md |
+| `generators/` | PDF (`pdf_generator.py`, conversion markdown dans `latex.py`), EPUB (`epub_generator.py`), INDEX.md, stats.md |
+| `generators/reperes.py` | ce qui sert à s'y retrouver, commun au PDF et à l'EPUB : onglets, entrées d'index, renvois inverses, dates |
+| `generators/typographie.py` | espaces insécables, apostrophes et guillemets, communs au PDF et à l'EPUB |
+| `generators/images.py` | images recadrées, converties et mises en cache pour chaque format |
 | `validators/` | métadonnées, versions courtes, markdown, spécifications, chronologie et traductions |
 | `core/translations.py` | empreintes, paires français / anglais, statuts de synchro |
 | `migrations/` | scripts de rangement à usage unique (`structure_bilingue.py`, voir docs/structure.md) |

@@ -1,0 +1,77 @@
+/* Feuille de style de l'EPUB. La liseuse garde la main sur la couleur du texte, le fond, la police
+   du texte, sa taille et la justification : rien ici ne les impose, sinon le mode sombre devient
+   illisible. Les couleurs de la charte ne servent qu'à des filets, visibles sur tous les fonds. */
+
+@font-face { font-family: "Archivo Vedette"; src: url("fonts/ArchivoVedette-Regular.ttf"); }
+@font-face { font-family: "Atkinson Mono"; src: url("fonts/AtkinsonHyperlegibleMono-Regular.ttf"); }
+
+body { line-height: 1.5; -webkit-hyphens: auto; hyphens: auto; }
+p { margin: 0.5em 0; }
+ul, ol { margin: 0.5em 0; padding-left: 1.3em; }
+li { margin: 0.25em 0; }
+blockquote { margin: 0.8em 0 0.8em 1.2em; }
+
+/* Lien : la couleur du texte, lisible sur tous les fonds, et un soulignement mandarine */
+a { color: inherit; text-decoration: underline; text-decoration-color: #FD550A; text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.18em; }
+
+h1, h2, h3 { font-family: "Archivo Vedette", sans-serif; font-weight: normal; line-height: 1.15; word-spacing: 0.1em;
+  text-align: left; -webkit-hyphens: none; hyphens: none; page-break-after: avoid; break-after: avoid;
+  page-break-inside: avoid; break-inside: avoid; }
+h1 { font-size: 1.9em; margin: 1em 0 0.8em; }
+h2 { font-size: 1.35em; margin: 1.6em 0 0.5em; }
+h2.lettre { font-size: 2.6em; margin: 0.4em 0 0.3em; padding-bottom: 0.12em; border-bottom: 0.1em solid #FD550A; }
+
+/* Entrée : un filet mandarine court, le mot vedette, puis sa catégorie et sa traduction */
+h3.vedette { font-size: 1.25em; margin: 2em 0 0.15em; overflow-wrap: break-word; }
+h3.vedette::before { content: ""; display: block; width: 2em; height: 0.16em; margin-bottom: 0.45em; background-color: #FD550A; }
+p.meta { font-size: 0.85em; margin: 0 0 0.7em; text-align: left; opacity: 0.8; page-break-after: avoid; break-after: avoid; }
+img.picto { height: 1.2em; width: 1.2em; vertical-align: -0.22em; }
+p.titre-doc { font-weight: bold; margin: 0.1em 0; text-align: left; page-break-after: avoid; break-after: avoid; }
+.evenement h3 { font-size: 1.05em; margin: 1.4em 0 0.2em; }
+.jour { padding-right: 0.5em; border-right: 0.14em solid #FD550A; margin-right: 0.4em; }
+
+/* Renvois : assez d'air autour de chaque lien pour le toucher du doigt */
+p.renvois { font-size: 0.9em; line-height: 2; text-align: left; margin: 0.6em 0 0; -webkit-hyphens: none; hyphens: none; }
+p.renvois a { display: inline-block; line-height: 1.3; padding: 0.3em 0; margin-right: 0.9em; }
+p.retour { margin-top: 0; }
+.titre-renvois { opacity: 0.8; margin-right: 0.5em; }
+
+/* Barre de lettres, sommaire et index */
+nav.barre ul { list-style: none; padding: 0; margin: 0.4em 0 1em; }
+nav.barre li { display: inline-block; margin: 0; }
+nav.barre a, nav.barre strong { display: inline-block; min-width: 1.2em; padding: 0.3em 0.45em; text-align: center; }
+h2.ligne { font-size: 1.2em; margin: 1.3em 0 0.1em; }
+h3.categorie { font-size: 1.05em; margin: 1.5em 0 0.3em; }
+ul.index { list-style: none; padding: 0; margin: 0.3em 0 1em; }
+ul.index a, nav.barre a { text-decoration: none; }   /* une liste de liens se passe de soulignement */
+.cible { opacity: 0.8; display: inline-block; text-indent: 0; }   /* un renvoi passe entier à la ligne */
+ul.index li { margin: 0; padding: 0.2em 0 0.2em 1em; text-indent: -1em; text-align: left; overflow-wrap: break-word;
+  -webkit-hyphens: none; hyphens: none; }
+
+/* Code : ses espaces comptent ; une ligne trop longue passe à la suivante au lieu d'être coupée */
+code { font-family: "Atkinson Mono", monospace; font-size: 0.92em; overflow-wrap: anywhere; word-break: break-word;
+  -webkit-hyphens: none; hyphens: none; }
+pre { font-family: "Atkinson Mono", monospace; font-size: 0.76em; line-height: 1.45; text-align: left; white-space: pre-wrap;
+  margin: 0.8em 0; padding: 0.1em 0 0.1em 0.8em; border-left: 0.2em solid #8E9C93; }
+pre code { font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 0.9em 0; font-size: 0.85em; }
+th, td { border-top: 1px solid #8E9C93; border-bottom: 1px solid #8E9C93; padding: 0.35em 0.6em 0.35em 0; text-align: left;
+  vertical-align: top; overflow-wrap: anywhere; }
+span.lie { white-space: nowrap; }
+sup { font-size: 0.7em; line-height: 0; }
+span.math-bloc { display: block; text-align: center; margin: 0.6em 0; max-width: 100%; overflow-x: auto; }
+
+/* Schémas : dessinés sur fond blanc, ils le gardent en mode sombre */
+figure { margin: 1.2em 0; page-break-inside: avoid; break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; background-color: #fff; box-sizing: border-box; border-radius: 0.4em; }
+@media (prefers-color-scheme: dark) { figure img { padding: 0.5em; filter: brightness(0.88); } }
+figcaption { font-size: 0.85em; text-align: left; opacity: 0.85; }
+figcaption p { margin: 0.4em 0 0; }
+p.credit { font-size: 0.85em; }
+
+/* Page de titre et ouverture des parties */
+.page-titre { margin-top: 20%; }
+.page-titre p, .mentions p { text-align: left; }
+.page-titre h1 { font-size: 2.6em; padding-bottom: 0.3em; border-bottom: 0.12em solid #FD550A; }
+img.ciel { display: block; width: 100%; height: auto; }
