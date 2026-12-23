@@ -9,7 +9,7 @@ La direction artistique (« Le livre ouvert ») et sa relecture sont dans `desig
 ```bash
 cd site
 npm ci
-npm run build      # écrit le site dans site/dist, français puis anglais (environ 25 s)
+npm run build      # écrit le site dans site/dist, français puis anglais (environ 45 s)
 npm run check      # pages, contrat d'URL, sitemap, JSON-LD, anglais, crédits des images, et tous les liens internes (ancres comprises)
 npm run serve      # aperçu local sur http://127.0.0.1:4318/
 ```
@@ -39,7 +39,7 @@ Le build écrit lui-même dans `dist/` :
 
 - `_headers` : politique de sécurité du contenu (avec l'empreinte du seul script en ligne), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` ; cache d'un an pour le CSS et les scripts (leur nom contient une empreinte), les polices et KaTeX ; une semaine pour les images, la vidéo et les schémas ; une heure pour les index de recherche.
 - `recherche.json` et `js/resumes.<langue>.<empreinte>.json` (un couple par langue) : l'index de recherche, en deux temps. Les noms, les catégories, les autres noms et le nom officiel des spécifications d'abord (environ 28 Ko compressés, assez pour afficher les premiers résultats), puis les résumés (environ 105 Ko). `recherche.json` donne le nom du fichier de résumés qui va avec lui, et `check.mjs` vérifie qu'ils ont le même nombre de lignes.
-- `_redirects` : les anciennes adresses en `/dictionnaire/…` (forme de pandul.fr) vers les nouvelles, et celles des entrées retirées (`docs/edition-2027/entrees-retirees.tsv`) vers l'entrée qui les remplace.
+- `_redirects` : les anciennes adresses en `/dictionnaire/…` (forme de pandul.fr) vers les nouvelles, et celles des entrées retirées ou renommées (`docs/edition-2027/entrees-retirees.tsv`) vers l'entrée qui les remplace.
 - `404.html` : Cloudflare Pages la sert automatiquement, avec le code 404, pour toute adresse inconnue.
 
 Limites de l'offre gratuite respectées : environ 1 600 fichiers (plafond 20 000), le plus gros est le PDF (2,7 Mo, plafond 25 Mo).
@@ -80,7 +80,7 @@ Les BIP numérotés ne sont pas listés à la lettre B : ils ont leur page, `/ca
 
 Les catégories de pandul.fr renommées en 2027 (`histoire`, `organisation`, `communaute`, `outil`) sont redirigées dans `_redirects` vers leur remplaçante, calculée depuis `docs/edition-2027/reclassement.tsv`.
 
-Une entrée retirée du dictionnaire s'inscrit dans `docs/edition-2027/entrees-retirees.tsv`, avec son slug anglais et l'entrée qui la remplace : le build redirige ses adresses françaises et anglaises. `npm run check` vérifie que chacune mène à une page.
+Une entrée retirée du dictionnaire, ou dont le slug change, s'inscrit dans `docs/edition-2027/entrees-retirees.tsv`, avec son slug anglais et l'entrée qui la remplace : le build redirige ses adresses françaises et anglaises. `npm run check` vérifie que chacune mène à une page.
 
 ## Contenus de l'édition 2027
 
@@ -90,7 +90,7 @@ Tout est lu dans les fichiers présents, sans liste écrite dans le code : une c
 - **Chronologie** : `chronologie/<langue>/*.yaml`, une section par fichier (« avant-2009 » en tête). Chaque date liée à une définition (`related`) apparaît aussi sur la page de cette définition ; un slug qui n'existe plus n'est simplement pas lié.
 - **Spécifications** : `specifications/fr/*.yaml`, regroupées comme dans le livre (`templates/editions.yaml` : BOLT et bLIP ensemble). La définition consacrée à un document (`definition`) affiche sa fiche (statut, auteurs, date). En anglais, le résumé vient de `specifications/en/<série>.yaml` (même `id`) ou d'un champ `summary_en` quand ils existeront ; d'ici là la page anglaise montre le français, signalé. Une série de plus de 40 documents (les BIP) reçoit un champ pour la filtrer par numéro ou par mot ; sans JavaScript, le champ reste caché et la liste entière se lit.
 - **Versions courtes** : `courte.md` ouvre la page du mot, avant le texte long (« En détail »), et sert de résumé dans les listes, les cartes d'aperçu et la recherche. `lib/tete.mjs` évite la redite à l'affichage : une phrase d'ouverture du texte long dont tous les mots de sens sont déjà dans la version courte n'est pas répétée, et un texte long à peine plus long que la version courte s'affiche seul, en grand. Les fichiers des définitions ne changent pas. Une entrée sans `courte.md` montre son texte long seul.
-- **Schémas** : le SVG du dossier `assets/` quand il existe (format préféré de la charte), sinon le PNG ; sous 640 px, l'image garde 640 px dans un cadre qui défile.
+- **Schémas** : le SVG du dossier `assets/` quand il existe (format préféré de la charte), sinon le PNG. Le navigateur ne charge aucune police pour une image : le build (`lib/schemas.mjs`) ajoute à chaque SVG servi celles de la charte (`assets/fonts/static`), réduites aux caractères du schéma, et `npm run check` vérifie qu'aucun n'en manque. Sous 640 px, l'image garde 640 px dans un cadre qui défile.
 - **Images de tiers** (logos, avatars) : leur crédit vient du champ `credit` de l'image dans `metadata.yaml` (`assets: - filename: … credit: "…"`). Il s'affiche sous l'image, en français et en anglais, et dans la vue agrandie ; une image créditée suit la largeur de l'écran au lieu du cadre de 640 px des schémas. `npm run check` vérifie que chaque crédit est bien affiché.
 
 ## Langues
@@ -102,14 +102,14 @@ Les définitions anglaises viennent de `definitions/en/<lettre>/<slug anglais>/`
 - une entrée traduite a sa page sous `/en/<slug anglais>/` (`/bloc/` ↔ `/en/block/`), avec ses liens `hreflang`, dans le sitemap ; `_redirects` envoie `/en/<slug français>/` vers elle ;
 - une entrée pas encore traduite garde sa page sous `/en/<slug français>/`, en français, avec la mention « In French for now » : son adresse canonique est la page française, et elle n'entre pas dans le sitemap ;
 - une entrée exclue de la traduction (`templates/languages.yaml`, `exclude`) n'a pas de page anglaise ;
-- les schémas restent ceux de l'entrée française (le texte anglais pointe vers `../../../fr/<lettre>/<slug>/assets/`) : un seul exemplaire, servi sous `/<slug français>/assets/`, avec le texte alternatif de la langue de la page ; un schéma redessiné en anglais, dans le dossier `assets/` de l'entrée anglaise, sera servi à sa place ;
+- un schéma a sa version anglaise dans le dossier `assets/` de l'entrée anglaise, servie sous `/en/<slug anglais>/assets/` ; une image sans texte à traduire (un logo) reste celle de l'entrée française (le texte anglais pointe vers `../../../fr/<lettre>/<slug>/assets/`), servie sous `/<slug français>/assets/` avec le texte alternatif de la langue de la page ;
 - un slug anglais qui tomberait sur l'adresse d'une autre page fait échouer le build.
 
 La chronologie suit la même règle avec `chronologie/en/`.
 
 ## Fichiers
 
-- `build.mjs` : le générateur. `lib/content.mjs` lit les définitions (même calcul des slugs, catégories, descriptions et voisins que pandul.fr) ; `lib/markdown.mjs` rend le Markdown et compose les formules avec KaTeX au build ; `lib/templates.mjs` écrit les pages ; `lib/seo.mjs` le JSON-LD, le sitemap et robots.txt ; `lib/cloudflare.mjs` `_headers` et `_redirects`.
+- `build.mjs` : le générateur. `lib/content.mjs` lit les définitions (même calcul des slugs, catégories, descriptions et voisins que pandul.fr) ; `lib/markdown.mjs` rend le Markdown et compose les formules avec KaTeX au build ; `lib/schemas.mjs` pose la police de la charte dans les schémas SVG ; `lib/templates.mjs` écrit les pages ; `lib/seo.mjs` le JSON-LD, le sitemap et robots.txt ; `lib/cloudflare.mjs` `_headers` et `_redirects`.
 - `lib/tete.mjs` : la tête d'une page de définition, version courte puis texte long sans redite.
 - `lib/i18n.mjs` : langues, chemins et textes de l'interface. `lib/edition.mjs` : parties, chronologie et spécifications.
 - `lib/archivo-advances.json` : chasses d'Archivo Titre, pour calculer au build la taille de chaque vedette (deux lignes au plus à toutes les largeurs) ; `lib/allee.json` : l'Allée des baobabs de la couverture.

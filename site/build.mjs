@@ -11,6 +11,7 @@ import { loadParts, loadChronology, loadSpecifications } from './lib/edition.mjs
 import { createRenderer } from './lib/markdown.mjs';
 import { unites } from './lib/typo.mjs';
 import { createLinker } from './lib/liens.mjs';
+import { createPoseur } from './lib/schemas.mjs';
 import { tete } from './lib/tete.mjs';
 import { definitionPage, letterPage, categoryPage, partPage, homePage, searchPage, notFoundPage, chronologyPage, specsHubPage, specsPage, ancreEvenement, categoryLabel, pictoSprite, setNavigation, setPictos, fr } from './lib/templates.mjs';
 import { LANGUES, setLangue, chemins, setAffichage } from './lib/i18n.mjs';
@@ -27,6 +28,14 @@ const write = (rel, content) => {
   const file = path.join(out, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content);
+};
+// Une image copiée ; un schéma SVG reçoit au passage la police de la charte (lib/schemas.mjs).
+const poserPolice = createPoseur(repoRoot);
+const polices = { schemas: 0, octets: 0 };
+const copierImage = async (src, dest) => {
+  if (!src.endsWith('.svg')) return fs.copyFileSync(src, dest);
+  const octets = await poserPolice(src, dest);
+  if (octets) { polices.schemas++; polices.octets += octets; }
 };
 const sha = (buf, n = 10) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, n);
 
@@ -186,7 +195,8 @@ for (const code of Object.keys(LANGUES)) {
       const propres = path.join(def.mdDir, 'assets');
       if (def.mdDir !== def.sourceDir && fs.existsSync(propres)) {
         fs.mkdirSync(path.join(out, code, def.slug, 'assets'), { recursive: true });
-        for (const f of fs.readdirSync(propres)) if (/\.(png|svg|jpe?g|webp)$/.test(f)) { fs.copyFileSync(path.join(propres, f), path.join(out, code, def.slug, 'assets', f)); images++; }
+        // Les versions en noir et blanc (-nb) ne servent qu'au livre.
+        for (const f of fs.readdirSync(propres)) if (/(?<!-nb)\.(png|svg|jpe?g|webp)$/.test(f)) { await copierImage(path.join(propres, f), path.join(out, code, def.slug, 'assets', f)); images++; }
       }
       continue;
     }
@@ -197,7 +207,7 @@ for (const code of Object.keys(LANGUES)) {
       const src = path.join(def.sourceDir, 'assets', f);
       if (fs.existsSync(src)) {
         fs.mkdirSync(path.join(out, def.slug, 'assets'), { recursive: true });
-        fs.copyFileSync(src, path.join(out, def.slug, 'assets', f));
+        await copierImage(src, path.join(out, def.slug, 'assets', f));
         images++;
       } else console.warn(`WARN image manquante ${src}`);
     }
@@ -319,7 +329,7 @@ const traductions = Object.entries(bilan).filter(([c]) => c !== 'fr').flatMap(([
   const pris = new Set(b.definitions.map((d) => d.slug));
   return b.definitions.filter((d) => d.lang === c && d.slug !== d.slugs.fr && !pris.has(d.slugs.fr)).map((d) => [d.slugs.fr, d.slug]);
 });
-// Entrées retirées : docs/edition-2027/entrees-retirees.tsv (slug, slug anglais, titre, catégorie, entrée qui la remplace).
+// Entrées retirées ou renommées : docs/edition-2027/entrees-retirees.tsv (slug, slug anglais, titre, catégorie, entrée qui la remplace).
 // Leur adresse, dans les deux langues, mène à cette entrée.
 // Une adresse qu'une page occupe n'est jamais redirigée : Cloudflare Pages redirigerait avant de servir la page.
 const retirees = [];
@@ -356,6 +366,7 @@ console.log(`  définitions source : ${total}`);
 console.log(`  pages de définition : ${defPages} (fr), ${bilan.en ? `${bilan.en.total} (en, dont ${bilan.en.traduites} traduites)` : ''}`);
 console.log(`  pages de lettre : ${bilan.fr.lettres}, pages de catégorie : ${categories.length}, parties : ${bilan.fr.parties}, dates de la chronologie : ${bilan.fr.evenements}, séries de spécifications : ${specs.length}`);
 console.log(`  pages avec formules : ${bilan.fr.mathPages}, images copiées : ${bilan.fr.images}, renvois non résolus : ${bilan.fr.unresolved}`);
+console.log(`  schémas SVG avec leur police : ${polices.schemas}, ${(polices.octets / polices.schemas / 1024).toFixed(1)} Ko ajoutés à chacun en moyenne`);
 console.log(`  URL de base : ${url} · sitemap : ${paths.length} adresses · ${files} fichiers`);
 if (defPages !== total) {
   console.error('ERREUR : il manque des pages de définition');

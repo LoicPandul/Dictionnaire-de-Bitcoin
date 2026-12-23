@@ -168,6 +168,11 @@ for (const d of en) {
   if (d.lang === 'en' && enF.length < fr.length) moinsDImages.push(d.slug);
 }
 (sansAlt.length === 0 ? ok : ko)(`${nImg} images dans les définitions, toutes avec un texte alternatif${sansAlt.length ? ` ; sans : ${sansAlt.slice(0, 5).join(', ')}` : ''}`);
+// Police des schémas : une page ne peut pas la charger pour une image, chaque SVG qui écrit du texte porte la sienne.
+const svgsServis = [...new Set(en.flatMap((d) => [...figures(lire(page('', d.slugs.fr))), ...figures(lire(page('en', d.slug)))].map((x) => x.src)))].filter((s) => s.endsWith('.svg'));
+const avecTexte = svgsServis.filter((s) => /<text[\s>]/.test(lire(path.join(dist, s))));
+const sansPolice = avecTexte.filter((s) => { const x = lire(path.join(dist, s)); return !/@font-face\{[^}]*src:url\(data:font\/woff2;base64,/.test(x) || /url\((?!["']?(?:#|data:))|@import/.test(x); });
+(sansPolice.length === 0 ? ok : ko)(`${avecTexte.length} schémas SVG avec du texte, chacun avec sa police et sans fichier extérieur${sansPolice.length ? ` ; en défaut : ${sansPolice.slice(0, 5).join(', ')}` : ''}`);
 (moinsDImages.length === 0 ? ok : ko)(`chaque traduction montre les schémas de la page française${moinsDImages.length ? ` ; en manque : ${moinsDImages.slice(0, 8).join(', ')}` : ''}`);
 for (const p of ['/en/', '/chronologie/', '/en/timeline/', '/specifications/', '/en/specifications/', '/partie/personnes/', '/en/part/people/', '/en/404.html']) {
   const f = p.endsWith('.html') ? path.join(dist, p) : path.join(dist, p, 'index.html');

@@ -9,7 +9,7 @@ export function headers({ inlineHash }) {
     `script-src 'self' 'sha256-${inlineHash}'`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
-    "font-src 'self'",
+    "font-src 'self' data:", // data: pour la police que chaque schéma SVG porte (lib/schemas.mjs), quand il s'ouvre seul
     "connect-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -40,6 +40,8 @@ export function headers({ inlineHash }) {
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /:slug/assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/en/:slug/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /recherche.json
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /tranche.json
@@ -61,7 +63,7 @@ export function headers({ inlineHash }) {
 // retirees : [ancienne adresse, page qui la remplace] des entrées sorties du dictionnaire.
 export function redirects({ anciennes = [], traductions = [], retirees = [] } = {}) {
   return [
-    ...(retirees.length ? ['# Entrées retirées du dictionnaire', ...retirees.map(([a, b]) => `${a} ${b} 301`), ''] : []),
+    ...(retirees.length ? ['# Entrées retirées du dictionnaire ou renommées', ...retirees.map(([a, b]) => `${a} ${b} 301`), ''] : []),
     ...(traductions.length ? ['# Une entrée traduite, demandée sous /en/ avec son slug français', ...traductions.map(([fr, en]) => `/en/${fr}/ /en/${en}/ 301`), ''] : []),
     ...(anciennes.length ? ['# Catégories renommées par l’édition 2027', ...anciennes.flatMap(([a, b]) => [`/categorie/${a}/ /categorie/${b}/ 301`, `/dictionnaire/categorie/${a}/ /categorie/${b}/ 301`]), ''] : []),
     '# Ancien préfixe de pandul.fr, si quelqu’un recopie une adresse à la main',
