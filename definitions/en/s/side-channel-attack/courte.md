@@ -1,0 +1,1 @@
+Attack that extracts a secret, such as a private key, by measuring physical effects of the device processing it: computation time, power consumption, or radiation. Hardware wallets are among its targets.

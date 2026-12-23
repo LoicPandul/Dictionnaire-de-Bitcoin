@@ -1,0 +1,7 @@
+School of thought holding that cryptography will allow individuals to exchange and contract over networks beyond the reach of the state, without revealing their legal identity. Timothy C. May, who says he coined the term, sees in it the realization of anarcho-capitalism in cyberspace. Anarchy here means the absence of government and not disorder.
+
+Its reference text is *The Crypto Anarchist Manifesto*, which May wrote in mid-1988 and distributed at the Crypto '88 conference. He read it at the founding meeting of the cypherpunks in September 1992, then posted it to their mailing list on November 22, 1992. It opens with a phrase modeled on the *Communist Manifesto*: "A specter is haunting the modern world, the specter of crypto anarchy."
+
+In it, May predicted that with public-key cryptography, zero-knowledge proofs, and untraceable networks, two people would be able to do business knowing each other only by pseudonym, with reputation playing a major role. States would then have more difficulty taxing, regulating, and controlling information. He acknowledged that these tools would also be used to trade state secrets or stolen goods, and even to organize assassination markets.
+
+In 1998, Wei Dai opened his description of b-money, which the Bitcoin white paper cites, by saying he was fascinated by May's crypto-anarchy. He sought to provide untraceable participants with a currency and a means of enforcing their contracts.

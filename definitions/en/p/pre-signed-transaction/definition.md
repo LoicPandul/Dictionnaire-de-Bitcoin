@@ -1,0 +1,7 @@
+Bitcoin transaction signed in advance and kept off-chain, to be broadcast later or only if a foreseen situation arises. From the moment of signing, it fixes a possible outcome, without writing anything to the blockchain.
+
+Alice and Bob want to deposit funds into a 2-of-2 multisig without either being able to freeze the other's. Before signing the funding transaction, they prepare and sign a second, timelocked transaction, which spends its output and returns to each their share. Only then do they fund the multisig. SegWit makes this construction reliable: the second transaction designates the first by its `txid`, and signatures no longer enter into the computation of that identifier. Lightning commitment transactions, Ark unilateral exits, covenantless vaults, and BitVM bridges rely on this principle.
+
+The method has its limits. Fees are chosen at signing time, sometimes months before broadcast: one must then provide an anchor output for CPFP, or `SIGHASH` flags that allow an input to be added. The transaction becomes invalid if the UTXO it consumes is spent in another way, which remains possible as long as the keys exist. To prevent this without a covenant, the signers can delete their keys after signing, and the others have to trust them on this point. Finally, losing the signed transaction means losing the spending path it offered, unless it can be signed again.
+
+*It is also written "presigned transaction".*

@@ -1,0 +1,7 @@
+Function of a good that makes it possible to preserve purchasing power in order to spend it later and, by extension, a good that fulfills this function.
+
+It is usually counted among the three functions of money, along with medium of exchange and unit of account. In 1875, the economist William Stanley Jevons distinguished four and described the store of value as the means of condensing one's wealth in order to keep it, carry it away, or convey it to a distance. Money is not alone in playing this role, which Jevons also occasionally grants to precious stones, and it fulfills it less well when inflation reduces its purchasing power.
+
+Bitcoin's ability to fulfill this function is debated. Its supporters argue that consensus caps its issuance at about 21 million units, that no central bank can create more of it, and that it can be sent anywhere in the world. In 2009, Satoshi Nakamoto wrote that the central bank must be trusted not to debase the currency, and that this trust has often been breached.
+
+Its detractors point to its volatility: between November 2021 and June 2022, its price lost about three quarters of its value. In November 2022, Ulrich Bindseil and Jürgen Schaaf, on the blog of the European Central Bank, also judged that it is not suitable as an investment, for lack of income or dividends, and that its valuation is purely speculative. The scarcity set by the protocol does not guarantee demand, on which future purchasing power depends.
