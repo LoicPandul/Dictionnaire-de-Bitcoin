@@ -159,7 +159,4 @@ Ces étapes viendront avec le livre anglais, pas avant :
 - `specifications/en/`, `chronologie/en/` : résumés et événements traduits, suivis par le même
   mécanisme que les définitions.
 - `README.en.md` et un index anglais, générés comme `INDEX.md`.
-- Schémas en anglais : les traductions réutilisent aujourd'hui les images françaises
-  (`../../../fr/<lettre>/<slug>/assets/…`) ; un schéma redessiné en anglais ira dans le dossier
-  `assets/` de l'entrée anglaise.
 - `python3 scripts/main.py build --lang en` et les sorties dans `build/<langue>/<édition>/`.

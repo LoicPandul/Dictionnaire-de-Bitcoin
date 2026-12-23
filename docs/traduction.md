@@ -121,8 +121,10 @@ request : une traduction orpheline fait échouer `check`.
   ces termes s'écrivent en romain. L'italique reste pour la note finale et les mots étrangers.
 - **Note finale** : elle se réécrit pour un lecteur anglophone (synonymes, confusions
   fréquentes) ; ce qui ne servait qu'au lecteur français (« en anglais, on dit… ») disparaît.
-- **Images** : la traduction réutilise l'image française avec un chemin relatif
-  (`![Alt text in English.](../../../fr/c/coinjoin/assets/image-1.png)`) et traduit le texte
-  alternatif. Un schéma redessiné en anglais va dans `assets/` du dossier anglais.
+- **Images** : un schéma a sa version anglaise dans `assets/` du dossier anglais, sous le même
+  nom de fichier (`![Alt text in English.](./assets/image-1.png)`) ; ses libellés suivent les
+  termes de la définition anglaise. Quand le schéma français change, l'anglais change avec lui.
+  Une image sans texte à traduire (un logo) réutilise l'image française avec un chemin relatif
+  (`../../../fr/b/bch-bitcoin-cash/assets/image-1.png`). Le texte alternatif est toujours traduit.
 - **Version courte** : mêmes règles qu'en français (une ou deux phrases, 45 mots au plus, sans
   liste, lien, image, formule, gras ni titre).
