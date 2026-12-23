@@ -1,1 +1,1 @@
-Small 330-sat outputs, added to the commitment transactions of a Lightning channel, that each party can spend to raise the fees after the fact (CPFP). They keep a force close from getting stuck when network fees rise, which could allow a theft of funds.
+Small 330-sat outputs, added to the commitment transactions of a Lightning channel, that each party can spend to raise the fees after the fact (CPFP). They keep a force close from getting stuck when network fees rise, a delay that could allow theft of funds.

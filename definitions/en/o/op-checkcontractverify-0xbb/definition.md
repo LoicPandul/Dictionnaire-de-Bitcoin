@@ -8,4 +8,4 @@ The opcode consumes five items: the data, the index of the targeted input or out
 
 Take a vault, with which Alice imposes a delay on any withdrawal of her funds. To start a withdrawal, the script requires the created output to be a second contract, which imposes the wait, with the destination written into its data and the whole amount preserved. Once the delay has elapsed, this second contract reads the destination back. Imposing a complete final transaction, with several outputs for example, requires another mechanism, such as `OP_CHECKTEMPLATEVERIFY`. The fees must come from another input or go through an anchor output.
 
-Derived from the MATT proposal of 2022, BIP-0443 is in `Draft` status in December 2026 and its activation mechanism remains to be defined. It occupies the same opcode as `OP_VAULT` (BIP-0345), a proposal now closed, with a more general purpose.
+Derived from the MATT proposal of 2022, BIP-0443 is in `Draft` status in December 2026 and its activation mechanism remains to be defined. It has a more general purpose than `OP_VAULT` (BIP-0345), a proposal now closed, and occupies the same opcode.

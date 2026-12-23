@@ -3,7 +3,7 @@ Framework for programming scripts securely on Bitcoin. Bitcoin's native language
 ![A policy compiles one way into miniscript, which maps one to one, in both directions, onto the native script: here "key A, or key B after 144 blocks".](./assets/image-1.png)
 
 Miniscript thus lets developers build sophisticated scripts in a safer and more reliable way. Its essential properties are the following:
-* It allows static analysis of a script, notably of the spending conditions it allows and of its cost in terms of resources;
+* It allows static analysis of a script, notably of the spending conditions the script allows and of its cost in terms of resources;
 * It produces scripts that comply with consensus rules;
 * It makes it possible to analyze whether or not the different spending paths comply with the standardness rules of nodes;
 * It establishes a general standard, understandable and composable, for all wallet software and hardware.

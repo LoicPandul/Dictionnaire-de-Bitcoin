@@ -1,1 +1,1 @@
-Wallet identifier derived from a BIP-0047 payment code and represented by an illustration, which makes it possible to generate unique receiving addresses with another user without interaction. Samourai Wallet and Sparrow Wallet have implemented it.
+Wallet identifier, represented by an illustration and derived from a BIP-0047 payment code, that makes it possible to generate unique receiving addresses with another user without interaction. Samourai Wallet and Sparrow Wallet have implemented it.

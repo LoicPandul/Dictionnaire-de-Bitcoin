@@ -14,4 +14,4 @@ The GitHub repository that hosted the text no longer exists, and only two identi
 
 BIP-0361, published in the BIP repository in 2026, cites neither QRAMP nor Agustin Cruz, but presents a related idea: a deadline announced long in advance, after which classical outputs can no longer be spent normally. It differs in its two-phase soft fork and in an announced but undefined rescue protocol, which would let the true owner recover funds by proving a secret (except for P2PK outputs), whereas the QRAMP text captured in April 2025 offers no recovery path after the deadline. See quantum-safe rescue protocol for this mechanism, post-quantum migration for the full plan, and Satoshi's coins and Hourglass for the other responses to the fate of coins that will not migrate.
 
-*The draft was written in February 2025 (the text is dated the 10th), but the Optech newsletter that summarizes it dates from April 2025: that is not the date of its publication.*
+*The draft was written in February 2025 (the text is dated the 10th), but the Optech newsletter that summarizes it dates from April 2025: that is not the date the draft was published.*

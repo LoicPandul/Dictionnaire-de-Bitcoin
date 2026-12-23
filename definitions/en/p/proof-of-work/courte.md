@@ -1,1 +1,1 @@
-Protection mechanism against Sybil attacks, underlying Nakamoto consensus, that requires miners to spend computing power finding a header hash less than or equal to a target before publishing a block.
+Protection mechanism against Sybil attacks that underlies Nakamoto consensus and requires miners to spend computing power finding a header hash less than or equal to a target before publishing a block.

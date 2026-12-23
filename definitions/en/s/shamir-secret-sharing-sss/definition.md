@@ -2,4 +2,4 @@ Cryptographic secret sharing scheme designed by Adi Shamir in 1979. It splits a 
 
 ![Shamir secret sharing with a threshold of 2 shares out of 4: two shares fix a single line that leads to the secret, while a single share leaves every line, and therefore every secret, possible.](./assets/image-1.png)
 
-In the Bitcoin ecosystem, Shamir's secret sharing is used in several contexts. The Codex32 protocol, formalized in BIP-0093, relies on this scheme to allow the manual backup and reconstruction of seeds. It is also an option offered on Trezor hardware wallets. Threshold signature protocols such as FROST also rely on this mechanism during the distributed key generation phase.
+In the Bitcoin ecosystem, Shamir's secret sharing is used in several contexts. The Codex32 protocol, formalized in BIP-0093, relies on this scheme to allow the manual backup and reconstruction of seeds. Shamir's secret sharing is also an option offered on Trezor hardware wallets. Threshold signature protocols such as FROST also rely on this mechanism during the distributed key generation phase.

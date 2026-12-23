@@ -1,4 +1,4 @@
-Cryptographic structure that summarizes a set of elements into a short value and makes it possible to prove that an element belongs to it without presenting all the others.
+Cryptographic structure that summarizes a set of elements into a short value and makes it possible to prove that an element belongs to that set without presenting all the others.
 
 The verifier keeps only the summary value. Whoever wants to demonstrate that an element is a member provides the verifier with that element together with a piece of data called a proof, and the verifier redoes the computation to compare it with its value. Forging a proof for an absent element must be infeasible in practice.
 

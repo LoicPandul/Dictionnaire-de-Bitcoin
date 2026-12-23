@@ -1,1 +1,1 @@
-512-bit piece of information from which an HD wallet derives all its keys, obtained by running the mnemonic phrase and the optional passphrase through `PBKDF2`. It is often confused with the mnemonic phrase itself.
+512-bit piece of information used by an HD wallet to derive all its keys and obtained by running the mnemonic phrase and the optional passphrase through `PBKDF2`. It is often confused with the mnemonic phrase itself.

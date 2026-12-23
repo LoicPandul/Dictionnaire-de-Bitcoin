@@ -1,1 +1,1 @@
-Economic principle that is the inverse of Gresham's law, stating that "good money drives out bad": when a currency loses people's confidence, often in hyperinflation, they refuse it for a more reliable one, despite its legal tender status.
+Economic principle stating that "good money drives out bad", the inverse of Gresham's law: when a currency loses people's confidence, often in hyperinflation, they refuse it, despite its legal tender status, in favor of a more reliable one.

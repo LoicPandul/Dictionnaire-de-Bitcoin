@@ -4,6 +4,6 @@ The attacker exploits the user's haste: a user who makes a transaction without c
 
 Another way to put the wrong address in front of the victim is to use fraudulent wallet software that imitates legitimate software, or to modify the address on a compromised machine, between the moment it is copied and the moment the transaction is built. This is sometimes called "address swapping".
 
-To protect against these methods, it is important to check the whole address on the screen of the signing device before signing the transaction, not just its beginning and end: the attacker can produce a valid address whose first and last characters, checksum included, are identical.
+To protect against these methods, it is important to check the whole address on the screen of the signing device before signing the transaction, not just its beginning and end: the attacker can produce a valid address whose first and last characters, checksum included, match those of the genuine address.
 
 *This attack is also sometimes called address poisoning.*

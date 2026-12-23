@@ -4,6 +4,6 @@ The payer knows the capacity of a public channel, but not how it is divided betw
 
 For a multi-path payment (MPP), the authors show that the most probable split can be computed as a minimum-cost flow, a classic network optimization problem, where loading a channel further costs more and more. Alice sends her shards, observes which ones fail, narrows her estimates of the balances, then recomputes the distribution of the rest.
 
-Adding fees to the objective complicates the problem: with the base fee, finding the cheapest payment is NP-hard, and the authors propose removing it.
+Adding fees to the objective complicates the problem: with the base fee, finding the cheapest payment is NP-hard, and the authors propose removing that fee.
 
 Core Lightning applied the method in its `renepay` plugin in 2023, then in `askrene`, on which the `xpay` payment command relies; `renepay` has been deprecated since version 26.06. LDK draws on the method to score channels, although by default it assumes that liquidity is more often found toward one of the two ends, and it searches for routes with Dijkstra's algorithm, without flow computation.

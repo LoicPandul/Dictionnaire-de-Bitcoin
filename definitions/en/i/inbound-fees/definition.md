@@ -1,4 +1,4 @@
-Fees that a Lightning routing node applies to a payment according to the channel through which it arrives, on top of the usual fees that depend on the outgoing channel. When negative, they act as a discount.
+Fees that a Lightning routing node applies to a payment according to the channel through which it arrives, on top of the usual fees that depend on the outgoing channel. When negative, inbound fees act as a discount.
 
 The fees announced by `channel_update` apply to the outgoing channel: Carol asks the same price to forward to Dave, whether the payment comes from Alice or from Bob. Yet these two arrivals do not move her liquidity to the same place. Inbound fees let her add, for each channel, a fixed part and a proportional part applied on the way in.
 

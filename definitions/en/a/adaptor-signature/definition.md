@@ -21,7 +21,7 @@ $$(s_B' + t) \cdot G = N_B + T + H(N_B + T \parallel P_B \parallel m_B) \cdot P_
 * Alice broadcasts this signed transaction $m_B$ on the Bitcoin network to collect the BTC that Bob promised her. Bob sees this transaction on the blockchain, so he can extract the signature $s_B = s_B' + t$ from it. From this value, Bob can isolate the secret $t$ that he needed:
 $$t = (s_B' + t) - s_B' = s_B - s_B'$$
 
-* This secret $t$ was the only piece Bob was missing to produce the valid signature $s_A$ from Alice's adaptor signature $s_A'$, which will authorize the transaction $m_A$ that sends 1 BTC from Alice to Bob. He computes $s_A$ and in turn broadcasts the transaction $m_A$: $$s_A = s_A' + t$$
+* This secret $t$ was the only piece Bob was missing to produce, from Alice's adaptor signature $s_A'$, the valid signature $s_A$, which will authorize the transaction $m_A$ that sends 1 BTC from Alice to Bob. He computes $s_A$ and in turn broadcasts the transaction $m_A$: $$s_A = s_A' + t$$
 $$(s_A' + t) \cdot G = N_A + T + H(N_A + T \parallel P_A \parallel m_A) \cdot P_A$$
 
 This example is simplified: as it stands, Alice could still spend the BTC promised to Bob elsewhere after collecting his. In practice, each party therefore first locks their funds in a 2-of-2 multisig, with a refund available after a timelock.

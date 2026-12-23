@@ -1,1 +1,1 @@
-Proposal that defines the first process for writing and publishing BIPs, with their three types (`Standards Track`, `Informational`, `Process`), written by Amir Taaki in 2011 and later replaced by BIP-0002.
+Proposal, written by Amir Taaki in 2011, that defines the first process for writing and publishing BIPs, with their three types (`Standards Track`, `Informational`, `Process`). It was later replaced by BIP-0002.

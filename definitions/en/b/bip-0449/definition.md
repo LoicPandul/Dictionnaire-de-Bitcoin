@@ -1,5 +1,5 @@
-Soft fork proposal by Jeremy Rubin that adds the `OP_TWEAKADD` opcode to Tapscript, with `0xbe` as the intended number. It removes from the stack an x-only public key $P$ and a 32-byte number $t$, then pushes the x-only public key corresponding to $P + tG$. Among other cases, the script fails if $t$ reaches the order of the curve or if the result is the point at infinity.
+Soft fork proposal by Jeremy Rubin that adds the `OP_TWEAKADD` opcode to Tapscript, with `0xbe` as the intended number. The opcode removes from the stack an x-only public key $P$ and a 32-byte number $t$, then pushes the x-only public key corresponding to $P + tG$. Among other cases, the script fails if $t$ reaches the order of the curve or if the result is the point at infinity.
 
 This operation, which links the internal key to the output key in Taproot, is made available here during the execution of a script. Take `OP_SHA256 OP_INTERNALKEY OP_TWEAKADD OP_CHECKSIG`, where `OP_INTERNALKEY` is also a proposed opcode (BIP-0349). Alice provides a signature and a piece of data: the node hashes the data, adds the corresponding point to the internal key, then verifies the signature with the resulting key. This kind of construction can be used to delegate a signing right or to prove a signing order.
 
-The opcode alone is not enough to recompute an output key from a taptree on-chain. BIP-0449 has `Draft` status as of December 2026.
+The opcode alone is not enough to recompute on-chain an output key from a taptree. BIP-0449 has `Draft` status as of December 2026.

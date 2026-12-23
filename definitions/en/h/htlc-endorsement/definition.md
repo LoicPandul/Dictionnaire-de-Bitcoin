@@ -4,4 +4,4 @@ When a node receives an HTLC from a peer that has proven reliable and profitable
 
 This mechanism creates an economic deterrent against attackers. A peer that carries out a jamming attack lowers its perceived profitability among its neighbors, which prevents its future HTLCs from being endorsed and therefore from accessing the protected resources. Honest nodes, whose payments resolve normally, keep their endorsement status. The approach is purely local: each node evaluates its peers independently, with no global reputation registry.
 
-This mechanism never made it into the BOLTs. Since August 2025, a new version of the proposal has replaced endorsement with an accountability signal, which originates at the recipient, and tracks the reputation of outgoing channels.
+This mechanism never made it into the BOLTs. Since August 2025, a new version of the proposal has tracked the reputation of outgoing channels and replaced endorsement with an accountability signal, which originates at the recipient.

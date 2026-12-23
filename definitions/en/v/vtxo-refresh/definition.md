@@ -1,6 +1,6 @@
-Operation by which a user exchanges VTXOs for new VTXOs included in a round, before they expire. Bark calls it a refresh, Arkade a renewal, carried out through a batch swap.
+Operation by which a user exchanges VTXOs, before they expire, for new VTXOs included in a round. Bark calls it a refresh, Arkade a renewal, carried out through a batch swap.
 
-It serves first of all to push back the deadline beyond which the server can take back the funds. When the user signs the new tree themselves, it also restores the trust model of a VTXO received out of round, which no longer rests on the absence of collusion between the sender and the server. Finally, it shortens the chain of transactions of a unilateral exit, when out-of-round payments have lengthened it.
+It serves first of all to push back the deadline beyond which the server can take back the funds. When the user signs the new tree themselves, it also restores the trust model of a VTXO received out of round: that model then stops resting on the absence of collusion between the sender and the server. Finally, it shortens the chain of transactions of a unilateral exit, when out-of-round payments have lengthened it.
 
 Alice announces the VTXOs she wants to replace, signs with the server her branch of the new transaction tree, then a forfeit transaction for each old VTXO. The exchange is atomic, thanks to hashlocks in Bark and to connectors in Arkade. The server advances the new funds and may charge for this service.
 

@@ -1,4 +1,4 @@
-Fourth iteration of Bitcoin's public test network, launched in 2024 to replace testnet3, which had become dysfunctional after 12 years of service. Testnet4 is a network separate from mainnet where the bitcoin (TBTC) has no value, allowing developers to test their applications without financial risk.
+Fourth iteration of Bitcoin's public test network, launched in 2024 to replace testnet3, which had become dysfunctional after 12 years of service. Testnet4 is a network separate from mainnet. Its bitcoin (TBTC) has no value, allowing developers to test their applications without financial risk.
 
 Testnet3 had accumulated several problems. A bug in the difficulty reset rule (which brought the difficulty back to 1 if no block had been found for 20 minutes) regularly caused block storms, pushing the chain height beyond 2.5 million blocks. The block reward had fallen to ~0.014 TBTC, making mining ineffective at distributing test coins. And above all, in 2024, TBTC had begun to be bought and sold for fraudulent airdrops, breaking the fundamental principle that it has no value.
 

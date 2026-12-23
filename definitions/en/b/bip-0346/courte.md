@@ -1,1 +1,1 @@
-Proposal by Steven Roose and Brandon Black that adds a Tapscript opcode, `OP_TXHASH`, which pushes onto the stack the hash of chosen fields of the current transaction, to enable transaction introspection and covenants together with `OP_CHECKSIGFROMSTACK`.
+Proposal by Steven Roose and Brandon Black that adds a Tapscript opcode, `OP_TXHASH`, which pushes onto the stack the hash of chosen fields of the current transaction. Combined with `OP_CHECKSIGFROMSTACK`, this opcode would enable transaction introspection and covenants.

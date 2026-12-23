@@ -1,1 +1,1 @@
-Digital signature scheme that would replace or complement ECDSA and Schnorr, designed to withstand a quantum computer. Its signatures are much larger, its keys sometimes too, and none is activated on Bitcoin as of December 2026.
+Digital signature scheme designed to withstand a quantum computer and to replace or complement ECDSA and Schnorr. Its signatures are much larger, its keys sometimes too, and none is activated on Bitcoin as of December 2026.
