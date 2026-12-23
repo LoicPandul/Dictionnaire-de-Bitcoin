@@ -98,7 +98,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- Sorties -->
     <rect class="valeur" x="696" y="32" width="232" height="64" rx="32"/>
     <text class="etiquette" x="812" y="75" text-anchor="middle">5,900 sats</text>
-    <text class="secondaire" x="952" y="74">Sender's change</text>
+    <text class="secondaire" x="952" y="74">Sender’s change</text>
 
     <rect class="sujet" x="696" y="144" width="232" height="64" rx="32"/>
     <text class="nom-sujet" x="812" y="189" text-anchor="middle">4,000 sats</text>

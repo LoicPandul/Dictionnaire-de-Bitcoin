@@ -76,7 +76,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="lien" d="M96 360 H124"/>
     <rect class="structure" x="128" y="296" width="256" height="128"/>
     <rect class="valeur" x="148" y="328" width="216" height="64" rx="32"/>
-    <text class="etiquette" x="256" y="371" text-anchor="middle">Alice's UTXO</text>
+    <text class="etiquette" x="256" y="371" text-anchor="middle">Alice’s UTXO</text>
     <text class="annotation" x="32" y="472">common history</text>
 
     <!-- Scission -->
@@ -89,15 +89,15 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <rect class="structure" x="448" y="104" width="64" height="128"/>
     <path class="lien" d="M512 168 H540"/>
     <rect class="structure" x="544" y="104" width="400" height="128"/>
-    <text class="etiquette" x="744" y="160" text-anchor="middle">Alice's payment</text>
-    <text class="secondaire" x="744" y="204" text-anchor="middle">Alice's UTXO → baker</text>
+    <text class="etiquette" x="744" y="160" text-anchor="middle">Alice’s payment</text>
+    <text class="secondaire" x="744" y="204" text-anchor="middle">Alice’s UTXO → baker</text>
 
     <!-- Chaîne BitcoinBis -->
     <rect class="structure" x="448" y="488" width="64" height="128"/>
     <path class="lien" d="M512 552 H540"/>
     <rect class="sujet" x="544" y="488" width="400" height="128"/>
     <text class="nom-sujet" x="744" y="545" text-anchor="middle">Replayed transaction</text>
-    <text class="secondaire sur-sujet" x="744" y="589" text-anchor="middle">Alice's UTXO → baker</text>
+    <text class="secondaire sur-sujet" x="744" y="589" text-anchor="middle">Alice’s UTXO → baker</text>
     <text class="etiquette" x="448" y="664">BitcoinBis</text>
 
     <!-- Le boulanger rejoue -->

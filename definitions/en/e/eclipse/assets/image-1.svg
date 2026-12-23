@@ -110,7 +110,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <circle class="sujet" cx="376" cy="376" r="104"/>
     <text class="nom-sujet" x="376" y="370" text-anchor="middle">Victim</text>
     <text class="nom-sujet" x="376" y="414" text-anchor="middle">node</text>
-    <text class="etiquette" x="376" y="704" text-anchor="middle">Attacker's nodes</text>
+    <text class="etiquette" x="376" y="704" text-anchor="middle">Attacker’s nodes</text>
     <text class="etiquette" x="1064" y="576" text-anchor="middle">Honest network</text>
     <text class="annotation" x="672" y="80" text-anchor="start">all its connections</text>
     <text class="annotation" x="672" y="120" text-anchor="start">lead to the attacker</text>

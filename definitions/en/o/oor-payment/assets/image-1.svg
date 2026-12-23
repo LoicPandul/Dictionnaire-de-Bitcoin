@@ -82,7 +82,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- VTXO d'Alice -->
     <rect class="valeur" x="32" y="220" width="320" height="72" rx="36"/>
-    <text class="etiquette" x="192" y="267" text-anchor="middle">Alice's VTXO</text>
+    <text class="etiquette" x="192" y="267" text-anchor="middle">Alice’s VTXO</text>
     <path class="hors-chaine" marker-end="url(#tete-lien)" d="M352 256 H446"/>
 
     <!-- Transaction OOR, hors round -->
@@ -93,7 +93,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- Sujet : VTXO de Bob -->
     <rect class="sujet" x="928" y="216" width="320" height="80" rx="40"/>
-    <text class="nom-sujet" x="1088" y="268" text-anchor="middle">Bob's VTXO</text>
+    <text class="nom-sujet" x="1088" y="268" text-anchor="middle">Bob’s VTXO</text>
 
     <!-- Plus tard : round -->
     <path class="flux" d="M1088 296 V398"/>
@@ -102,7 +102,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="etiquette" x="1088" y="459" text-anchor="middle">Next round</text>
     <path class="flux" d="M928 448 H834"/>
     <rect class="valeur" x="448" y="412" width="384" height="72" rx="36"/>
-    <text class="etiquette" x="640" y="459" text-anchor="middle">Bob's refreshed VTXO</text>
+    <text class="etiquette" x="640" y="459" text-anchor="middle">Bob’s refreshed VTXO</text>
 
     <text class="annotation" x="32" y="404">out of round, instant</text>
     <path class="fleche-note" d="M176 368 Q208 316 444 304"/>

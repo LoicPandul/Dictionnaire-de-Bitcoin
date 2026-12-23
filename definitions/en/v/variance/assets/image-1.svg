@@ -95,7 +95,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 <text class="secondaire" x="240" y="616">month 1</text>
 <text class="secondaire" x="896" y="616" text-anchor="end">month 12</text>
 <rect class="sujet" x="928" y="332" width="320" height="256" rx="128"/>
-<text class="nom-sujet" x="1088" y="396" text-anchor="middle">Miner's</text>
+<text class="nom-sujet" x="1088" y="396" text-anchor="middle">Miner’s</text>
 <text class="nom-sujet" x="1088" y="438" text-anchor="middle">revenue</text>
 <text class="etiquette sur-sujet" x="1088" y="490" text-anchor="middle">≈ 3.125 BTC</text>
 <text class="secondaire sur-sujet" x="1088" y="528" text-anchor="middle">per year on average</text>

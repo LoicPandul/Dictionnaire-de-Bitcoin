@@ -101,7 +101,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- Dernier engagement : le sujet -->
     <rect class="sujet" x="400" y="440" width="400" height="144"/>
     <text class="nom-sujet" x="600" y="504" text-anchor="middle">Latest commitment</text>
-    <text class="secondaire sur-sujet" x="600" y="548" text-anchor="middle">Alice's version</text>
+    <text class="secondaire sur-sujet" x="600" y="548" text-anchor="middle">Alice’s version</text>
     <path class="flux" d="M800 480 H878"/>
     <path class="flux" d="M800 552 H878"/>
     <rect class="valeur tirete" x="880" y="448" width="336" height="64" rx="32"/>

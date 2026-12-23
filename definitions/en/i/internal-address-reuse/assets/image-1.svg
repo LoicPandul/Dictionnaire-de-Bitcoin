@@ -72,7 +72,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   </defs>
   <g id="schema" transform="translate(0,-32)">
     <!-- Entrée -->
-    <text class="annotation" x="32" y="176">User's UTXO</text>
+    <text class="annotation" x="32" y="176">User’s UTXO</text>
     <rect class="valeur" x="32" y="192" width="264" height="64" rx="32"/>
     <text class="etiquette" x="164" y="235" text-anchor="middle">100,000 sats</text>
     <path class="flux" d="M296 224 H372"/>

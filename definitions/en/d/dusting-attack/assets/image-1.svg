@@ -72,7 +72,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   </defs>
   <g id="schema">
     <!-- Colonne des UTXO de la victime -->
-    <text class="annotation" x="450" y="64" text-anchor="middle">Victim's UTXO</text>
+    <text class="annotation" x="450" y="64" text-anchor="middle">Victim’s UTXO</text>
     <!-- Poussières : un seul objet sujet, deux pilules -->
     <path class="sujet" d="M352 96 H548 A32 32 0 0 1 548 160 H352 A32 32 0 0 1 352 96 Z M352 232 H548 A32 32 0 0 1 548 296 H352 A32 32 0 0 1 352 232 Z"/>
     <text class="nom-sujet" x="450" y="141" text-anchor="middle">Dust</text>

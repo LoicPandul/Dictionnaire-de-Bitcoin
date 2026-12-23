@@ -145,6 +145,6 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
       <text class="annotation" x="1008" y="920">change</text>
     </g>
 
-    <path class="fleche-note" d="M676 548 Q642 518 616 546"/><text class="mono" font-weight="700" x="688" y="558">m/84'/0'/0'</text><text class="annotation" x="688" y="592">carries the account's</text><text class="annotation" x="688" y="626">extended public key (zpub)</text>
+    <path class="fleche-note" d="M676 548 Q642 518 616 546"/><text class="mono" font-weight="700" x="688" y="558">m/84'/0'/0'</text><text class="annotation" x="688" y="592">carries the account’s</text><text class="annotation" x="688" y="626">extended public key (zpub)</text>
   </g>
 </svg>

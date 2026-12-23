@@ -95,7 +95,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="lien" d="M560 320 H612"/>
     <rect class="structure" x="616" y="304" width="424" height="128"/>
     <text class="mono" x="640" y="346">OP_RETURN</text>
-    <text class="secondaire" x="640" y="384">Alice's payment code</text>
+    <text class="secondaire" x="640" y="384">Alice’s payment code</text>
     <text class="secondaire" x="640" y="418">blinded by ECDH</text>
     <path class="lien" d="M1040 368 H1150"/>
     <text class="annotation" x="1136" y="472" text-anchor="end">unblinded by Bob</text>

@@ -74,7 +74,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- Rang du haut : hors chaîne, signé d'abord -->
     <text class="annotation" x="566" y="112" text-anchor="middle">obtained first</text>
     <rect class="secret" x="406" y="128" width="320" height="64" rx="8"/>
-    <text class="etiquette" x="566" y="171" text-anchor="middle">Bob's signature</text>
+    <text class="etiquette" x="566" y="171" text-anchor="middle">Bob’s signature</text>
     <path class="lien" d="M726 160 H806"/>
     <rect class="structure tirete" x="808" y="104" width="440" height="112"/>
     <text class="etiquette" x="1028" y="152" text-anchor="middle">Commitment transaction</text>
@@ -87,7 +87,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- Rang du bas : sur la chaîne, publié ensuite -->
     <text class="annotation" x="566" y="372" text-anchor="middle">published next</text>
     <rect class="valeur" x="32" y="428" width="260" height="64" rx="32"/>
-    <text class="etiquette" x="162" y="471" text-anchor="middle">Alice's UTXO</text>
+    <text class="etiquette" x="162" y="471" text-anchor="middle">Alice’s UTXO</text>
     <path class="flux" d="M292 460 H382"/>
     <rect class="sujet" x="386" y="396" width="360" height="128"/>
     <text class="nom-sujet" x="566" y="452" text-anchor="middle">Funding</text>

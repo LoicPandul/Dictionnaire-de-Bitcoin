@@ -91,7 +91,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- Ancien VTXO -->
     <rect class="valeur tirete" x="32" y="392" width="360" height="64" rx="32"/>
-    <text class="etiquette" x="212" y="435" text-anchor="middle">Alice's old VTXO</text>
+    <text class="etiquette" x="212" y="435" text-anchor="middle">Alice’s old VTXO</text>
     <path class="flux" d="M392 424 H486"/>
     <text class="annotation" x="212" y="504" text-anchor="middle">kept if the round fails</text>
 

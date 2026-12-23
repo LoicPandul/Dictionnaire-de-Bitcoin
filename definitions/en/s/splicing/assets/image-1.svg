@@ -81,7 +81,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="400" y="136" text-anchor="end">2-of-2 funding</text>
     <rect class="valeur" x="80" y="152" width="320" height="64" rx="32"/>
     <text class="etiquette" x="240" y="195" text-anchor="middle">1,000,000 sats</text>
-    <text class="annotation" x="400" y="296" text-anchor="end">Alice's splice-in</text>
+    <text class="annotation" x="400" y="296" text-anchor="end">Alice’s splice-in</text>
     <rect class="valeur" x="152" y="312" width="248" height="64" rx="32"/>
     <text class="etiquette" x="276" y="355" text-anchor="middle">300,000 sats</text>
     <path class="flux" d="M400 184 H476"/>
@@ -98,7 +98,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="864" y="136">2-of-2 funding</text>
     <rect class="valeur" x="864" y="152" width="384" height="64" rx="32"/>
     <text class="etiquette" x="1056" y="195" text-anchor="middle">1,199,500 sats</text>
-    <text class="annotation" x="864" y="296">Bob's splice-out</text>
+    <text class="annotation" x="864" y="296">Bob’s splice-out</text>
     <rect class="valeur" x="864" y="312" width="248" height="64" rx="32"/>
     <text class="etiquette" x="988" y="355" text-anchor="middle">100,000 sats</text>
 

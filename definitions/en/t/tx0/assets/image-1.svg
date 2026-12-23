@@ -103,7 +103,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="secondaire" x="1216" y="520" text-anchor="end">448,000 sats</text>
     <!-- Frais du coordinateur -->
     <path class="structure" style="fill:none" d="M1240 384 V560"/>
-    <text class="etiquette" x="1248" y="600" text-anchor="end">Coordinator's fees</text>
+    <text class="etiquette" x="1248" y="600" text-anchor="end">Coordinator’s fees</text>
     <text class="secondaire" x="1248" y="640" text-anchor="end">50,000 sats</text>
   </g>
 </svg>

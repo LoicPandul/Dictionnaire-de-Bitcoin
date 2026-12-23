@@ -92,7 +92,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- Nœud -->
     <circle class="acteur" cx="1160" cy="296" r="88"/>
-    <text class="etiquette" x="1160" y="290" text-anchor="middle">Seller's</text>
+    <text class="etiquette" x="1160" y="290" text-anchor="middle">Seller’s</text>
     <text class="etiquette" x="1160" y="326" text-anchor="middle">node</text>
 
     <!-- lignes de vie -->

@@ -127,7 +127,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="256" y="518">broadcast successful</text>
 
     <circle class="acteur" cx="160" cy="232" r="112"/>
-    <text class="etiquette" x="160" y="226" text-anchor="middle">Alice's</text>
+    <text class="etiquette" x="160" y="226" text-anchor="middle">Alice’s</text>
     <text class="etiquette" x="160" y="264" text-anchor="middle">node</text>
   </g>
 </svg>

@@ -91,7 +91,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <rect class="valeur adversaire" x="106" y="464" width="500" height="64" rx="32"/><rect id="res" class="reserve" x="138" y="472" width="436" height="48"/><text id="txt" class="etiquette" x="356" y="507" text-anchor="middle">Same bitcoin to the attacker</text>
     <path class="lien" d="M356 464 V418"/>
     <text class="etiquette" x="808" y="239">Public chain</text>
-    <text class="etiquette" x="808" y="368">Attacker's chain</text>
+    <text class="etiquette" x="808" y="368">Attacker’s chain</text>
     <text class="annotation" x="808" y="408">secret, faster:</text>
     <text class="annotation" x="808" y="444">over 50% of the hashrate</text>
     <path class="flux" d="M716 436 V770"/>
@@ -116,7 +116,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="lien" style="marker-end:none" d="M640 820 H672"/>
     <text class="etiquette" x="808" y="684">Public chain abandoned</text>
     <text class="annotation" x="808" y="724">payment canceled</text>
-    <text class="etiquette" x="808" y="812">Attacker's chain</text>
+    <text class="etiquette" x="808" y="812">Attacker’s chain</text>
     <text class="annotation" x="808" y="852">more work: adopted</text>
     <path class="sujet" d="M312 328 h88 v88 h-88 Z M432 328 h88 v88 h-88 Z M552 328 h88 v88 h-88 Z M672 328 h88 v88 h-88 Z"/>
   </g>

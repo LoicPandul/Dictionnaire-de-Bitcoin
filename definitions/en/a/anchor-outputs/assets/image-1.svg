@@ -91,15 +91,15 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <path class="lien" d="M328 304 H398"/>
     <rect class="sujet" x="400" y="272" width="420" height="64" rx="32"/>
-    <text class="nom-sujet" x="610" y="317" text-anchor="middle">Alice's anchor: 330 sats</text>
+    <text class="nom-sujet" x="610" y="317" text-anchor="middle">Alice’s anchor: 330 sats</text>
 
     <path class="lien" d="M328 400 H398"/>
     <rect class="valeur" x="400" y="368" width="420" height="64" rx="32"/>
-    <text class="etiquette" x="610" y="411" text-anchor="middle">Bob's anchor: 330 sats</text>
+    <text class="etiquette" x="610" y="411" text-anchor="middle">Bob’s anchor: 330 sats</text>
 
     <!-- Transaction enfant -->
     <rect class="valeur" x="912" y="80" width="320" height="64" rx="32"/>
-    <text class="etiquette" x="1072" y="123" text-anchor="middle">Alice's UTXO</text>
+    <text class="etiquette" x="1072" y="123" text-anchor="middle">Alice’s UTXO</text>
     <path class="flux" d="M1072 144 V238"/>
     <path class="flux" d="M820 304 H910"/>
     <rect class="structure" x="912" y="240" width="320" height="128"/>

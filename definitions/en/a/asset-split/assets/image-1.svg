@@ -75,7 +75,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="etiquette" x="828" y="64">After</text>
     
     <rect class="structure" x="32" y="284" width="420" height="272"/>
-    <text class="etiquette" x="242" y="336" text-anchor="middle">Alice's Taproot output</text>
+    <text class="etiquette" x="242" y="336" text-anchor="middle">Alice’s Taproot output</text>
     <rect class="structure" x="162" y="368" width="160" height="56"/>
     <text class="secondaire" x="242" y="406" text-anchor="middle">root</text>
     <path class="structure" style="fill:none" d="M242 424 V464"/>
@@ -90,7 +90,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="flux" d="M640 484 V596 H826"/>
     
     <rect class="structure" x="828" y="96" width="420" height="296"/>
-    <text class="etiquette" x="1038" y="148" text-anchor="middle">Alice's Taproot output</text>
+    <text class="etiquette" x="1038" y="148" text-anchor="middle">Alice’s Taproot output</text>
     <rect class="structure" x="958" y="180" width="160" height="56"/>
     <text class="secondaire" x="1038" y="218" text-anchor="middle">root</text>
     <path class="structure" style="fill:none" d="M1038 236 V276"/>
@@ -99,7 +99,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="1038" y="374" text-anchor="middle">reduced balance</text>
     
     <rect class="structure" x="828" y="448" width="420" height="296"/>
-    <text class="etiquette" x="1038" y="500" text-anchor="middle">Bob's Taproot output</text>
+    <text class="etiquette" x="1038" y="500" text-anchor="middle">Bob’s Taproot output</text>
     <rect class="structure" x="958" y="532" width="160" height="56"/>
     <text class="secondaire" x="1038" y="570" text-anchor="middle">root</text>
     <path class="structure" style="fill:none" d="M1038 588 V628"/>

@@ -81,8 +81,8 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
         <rect class="structure" x="376" y="296" width="872" height="128"/>
     <rect class="structure" x="376" y="504" width="872" height="128"/>
-    <text class="etiquette" x="1104" y="371" text-anchor="middle">Bob's options</text>
-    <text class="etiquette" x="1104" y="579" text-anchor="middle">Alice's options</text>
+    <text class="etiquette" x="1104" y="371" text-anchor="middle">Bob’s options</text>
+    <text class="etiquette" x="1104" y="579" text-anchor="middle">Alice’s options</text>
 
         <path class="lien" d="M400 136 V832"/>
     <path class="lien" d="M960 136 V832"/>

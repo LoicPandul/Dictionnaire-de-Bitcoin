@@ -77,16 +77,16 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="32" y="60">Before</text>
     <circle class="acteur" cx="88" cy="136" r="56"/><text class="etiquette" x="88" y="147" text-anchor="middle">Alice</text>
     <path class="lien" d="M144 136 H176"/>
-    <rect class="secret" x="176" y="100" width="220" height="72" rx="8"/><text class="etiquette" x="286" y="147" text-anchor="middle">Alice's share</text>
+    <rect class="secret" x="176" y="100" width="220" height="72" rx="8"/><text class="etiquette" x="286" y="147" text-anchor="middle">Alice’s share</text>
     <path class="lien" d="M396 136 H473"/>
     <path class="lien" d="M836 136 H767"/>
-    <rect class="secret" x="836" y="100" width="264" height="72" rx="8"/><text class="etiquette" x="968" y="147" text-anchor="middle">entity's share</text>
+    <rect class="secret" x="836" y="100" width="264" height="72" rx="8"/><text class="etiquette" x="968" y="147" text-anchor="middle">entity’s share</text>
     <path class="lien" d="M1136 136 H1100"/>
     <circle class="acteur" cx="1192" cy="136" r="56"/><text class="etiquette" x="1248" y="68" text-anchor="end">Statechain entity</text>
     <text class="annotation" x="32" y="348">After</text>
     <circle class="acteur" cx="88" cy="424" r="56"/><text class="etiquette" x="88" y="435" text-anchor="middle">Bob</text>
     <path class="lien" d="M144 424 H176"/>
-    <rect class="secret" x="176" y="388" width="220" height="72" rx="8"/><text class="etiquette" x="286" y="435" text-anchor="middle">Bob's share</text>
+    <rect class="secret" x="176" y="388" width="220" height="72" rx="8"/><text class="etiquette" x="286" y="435" text-anchor="middle">Bob’s share</text>
     <path class="lien" d="M396 424 H473"/>
     <path class="lien" d="M836 424 H767"/>
     <rect class="secret" x="836" y="388" width="264" height="72" rx="8"/><text class="etiquette" x="968" y="435" text-anchor="middle">updated share</text>

@@ -73,8 +73,8 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   <g id="schema">
     <text class="etiquette" x="32" y="99">Before</text>
     <circle class="acteur" cx="264" cy="88" r="56"/><text class="etiquette" x="264" y="99" text-anchor="middle">Alice</text>
-    <rect class="valeur" x="344" y="56" width="264" height="64" rx="32"/><text class="etiquette" x="476" y="99" text-anchor="middle">Alice's BTC</text>
-    <rect class="valeur" x="672" y="56" width="264" height="64" rx="32"/><text class="etiquette" x="804" y="99" text-anchor="middle">Bob's BTC</text>
+    <rect class="valeur" x="344" y="56" width="264" height="64" rx="32"/><text class="etiquette" x="476" y="99" text-anchor="middle">Alice’s BTC</text>
+    <rect class="valeur" x="672" y="56" width="264" height="64" rx="32"/><text class="etiquette" x="804" y="99" text-anchor="middle">Bob’s BTC</text>
     <circle class="acteur" cx="1016" cy="88" r="56"/><text class="etiquette" x="1016" y="99" text-anchor="middle">Bob</text>
     <path class="flux" d="M476 120 V198"/><path class="flux" d="M804 120 V198"/>
     <rect class="sujet" x="400" y="200" width="480" height="128"/>
@@ -85,13 +85,13 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="984" y="372">timeout expired</text>
     <text class="etiquette" x="320" y="484" text-anchor="middle">Both transfers</text>
     <circle class="acteur" cx="176" cy="576" r="56"/><text class="etiquette" x="176" y="587" text-anchor="middle">Alice</text>
-    <rect class="valeur" x="256" y="544" width="264" height="64" rx="32"/><text class="etiquette" x="388" y="587" text-anchor="middle">Bob's BTC</text>
+    <rect class="valeur" x="256" y="544" width="264" height="64" rx="32"/><text class="etiquette" x="388" y="587" text-anchor="middle">Bob’s BTC</text>
     <circle class="acteur" cx="176" cy="712" r="56"/><text class="etiquette" x="176" y="723" text-anchor="middle">Bob</text>
-    <rect class="valeur" x="256" y="680" width="264" height="64" rx="32"/><text class="etiquette" x="388" y="723" text-anchor="middle">Alice's BTC</text>
+    <rect class="valeur" x="256" y="680" width="264" height="64" rx="32"/><text class="etiquette" x="388" y="723" text-anchor="middle">Alice’s BTC</text>
     <text class="etiquette" x="960" y="484" text-anchor="middle">No transfer</text>
     <circle class="acteur" cx="816" cy="576" r="56"/><text class="etiquette" x="816" y="587" text-anchor="middle">Alice</text>
-    <rect class="valeur" x="896" y="544" width="264" height="64" rx="32"/><text class="etiquette" x="1028" y="587" text-anchor="middle">Alice's BTC</text>
+    <rect class="valeur" x="896" y="544" width="264" height="64" rx="32"/><text class="etiquette" x="1028" y="587" text-anchor="middle">Alice’s BTC</text>
     <circle class="acteur" cx="816" cy="712" r="56"/><text class="etiquette" x="816" y="723" text-anchor="middle">Bob</text>
-    <rect class="valeur" x="896" y="680" width="264" height="64" rx="32"/><text class="etiquette" x="1028" y="723" text-anchor="middle">Bob's BTC</text>
+    <rect class="valeur" x="896" y="680" width="264" height="64" rx="32"/><text class="etiquette" x="1028" y="723" text-anchor="middle">Bob’s BTC</text>
   </g>
 </svg>

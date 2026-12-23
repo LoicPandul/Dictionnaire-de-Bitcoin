@@ -76,7 +76,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="flux" d="M224 144 V198"/>
     <text class="annotation" x="252" y="182">publishes first</text>
     <rect class="structure" x="32" y="200" width="384" height="128"/>
-    <text class="etiquette" x="224" y="256" text-anchor="middle">Bob's transaction</text>
+    <text class="etiquette" x="224" y="256" text-anchor="middle">Bob’s transaction</text>
     <text class="secondaire" x="224" y="300" text-anchor="middle">1 BTC to Alice</text>
     <rect class="secret" x="48" y="384" width="352" height="80" rx="8"/>
     <text class="etiquette" x="224" y="435" text-anchor="middle">Full signature</text>
@@ -87,7 +87,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="flux" d="M1056 144 V198"/>
     <text class="annotation" x="1028" y="182" text-anchor="end">publishes next</text>
     <rect class="structure" x="864" y="200" width="384" height="128"/>
-    <text class="etiquette" x="1056" y="256" text-anchor="middle">Alice's transaction</text>
+    <text class="etiquette" x="1056" y="256" text-anchor="middle">Alice’s transaction</text>
     <text class="secondaire" x="1056" y="300" text-anchor="middle">1 BTC to Bob</text>
     <rect class="secret" x="880" y="384" width="352" height="80" rx="8"/>
     <text class="etiquette" x="1056" y="435" text-anchor="middle">Full signature</text>
@@ -102,10 +102,10 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="flux" d="M760 600 H1056 V470"/>
 
     <rect class="secret tirete" x="220" y="696" width="304" height="80" rx="8"/>
-    <text class="etiquette" x="372" y="747" text-anchor="middle">− Bob's adaptor</text>
+    <text class="etiquette" x="372" y="747" text-anchor="middle">− Bob’s adaptor</text>
     <path class="lien" d="M372 696 V607"/>
     <rect class="secret tirete" x="756" y="696" width="304" height="80" rx="8"/>
-    <text class="etiquette" x="908" y="747" text-anchor="middle">+ Alice's adaptor</text>
+    <text class="etiquette" x="908" y="747" text-anchor="middle">+ Alice’s adaptor</text>
     <path class="lien" d="M908 696 V607"/>
   </g>
 </svg>

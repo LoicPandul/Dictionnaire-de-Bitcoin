@@ -75,8 +75,8 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <rect class="sujet" x="184" y="40" width="912" height="80" rx="40"/>
     <text class="nom-sujet" x="640" y="93" text-anchor="middle">Capacity: 1,000,000 sats</text>
     <text class="annotation" x="640" y="172" text-anchor="middle">set by the funding transaction</text>
-    <text class="secondaire" x="457" y="240" text-anchor="middle">Alice's outbound</text>
-    <text class="secondaire" x="913" y="240" text-anchor="middle">Alice's inbound</text>
+    <text class="secondaire" x="457" y="240" text-anchor="middle">Alice’s outbound</text>
+    <text class="secondaire" x="913" y="240" text-anchor="middle">Alice’s inbound</text>
     
     <path class="valeur tirete" d="M224,264 H731 V344 H224 A40,40 0 0 1 224,264 Z"/>
     <path class="valeur tirete" d="M731,264 H1056 A40,40 0 0 1 1056,344 H731 Z"/>
@@ -95,7 +95,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="etiquette" x="321" y="515" text-anchor="middle">300,000 sats</text>
     <text class="etiquette" x="777" y="515" text-anchor="middle">700,000 sats</text>
     <rect class="tete" x="455" y="448" width="6" height="112"/><path class="tete" d="M446,434 H470 L458,450 Z"/><path class="tete" d="M446,574 H470 L458,558 Z"/>
-    <text class="secondaire" x="321" y="604" text-anchor="middle">Alice's outbound</text>
-    <text class="secondaire" x="777" y="604" text-anchor="middle">Alice's inbound</text>
+    <text class="secondaire" x="321" y="604" text-anchor="middle">Alice’s outbound</text>
+    <text class="secondaire" x="777" y="604" text-anchor="middle">Alice’s inbound</text>
   </g>
 </svg>

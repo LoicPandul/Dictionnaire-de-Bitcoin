@@ -72,7 +72,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   </defs>
   <g id="schema">
     <!-- Canal -->
-    <text class="annotation" x="640" y="56" text-anchor="middle">Alice and Bob's channel</text>
+    <text class="annotation" x="640" y="56" text-anchor="middle">Alice and Bob’s channel</text>
     <rect class="valeur" x="512" y="72" width="256" height="64" rx="32"/>
     <text class="etiquette" x="640" y="115" text-anchor="middle">100,000 sats</text>
     <path class="flux" d="M512 104 H312 V206"/>

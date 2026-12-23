@@ -91,11 +91,11 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="640" y="320" text-anchor="middle">the split moves between the two reserves</text>
     <!-- Réserves : une tranche de 1 % dans la jauge, prolongée en fanion -->
     <path class="sujet" d="M188.5 136 H199 V352 H520 V456 H188.5 Z"/>
-    <text class="nom-sujet" x="212" y="397">Alice's reserve</text>
+    <text class="nom-sujet" x="212" y="397">Alice’s reserve</text>
     <text class="secondaire sur-sujet" x="212" y="437">10,000 sats, 1%</text>
     <text class="annotation" x="188" y="500">unspendable, set by Bob</text>
     <path class="sujet" d="M1091.5 136 H1081 V352 H760 V456 H1091.5 Z"/>
-    <text class="nom-sujet" x="1068" y="397" text-anchor="end">Bob's reserve</text>
+    <text class="nom-sujet" x="1068" y="397" text-anchor="end">Bob’s reserve</text>
     <text class="secondaire sur-sujet" x="1068" y="437" text-anchor="end">10,000 sats, 1%</text>
     <text class="annotation" x="1092" y="500" text-anchor="end">unspendable, set by Alice</text>
   </g>

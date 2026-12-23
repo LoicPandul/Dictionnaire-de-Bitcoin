@@ -102,7 +102,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="lien" d="M928 304 V162"/>
 
     <!-- Libellés -->
-    <text class="etiquette" x="168" y="656" text-anchor="middle">Customer's balance</text>
+    <text class="etiquette" x="168" y="656" text-anchor="middle">Customer’s balance</text>
     <text class="annotation" x="776" y="656" text-anchor="middle">the other balances stay hidden</text>
     <text class="annotation" x="32" y="216">recomputed along</text>
     <text class="annotation" x="32" y="252">this path</text>

@@ -72,7 +72,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   </defs>
   <g id="schema">
     <!-- Mempool -->
-    <text class="etiquette" x="32" y="152">Miner's mempool</text>
+    <text class="etiquette" x="32" y="152">Miner’s mempool</text>
     <rect class="structure" x="32" y="176" width="296" height="464"/>
     <rect class="structure" x="64" y="200" width="232" height="56"/>
     <text class="etiquette" x="180" y="239" text-anchor="middle">45 sat/vB</text>

@@ -129,7 +129,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="32" y="616">revealed by Alice</text>
     <path class="lien" d="M560 664 H644"/>
     <rect class="secret" x="32" y="720" width="528" height="64" rx="8"/>
-    <text class="etiquette" x="296" y="763" text-anchor="middle">Bob's base secret</text>
+    <text class="etiquette" x="296" y="763" text-anchor="middle">Bob’s base secret</text>
     <path class="lien" d="M560 752 H644"/>
   </g>
 </svg>

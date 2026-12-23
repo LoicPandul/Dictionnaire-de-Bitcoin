@@ -106,18 +106,18 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="lien" d="M640 124 H974"/>
     <rect class="valeur" x="976" y="88" width="272" height="72" rx="36"/>
     <text class="etiquette" x="1112" y="135" text-anchor="middle">300 tokens</text>
-    <text class="annotation" x="1112" y="68" text-anchor="middle">Bob's asset</text>
+    <text class="annotation" x="1112" y="68" text-anchor="middle">Bob’s asset</text>
 
     <path class="trait-clair" d="M816 300 H848"/>
     <path class="lien" d="M848 300 H974"/>
     <rect class="valeur" x="976" y="264" width="272" height="72" rx="36"/>
     <text class="etiquette" x="1112" y="311" text-anchor="middle">500 tokens</text>
-    <text class="annotation" x="1112" y="244" text-anchor="middle">Alice's asset</text>
+    <text class="annotation" x="1112" y="244" text-anchor="middle">Alice’s asset</text>
 
     <path class="lien" d="M816 572 H974"/>
     <rect class="valeur" x="976" y="536" width="272" height="72" rx="36"/>
     <text class="etiquette" x="1112" y="583" text-anchor="middle">200 tokens</text>
-    <text class="annotation" x="1112" y="648" text-anchor="middle">Carol's asset</text>
+    <text class="annotation" x="1112" y="648" text-anchor="middle">Carol’s asset</text>
 
     <text class="annotation" x="616" y="582" text-anchor="end">state transition</text>
     <path class="fleche-note" d="M626 566 Q660 548 692 562"/>

@@ -100,13 +100,13 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- Feuilles -->
     <rect class="sujet" x="48" y="592" width="352" height="120"/>
-    <text class="nom-sujet" x="224" y="646" text-anchor="middle">Alice's leaf</text>
+    <text class="nom-sujet" x="224" y="646" text-anchor="middle">Alice’s leaf</text>
     <text class="secondaire sur-sujet" x="224" y="690" text-anchor="middle">key <tspan class="mono sur-sujet">a1</tspan></text>
     <rect class="structure tirete" x="464" y="592" width="352" height="120"/>
-    <text class="etiquette" x="640" y="645" text-anchor="middle">Bob's leaf</text>
+    <text class="etiquette" x="640" y="645" text-anchor="middle">Bob’s leaf</text>
     <text class="secondaire" x="640" y="690" text-anchor="middle">key <tspan class="mono">a2</tspan></text>
     <rect class="structure tirete" x="880" y="592" width="352" height="120"/>
-    <text class="etiquette" x="1056" y="645" text-anchor="middle">Carol's leaf</text>
+    <text class="etiquette" x="1056" y="645" text-anchor="middle">Carol’s leaf</text>
     <text class="secondaire" x="1056" y="690" text-anchor="middle">key <tspan class="mono">a3</tspan></text>
 
     <!-- Exit transactions -->
