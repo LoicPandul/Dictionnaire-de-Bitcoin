@@ -1,1 +1,1 @@
-Actor taking part in the operations of an RGB contract: the issuer who creates the genesis, the holders of rights over the contract state, and, until 2025, the public parties who built state extensions.
+Actor taking part in the operations of an RGB contract: the issuer who creates the Genesis, the holders of rights over the contract state, and, until 2025, the public parties who built State Extensions.

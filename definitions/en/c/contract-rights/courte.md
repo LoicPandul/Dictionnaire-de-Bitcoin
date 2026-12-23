@@ -1,1 +1,1 @@
-Rights that the actors of an RGB contract can exercise: holding a portion of its state tied to a UTXO, building state transitions that comply with the schema, and, until 2025, exercising public rights such as creating a state extension.
+Rights that the actors of an RGB contract can exercise: holding a portion of its state tied to a UTXO, building state transitions that comply with the schema, and, until 2025, exercising public rights such as creating a State Extension.

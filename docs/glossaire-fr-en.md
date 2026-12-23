@@ -237,7 +237,7 @@ Les notes ne sont données que s'il y a un piège. « (titre) » = le terme est 
 | algorithme de Grover | Grover's algorithm | |
 | cryptographie à base de réseaux euclidiens | lattice-based cryptography | **Piège** : *réseau euclidien* = *lattice*. Jamais *Euclidean network* |
 | encapsulation de clé | key encapsulation | |
-| attaque à exposition longue / courte | long-exposure / short-exposure attack | Termes de BIP-0360 |
+| attaque à exposition longue / courte | long exposure / short exposure attack | Graphie de BIP-0360, sans trait d'union |
 | migration post-quantique | post-quantum migration | |
 
 ### 2.9 Confidentialité et analyse de chaîne
@@ -312,7 +312,8 @@ Les notes ne sont données que s'il y a un piège. « (titre) » = le terme est 
 | étiquette (Nostr) | tag | **Piège** : *étiquette* Nostr = *tag* ; *étiquette* de portefeuille = *label* |
 | schéma | schema | **Piège** : *schema* (RGB) ≠ *diagram*. Un schéma graphique d'illustration = *diagram*. *Schéma de signature* / *schéma commit-reveal* = *scheme* |
 | consignation | consignment | Orthographe *consignment* |
-| genèse (RGB) | genesis | À distinguer de *bloc de genèse* = *genesis block* |
+| genèse (RGB) | Genesis | À distinguer de *bloc de genèse* = *genesis block* |
+| termes de RGB | casse de la [documentation officielle](https://docs.rgb.info/) | Dans les deux langues. Avec majuscules : *Genesis*, *Assignment*, *Global State*, *Owned State*, *State Extension*, *Valency*, *Transition Bundle*, *Contract Operation*, *Interface*, *Interface Implementation*, *Multi Protocol Commitment*, *Extra Transaction Proof*, *Opret*, *Tapret*. En minuscules : *state transition*, *schema*, *seal definition*, *single-use seal*, *anchor*, *consignment*, *witness transaction*, *contract state*, *business logic*, *client-side validation*, *invoice*, *ownership*, *redeem*, *shard*, *stash* |
 | sidechain, chaîne latérale | sidechain | Un mot |
 | surcouche | layer 2 | (titre) |
 

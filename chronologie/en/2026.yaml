@@ -4,9 +4,9 @@
 events:
   - date: "2026-02-11"
     title: "BIP-0360 (P2MR) enters the BIPs repository"
-    text: "BIP-0360 specifies P2MR (Pay-to-Merkle-Root), an output type close to P2TR but without a key path spend: it commits only to the root of the script tree. It targets long-exposure quantum attacks. The BIP sets no activation parameters."
+    text: "BIP-0360 specifies P2MR (Pay-to-Merkle-Root), an output type close to P2TR but without a key path spend: it commits only to the root of the script tree. It targets long exposure quantum attacks. The BIP sets no activation parameters."
     source_hash: "13f967b07f3c6f78"
-    translation_hash: "2d6d2bb9cbe9f6e8"
+    translation_hash: "fea099d8bff22a82"
   - date: "2026-03-09"
     title: "The 20 millionth bitcoin is issued"
     text: "Block 939,999, mined by Foundry USA, brings the number of bitcoin issued to 20 million, about 95.2% of the 21 million. The last million will be created over about 114 years, at a pace that slows with each halving."
