@@ -1,1 +1,1 @@
-Proposal that defines an interactive payment protocol: the merchant sends a payment request, which it can sign with its SSL certificate, and the customer's wallet fills it in automatically. It was never widely adopted.
+Proposal that defines an interactive payment protocol: the merchant sends a payment request, which it can sign with its SSL certificate, and the customer's wallet automatically fills in the transaction with the details of that request. It was never widely adopted.

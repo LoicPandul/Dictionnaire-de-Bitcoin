@@ -1,4 +1,4 @@
-In mathematics, the set of all $x$ such that $f(x) = y$, for a function $f$ and an element $y$. It is the operation of inverting the function: going back from the output to the input.
+In mathematics, an element $x$ such that $f(x) = y$, for a function $f$ and an element $y$. Finding a preimage amounts to inverting the function: going back from the output to the input.
 
 In cryptography, this concept underlies the security of hash functions: preimage resistance requires that, given a hash $h$, it be computationally infeasible to find $m$ such that $H(m) = h$. The function $H$ acts as a one-way function: easy to compute, nearly impossible to invert.
 
