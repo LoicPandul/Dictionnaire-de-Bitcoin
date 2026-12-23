@@ -145,6 +145,6 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
       <text class="annotation" x="1008" y="920">change</text>
     </g>
 
-    <path class="fleche-note" d="M612 701 Q542 671 480 699"/><text class="mono" font-weight="700" x="624" y="711">m/84'/0'/0'/0</text><text class="annotation" x="624" y="745">receiving addresses</text>
+    <path class="fleche-note" d="M616 690 Q548 660 480 694"/><text class="mono" font-weight="700" x="624" y="711">m/84'/0'/0'/0</text><text class="annotation" x="624" y="745">receiving addresses</text>
   </g>
 </svg>

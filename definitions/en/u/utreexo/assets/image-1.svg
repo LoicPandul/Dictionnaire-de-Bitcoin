@@ -135,8 +135,8 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <path class="fleche-note" d="M68 150 C 80 170, 96 188, 116 204"/>
 
     <text class="annotation" x="440" y="640" text-anchor="middle">unseen by the node</text>
-    <path class="fleche-note" d="M312 630 C 290 626, 280 610, 276 582"/>
-    <path class="fleche-note" d="M568 630 C 680 640, 730 620, 744 582"/>
+    <path class="fleche-note" d="M300 630 C 286 624, 279 608, 276 582"/>
+    <path class="fleche-note" d="M582 630 C 684 638, 731 620, 744 582"/>
    </g>
 
     <!-- Racine en RAM et nœud -->

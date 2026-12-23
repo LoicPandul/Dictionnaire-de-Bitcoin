@@ -108,6 +108,6 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <!-- Annotation -->
     <text class="annotation" x="712" y="276">valid only if</text>
     <text class="annotation" x="712" y="312">the round is confirmed</text>
-    <path class="fleche-note" d="M996 300 C1012 344, 920 368, 856 372"/>
+    <path class="fleche-note" d="M1018 302 C1030 344, 920 368, 856 372"/>
   </g>
 </svg>

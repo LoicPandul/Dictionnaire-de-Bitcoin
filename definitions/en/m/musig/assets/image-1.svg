@@ -95,19 +95,19 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- convergence, chaque clé multipliée par son coefficient -->
     <path class="flux" d="M288 128 H648 V214"/>
-    <path class="flux" d="M288 288 H526"/>
+    <path class="flux" d="M288 288 H510"/>
     <path class="flux" d="M288 448 H648 V362"/>
     <text class="mono" x="400" y="108" text-anchor="middle"><tspan style="font-size:40px">× </tspan><tspan style="font-size:40px">a</tspan><tspan dy="6">1</tspan></text>
     <text class="mono" x="400" y="268" text-anchor="middle"><tspan style="font-size:40px">× </tspan><tspan style="font-size:40px">a</tspan><tspan dy="6">2</tspan></text>
     <text class="mono" x="400" y="428" text-anchor="middle"><tspan style="font-size:40px">× </tspan><tspan style="font-size:40px">a</tspan><tspan dy="6">3</tspan></text>
 
     <!-- sujet -->
-    <rect class="sujet" x="528" y="216" width="240" height="144"/>
+    <rect class="sujet" x="512" y="216" width="272" height="144"/>
     <text class="nom-sujet" x="648" y="276" text-anchor="middle">Aggregate key</text>
     <text class="mono sur-sujet" x="648" y="330" text-anchor="middle">Σ <tspan style="font-size:40px">a</tspan><tspan dy="6">i</tspan><tspan dy="-6" style="font-size:40px">·X</tspan><tspan dy="6">i</tspan></text>
 
     <!-- sur la chaîne -->
-    <path class="flux" d="M768 288 H902"/>
+    <path class="flux" d="M784 288 H902"/>
     <rect class="structure" x="904" y="160" width="344" height="256"/>
     <text class="etiquette" x="1076" y="208" text-anchor="middle">Transaction</text>
     <rect class="structure" x="936" y="232" width="280" height="64"/>
