@@ -1,4 +1,4 @@
-Les *Contract Rights* désignent les différents droits que peuvent exercer les acteurs d'un contrat RGB. Ils se classent en plusieurs catégories :
-* Les *ownership rights*, associés à la détention d'un UTXO particulier (via une *Seal Definition*) ;
-* Les *executive rights*, c'est-à-dire la capacité de construire une ou plusieurs transitions (*State Transitions*) conformes au *Schema* ;
-* Les *public rights*, par lesquels le *Schema* autorisait certains usages publics, par exemple la création d'une *State Extension* via la rédemption d'une *Valency*, jusqu'à la suppression de ces deux mécanismes en 2025.
+Les *contract rights* désignent les différents droits que peuvent exercer les acteurs d'un contrat RGB. Ils se classent en plusieurs catégories :
+* Les *ownership rights*, associés à la détention d'un UTXO particulier (via une *seal definition*) ;
+* Les *executive rights*, c'est-à-dire la capacité de construire une ou plusieurs transitions (*state transitions*) conformes au *schema* ;
+* Les *public rights*, par lesquels le *schema* autorisait certains usages publics, par exemple la création d'une *State Extension* via la rédemption d'une *Valency*, jusqu'à la suppression de ces deux mécanismes en 2025.

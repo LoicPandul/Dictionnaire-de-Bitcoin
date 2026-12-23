@@ -1,1 +1,1 @@
-Mise à jour de l'état d'un contrat RGB, effectuée selon les règles de son *Schema*. Il en existe deux types, la *Genesis* et la *State Transition* ; un troisième, la *State Extension*, a été supprimé en 2025.
+Mise à jour de l'état d'un contrat RGB, effectuée selon les règles de son *schema*. Il en existe deux types, la *Genesis* et la *state transition* ; un troisième, la *State Extension*, a été supprimé en 2025.

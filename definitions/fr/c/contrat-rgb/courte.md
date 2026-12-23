@@ -1,1 +1,1 @@
-Ensemble de droits exécutés numériquement entre plusieurs acteurs avec le protocole RGB. Son *Schema* fixe la structure de son état et les opérations autorisées, et le contrat n'évolue que dans ce cadre.
+Ensemble de droits exécutés numériquement entre plusieurs acteurs avec le protocole RGB. Son *schema* fixe la structure de son état et les opérations autorisées, et le contrat n'évolue que dans ce cadre.
