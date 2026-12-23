@@ -21,28 +21,45 @@ export function loadParts(repoRoot) {
   }));
 }
 
-// Chronologie : un fichier par année (« avant-2009 » en tête). La langue demandée si elle
-// existe, sinon le français ; chaque événement dit dans quelle langue il est écrit.
+// Un événement se reconnaît à sa date dans son fichier : « 2009-01-03 », puis « 2009-01-03#2 » pour
+// le deuxième du même jour (la même clé que scripts/core/yaml_sync.py).
+const parCle = (events) => {
+  const vues = new Map();
+  return events.map((e) => {
+    const date = String(e.date);
+    const n = (vues.get(date) || 0) + 1;
+    vues.set(date, n);
+    return [n === 1 ? date : `${date}#${n}`, e];
+  });
+};
+
+// Chronologie : un fichier par année (« avant-2009 » en tête). Le français porte les dates, les renvois
+// et les sources ; chronologie/<langue>/ ne donne que le titre et le texte. Un événement sans traduction
+// reste en français, et chaque événement dit dans quelle langue il est écrit.
 export function loadChronology(repoRoot, lang = 'fr') {
   const dir = (l) => path.join(repoRoot, 'chronologie', l);
-  const fichiers = (l) => (fs.existsSync(dir(l)) ? fs.readdirSync(dir(l)).filter((f) => f.endsWith('.yaml')) : []);
-  const fr = fichiers('fr');
-  const traduits = new Set(lang === 'fr' ? [] : fichiers(lang));
+  const fichiers = fs.existsSync(dir('fr')) ? fs.readdirSync(dir('fr')).filter((f) => f.endsWith('.yaml')) : [];
   const annees = [];
-  for (const f of new Set([...fr, ...traduits])) {
-    const l = traduits.has(f) ? lang : 'fr';
-    const data = lire(path.join(dir(l), f)) || {};
+  for (const f of fichiers) {
+    const data = lire(path.join(dir('fr'), f)) || {};
+    const fTraduit = path.join(dir(lang), f);
+    const traductions = new Map(lang !== 'fr' && fs.existsSync(fTraduit) ? parCle(lire(fTraduit)?.events || []) : []);
     const id = f.replace(/\.yaml$/, '');
-    const events = (data.events || []).map((e) => ({
-      date: String(e.date),
-      title: e.title || '',
-      text: e.text || '',
-      related: e.related || [],
-      sources: e.sources || [],
-    }));
+    const events = parCle(data.events || []).map(([cle, e]) => {
+      const tr = traductions.get(cle);
+      const traduit = !!(tr?.title && tr?.text);
+      return {
+        date: String(e.date),
+        title: (traduit ? tr.title : e.title) || '',
+        text: (traduit ? tr.text : e.text) || '',
+        related: e.related || [],
+        sources: e.sources || [],
+        lang: traduit ? lang : 'fr',
+      };
+    });
     if (!events.length) continue;
     events.sort((a, b) => a.date.localeCompare(b.date));
-    annees.push({ id, avant: !/^\d{4}$/.test(id), lang: l, events });
+    annees.push({ id, avant: !/^\d{4}$/.test(id), events });
   }
   // « avant-2009 » d'abord, puis les années dans l'ordre.
   annees.sort((a, b) => (a.avant !== b.avant ? (a.avant ? -1 : 1) : a.id.localeCompare(b.id)));

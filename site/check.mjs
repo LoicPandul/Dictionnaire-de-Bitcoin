@@ -178,6 +178,11 @@ for (const p of ['/en/', '/chronologie/', '/en/timeline/', '/specifications/', '
   const f = p.endsWith('.html') ? path.join(dist, p) : path.join(dist, p, 'index.html');
   (fs.existsSync(f) ? ok : ko)(`${p}`);
 }
+const chronoEn = lire(path.join(dist, 'en', 'timeline', 'index.html'));
+const chronoFr = lire(path.join(dist, 'chronologie', 'index.html'));
+const nb = (html, re) => (html.match(re) || []).length;
+const dates = nb(chronoFr, /<li class="evt" /g);
+(dates > 0 && nb(chronoEn, /<li class="evt" /g) === dates && !/<div class="evt-corps" lang=|class="avis-langue"/.test(chronoEn) && nb(chronoEn, /class="evt-sources"/g) === nb(chronoFr, /class="evt-sources"/g) ? ok : ko)(`chronologie anglaise : ${dates} dates en anglais, avec les sources des dates françaises`);
 const enHome = fs.readFileSync(path.join(dist, 'en', 'index.html'), 'utf8');
 (/<html lang="en"/.test(enHome) && /hreflang="fr"/.test(enHome) ? ok : ko)('accueil anglais : lang="en" et liens hreflang');
 

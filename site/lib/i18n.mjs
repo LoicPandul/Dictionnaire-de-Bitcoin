@@ -464,7 +464,7 @@ const EN = {
   titreCat: (c, n) => `${c}: ${n} definitions | Bitcoin Dictionary`,
   descCat: (n, c) => `The ${n} definitions in the ${c} category of the Bitcoin Dictionary.`,
   titreAccueil: 'Bitcoin Dictionary: the complete technical vocabulary of Bitcoin',
-  descAccueil: (n) => `Loïc Morel’s Bitcoin Dictionary: ${n} free definitions of Bitcoin’s technical vocabulary, being translated from French into English.`,
+  descAccueil: (n) => `Loïc Morel’s Bitcoin Dictionary: ${n} free definitions of Bitcoin’s technical vocabulary, translated from French.`,
   couvTitre: ['Bitcoin', 'Dictionary'],
   couvAlt: 'The Avenue of the Baobabs at sunset, the tree of the 2027 edition',
   chercherParmi: (n) => `Search ${n} definitions`,

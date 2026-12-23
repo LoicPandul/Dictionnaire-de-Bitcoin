@@ -996,7 +996,7 @@ export function chronologyPage(annees, { assets, letters, total, bySlug, jsonLd 
   const a0 = annees[0]?.events[0]?.date.slice(0, 4);
   const a1 = annees.at(-1)?.events.at(-1)?.date.slice(0, 4);
   const nomAnnee = (a) => (a.avant ? t.avant2009 : a.id);
-  const enFr = t.code !== 'fr' && annees.some((a) => a.lang !== t.code);
+  const enFr = t.code !== 'fr' && annees.some((a) => a.events.some((e) => e.lang !== t.code));
   const max = Math.max(...annees.map((a) => a.events.length));
   const hote = (u) => {
     try {

@@ -170,7 +170,6 @@ for (const code of Object.keys(LANGUES)) {
   const chronoDe = new Map();
   let k = 0;
   for (const a of chrono) for (const e of a.events) {
-    e.lang = a.lang;
     const ancre = ancreEvenement(e, k++);
     for (const s of e.related) (chronoDe.get(s) || chronoDe.set(s, []).get(s)).push({ e, ancre });
   }
