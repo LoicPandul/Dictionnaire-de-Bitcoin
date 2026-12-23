@@ -4,4 +4,4 @@ The goal is to guarantee that the lock-in threshold will be reached. A miner mus
 
 In 2017, BIP-0148 was to make the SegWit signal (bit 1) mandatory from August 1, if the soft fork was not locked in before that date. BIP-0091, locked in by a miner vote on bit 4, imposed this same signal as early as July 23, at block 477,120. SegWit was activated on August 24.
 
-BIP-0110 provided for mandatory signaling of bit 4 from block 961,632, with a 55% threshold. On August 8, 2026, the nodes applying it rejected a first block without this bit, while 2.53% of the blocks of the previous period had signaled. Their chain stalled almost immediately, and the BIP moved to Closed status in the following days.
+BIP-0110 provided for mandatory signaling of bit 4 from block 961,632, with a 55% threshold. On August 8, 2026, the nodes applying it rejected a first block without this bit, while 2.53% of the blocks of the previous period had signaled. Their chain stalled almost immediately, and the BIP moved to `Closed` status in the following days.

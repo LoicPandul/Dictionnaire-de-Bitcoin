@@ -6,4 +6,4 @@ Testnet5 also enforces, from the first block, the rules of BIP-0054 (consensus c
 
 Its genesis block dates from November 14, 2026. The coinbase contains this date and the hash of mainnet block 975,744, which prevented blocks from being mined in advance. The network uses port `18353` and the message prefix `0x46495645`, that is, "FIVE" in ASCII.
 
-In December 2026, no released version of Bitcoin Core supports testnet5: the pull request that adds it is still open. The Sparrow wallet (since version 2.5.7) and the Rust Bitcoin library have already integrated it.
+As of December 2026, no released version of Bitcoin Core supports testnet5: the pull request that adds it is still open. The Sparrow wallet (since version 2.5.7) and the Rust Bitcoin library have already integrated it.

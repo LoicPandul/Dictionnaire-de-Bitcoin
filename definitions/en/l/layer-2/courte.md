@@ -1,1 +1,1 @@
-Protocol or network built on top of Bitcoin, which depends on it without Bitcoin depending on it, to add features such as fast payments or tokens. The Lightning Network is the typical example.
+Protocol or network built on top of Bitcoin to add features such as fast payments or tokens; it depends on Bitcoin, but Bitcoin does not depend on it. The Lightning Network is the typical example.

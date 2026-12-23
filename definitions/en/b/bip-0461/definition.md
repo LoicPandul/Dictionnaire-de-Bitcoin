@@ -2,4 +2,4 @@ Specification, written by Liam Gilligan, of an ECDSA signing algorithm whose res
 
 Since $r$ and $s$ then remain below $2^{255}$, neither of them receives the null byte that DER encoding adds when the first bit is 1: the signature fits in 70 bytes at most, compared with 72, excluding the SigHash flag. Above all, 2 independent signers holding the same key must produce the same signature for the same message: a discrepancy reveals that one of them is deviating from the standard, perhaps to leak the key through its nonces.
 
-Bitcoin Core has applied this grinding since version 0.17.0. No consensus rule changes. BIP-0461 has had Complete status since November 2026.
+Bitcoin Core has applied this grinding since version 0.17.0. No consensus rule changes. BIP-0461 has had `Complete` status since November 2026.

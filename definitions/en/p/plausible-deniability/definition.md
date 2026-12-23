@@ -4,4 +4,4 @@ For example, a coinjoin transaction offers plausible deniability because an obse
 
 Likewise, a hidden wallet protected by a BIP-0039 passphrase offers plausible deniability. A user under duress can reveal their mnemonic phrase without the passphrase, giving access to a decoy wallet, while denying the existence of the hidden wallet associated with the secret passphrase.
 
-Plausible deniability is an important concept for protecting the privacy and physical security of bitcoin holders, particularly against state or criminal adversaries.
+Plausible deniability is a key concept for protecting the privacy and physical security of bitcoin holders, particularly against state or criminal adversaries.

@@ -1,4 +1,4 @@
-System that makes it possible to use the value of bitcoin on another network (sidechain, rollup, or other blockchain). The BTC is locked on Bitcoin, an asset representing it is issued on the other side, then destroyed when a holder wants to return.
+System that makes it possible to use the value of bitcoin on another network (sidechain, rollup, or other blockchain). The BTC is locked on Bitcoin, and an asset representing it is issued on the other side, then destroyed when a holder wants to return.
 
 Alice sends 1 BTC to the address designated by the bridge and receives an equivalent token on the other network. She transfers it to Bob, who destroys it to obtain bitcoin on the main blockchain. These two crossings are the peg-in and the peg-out. The decisive question is who can spend the locked bitcoin, because Bitcoin's Script cannot look up the state of the other network on its own.
 

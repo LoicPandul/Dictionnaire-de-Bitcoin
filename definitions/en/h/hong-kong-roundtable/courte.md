@@ -1,1 +1,1 @@
-Meeting held on February 20 and 21, 2016, between Bitcoin Core developers and miners during the Blocksize War, which ended with an agreement to prepare a hard fork after SegWit. Each side interpreted it differently, and the agreement increased distrust.
+Meeting of February 20 and 21, 2016, during the Blocksize War, where Bitcoin Core developers and miners reached an agreement providing for a hard fork after SegWit. Each side interpreted it differently, and the agreement increased distrust.

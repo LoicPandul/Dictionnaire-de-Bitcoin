@@ -4,4 +4,4 @@ The opcode reads the item at the top of the stack without removing it. If this i
 
 ![OP_CHECKTEMPLATEVERIFY hashes eight fields of the spending transaction into a 32-byte template and compares it to the hash recorded in the script.](./assets/image-1.png)
 
-By constraining nearly all the fields of the spending transaction, CTV makes it possible to specify the exact outputs in advance without relying on signatures or ephemeral keys. This property opens the way to applications such as payment trees for congestion control, vaults, joinpools, or more efficient DLCs. This proposal is still in Draft status in the BIP repository as of October 2026.
+By constraining nearly all the fields of the spending transaction, CTV makes it possible to specify the exact outputs in advance without relying on signatures or ephemeral keys. This property opens the way to applications such as payment trees for congestion control, vaults, joinpools, or more efficient DLCs. This proposal is still in `Draft` status in the BIP repository as of October 2026.

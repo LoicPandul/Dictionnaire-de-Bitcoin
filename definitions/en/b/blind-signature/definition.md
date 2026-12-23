@@ -4,6 +4,6 @@ Let's take the example of a company that wants to have a confidential document, 
 
 ![Blind signature: the contract is blinded, the authority signs the blinded document without reading it, then unblinding yields the original contract with a signature that is still valid.](./assets/image-1.png)
 
-Chaum's blind signatures can therefore certify the authenticity of a document without knowing its content, which protects both the confidentiality of the user's data and the integrity of the signed document.
+Chaum's blind signatures therefore make it possible to certify the authenticity of a document without knowing its content, which guarantees both the confidentiality of the user's data and the integrity of the signed document.
 
 On Bitcoin, the protocol appears in layer 2 Chaumian mints (Cashu, Fedimint...), but above all in Chaumian coinjoin protocols, where it ensures that the coordinator cannot link an input to an output.

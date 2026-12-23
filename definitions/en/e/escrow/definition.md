@@ -4,4 +4,4 @@ In the context of Bitcoin, escrow can be implemented in different ways. The most
 
 ![Escrow with a 2-of-3 multisig: the buyer, the seller, and the arbitrator each hold one key of the address, and two signatures out of three are enough to unlock the funds.](./assets/image-1.png)
 
-Timelocks can also be built in to ensure the funds do not stay locked indefinitely. On-chain escrow is used notably by peer-to-peer exchange platforms to secure trades without any third party controlling the funds alone: Hodl Hodl with a 2-of-3 multisig, Bisq with a 2-of-2 multisig between the buyer and the seller.
+Timelocks can also be built in to ensure the funds do not stay locked indefinitely. On-chain escrow is used notably by peer-to-peer exchange platforms to secure trades without any third party having sole control of the funds: Hodl Hodl with a 2-of-3 multisig, Bisq with a 2-of-2 multisig between the buyer and the seller.

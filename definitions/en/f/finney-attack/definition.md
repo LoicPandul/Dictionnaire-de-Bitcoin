@@ -2,4 +2,4 @@ Type of double spend that targets zero-confirmation transactions. The attacker, 
 
 ![In a Finney attack, the miner keeps secret a pre-mined block containing A → B, pays the merchant with A → C, then publishes the block, which cancels the payment.](./assets/image-1.png)
 
-Hal Finney described this attack in 2011 on the BitcoinTalk forum. It differs from the 51% attack because it does not require a majority of the computing power: the attacker only needs to find one block, even with a modest hashrate. In return, its window of execution is narrow, and it only works against merchants who accept payments without waiting for a confirmation.
+Hal Finney described this attack in 2011 on the BitcoinTalk forum. It differs from the 51% attack because it does not require a majority of the computing power: the attacker only needs to find one block, even with a modest hashrate. The trade-off is that its window of execution is narrow and that it only works against merchants who accept payments without waiting for a confirmation.

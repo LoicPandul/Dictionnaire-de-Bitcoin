@@ -4,4 +4,4 @@ Cryptocurrency system resulting from a hard fork of Bitcoin Cash (BCH), itself a
 
 Bitcoin SV differs from Bitcoin Cash, and even more from Bitcoin, in the size of its blocks: limited to 128 MB at the time of the fork, it has had no cap set by the protocol since February 2020, and each miner sets their own. This feature is meant to align with what its supporters consider to be Satoshi Nakamoto's original vision for Bitcoin.
 
-![Logo of Bitcoin SV, the fork of Bitcoin Cash that appeared on November 15, 2018, after block 556,766, around Craig Wright.](../../../fr/b/bsv-bitcoin-satoshi-vision/assets/image-1.png)
+![Logo of Bitcoin SV, the fork of Bitcoin Cash that emerged around Craig Wright on November 15, 2018, after block 556,766.](../../../fr/b/bsv-bitcoin-satoshi-vision/assets/image-1.png)

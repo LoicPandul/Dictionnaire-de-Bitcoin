@@ -1,4 +1,4 @@
-Cryptographic accumulator, a method for proving that a given piece of information belongs to a larger set. It is a data structure that makes it easier to verify information in a compact format. In the Bitcoin system, Merkle trees are used to group and condense the transactions of a block into a single hash, called the Merkle root. Each transaction is hashed, then adjacent hashes are hashed together hierarchically until the Merkle root is obtained.
+Cryptographic accumulator, a method for proving that a given piece of information belongs to a larger set. It is a data structure that makes it easier to verify information in a compact format. In the Bitcoin system, Merkle trees are used to group and condense the transactions of a block into a single hash, called the Merkle root (or "root hash"). Each transaction is hashed, then adjacent hashes are hashed together hierarchically until the Merkle root is obtained.
 
 ![Merkle tree of eight transactions: each transaction is hashed, then the hashes are combined in pairs, level by level, up to the Merkle root recorded in the block header.](./assets/image-1.png)
 

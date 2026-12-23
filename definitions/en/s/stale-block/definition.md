@@ -3,7 +3,7 @@ Block without a child: a valid block, but excluded from Bitcoin's main chain. It
 * Each one broadcasts its block to the network of Bitcoin nodes. Each node now has two blocks at the same height. There are therefore two valid chains;
 * Miners keep searching for proofs of work for the next blocks, but to do so, they must choose either `Block A` or `Block B` to mine on top of;
 * A miner eventually finds a valid block on top of `Block B`. It is called `Block B+1`;
-* It broadcasts `Block B+1` to the nodes of the network;
+* The miner broadcasts `Block B+1` to the nodes of the network;
 * Since nodes follow the chain with the most accumulated work, they conclude that `Chain B` is the one to follow;
 * They abandon `Block A`, which is no longer part of the main chain. It has therefore become a stale block.
 

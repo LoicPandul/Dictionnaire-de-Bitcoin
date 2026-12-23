@@ -4,4 +4,4 @@ In 2014, with Pedro Moreno-Sanchez and Aniket Kate, he published *CoinShuffle*, 
 
 In Bitcoin Core, he has 11 commits between 2018 and 2025. Two simplify the v2 transport in September 2023: one removes the garbage authentication packet from the handshake, the other simplifies the receive logic. Another updates the BIP-0324 test vectors in October 2025.
 
-All three BIPs have Deployed status as of October 24, 2026.
+All three BIPs have `Deployed` status as of October 24, 2026.

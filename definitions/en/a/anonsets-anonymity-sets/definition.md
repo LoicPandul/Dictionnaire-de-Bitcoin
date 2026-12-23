@@ -1,4 +1,4 @@
-Indicators used to assess the degree of privacy of a particular UTXO. More precisely, they measure the number of indistinguishable UTXOs within the set that includes the coin under study. Since a group of identical UTXOs is needed, anonsets are generally calculated within a series of coinjoins. Where relevant, they make it possible to judge the quality of coinjoins. A large anonset means a higher level of anonymity, because it becomes difficult to single out a specific UTXO within the set. Two types of anonsets exist:
+Indicators used to assess the degree of privacy of a particular UTXO. More precisely, they measure the number of indistinguishable UTXOs within the set that includes the coin under study. Since a group of identical UTXOs is needed, anonsets are generally calculated within a coinjoin cycle. Where relevant, they make it possible to judge the quality of coinjoins. A large anonset means a higher level of anonymity, because it becomes difficult to single out a specific UTXO within the set. Two types of anonsets exist:
 * The forward anonymity set;
 * The backward anonymity set.
 

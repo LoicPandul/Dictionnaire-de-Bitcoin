@@ -1,1 +1,1 @@
-Acronym for *Bitcoin Improvement Proposal*. Formal document proposing an improvement, a specification, or information about Bitcoin, which allows structured debate in the absence of a central authority.
+Acronym for *Bitcoin Improvement Proposal*. Formal document that proposes an improvement, a specification, or information about Bitcoin, so that it can be debated in a structured way in the absence of a central authority.

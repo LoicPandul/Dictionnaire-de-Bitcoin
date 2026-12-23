@@ -2,4 +2,4 @@ Secondary wallet designed to provide plausible deniability under physical coerci
 
 The duress wallet is derived from a seed or a derivation path distinct from the main wallet's. Its interface and behavior are identical, which makes the two impossible to tell apart. On some signing devices such as the Coldcard, this feature relies on a dedicated PIN; on other devices, the BIP-0039 passphrase plays a similar role by giving access to an entirely different wallet depending on the passphrase entered.
 
-The principle assumes keeping a credible balance in the duress wallet so that the decoy is convincing.
+The principle requires keeping a credible balance in the duress wallet so that the decoy is convincing.

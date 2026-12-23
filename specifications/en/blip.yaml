@@ -3,9 +3,9 @@
 
 entries:
   - id: "bLIP-0001"
-    summary: "Founding document that defines what a bLIP is and how to move one forward, from a draft discussed on the lightning-dev list to the Proposed, Active, or Final statuses. It also draws the line between bLIPs and BOLTs: a feature meant to become universal on the Lightning Network must go through a BOLT."
+    summary: "Founding document that defines what a bLIP is and how to move one forward, from a draft discussed on the lightning-dev list to the `Proposed`, `Active`, or `Final` statuses. It also draws the line between bLIPs and BOLTs: a feature meant to become universal on the Lightning Network must go through a BOLT."
     source_hash: "589b99d880365f8d"
-    translation_hash: "a990dddfea3a8544"
+    translation_hash: "b37984a3ca9029fc"
   - id: "bLIP-0002"
     summary: "Registry of the values reserved by bLIPs: feature bits above 255, message types between 32,768 and 65,535, and TLV fields added to BOLT messages and onion messages. It prevents two unrelated bLIPs from using the same value, which could split the network in two."
     source_hash: "1ce54bc99bf5725d"

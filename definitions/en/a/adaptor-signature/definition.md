@@ -24,4 +24,4 @@ $$t = (s_B' + t) - s_B' = s_B - s_B'$$
 * This secret $t$ was the only piece Bob was missing to produce the valid signature $s_A$ from Alice's adaptor signature $s_A'$, which will authorize the transaction $m_A$ that sends 1 BTC from Alice to Bob. He computes $s_A$ and in turn broadcasts the transaction $m_A$: $$s_A = s_A' + t$$
 $$(s_A' + t) \cdot G = N_A + T + H(N_A + T \parallel P_A \parallel m_A) \cdot P_A$$
 
-This example is simplified: as it stands, Alice could still double spend the BTC promised to Bob after collecting his. In practice, each party therefore first locks their funds in a 2-of-2 multisig, with a refund available after a timelock.
+This example is simplified: as it stands, Alice could still spend the BTC promised to Bob elsewhere after collecting his. In practice, each party therefore first locks their funds in a 2-of-2 multisig, with a refund available after a timelock.

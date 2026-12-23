@@ -1,1 +1,1 @@
-4-byte field of the block header that encodes the difficulty target in compact form, which the block hash must not exceed for the block to be valid.
+4-byte field of the block header that encodes in compact form the difficulty target, which the block hash must not exceed for the block to be valid.

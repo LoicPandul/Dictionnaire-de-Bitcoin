@@ -1,1 +1,1 @@
-Static list of public Bitcoin nodes hardcoded in Bitcoin Core. A new node connects to it to get its first peer addresses if it still has none after 60 seconds, for example when the DNS seeds do not respond.
+Static list of public Bitcoin nodes hardcoded in Bitcoin Core. A new node connects to these nodes to get its first peer addresses if it still has none after 60 seconds, for example when the DNS seeds do not respond.

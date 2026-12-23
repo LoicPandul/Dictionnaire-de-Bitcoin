@@ -1,8 +1,8 @@
 Merkle tree that gathers the alternative scripts of a Taproot (P2TR) output and whose root is committed to in the output key. It is the form that the idea of MAST takes in BIP-0341.
 
-Each leaf (tapleaf) associates a script with a leaf version, a byte that designates the rules to apply to it. In December 2026, the only version in force is `0xc0`, that of Tapscript. The others are reserved for future soft forks.
+Each leaf (tapleaf) associates a script with a leaf version, a byte that designates the rules to apply to that script. As of December 2026, the only version in force is `0xc0`, that of Tapscript. The others are reserved for future soft forks.
 
-The wallet first computes the `TapLeaf` tagged hash of each leaf, from its version and its script. It then combines the hashes in pairs with the `TapBranch` hash, after sorting them, until it obtains the root. Thanks to this sorting, the proof for a leaf does not need to indicate on which side each sibling node is.
+The wallet first computes the `TapLeaf` tagged hash of each leaf, from its version and its script. It then sorts the hashes and combines them in pairs using the `TapBranch` hash, until it obtains the root. Thanks to this sorting, the proof for a leaf does not need to indicate on which side each sibling node is.
 
 Take three scripts, A, B, and C. Alice expects to use A most often: she places it at depth 1, then B and C at depth 2, under a common node. Spending with A requires providing a single 32-byte hash, against two for B or C. The tree therefore does not need to be balanced, and BIP-0341 suggests a Huffman tree when the probabilities are known. The depth is limited to 128.
 

@@ -1,1 +1,1 @@
-Incomplete signature tied to a secret, which becomes valid once combined with that secret and reveals it as soon as the valid signature is published. It makes atomic swaps possible between two parties who do not trust each other.
+Incomplete signature tied to a secret, which becomes valid once combined with that secret and reveals it as soon as the valid signature is published. It makes exchanges between mutually distrusting parties atomic, as in an atomic swap.

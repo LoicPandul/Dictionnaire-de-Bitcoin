@@ -1,1 +1,1 @@
-Lightning channel design in which commitment transactions carry no predetermined fee: whoever broadcasts one adds the fee through a child transaction.
+Type of Lightning channel whose commitment transactions set no fee in advance: a child transaction supplies it at broadcast time.

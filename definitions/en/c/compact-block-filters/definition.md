@@ -4,4 +4,4 @@ Mechanism that lets light clients check whether a block contains transactions re
 
 The filters are built according to BIP-0158 using Golomb-coded sets (GCS), a probabilistic structure more compact than Bloom filters. The peer-to-peer distribution protocol is defined in BIP-0157, which introduces dedicated messages (`getcfilters`, `cfilter`, `getcfheaders`...) as well as a system of chained headers for verifying the authenticity of the filters received. A client with at least one honest peer can thus detect any invalid filter.
 
-This mechanism offers better privacy, since blocks can be downloaded from any source, and reduces the computational load on full nodes. In return, the bandwidth consumed in normal operation is higher than with BIP-0037.
+This mechanism offers better privacy, since blocks can be downloaded from any source, and reduces the computational load on full nodes. The trade-off is that the bandwidth consumed in normal operation is higher than with BIP-0037.

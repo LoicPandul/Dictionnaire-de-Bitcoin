@@ -1,1 +1,1 @@
-Person who takes part in the development of Bitcoin Core by writing, reviewing, or testing code, without the power to merge changes like a maintainer. Anyone can become one, with no nomination or formal approval.
+Person who takes part in the development of Bitcoin Core by writing, reviewing, or testing code, without a maintainer's power to merge changes. Anyone can become a contributor, with no appointment or formal approval.

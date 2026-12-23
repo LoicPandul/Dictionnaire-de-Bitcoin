@@ -4,7 +4,7 @@ Let's take the example of a hypothetical Bitcoin hard fork named "BitcoinBis". I
 
 ![After the split between Bitcoin and BitcoinBis, the baker copies Alice's payment and rebroadcasts it on BitcoinBis, where the same transaction remains valid.](./assets/image-1.png)
 
-This type of attack can only occur when the blockchain splits into 2 independent chains that persist over time. Typically, this happens with a hard fork. For a replay attack to be possible, the 2 blockchains must share a common history, and the duplicated transaction must spend as inputs UTXOs created by earlier transactions that took place before the two chains split, or by earlier transactions that were themselves already replayed in a previous replay attack.
+This type of attack can only occur when the blockchain splits into 2 independent chains that persist over time. Typically, this can happen with a hard fork. For a replay attack to be possible, the 2 blockchains must share a common history, and the duplicated transaction must spend as inputs UTXOs created by earlier transactions that took place before the two chains split, or by earlier transactions that were themselves already replayed in a previous replay attack.
 
 More generally, in computing, a replay attack consists of intercepting and reusing valid data to fool a system by repeating the original transmission. This can sometimes lead to identity spoofing on a network.
 

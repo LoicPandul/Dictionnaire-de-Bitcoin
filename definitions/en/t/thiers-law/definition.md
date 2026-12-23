@@ -2,4 +2,4 @@ Economic principle that is the inverse of Gresham's law, stating that "good mone
 
 Thiers' law is observed mainly in situations of hyperinflation. When a national currency collapses, the laws imposing its legal tender status become ineffective: merchants demand to be paid in foreign currencies or in tangible goods. Historical examples include Zimbabwe, where the US dollar replaced the Zimbabwean dollar when the country dollarized in 2009, and Weimar Germany, where the mark collapsed in 1923 to the point that trade was conducted in foreign currencies or by barter.
 
-Some bitcoiners invoke Thiers' law to argue that Bitcoin could gradually establish itself as a medium of exchange in economies where the national currency is heavily depreciated, going beyond its role as a store of value.
+Some bitcoiners invoke Thiers' law to argue that Bitcoin could gradually establish itself as a medium of exchange in economies where the national currency is heavily depreciated, going beyond the role of a mere store of value.

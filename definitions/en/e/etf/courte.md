@@ -1,1 +1,1 @@
-*Exchange-Traded Fund*, an investment vehicle that trades on a stock market like a share and tracks an asset. Spot Bitcoin ETFs, authorized in the United States in January 2024, give exposure to the bitcoin price without holding the asset directly.
+*Exchange-Traded Fund*, an exchange-listed fund that tracks an asset. Spot Bitcoin ETFs, authorized in the United States in January 2024, give exposure to the bitcoin price without holding the asset directly.

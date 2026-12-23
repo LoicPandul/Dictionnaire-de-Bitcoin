@@ -4,4 +4,4 @@ The payer computes their route from the graph of public channels, where a privat
 
 Privacy suffers: anyone who reads the invoice learns Carol's key, her entry point, and the existence of the channel. The real `short_channel_id` also designates the funding output on the blockchain. An alias (`option_scid_alias`) replaces it with an identifier unrelated to that output. JIT channels also use a routing hint, with a temporary identifier.
 
-BOLT-12 relies on a different technique: its invoice provides blinded paths (`invoice_paths`), which lead to the recipient without disclosing the last channels. bLIP-0039, still a draft, proposes adding them to BOLT-11 invoices.
+BOLT-12 relies on a different technique: its invoice provides blinded paths (`invoice_paths`), which lead to the recipient without disclosing the last channels. bLIP-0039, still a draft, proposes adding blinded paths to BOLT-11 invoices.

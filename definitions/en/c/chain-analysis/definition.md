@@ -7,4 +7,4 @@ One of the goals of chain analysis is to group various activities on Bitcoin in 
 * Heuristics internal to the transaction;
 * Heuristics external to the transaction.
 
-Note that the first two heuristics on Bitcoin were formulated by Satoshi Nakamoto himself. He sets them out in section 10 of the white paper. It is interesting to observe that these two heuristics still hold a prominent place in chain analysis today. They are the common-input-ownership heuristic (CIOH) and address reuse.
+Note that the first two heuristics on Bitcoin were formulated by Satoshi Nakamoto himself. He sets them out in section 10 of the white paper. It is interesting to observe that these two heuristics still hold a preeminent place in chain analysis today. They are the common-input-ownership heuristic (CIOH) and address reuse.

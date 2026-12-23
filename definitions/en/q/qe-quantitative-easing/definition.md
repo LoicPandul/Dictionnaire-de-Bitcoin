@@ -2,4 +2,4 @@ Unconventional monetary policy in which a central bank massively buys financial 
 
 QE was widely deployed by the major central banks starting with the 2008 financial crisis. The US Federal Reserve (Fed), the European Central Bank (ECB), and the Bank of Japan (BoJ) ran successive programs that considerably inflated the size of their balance sheets. This monetary expansion is criticized for its redistributive effects: by pushing up the price of financial assets (stocks, bonds, real estate), QE benefits the holders of these assets more than the real economy, which illustrates the Cantillon effect.
 
-In the Bitcoin community, quantitative easing is often cited as one of the fundamental motivations for adopting BTC. Faced with a money creation perceived as unlimited and discretionary, Bitcoin offers a transparent and immutable monetary policy, with issuance capped at 21 million units.
+In the Bitcoin community, quantitative easing is often cited as one of the fundamental motivations for adopting BTC. Faced with money creation perceived as unlimited and discretionary, Bitcoin offers a transparent and immutable monetary policy, with issuance capped at 21 million units.

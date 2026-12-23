@@ -4,6 +4,6 @@ Without it, Alice could pay herself out of round hundreds of times, refresh all 
 
 The payment is therefore made in two steps: the checkpoint transaction spends the VTXO, then a second transaction spends the checkpoint output and creates the new VTXOs. This output keeps a path cosigned by the user and the server, through which the already signed payment goes, and adds a path that the server can take on its own later. Faced with Alice's exit, the server publishes only the checkpoint. Alice can no longer take back her old VTXO, and the recipients of the payment keep their transactions.
 
-The forms differ. Bark creates a separate checkpoint output for the recipient and for the change, which the server can sweep on its own at expiry. arkd builds for each spent VTXO a checkpoint with a single value-bearing output, which the server can take back after a relative delay of about seven days on Ark Labs' main server in December 2026. In both cases, each out-of-round payment lengthens the path of a unilateral exit by two transactions.
+The forms differ. Bark creates separate checkpoint outputs for the recipient and for the change, and the server can sweep them on its own at expiry. arkd builds for each spent VTXO a checkpoint with a single value-bearing output, which the server can take back after a relative delay of about seven days on Ark Labs' main server in December 2026. In both cases, each out-of-round payment lengthens the path of a unilateral exit by two transactions.
 
 *It is unrelated to the checkpoints formerly hardcoded in Bitcoin Core.*

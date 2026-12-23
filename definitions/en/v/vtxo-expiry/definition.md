@@ -6,4 +6,4 @@ An out-of-round payment does not push the date back. If Alice pays Bob fifteen d
 
 After expiry, recovery depends on the server and no longer on Bitcoin. A cooperative Bark server still agrees to refresh the VTXO, offboard it on-chain, or spend it on Lightning, but not to transfer it on Ark. Arkade allows it to be recovered through a new batch swap.
 
-The duration is an operator parameter. In December 2026, Second's server grants 28 days to VTXOs resulting from a refresh and one to three days to those received over Lightning, and the batches of Ark Labs' main server last about 30 days.
+The duration is an operator parameter. As of December 2026, Second's server grants 28 days to VTXOs resulting from a refresh and one to three days to those received over Lightning, and the batches of Ark Labs' main server last about 30 days.

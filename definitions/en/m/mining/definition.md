@@ -4,4 +4,4 @@ In practice, mining is the search for a value that, once passed through a hash f
 
 ![The miner hashes the block header with SHA256d, compares the hash to the target and, as long as it exceeds the target, increments the nonce and starts over.](./assets/image-1.png)
 
-This work is rewarded for each valid block found. The winning miner collects a monetary reward made up of the block subsidy (the creation of new bitcoin out of thin air) and the transaction fees. Today, the proof-of-work difficulty on Bitcoin is such that mining requires a great deal of computing power to win blocks. As a result, a miner often needs specialized chips designed to run `SHA256d`, called ASICs, and has to join mining pools.
+This work is rewarded for each valid block found. The winning miner collects a monetary reward made up of the block subsidy (the creation of new bitcoin out of thin air) and the transaction fees. Today, the proof-of-work difficulty on Bitcoin is such that mining requires a great deal of computing power to win blocks. As a result, it is often necessary to have specialized chips designed to run `SHA256d`, called ASICs, and to join mining pools.

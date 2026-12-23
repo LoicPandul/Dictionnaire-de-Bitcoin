@@ -1,1 +1,1 @@
-4-byte constant placed at the start of every message of the original P2P transport between Bitcoin nodes, which indicates the network concerned (mainnet, testnet, regtest) and helps pick messages out of the data stream.
+4-byte constant that is placed at the start of every message of the original P2P transport between Bitcoin nodes, indicates the network concerned (mainnet, testnet, regtest), and helps pick messages out of the data stream.

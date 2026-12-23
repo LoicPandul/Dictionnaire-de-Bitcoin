@@ -2,4 +2,4 @@ Service hosted on the Tor network, accessible only through a `.onion` address, w
 
 An onion service works by publishing introduction points in the distributed hash table of the Tor network. The client then chooses a rendezvous point and communicates it to the service via an introduction point. The client and the server each build a Tor circuit to this rendezvous point, in order to establish a mutual connection without any data passing in the clear over the internet.
 
-In the context of Bitcoin, many Bitcoin Core and Lightning nodes expose an onion service to accept incoming connections anonymously. This lets a node operator take part in the P2P network without revealing their IP address or location, which strengthens the censorship resistance and privacy of the infrastructure.
+In the context of Bitcoin, many Bitcoin Core and Lightning nodes expose an onion service to accept inbound connections anonymously. This lets a node operator take part in the P2P network without revealing their IP address or location, which strengthens the censorship resistance and privacy of the infrastructure.

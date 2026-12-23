@@ -6,6 +6,6 @@ Bitcoin Core integrated build instructions for the Gitian tool as early as 2011,
 
 For each release, several people build the software on their own, compute the hashes of the resulting files, sign them with their PGP key, and publish them in the guix.sigs repository. Take an example. Alice and Bob obtain the same hash without having coordinated. If the file that Charlie downloads has a different one, Charlie knows not to run it.
 
-Hardware wallet manufacturers, such as Coldcard and Passport, also document how to rebuild their firmware, the result of which must match the published file, apart from the signature. A match says nothing, however, about the quality of the code: a flaw present in the sources ends up in the binary.
+Some hardware wallet manufacturers, such as Coldcard and Passport, also document how to rebuild their firmware, and the result must match the published file, apart from the signature. A match says nothing, however, about the quality of the code: a flaw present in the sources ends up in the binary.
 
 *They are also called deterministic builds.*

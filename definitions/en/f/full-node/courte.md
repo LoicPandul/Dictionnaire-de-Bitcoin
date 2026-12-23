@@ -1,1 +1,1 @@
-Node that downloads and validates all blocks and all transactions by itself since the genesis block, according to the consensus rules, which avoids trusting a third party.
+Node that itself downloads and validates all blocks and all transactions since the genesis block, according to the consensus rules, which removes the need to trust a third party.

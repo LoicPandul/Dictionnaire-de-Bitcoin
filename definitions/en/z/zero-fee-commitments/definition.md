@@ -6,6 +6,6 @@ Suppose Alice closes the channel without Bob's consent. She broadcasts her commi
 
 Each node must therefore keep some on-chain bitcoin to pay for this child, and broadcasting requires nodes that relay these formats, such as Bitcoin Core from version 29.0 onwards. The maximum size of TRUC transactions also limits to 114 the number of HTLCs that each peer accepts.
 
-The specification was merged on May 4, 2026. LDK, since version 0.2, and Eclair, since version 0.14.0 and on an experimental basis, support this channel type, disabled by default in December 2026.
+The specification was merged on May 4, 2026. LDK, since version 0.2, and Eclair, since version 0.14.0 and on an experimental basis, have supported this channel type, disabled by default as of December 2026.
 
 *The abbreviation 0FC is also used.*

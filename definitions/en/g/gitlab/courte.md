@@ -1,1 +1,1 @@
-Source code hosting platform built on Git and the main alternative to GitHub, which can also be self-hosted. It is used to track code changes and collaborate between developers.
+Source code hosting platform built on Git. The main alternative to GitHub, it can also be self-hosted, and developers use it to track code changes and collaborate.

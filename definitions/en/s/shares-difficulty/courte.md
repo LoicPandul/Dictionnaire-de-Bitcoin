@@ -1,1 +1,1 @@
-Difficulty target, easier than Bitcoin's, that a mining pool assigns to each miner to qualify their shares. Adjusted to computing power, it measures each miner's hashrate and serves to split the rewards.
+Difficulty target, easier than Bitcoin's, that a mining pool assigns to each miner to determine which hashes count as shares. Adjusted to computing power, it makes it possible to measure each miner's hashrate and split the rewards.

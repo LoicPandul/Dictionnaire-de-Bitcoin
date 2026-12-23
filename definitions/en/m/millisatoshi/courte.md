@@ -1,1 +1,1 @@
-Subunit equal to one thousandth of a satoshi, which does not exist on the Bitcoin blockchain but is the Lightning Network's unit of account for payments and routing fees.
+Subunit equal to one thousandth of a satoshi. This subunit does not exist on the Bitcoin blockchain but serves as the Lightning Network's unit of account for payments and for calculating routing fees.

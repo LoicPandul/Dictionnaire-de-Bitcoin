@@ -1,1 +1,1 @@
-Saying that whoever does not hold the private keys does not truly control the bitcoin. It urges self-custody rather than leaving funds with a third party.
+Maxim according to which one controls bitcoin only if one holds the private keys that make it possible to spend it. It urges self-custody rather than leaving funds with a third party.

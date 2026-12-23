@@ -1,1 +1,1 @@
-Bitcoin Core file that stored the private key of a Tor v2 hidden service for the `-listenonion` option, abandoned since version 0.21.0 in favor of Tor v3.
+Bitcoin Core file that stored the private key of a Tor v2 hidden service for the `-listenonion` option, abandoned as of version 0.21.0 in favor of Tor v3.

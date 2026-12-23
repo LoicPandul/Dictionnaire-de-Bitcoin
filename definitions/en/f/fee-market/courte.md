@@ -1,1 +1,1 @@
-Competition between Bitcoin users for scarce block space, conducted through the fees they offer. Miners favor the highest fee rates, so the price climbs as demand grows.
+Ongoing auction in which Bitcoin users compete for the limited space in blocks. Miners first pick the transactions that pay the most per unit of size, and the price rises with demand.

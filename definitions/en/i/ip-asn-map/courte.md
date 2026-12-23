@@ -1,1 +1,1 @@
-Default name, up to Bitcoin Core 30, of the ASMAP file, a table from IP addresses to autonomous system numbers (ASNs). It groups peers by network operator rather than by IP prefix, to counter attacks such as Erebus.
+Default name, up to Bitcoin Core 30, of the ASMAP file, a table mapping IP addresses to autonomous system numbers (ASNs). It groups peers by network operator rather than by IP prefix, to counter attacks such as Erebus.

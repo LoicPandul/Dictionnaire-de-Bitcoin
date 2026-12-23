@@ -1,4 +1,4 @@
-High-level, user-oriented language for simply specifying the conditions under which a UTXO can be unlocked, within Miniscript. A policy is an abstract description of spending rules. It can then be compiled into miniscript, which maps one-to-one onto operations of Bitcoin's native script language.
+High-level, user-oriented language, used with Miniscript, that provides a simple way to specify the conditions under which a UTXO can be unlocked. A policy is an abstract description of spending rules. It can then be compiled into miniscript, which maps one-to-one onto operations of Bitcoin's native script language.
 
 ![The policy compiles into miniscript, in one direction only, then miniscript and native Bitcoin script translate into each other, fragment by fragment.](./assets/image-1.png)
 

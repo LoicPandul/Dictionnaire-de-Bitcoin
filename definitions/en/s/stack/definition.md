@@ -1,4 +1,4 @@
-LIFO (Last In, First Out) data structure that stores temporary elements during script execution, in the language used to set spending conditions on Bitcoin UTXOs. Script operations manipulate this stack, where elements can be added (push) or removed (pop). Scripts use it to evaluate expressions, store temporary variables, and handle conditions.
+LIFO (Last In, First Out) data structure that stores temporary elements during script execution, in Script, the language used to set spending conditions on Bitcoin UTXOs. Script operations manipulate this stack, where elements can be added (push) or removed (pop). Scripts use it to evaluate expressions, store temporary variables, and handle conditions.
 
 ![A script stack: push places each element on top, pop always removes the last one placed, so elements come out in the reverse order of their entry.](./assets/image-1.png)
 

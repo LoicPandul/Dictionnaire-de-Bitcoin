@@ -1,1 +1,1 @@
-Lightning protocol message exchanged at every channel update, which revokes the old commitment transaction by delivering the secret behind its revocation key and acknowledges the new state. Only the latest state can then be published safely.
+Lightning protocol message, exchanged at every channel update, that revokes the old commitment transaction by delivering the secret behind its revocation key and acknowledges the new state. Only the latest state can then be published safely.

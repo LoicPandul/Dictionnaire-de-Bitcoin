@@ -4,4 +4,4 @@ Mining pools are designed to reduce this variance. By pooling the computing powe
 
 ![Over a year, a solo miner earns revenue as one rare large payout, a 3.125 BTC block, whereas the same miner in a pool receives about 0.26 BTC every month, for the same average revenue.](./assets/image-1.png)
 
-Variance is an inherent flaw of Bitcoin's proof-of-work mechanism that pushes mining toward pooling.
+Variance is an inherent flaw of Bitcoin's proof-of-work mechanism, and this flaw pushes mining toward pooling.

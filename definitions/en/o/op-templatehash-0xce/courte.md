@@ -1,1 +1,1 @@
-Proposed Tapscript opcode (BIP-0446) that places a hash of the spending transaction on the stack. It would make it possible to fix that transaction in advance and, with `OP_CHECKSIGFROMSTACK`, to create rebindable signatures.
+Proposed Tapscript opcode (BIP-0446) that places a hash of the spending transaction on the stack. It would make it possible to lock in that transaction in advance and, with `OP_CHECKSIGFROMSTACK`, to create rebindable signatures.

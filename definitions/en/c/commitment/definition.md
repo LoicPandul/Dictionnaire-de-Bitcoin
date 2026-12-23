@@ -1,4 +1,4 @@
-Mathematical object (in the cryptographic sense), written $C$, derived deterministically from an operation on structured data $m$ (the message) and a random value $r$. It is written:
+In the cryptographic sense, a mathematical object, written $C$, derived deterministically from an operation on structured data $m$ (the message) and a random value $r$. It is written:
 $$
 C\ =\ commit(m,\ r)
 $$

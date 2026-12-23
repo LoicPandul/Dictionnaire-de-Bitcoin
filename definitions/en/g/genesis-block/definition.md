@@ -4,7 +4,7 @@ First block of the Bitcoin system. It marks the concrete launch of Bitcoin. The 
 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
 ```
 
-This block contains only one coinbase transaction, which generates 50 bitcoin as a reward for the miner (in this case, Satoshi Nakamoto himself). The block includes a message embedded in the coinbase transaction:
+This block contains only a coinbase transaction, which generates 50 bitcoin as a reward for the miner (in this case, Satoshi Nakamoto himself). The block includes a message embedded in the coinbase transaction:
 
 ```text
 The Times 03/Jan/2009 Chancellor on brink of second bailout for banks

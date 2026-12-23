@@ -10,4 +10,4 @@ Bitcoin transaction in its serialized binary form, whether or not it has been si
 
 What is called a "raw transaction" is the raw data that is passed twice through the `SHA256` hash function to generate the transaction's `txid`. For SegWit transactions, only the original serialization (without the marker, the flag, and the witness) is used to compute the `txid`. The `txid` is then used in the block's Merkle tree to integrate the transaction into the blockchain.
 
-*This concept is also sometimes called "serialized transaction."*
+*This concept is also sometimes called "serialized transaction".*

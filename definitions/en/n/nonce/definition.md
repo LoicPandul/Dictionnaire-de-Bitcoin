@@ -1,4 +1,4 @@
-Number used only once, then replaced. It is often random or pseudorandom. It is used in various cryptographic protocols to guarantee the security of the process. For example, the ECDSA signatures used within the Bitcoin protocol involve the use of a nonce. This means that this number must be new for each signature. If it is not, the private key used can be computed by comparing two signatures that use the same nonce.
+In computing, a number used only once, then replaced. It is often random or pseudorandom. It is used in various cryptographic protocols to guarantee the security of the process. For example, the ECDSA signatures used within the Bitcoin protocol involve the use of a nonce. This means that this number must be new for each signature. If it is not, the private key used can be computed by comparing two signatures that use the same nonce.
 
 ![Two ECDSA signatures produced with two different nonces reveal nothing about the private key; produced with the same nonce, they share the same r value and are enough to compute the private key.](./assets/image-1.png)
 

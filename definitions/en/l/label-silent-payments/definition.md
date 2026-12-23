@@ -10,7 +10,7 @@ $$B\ =\ B_{scan}\ \Vert\ B_1$$
 Labels start at $1$ because label $0$ is reserved for change. Alice, who wants to send bitcoin to the labeled static address provided by Bob, derives the one-time payment address $P_0$ using the new $B_1$ in place of $B_{spend}$:
 $$P_0\ =\ B_1\ +\ hash(inputHash \cdot a \cdot B_{scan}\ \Vert\ 0) \cdot G$$
 
-In fact, Alice does not even need to know that Bob has a labeled address: she simply uses the second part of the static address he gave her, which here is the value $B_1$ rather than $B_{spend}$. To scan for payments, Bob always uses the value of his initial static address with $B_{spend}$, as follows:
+In fact, Alice does not necessarily even know that Bob has a labeled address, because she simply uses the second part of the static address he gave her, which here is the value $B_1$ rather than $B_{spend}$. To scan for payments, Bob always uses the value of his initial static address with $B_{spend}$, as follows:
 $$P_0\ =\ B_{spend}\ +\ hash(inputHash \cdot b_{scan} \cdot A\ \Vert\ 0) \cdot G$$
 
 He then subtracts the value he finds for $P_0$ from each output, one by one. Next, he checks whether one of the results of these subtractions matches the value of one of the labels used in his wallet. If there is a match, for example for output #4 with label $1$, that output is a Silent Payment associated with his labeled static address $B_1$:

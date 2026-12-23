@@ -1,1 +1,1 @@
-Optional Bitcoin Core mode that broadcasts a submitted transaction over brief Tor or I2P connections, so that its node of origin stays hidden.
+Bitcoin Core broadcast mode that sends a transaction through short-lived connections going over Tor or I2P, in order to hide the node it comes from.

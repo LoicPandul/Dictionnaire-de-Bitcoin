@@ -1,1 +1,1 @@
-Acronym for *Virtual Transaction Output*. Virtual portion of a UTXO shared among several users in the Ark protocol, managed by an Ark Service Provider, which its holder can convert into a regular UTXO through a unilateral exit before it expires.
+Acronym for *Virtual Transaction Output*: virtual portion of a UTXO shared among several users in the Ark protocol, managed by an Ark Service Provider. Its holder can convert it into a regular UTXO through a unilateral exit before it expires.

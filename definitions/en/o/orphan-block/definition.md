@@ -1,4 +1,4 @@
-Block received by a node that has not yet acquired its parent block, that is, the previous one in the chain, in the theoretical sense of the term. Older versions of Bitcoin Core kept it aside while waiting for the parent; since version 0.10, which downloads headers first, the node rejects this block (`prev-blk-not-found`).
+In theory, a block received by a node that has not yet acquired its parent block, that is, the previous one in the chain. Older versions of Bitcoin Core kept it aside while waiting for the parent; since version 0.10, which downloads headers first, the node rejects this block (`prev-blk-not-found`).
 
 However, in common usage, the expression "orphan block" often refers to a block without a child: a valid block that is not retained in the main chain of Bitcoin. It occurs when two miners find a valid block at the same chain height within a short time and broadcast it on the network. Nodes eventually choose a single block to include in the chain, following the principle of the chain with the most accumulated work, which makes the other one "orphaned".
 
