@@ -80,7 +80,7 @@ entries:
     translation_hash: "3b29246f0ecfdb2e"
   - id: "BIP-0030"
     summary: "Consensus rule that forbids a block from containing a transaction whose ID matches that of an earlier transaction that is still partly unspent. This is how Pieter Wuille fixes an attack based on duplicate coinbases. The rule took effect on March 15, 2012, and was then extended to all blocks except the 2 historical cases at heights 91,842 and 91,880."
-    source_hash: "e449a2d8a7d2321c"
+    source_hash: "caee1a67d0f1e181"
     translation_hash: "45b015a8e1b16793"
   - id: "BIP-0031"
     summary: "The `pong` message of the peer-to-peer network. A node sends a `ping` with a random number (nonce), and its peer sends that number back in a `pong`, which makes it possible to detect a dead connection or an overloaded peer and to measure latency."
