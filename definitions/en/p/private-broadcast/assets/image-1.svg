@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><style>/* charte.css : rôles des schémas du Dictionnaire de Bitcoin 2027, en couleur et en noir et blanc.
+   Source : design/charte-2027.md, section 6 « Les schémas » (branche feat/couverture-2027,
+   commit 84e3e8f2, palette Mandarine, Forêt et Crête). Un schéma n'écrit aucune couleur en dur : il pose des classes de rôle, et la
+   classe `nb` sur &lt;html&gt; (ajoutée par rendre.mjs) bascule tout le schéma dans sa version imprimée. */
+
+
+
+
+
+
+
+svg {
+  --encre: #0B231D;          /* Encre : traits et textes */
+  --note: #4F5F58;           /* Écorce : annotations */
+  --sujet-fond: #FD550A;     /* Mandarine : LE sujet de la définition, un seul par schéma */
+  --sujet-texte: #0B231D;    /* Encre sur Mandarine, 5,09 : 1 */
+  --valeur-fond: #E0F354;    /* Crête */
+  --valeur-trait: #656D26;   /* Olive */
+  --secret-fond: #CCDFDA;    /* Forêt clair */
+  --secret-trait: #015D47;   /* Forêt */
+  --fond: #FFFFFF;
+}
+svg.nb {                    /* livre imprimé : N100, N12, N35 */
+  --encre: #000000;
+  --note: #000000;
+  --sujet-fond: #000000;
+  --sujet-texte: #FFFFFF;
+  --valeur-fond: #E0E0E0;
+  --valeur-trait: #000000;
+  --secret-fond: #A6A6A6;
+  --secret-trait: #000000;
+}
+
+html, body { margin: 0; background: var(--fond); }
+svg { display: block; background: var(--fond); }
+svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
+
+/* Textes : rien sous 30 px */
+.nom-sujet   { font-size: 36px; font-weight: 600; fill: var(--sujet-texte) !important; }
+.etiquette   { font-size: 32px; font-weight: 600; }
+.secondaire  { font-size: 30px; font-weight: 400; }
+.annotation  { font-size: 30px; font-weight: 400; font-style: italic; fill: var(--note) !important; }
+.mono        { font-family: "Atkinson Hyperlegible Mono", monospace !important; font-size: 30px; }
+.sur-sujet   { fill: var(--sujet-texte) !important; }   /* tout autre texte posé sur le sujet */
+
+/* Formes par rôle */
+.structure   { fill: var(--fond); stroke: var(--encre); stroke-width: 3; }                /* rectangle, angles vifs */
+.sujet       { fill: var(--sujet-fond); stroke: var(--sujet-fond); stroke-width: 3; }     /* garde la forme de son type */
+.valeur      { fill: var(--valeur-fond); stroke: var(--valeur-trait); stroke-width: 3; }  /* pilule : rx = hauteur / 2 */
+.secret      { fill: var(--secret-fond); stroke: var(--secret-trait); stroke-width: 3; }  /* rx = 8 */
+.acteur      { fill: var(--fond); stroke: var(--encre); stroke-width: 3; }                /* disque */
+.adversaire  { fill: url(#hachures); stroke: var(--encre); stroke-width: 3; }             /* hachures à 45° */
+.reserve     { fill: #FFFFFF; stroke: none; }        /* réserve blanche de 8 px sous un texte posé sur des hachures */
+
+/* Modificateur cumulable : hors chaîne (contour tireté, 3 px, motif 10 / 6) */
+.tirete      { stroke-dasharray: 10 6; }
+
+/* Traits */
+.flux        { fill: none; stroke: var(--encre); stroke-width: 5; marker-end: url(#tete-flux); }
+.lien        { fill: none; stroke: var(--encre); stroke-width: 3; marker-end: url(#tete-lien); }
+.hors-chaine { fill: none; stroke: var(--encre); stroke-width: 3; stroke-dasharray: 10 6; }
+.fleche-note { fill: none; stroke: var(--note); stroke-width: 2; marker-end: url(#tete-note); }
+.tete        { fill: var(--encre); }
+.tete-note   { fill: none; stroke: var(--note); stroke-width: 2; }
+.hachure     { stroke: var(--encre); stroke-width: 2; }
+
+/* styles propres au schéma */
+@page { size: 1280px 800px; margin: 0 } body { margin: 0 }</style>
+  <defs>
+    <marker id="tete-flux" viewBox="0 0 18 14" refX="17" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L18 7 L0 14 Z"/></marker>
+  </defs>
+  <g id="schema">
+        <g marker-end="url(#tete-flux)">
+      <path class="hors-chaine" d="M259 168 H476"/>
+      <path class="hors-chaine" d="M276 232 H476"/>
+      <path class="hors-chaine" d="M259 296 H476"/>
+      <path class="hors-chaine" d="M802 168 H1162"/>
+      <path class="hors-chaine" d="M802 232 H1042"/>
+      <path class="hors-chaine" d="M802 296 H922"/>
+    </g>
+    <rect class="sujet" x="480" y="112" width="320" height="240"/>
+    <text class="nom-sujet" x="640" y="226" text-anchor="middle">Tor or I2P</text>
+    <text class="secondaire sur-sujet" x="640" y="270" text-anchor="middle">hides the IP address</text>
+    <text class="etiquette" x="272" y="72">3 short-lived connections</text>
+
+        <circle class="acteur" cx="1200" cy="168" r="34"/>
+    <circle class="acteur" cx="1080" cy="232" r="34"/>
+    <circle class="acteur" cx="960" cy="296" r="34"/>
+    <text class="etiquette" x="1248" y="72" text-anchor="end">3 nodes</text>
+    <text class="annotation" x="1248" y="112" text-anchor="end">do not know the sender</text>
+
+        <path class="flux" d="M960 334 V506"/>
+    <path class="flux" d="M1080 270 V602"/>
+    <path class="flux" d="M1200 206 V698"/>
+    <path class="flux" d="M930 536 H806"/>
+    <path class="flux" d="M1050 632 H886"/>
+    <path class="flux" d="M1170 728 H1030"/>
+    <path class="flux" d="M746 536 H622"/>
+    <path class="flux" d="M826 632 H670"/>
+    <path class="flux" d="M610 632 H454"/>
+    <path class="flux" d="M394 632 H266"/>
+    <path class="flux" d="M833 652 L767 708"/>
+    <path class="flux" d="M617 652 L551 708"/>
+    <circle class="acteur" cx="960" cy="536" r="26"/>
+    <circle class="acteur" cx="1080" cy="632" r="26"/>
+    <circle class="acteur" cx="1200" cy="728" r="26"/>
+    <circle class="acteur" cx="776" cy="536" r="26"/>
+    <circle class="acteur" cx="592" cy="536" r="26"/>
+    <circle class="acteur" cx="856" cy="632" r="26"/>
+    <circle class="acteur" cx="640" cy="632" r="26"/>
+    <circle class="acteur" cx="424" cy="632" r="26"/>
+    <circle class="acteur" cx="1000" cy="728" r="26"/>
+    <circle class="acteur" cx="744" cy="728" r="26"/>
+    <circle class="acteur" cx="528" cy="728" r="26"/>
+    <text class="etiquette" x="560" y="456">Relayed node to node</text>
+
+        <path class="acteur" d="M88 604 V318"/>
+    <path class="acteur" d="M160 604 V344"/>
+    <path class="flux" d="M232 600 V322"/>
+    <circle class="acteur" cx="88" cy="632" r="30"/>
+    <circle class="acteur" cx="160" cy="632" r="30"/>
+    <circle class="acteur" cx="232" cy="632" r="30"/>
+    <text class="etiquette" x="56" y="712">Regular peers</text>
+    <text class="annotation" x="56" y="752">receive nothing at first</text>
+    <text class="etiquette" x="256" y="440">The transaction</text>
+    <text class="etiquette" x="256" y="478">comes back</text>
+    <text class="annotation" x="256" y="518">broadcast successful</text>
+
+    <circle class="acteur" cx="160" cy="232" r="112"/>
+    <text class="etiquette" x="160" y="226" text-anchor="middle">Alice's</text>
+    <text class="etiquette" x="160" y="264" text-anchor="middle">node</text>
+  </g>
+</svg>

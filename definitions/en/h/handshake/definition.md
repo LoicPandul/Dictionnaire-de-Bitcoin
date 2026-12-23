@@ -4,4 +4,6 @@ Take Alice's node connecting to Bob's. Alice sends a `version` message, which no
 
 Some features are negotiated between these two messages. `wtxidrelay` announces that transactions will be identified by their wtxid, and `sendaddrv2` that the node understands the `addrv2` address format. BIP-0434 adds a generic message, `feature`, meant for future additions, which Bitcoin Core has supported since version 32.1. With the encrypted P2P v2 transport, a key exchange precedes all these messages.
 
+![During the handshake, Alice and Bob exchange their version messages, then each announces their options before sending their own verack.](./assets/image-1.png)
+
 On Lightning, the term refers to the opening of the encrypted connection described in BOLT-08. Based on the Noise protocol, it takes place in three acts, after which the two nodes send each other an `init` message announcing the supported features.

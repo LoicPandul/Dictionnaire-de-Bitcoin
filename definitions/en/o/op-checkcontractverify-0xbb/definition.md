@@ -4,6 +4,8 @@ It relies on a simple construction. The contract is described by an x-only publi
 
 The opcode consumes five items: the data, the index of the targeted input or output, the key, the tree root, and a mode. The value `-1` makes it possible to reuse the internal key or the tree of the current input. The mode indicates whether an input or an output must be examined and, for an output, how to treat the amount: assign to it everything that remains of the input, deduct part of it, or ignore it.
 
+![OP_CCV computes the expected key from a key, data, and a tree root, then checks that it is identical to that of the targeted input or output, here output 0.](./assets/image-1.png)
+
 Take a vault, with which Alice imposes a delay on any withdrawal of her funds. To start a withdrawal, the script requires the created output to be a second contract, which imposes the wait, with the destination written into its data and the whole amount preserved. Once the delay has elapsed, this second contract reads the destination back. Imposing a complete final transaction, with several outputs for example, requires another mechanism, such as `OP_CHECKTEMPLATEVERIFY`. The fees must come from another input or go through an anchor output.
 
 Derived from the MATT proposal of 2022, BIP-0443 is in draft status in December 2026 and its activation mechanism remains to be defined. It occupies the same opcode as `OP_VAULT` (BIP-0345), a proposal now closed, with a more general purpose.

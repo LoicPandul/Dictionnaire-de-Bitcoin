@@ -4,4 +4,6 @@ In conventional broadcasting, the node places the transaction in its mempool the
 
 The node considers the broadcast successful when a peer sends the transaction back to it. Until then, and as long as the transaction remains acceptable, it keeps resending it, up to a limit of 1,000 attempts since version 32.1. The `getprivatebroadcastinfo` command makes it possible to follow pending transactions, and `abortprivatebroadcast` to remove them.
 
+![Alice's transaction leaves through three short-lived connections over Tor or I2P, spreads across the network, then comes back to her node from a regular peer.](./assets/image-1.png)
+
 The feature is declared experimental and the concealment is not guaranteed: version 31.1 fixed a case where a connection went out over clearnet and revealed the IP address. Transactions from the built-in wallet, as well as their rebroadcast, still follow the conventional route.

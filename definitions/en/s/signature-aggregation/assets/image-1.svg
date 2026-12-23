@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="816" viewBox="0 0 1280 816"><style>/* charte.css : rôles des schémas du Dictionnaire de Bitcoin 2027, en couleur et en noir et blanc.
+   Source : design/charte-2027.md, section 6 « Les schémas » (branche feat/couverture-2027,
+   commit 84e3e8f2, palette Mandarine, Forêt et Crête). Un schéma n'écrit aucune couleur en dur : il pose des classes de rôle, et la
+   classe `nb` sur &lt;html&gt; (ajoutée par rendre.mjs) bascule tout le schéma dans sa version imprimée. */
+
+
+
+
+
+
+
+svg {
+  --encre: #0B231D;          /* Encre : traits et textes */
+  --note: #4F5F58;           /* Écorce : annotations */
+  --sujet-fond: #FD550A;     /* Mandarine : LE sujet de la définition, un seul par schéma */
+  --sujet-texte: #0B231D;    /* Encre sur Mandarine, 5,09 : 1 */
+  --valeur-fond: #E0F354;    /* Crête */
+  --valeur-trait: #656D26;   /* Olive */
+  --secret-fond: #CCDFDA;    /* Forêt clair */
+  --secret-trait: #015D47;   /* Forêt */
+  --fond: #FFFFFF;
+}
+svg.nb {                    /* livre imprimé : N100, N12, N35 */
+  --encre: #000000;
+  --note: #000000;
+  --sujet-fond: #000000;
+  --sujet-texte: #FFFFFF;
+  --valeur-fond: #E0E0E0;
+  --valeur-trait: #000000;
+  --secret-fond: #A6A6A6;
+  --secret-trait: #000000;
+}
+
+html, body { margin: 0; background: var(--fond); }
+svg { display: block; background: var(--fond); }
+svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
+
+/* Textes : rien sous 30 px */
+.nom-sujet   { font-size: 36px; font-weight: 600; fill: var(--sujet-texte) !important; }
+.etiquette   { font-size: 32px; font-weight: 600; }
+.secondaire  { font-size: 30px; font-weight: 400; }
+.annotation  { font-size: 30px; font-weight: 400; font-style: italic; fill: var(--note) !important; }
+.mono        { font-family: "Atkinson Hyperlegible Mono", monospace !important; font-size: 30px; }
+.sur-sujet   { fill: var(--sujet-texte) !important; }   /* tout autre texte posé sur le sujet */
+
+/* Formes par rôle */
+.structure   { fill: var(--fond); stroke: var(--encre); stroke-width: 3; }                /* rectangle, angles vifs */
+.sujet       { fill: var(--sujet-fond); stroke: var(--sujet-fond); stroke-width: 3; }     /* garde la forme de son type */
+.valeur      { fill: var(--valeur-fond); stroke: var(--valeur-trait); stroke-width: 3; }  /* pilule : rx = hauteur / 2 */
+.secret      { fill: var(--secret-fond); stroke: var(--secret-trait); stroke-width: 3; }  /* rx = 8 */
+.acteur      { fill: var(--fond); stroke: var(--encre); stroke-width: 3; }                /* disque */
+.adversaire  { fill: url(#hachures); stroke: var(--encre); stroke-width: 3; }             /* hachures à 45° */
+.reserve     { fill: #FFFFFF; stroke: none; }        /* réserve blanche de 8 px sous un texte posé sur des hachures */
+
+/* Modificateur cumulable : hors chaîne (contour tireté, 3 px, motif 10 / 6) */
+.tirete      { stroke-dasharray: 10 6; }
+
+/* Traits */
+.flux        { fill: none; stroke: var(--encre); stroke-width: 5; marker-end: url(#tete-flux); }
+.lien        { fill: none; stroke: var(--encre); stroke-width: 3; marker-end: url(#tete-lien); }
+.hors-chaine { fill: none; stroke: var(--encre); stroke-width: 3; stroke-dasharray: 10 6; }
+.fleche-note { fill: none; stroke: var(--note); stroke-width: 2; marker-end: url(#tete-note); }
+.tete        { fill: var(--encre); }
+.tete-note   { fill: none; stroke: var(--note); stroke-width: 2; }
+.hachure     { stroke: var(--encre); stroke-width: 2; }
+
+/* styles propres au schéma */
+@page { size: 1280px 816px; margin: 0 } body { margin: 0 }</style>
+  <defs>
+    <marker id="tete-flux" viewBox="0 0 18 14" refX="17" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L18 7 L0 14 Z"/></marker>
+    <marker id="tete-lien" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L12 5 L0 10 Z"/></marker>
+    <marker id="tete-note" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="tete-note" d="M1 1 L10 6 L1 11"/></marker>
+    <pattern id="hachures" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><line class="hachure" x1="0" y1="0" x2="0" y2="8"/></pattern>
+  </defs>
+  <g id="schema">
+<text class="etiquette" x="88" y="60" text-anchor="start">10 signatures</text>
+<text class="secondaire" x="88" y="104" text-anchor="start">one cell = 32 bytes</text>
+<text class="etiquette" x="468" y="60" text-anchor="start">Half-aggregation</text>
+<text class="secondaire" x="468" y="104" text-anchor="start">no interaction</text>
+<text class="etiquette" x="924" y="60" text-anchor="start">Full aggregation</text>
+<text class="secondaire" x="924" y="104" text-anchor="start">two rounds</text>
+<text class="secondaire" x="72" y="175" text-anchor="end">1</text>
+<rect class="secret" x="88" y="136" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 136 V192"/>
+<text class="etiquette" x="148" y="174" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="174" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="231" text-anchor="end">2</text>
+<rect class="secret" x="88" y="192" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 192 V248"/>
+<text class="etiquette" x="148" y="230" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="230" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="287" text-anchor="end">3</text>
+<rect class="secret" x="88" y="248" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 248 V304"/>
+<text class="etiquette" x="148" y="286" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="286" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="343" text-anchor="end">4</text>
+<rect class="secret" x="88" y="304" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 304 V360"/>
+<text class="etiquette" x="148" y="342" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="342" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="399" text-anchor="end">5</text>
+<rect class="secret" x="88" y="360" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 360 V416"/>
+<text class="etiquette" x="148" y="398" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="398" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="455" text-anchor="end">6</text>
+<rect class="secret" x="88" y="416" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 416 V472"/>
+<text class="etiquette" x="148" y="454" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="454" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="511" text-anchor="end">7</text>
+<rect class="secret" x="88" y="472" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 472 V528"/>
+<text class="etiquette" x="148" y="510" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="510" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="567" text-anchor="end">8</text>
+<rect class="secret" x="88" y="528" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 528 V584"/>
+<text class="etiquette" x="148" y="566" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="566" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="623" text-anchor="end">9</text>
+<rect class="secret" x="88" y="584" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 584 V640"/>
+<text class="etiquette" x="148" y="622" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="622" text-anchor="middle">s</text>
+<text class="secondaire" x="72" y="679" text-anchor="end">10</text>
+<rect class="secret" x="88" y="640" width="240" height="56" rx="8"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M208 640 V696"/>
+<text class="etiquette" x="148" y="678" text-anchor="middle">r</text>
+<text class="etiquette" x="268" y="678" text-anchor="middle">s</text>
+<path class="flux" d="M342 416 H456"/>
+<path class="secret" d="M476 136 H580 Q588 136 588 144 V640 H700 Q708 640 708 648 V688 Q708 696 700 696 H476 Q468 696 468 688 V144 Q468 136 476 136 Z"/>
+<path style="stroke:var(--secret-trait);stroke-width:2;fill:none" d="M468 192 H588 M468 248 H588 M468 304 H588 M468 360 H588 M468 416 H588 M468 472 H588 M468 528 H588 M468 584 H588 M468 640 H588 M588 640 V696"/>
+<text class="etiquette" x="528" y="174" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="230" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="286" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="342" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="398" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="454" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="510" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="566" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="622" text-anchor="middle">r</text>
+<text class="etiquette" x="528" y="678" text-anchor="middle">r</text>
+<text class="etiquette" x="648" y="678" text-anchor="middle">s</text>
+<text class="annotation" x="616" y="498" text-anchor="start">all 10 s values</text>
+<text class="annotation" x="616" y="536" text-anchor="start">merged into one</text>
+<path class="fleche-note" d="M676 554 C676 588 650 592 648 630"/>
+<rect class="sujet" x="924" y="640" width="240" height="56" rx="8"/>
+<path style="stroke:var(--sujet-texte);stroke-width:2;fill:none" d="M1044 638 V698"/>
+<text class="nom-sujet" x="984" y="679" text-anchor="middle">r</text>
+<text class="nom-sujet" x="1104" y="679" text-anchor="middle">s</text>
+<text class="annotation" x="924" y="498" text-anchor="start">one r and one s</text>
+<text class="annotation" x="924" y="536" text-anchor="start">for all 10 signers</text>
+<path class="fleche-note" d="M1072 554 C1072 588 1046 592 1044 630"/>
+<text class="etiquette" x="88" y="744" text-anchor="start">640 bytes</text>
+<text class="secondaire" x="88" y="784" text-anchor="start">20 × 32</text>
+<text class="etiquette" x="468" y="744" text-anchor="start">352 bytes</text>
+<text class="secondaire" x="468" y="784" text-anchor="start">11 × 32</text>
+<text class="etiquette" x="924" y="744" text-anchor="start">64 bytes</text>
+<text class="secondaire" x="924" y="784" text-anchor="start">2 × 32</text>
+</g>
+</svg>

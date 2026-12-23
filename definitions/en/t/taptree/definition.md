@@ -6,6 +6,8 @@ The wallet first computes the `TapLeaf` tagged hash of each leaf, from its versi
 
 Take three scripts, A, B, and C. Alice expects to use A most often: she places it at depth 1, then B and C at depth 2, under a common node. Spending with A requires providing a single 32-byte hash, against two for B or C. The tree therefore does not need to be balanced, and BIP-0341 suggests a Huffman tree when the probabilities are known. The depth is limited to 128.
 
+![In this unbalanced taptree, the proof for script A, at depth 1, takes a single 32-byte hash, against two hashes, or 64 bytes, for B and C, at depth 2.](./assets/image-1.png)
+
 The blockchain shows only the leaf used and the hashes needed for its proof. The wallet must therefore keep the tree, for example in a `tr()` descriptor, in order to build these proofs. The P2MR proposal (BIP-0360) reuses the same tree, without an internal key.
 
 *It is also written TapTree, and called a script tree.*
