@@ -96,6 +96,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="56" y="400">per period of 2,016 blocks</text>
     <path class="fleche-note" d="M572 352 C 520 348, 456 336, 440 292"/>
     <text class="annotation" x="584" y="362">threshold</text>
+    <text class="annotation" x="584" y="398">reached</text>
     <path class="fleche-note" d="M840 386 C 790 380, 760 360, 750 304"/>
     <path class="fleche-note" d="M1036 386 C 1086 380, 1116 360, 1126 304"/>
     <text class="annotation" x="938" y="396" text-anchor="middle">Taproot</text>
