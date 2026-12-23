@@ -6,6 +6,6 @@ Le nœud considère la diffusion réussie lorsqu'un pair lui renvoie la transact
 
 ![La transaction d'Alice sort par 3 connexions brèves à travers Tor ou I2P, se répand dans le réseau, puis revient à son nœud par un pair habituel.](./assets/image-1.png)
 
-La fonction est déclarée expérimentale et la dissimulation n'est pas garantie : la version 31.1 a corrigé un cas où une connexion partait en clair et révélait l'adresse IP. Les transactions du portefeuille intégré, ainsi que leur rediffusion, suivent toujours la voie classique.
+La fonction est déclarée expérimentale et la dissimulation n'est pas garantie : la version 31.1 a corrigé un cas où une connexion passait par le clearnet et révélait l'adresse IP. Les transactions du portefeuille intégré, ainsi que leur rediffusion, suivent toujours la voie classique.
 
 *En français, on peut parler de « diffusion privée ».*
