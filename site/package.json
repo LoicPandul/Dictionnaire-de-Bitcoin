@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "node check.mjs",
+    "schemas": "node tools/textes-schemas.mjs",
     "serve": "node serve.mjs",
     "preview": "node serve.mjs --host 0.0.0.0 --port 4318"
   },

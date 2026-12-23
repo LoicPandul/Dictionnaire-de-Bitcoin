@@ -17,6 +17,9 @@ const FACES = [
 ];
 // Le crénage et les ligatures (« ff ») : sans eux, un libellé n'aurait plus la largeur du PNG de référence.
 const REDUCTION = { targetFormat: 'woff2', noHinting: true, keepFeatures: ['kern', 'liga'], dropTables: ['gasp', 'STAT', 'GDEF'] };
+// Sans cette règle, un navigateur qui ne place pas les lettres au sous-pixel (fréquent sous Windows et Linux)
+// arrondit la chasse de chacune au pixel entier : affiché à 600 px, un libellé s'étire et sort de son cadre.
+const CHASSES_EXACTES = 'text{text-rendering:geometricPrecision}';
 const PROPS = ['font-family', 'font-weight', 'font-style'];
 
 // Déclarations de police d'un bloc CSS ou d'un attribut style. Le raccourci « font » n'est pas lu : il est refusé.
@@ -125,7 +128,7 @@ export function createPoseur(repoRoot) {
       }
       blocs.push(`@font-face{font-family:"${face.famille}";font-weight:${face.graisse};font-style:${face.style};src:url(data:font/woff2;base64,${faits.get(cle)}) format("woff2")}`);
     }
-    const style = `<style>${blocs.join('')}</style>`;
+    const style = `<style>${blocs.join('')}${CHASSES_EXACTES}</style>`;
     fs.writeFileSync(dest, svg.replace(/<svg[^>]*>/, (m) => m + style));
     return style.length;
   };
