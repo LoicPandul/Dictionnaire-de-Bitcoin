@@ -138,7 +138,7 @@ class _Converter:
             legend = ordinaux(_text(E(m.group(1).strip(), quote=False)), "<sup>{}</sup>".format)
             credit = (credits or {}).get(m.group(3))
             caption = (f"<p>{legend}</p>" if legend else "") + (
-                f'<p class="credit">{_text(E(credit))}</p>' if credit else "")
+                f'<p class="credit">{_text(E(guillemets(credit)))}</p>' if credit else "")
             # La légende décrit le schéma : le texte de remplacement le nomme sans la répéter.
             alt = t("schema_alt", nom=name) if legend else name
             return "\n\n" + keep(f'<figure><img src="../images/{E(file)}" alt="{E(_text(alt))}"/>'
@@ -320,7 +320,7 @@ class EpubBuilder:
         own = doc.definition and self.anchor_file.get(doc.definition) == self.anchor_file[anchor]
         parts.append(f'<h3 class="vedette"{f" id={chr(34)}{doc.definition}{chr(34)}" if own else ""}>{E(doc.id)}</h3>')
         if doc.title:
-            parts.append(f'<p class="titre-doc" xml:lang="en" lang="en">{E(doc.title)}</p>')
+            parts.append(f'<p class="titre-doc" xml:lang="en" lang="en">{E(guillemets(doc.title))}</p>')
         parts.append(f'<p class="meta">{" · ".join(ordinaux(E(x), "<sup>{}</sup>".format) for x in reperes.meta_spec(doc))}</p>')
         if doc.summary:
             parts.append(self.convert(doc.summary, own=doc.definition or ""))

@@ -107,6 +107,14 @@ def fix_math(content: str) -> str:
 MONTANT_RE = re.compile(r"\d{1,3}(?:(?: \d{3})+|(?:,\d{3})+(?= ))(?: \w{1,5})?")
 
 
+def _coupure_en(word: str, i: int) -> str:
+    """Coupure d'un long identifiant anglais après son i-ième caractère : libre entre deux mots collés
+    (« TemplateVerify ») ou dans une empreinte, en dernier recours au milieu d'un mot."""
+    morceau = max(re.split(r"[_/.:=,-]", word), key=len)
+    empreinte = len(morceau) > 19 and any(c.isdigit() for c in morceau)
+    return r"\cb{}" if empreinte or (word[i].islower() and word[i + 1].isupper()) else r"\penalty3000 "
+
+
 def inline_code(code: str) -> str:
     """Code en ligne : un identifiant long se coupe après un séparateur, une empreinte n'importe où."""
     words = []
@@ -119,10 +127,12 @@ def inline_code(code: str) -> str:
             out.append(_SPECIAUX.get(ch) or _ABSENTS.get(ch) or ch)
             left = n - i - 1
             number = ch in ".,:" and word[i - 1:i].isdigit() and word[i + 1:i + 2].isdigit()
-            if i >= 2 and left >= 3 and ((n > 9 and ch in "_/.:-=," and not number) or n > 26):
-                out.append(r"\cb{}")
+            separateur = n > 9 and ch in "_/.:-=," and not number
+            if i >= 2 and left >= 3 and (separateur or n > 26):
+                out.append(r"\cb{}" if separateur or langue.code() == "fr" else _coupure_en(word, i))
         words.append("".join(out))
-    space = "~" if MONTANT_RE.fullmatch(code) else " "   # « 15 000 sats » tient sur une ligne
+    montant = MONTANT_RE.fullmatch(code) or (langue.code() == "en" and re.fullmatch(r"\d[\d.,]* [\w/]{1,6}", code))
+    space = "~" if montant else " "   # « 15 000 sats » tient sur une ligne
     return rf"\code{{{space.join(words)}}}"
 
 
@@ -261,7 +271,7 @@ def markdown_to_latex(content: str, folder: Optional[Path] = None, code_chars: t
         credit = (credits or {}).get(name)
         if credit:
             # Un logo reste dans la colonne, sous le texte qu'il accompagne.
-            credit = r"{\creditsize " + _insecables(_emphasis(escape(credit))) + r"\par}"
+            credit = r"{\creditsize " + _insecables(_emphasis(escape(guillemets(credit)))) + r"\par}"
             return "\n\n" + keep(f"%SCHEMA\n\\logo{{{path}}}{{{caption}}}{{{credit}}}\n%FIN\n") + "\n\n"
         # La légende est étroite : un identifiant s'y coupe après « _ », un opcode seulement avant VERIFY.
         heading, caption = (re.sub(r"(?<!\bOP)(\\_)(?=\w{8})|(?<=\w{10})(?=VERIFY\b)", r"\1\\cb{}", x)
