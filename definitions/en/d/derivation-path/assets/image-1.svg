@@ -63,7 +63,9 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 .tete        { fill: var(--encre); }
 .tete-note   { fill: none; stroke: var(--note); stroke-width: 2; }
 .hachure     { stroke: var(--encre); stroke-width: 2; }
-</style>
+
+/* styles propres au schéma */
+@page { size: 1280px 1040px; margin: 0 } body { margin: 0 }</style>
   <defs>
     <marker id="tete-flux" viewBox="0 0 18 14" refX="17" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L18 7 L0 14 Z"/></marker>
     <marker id="tete-lien" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L12 5 L0 10 Z"/></marker>
@@ -83,44 +85,44 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="mono sur-sujet" style="font-size:48px;font-weight:700" x="944.0" y="97" text-anchor="middle">0</text>
     <text class="mono sur-sujet" style="font-size:48px" x="1045.3" y="97" text-anchor="middle">/</text>
     <text class="mono sur-sujet" style="font-size:48px;font-weight:700" x="1146.7" y="97" text-anchor="middle">5</text>
-    <path class="fleche-note" style="marker-end:none" d="M842.7 160 V1008"/>
+    <path class="fleche-note" style="marker-end:none" d="M846.7 160 V1008"/>
     <rect class="secret" rx="8" x="33.3" y="176" width="200" height="112"/>
     <text class="mono" style="font-size:40px;font-weight:700" x="133.3" y="226" text-anchor="middle">m</text>
     <text class="secondaire" x="133.3" y="270" text-anchor="middle">master key</text>
     <text class="annotation" x="133.3" y="336" text-anchor="middle">depth 0</text>
     <path class="flux" d="M233.3 232 H336.0 V310"/>
-    <rect class="secret" rx="8" x="256.0" y="320" width="176" height="112"/>
-    <rect class="secret" rx="8" x="248.0" y="312" width="176" height="112"/>
+    <rect class="secret" rx="8" x="251.0" y="320" width="186" height="112"/>
+    <rect class="secret" rx="8" x="243.0" y="312" width="186" height="112"/>
     <text class="mono" style="font-size:40px;font-weight:700" x="336.0" y="362" text-anchor="middle">86'</text>
     <text class="secondaire" x="336.0" y="406" text-anchor="middle">BIP-0086</text>
     <text class="annotation" x="336.0" y="472" text-anchor="middle">depth 1</text>
-    <path class="flux" d="M424.0 368 H538.7 V446"/>
-    <rect class="secret" rx="8" x="458.7" y="456" width="176" height="112"/>
-    <rect class="secret" rx="8" x="450.7" y="448" width="176" height="112"/>
+    <path class="flux" d="M429.0 368 H538.7 V446"/>
+    <rect class="secret" rx="8" x="453.7" y="456" width="186" height="112"/>
+    <rect class="secret" rx="8" x="445.7" y="448" width="186" height="112"/>
     <text class="mono" style="font-size:40px;font-weight:700" x="538.7" y="498" text-anchor="middle">0'</text>
     <text class="secondaire" x="538.7" y="542" text-anchor="middle">bitcoin</text>
     <text class="annotation" x="538.7" y="608" text-anchor="middle">depth 2</text>
-    <path class="flux" d="M626.7 504 H741.3 V582"/>
-    <rect class="secret" rx="8" x="661.3" y="592" width="176" height="112"/>
-    <rect class="secret" rx="8" x="653.3" y="584" width="176" height="112"/>
+    <path class="flux" d="M631.7 504 H741.3 V582"/>
+    <rect class="secret" rx="8" x="656.3" y="592" width="186" height="112"/>
+    <rect class="secret" rx="8" x="648.3" y="584" width="186" height="112"/>
     <text class="mono" style="font-size:40px;font-weight:700" x="741.3" y="634" text-anchor="middle">0'</text>
     <text class="secondaire" x="741.3" y="678" text-anchor="middle">1st account</text>
     <text class="annotation" x="741.3" y="744" text-anchor="middle">depth 3</text>
-    <path class="flux" d="M829.3 640 H944.0 V718"/>
-    <rect class="secret" rx="8" x="864.0" y="728" width="176" height="112"/>
-    <rect class="secret" rx="8" x="856.0" y="720" width="176" height="112"/>
+    <path class="flux" d="M834.3 640 H944.0 V718"/>
+    <rect class="secret" rx="8" x="859.0" y="728" width="186" height="112"/>
+    <rect class="secret" rx="8" x="851.0" y="720" width="186" height="112"/>
     <text class="mono" style="font-size:40px;font-weight:700" x="944.0" y="770" text-anchor="middle">0</text>
     <text class="secondaire" x="944.0" y="814" text-anchor="middle">external</text>
     <text class="annotation" x="944.0" y="880" text-anchor="middle">depth 4</text>
-    <path class="flux" d="M1032.0 776 H1146.7 V854"/>
-    <rect class="secret" rx="8" x="1066.7" y="864" width="176" height="112"/>
-    <rect class="secret" rx="8" x="1058.7" y="856" width="176" height="112"/>
+    <path class="flux" d="M1037.0 776 H1146.7 V854"/>
+    <rect class="secret" rx="8" x="1061.7" y="864" width="186" height="112"/>
+    <rect class="secret" rx="8" x="1053.7" y="856" width="186" height="112"/>
     <text class="mono" style="font-size:40px;font-weight:700" x="1146.7" y="906" text-anchor="middle">5</text>
     <text class="secondaire" x="1146.7" y="950" text-anchor="middle">6th address</text>
     <text class="annotation" x="1146.7" y="1016" text-anchor="middle">depth 5</text>
     <text class="annotation" x="410.7" y="652" text-anchor="end">other keys</text>
     <text class="annotation" x="410.7" y="692" text-anchor="end">at the same depth</text>
-    <path class="fleche-note" d="M410.7 620 C 416.7 578, 426.7 569, 449.7 568"/>
+    <path class="fleche-note" d="M410.7 620 C 416.7 578, 424.7 569, 444.7 568"/>
     <text class="etiquette" x="874.7" y="224">normal derivation</text>
     <text class="secondaire" x="874.7" y="272">public keys</text>
     <text class="secondaire" x="874.7" y="312">computable from</text>

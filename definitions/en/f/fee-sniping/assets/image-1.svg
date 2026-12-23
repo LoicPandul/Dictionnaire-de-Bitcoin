@@ -63,7 +63,9 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 .tete        { fill: var(--encre); }
 .tete-note   { fill: none; stroke: var(--note); stroke-width: 2; }
 .hachure     { stroke: var(--encre); stroke-width: 2; }
-</style>
+
+/* styles propres au schéma */
+@page { size: 1280px 688px; margin: 0 } body { margin: 0 }</style>
   <defs>
     <marker id="tete-flux" viewBox="0 0 18 14" refX="17" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L18 7 L0 14 Z"/></marker>
     <marker id="tete-lien" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L12 5 L0 10 Z"/></marker>
@@ -79,9 +81,9 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="etiquette" x="960" y="224" text-anchor="middle">Fee sniping</text>
 
     <!-- Gauche -->
-    <rect class="structure" x="48" y="264" width="160" height="96"/>
+    <rect class="structure" x="36" y="264" width="184" height="96"/>
     <text class="etiquette" x="128" y="323" text-anchor="middle">Block N−1</text>
-    <path class="structure" d="M208 312 H240"/>
+    <path class="structure" d="M220 312 H240"/>
     <rect class="structure" x="240" y="264" width="160" height="96"/>
     <text class="etiquette" x="320" y="323" text-anchor="middle">Block N</text>
     <path class="structure" d="M320 360 V448 H416"/>
@@ -93,15 +95,15 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="secondaire" x="504" y="656" text-anchor="middle">High chance</text>
 
     <!-- Droite -->
-    <rect class="structure" x="688" y="264" width="160" height="96"/>
+    <rect class="structure" x="676" y="264" width="184" height="96"/>
     <text class="etiquette" x="768" y="323" text-anchor="middle">Block N−1</text>
-    <path class="structure" d="M848 312 H880"/>
+    <path class="structure" d="M860 312 H880"/>
     <rect class="structure" x="880" y="264" width="160" height="96"/>
     <text class="etiquette" x="960" y="323" text-anchor="middle">Block N</text>
     <text class="annotation" x="1072" y="300">to replace</text>
     <path class="fleche-note" d="M1088 312 C1068 326 1058 328 1046 322"/>
-    <path class="structure" d="M768 360 V448 H880"/>
-    <rect class="sujet" x="880" y="400" width="296" height="96"/>
+    <path class="structure" d="M768 360 V448 H868"/>
+    <rect class="sujet" x="868" y="400" width="320" height="96"/>
     <text class="nom-sujet" x="1028" y="461" text-anchor="middle">Block N rewritten</text>
     <path class="lien" d="M1028 496 V532"/>
     <rect class="valeur" x="812" y="536" width="432" height="64" rx="32"/>
