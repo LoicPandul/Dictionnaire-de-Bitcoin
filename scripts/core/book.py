@@ -55,6 +55,10 @@ class Edition:
     cover: str = ""               # première de couverture des versions numériques, depuis la racine du dépôt
 
     @property
+    def has_specs(self) -> bool:
+        return any(s.kind == "specs" for s in self.sections)
+
+    @property
     def illustrated(self) -> bool:
         """Les images sont dans les définitions développées ; les courtes n'en ont pas."""
         return any(s.kind == "dictionary" and s.version == "developpee" for s in self.sections)

@@ -2,7 +2,7 @@ Le *Dictionnaire de Bitcoin* définit, en français, le vocabulaire de Bitcoin e
 
 # POURQUOI CE DICTIONNAIRE
 
-Bitcoin a son propre vocabulaire, et il s'élargit à chaque proposition d'amélioration, à chaque logiciel et à chaque protocole construit par-dessus. Les documents techniques emploient ces mots sans les expliquer, le plus souvent en anglais, alors que le lecteur qui débute ne les connaît pas encore. Ce livre rassemble ces termes au même endroit et donne pour chacun une définition complète, rédigée en français, que l'on peut lire sans ouvrir dix autres pages avant.
+Bitcoin a son propre vocabulaire, et il s'élargit à chaque proposition d'amélioration, à chaque logiciel et à chaque protocole construit par-dessus. Les documents techniques emploient ces mots sans les expliquer, le plus souvent en anglais, alors que le lecteur qui débute ne les connaît pas encore. Ce livre rassemble ces termes au même endroit et donne pour chacun une définition rédigée en français, que l'on peut lire sans ouvrir dix autres pages avant.
 
 # CONTENU DU LIVRE
 

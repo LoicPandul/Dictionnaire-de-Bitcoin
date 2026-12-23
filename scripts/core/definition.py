@@ -71,8 +71,8 @@ class Definition:
 
     @property
     def sort_key(self) -> str:
-        """Clé de tri alphabétique (sans accents, insensible à la casse)."""
-        normalized = unicodedata.normalize("NFKD", self.title)
+        """Clé de tri alphabétique (sans accents, insensible à la casse, « œ » rangé comme « oe »)."""
+        normalized = unicodedata.normalize("NFKD", self.title.replace("Œ", "OE").replace("œ", "oe"))
         return "".join(c for c in normalized if not unicodedata.combining(c)).upper()
 
     @property

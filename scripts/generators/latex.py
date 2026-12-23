@@ -183,7 +183,10 @@ def _convert_table(table_text: str) -> Optional[str]:
 def _emphasis(content: str) -> str:
     content = re.sub(r"\*\*([^*\n]+)\*\*", r"\\textbf{\1}", content)
     # « * » suivi d'une espace est une puce de liste, jamais une ouverture d'italique.
-    content = re.sub(r"(?<![\\*\w])\*(?=\S)([^*\n]+?)(?<=\S)\*(?!\w)", r"\\textit{\1}", content)
+    italique = re.compile(r"(?<![\\*\w])\*(?=\S)([^*\n]+?)(?<=\S)\*(?!\w)")
+    content = italique.sub(r"\\textit{\1}", content)
+    # Une note tout en italique peut contenir un mot en italique : ce mot y passe en romain.
+    content = italique.sub(lambda m: r"\textit{" + m.group(1).replace(r"\textit{", r"\textup{") + "}", content)
     content = re.sub(r"(?<![\\\w])\\_([^_\n]+?)\\_(?!\w)", r"\\textit{\1}", content)
     return content
 

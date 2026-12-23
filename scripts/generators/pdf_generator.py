@@ -419,7 +419,8 @@ def _index_title(text: str) -> str:
 def _index_general(book: Book, fmt: PdfFormat) -> str:
     out = [_index_open("Index général", "index",
                        "Chaque terme du livre, avec sa page. Une flèche mène d'un autre nom (équivalent anglais ou "
-                       "français, nom développé d'un sigle, titre d'une spécification) à l'entrée qui le définit.".replace("'", "’"), fmt)]
+                       f"français, nom développé d'un sigle{', titre d’une spécification' if book.edition.has_specs else ''}) "
+                       "à l'entrée qui le définit.".replace("'", "’"), fmt)]
     letters = reperes.index_general(book)
     number = {k: ord(k) - 64 if k.isalpha() else "" for k, _ in letters}   # onglets comme au dictionnaire
     cells = "".join(rf"\navcase{{{number[k]}}}{{{k}}}{{idx-{k.lower()}}}" for k, _ in letters if k.isalpha())
@@ -692,7 +693,7 @@ def _specs_section(book: Book, section: Section, fmt: PdfFormat) -> str:
         if g.intertitre:
             out.append(rf"\intertitre{{{g.id}}}{{{escape(g.label)}}}\pdfbookmark[1]{{{bookmark(g.titre)}}}{{g-{g.id}}}")
         else:
-            out.append(rf"\par\ancre{{{g.id}}}\label{{nav:{g.id}}}\pdfbookmark[1]{{{bookmark(g.titre)}}}{{g-{g.id}}}\nopagebreak")
+            out.append((r"\par\addpenalty{-150}\entrygap" if i else r"\par") + rf"\ancre{{{g.id}}}\label{{nav:{g.id}}}\pdfbookmark[1]{{{bookmark(g.titre)}}}{{g-{g.id}}}\nopagebreak")
         for k, doc in enumerate(g.items):
             out.append(_head(book.spec_anchor(doc), doc.id, i + 1, g.label, first=k == 0))
             if doc.definition:

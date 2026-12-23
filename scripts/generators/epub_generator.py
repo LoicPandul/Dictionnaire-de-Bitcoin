@@ -375,7 +375,8 @@ class EpubBuilder:
             body, toc = [], []
             if n == 1:
                 body.append('<h1 id="index">Index général</h1>\n<p>Tous les termes du livre. Une flèche mène d’un autre nom '
-                            '(équivalent anglais ou français, nom développé d’un sigle, titre d’une spécification) '
+                            '(équivalent anglais ou français, nom développé d’un sigle'
+                            f'{", titre d’une spécification" if self.book.edition.has_specs else ""}) '
                             'à l’entrée qui le définit.</p>')
                 toc.append((1, "Index général", ""))
             for g in groups:
