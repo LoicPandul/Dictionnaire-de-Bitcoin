@@ -4,6 +4,6 @@ Like an ordinary HTLC, it provides one outcome through the preimage and another 
 
 Take Alice, who pays a Lightning invoice from Ark. She spends a VTXO to an HTLC that carries the invoice's hash. Her intermediary pays over Lightning, obtains the preimage, and can then claim the funds. If the payment fails, Alice gets them back through the refund path.
 
-The intermediary differs between implementations. With bark, it is the Ark server itself, which runs Lightning nodes. With Arkade, in December 2026 it is a solver, whose role is distinct from that of the operator, which only cosigns. When receiving, the direction is reversed: the server or the solver funds the HTLC, and the user reveals the preimage to claim it.
+The intermediary differs between implementations. With Bark, it is the Ark server itself, which runs Lightning nodes. With Arkade, in December 2026 it is a solver, whose role is distinct from that of the operator, which only cosigns. When receiving, the direction is reversed: the server or the solver funds the HTLC, and the user reveals the preimage to claim it.
 
-The term is used by Arkade, whose TypeScript SDK provided a contract named `VHTLC`, replaced in December 2026 by a contract named `UnifiedHTLC`, and by Lightning Labs for Wavelength, its own VTXO-based system. bark's documentation simply speaks of HTLCs.
+The term is used by Arkade, whose TypeScript SDK provided a contract named `VHTLC`, replaced in December 2026 by a contract named `UnifiedHTLC`, and by Lightning Labs for Wavelength, its own VTXO-based system. Bark's documentation simply speaks of HTLCs.

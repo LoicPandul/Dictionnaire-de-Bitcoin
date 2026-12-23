@@ -4,6 +4,6 @@ Comme un HTLC ordinaire, il prévoit une issue par la préimage et une autre par
 
 Prenons Alice, qui paie une facture Lightning depuis Ark. Elle dépense un VTXO vers un HTLC qui porte le haché de la facture. Son intermédiaire paie sur Lightning, obtient la préimage et peut alors réclamer les fonds. Si le paiement échoue, Alice les récupère par le chemin de remboursement.
 
-L'intermédiaire diffère selon l'implémentation. Avec bark, c'est le serveur Ark lui-même, qui exploite des nœuds Lightning. Avec Arkade, c'est en décembre 2026 un *solver*, dont le rôle est distinct de celui de l'opérateur, lequel ne fait que cosigner. En réception, le sens s'inverse : le serveur ou le *solver* finance le HTLC, et l'utilisateur révèle la préimage pour le réclamer.
+L'intermédiaire diffère selon l'implémentation. Avec Bark, c'est le serveur Ark lui-même, qui exploite des nœuds Lightning. Avec Arkade, c'est en décembre 2026 un *solver*, dont le rôle est distinct de celui de l'opérateur, lequel ne fait que cosigner. En réception, le sens s'inverse : le serveur ou le *solver* finance le HTLC, et l'utilisateur révèle la préimage pour le réclamer.
 
-Le terme est employé par Arkade, dont le SDK TypeScript fournissait un contrat nommé `VHTLC`, remplacé en décembre 2026 par un contrat nommé `UnifiedHTLC`, et par Lightning Labs pour Wavelength, son propre système à VTXO. La documentation de bark parle simplement de HTLC.
+Le terme est employé par Arkade, dont le SDK TypeScript fournissait un contrat nommé `VHTLC`, remplacé en décembre 2026 par un contrat nommé `UnifiedHTLC`, et par Lightning Labs pour Wavelength, son propre système à VTXO. La documentation de Bark parle simplement de HTLC.
