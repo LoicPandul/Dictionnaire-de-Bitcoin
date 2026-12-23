@@ -104,7 +104,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- La cible vient du champ nBits -->
     <path class="lien" d="M320 420 H756"/>
-    <text class="annotation" x="540" y="400" text-anchor="middle">ajustée tous les 2016 blocs</text>
+    <text class="annotation" x="540" y="400" text-anchor="middle">ajustée tous les 2 016 blocs</text>
 
     <!-- Non : on recommence -->
     <path class="flux" d="M760 492 H324"/>

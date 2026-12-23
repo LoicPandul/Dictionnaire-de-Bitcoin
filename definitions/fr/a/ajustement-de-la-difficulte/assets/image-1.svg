@@ -73,14 +73,14 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
   <g id="schema">
     <!-- période 1 -->
     <rect class="structure" x="32" y="32" width="560" height="80"/>
-    <text class="etiquette" x="312" y="83" text-anchor="middle">2016 blocs</text>
+    <text class="etiquette" x="312" y="83" text-anchor="middle">2 016 blocs</text>
     <rect class="structure" x="32" y="152" width="560" height="72"/>
     <text class="etiquette" x="312" y="198" text-anchor="middle">14 jours visés</text>
     <rect class="structure" x="32" y="248" width="400" height="72"/>
     <text class="etiquette" x="232" y="294" text-anchor="middle">10 jours réels</text>
     <!-- période 2 -->
     <rect class="structure" x="688" y="32" width="560" height="80"/>
-    <text class="etiquette" x="968" y="83" text-anchor="middle">2016 blocs</text>
+    <text class="etiquette" x="968" y="83" text-anchor="middle">2 016 blocs</text>
     <rect class="structure" x="688" y="152" width="560" height="72"/>
     <text class="etiquette" x="968" y="198" text-anchor="middle">Ancienne cible</text>
     <rect class="sujet" x="688" y="248" width="400" height="72"/>

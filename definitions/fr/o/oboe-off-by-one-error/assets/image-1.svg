@@ -74,14 +74,14 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 <path class="structure" style="fill:none" d="M32 96 V80 H152 V96"/>
 <text class="secondaire" x="32" y="60">Période précédente</text>
 <path class="structure" style="fill:none" d="M392 96 V80 H1248 V96"/>
-<text class="etiquette" x="820" y="60" text-anchor="middle">Période de 2016 blocs</text>
+<text class="etiquette" x="820" y="60" text-anchor="middle">Période de 2 016 blocs</text>
 <rect class="sujet" x="152" y="136" width="240" height="96"/>
 <text class="nom-sujet" x="272" y="176" text-anchor="middle">Intervalle</text>
 <text class="nom-sujet" x="272" y="216" text-anchor="middle">manquant</text>
 <rect class="structure" x="512" y="136" width="96" height="96"/>
 <text class="etiquette" x="560.0" y="196" text-anchor="middle">1er</text>
 <rect class="structure" x="1008" y="136" width="120" height="96"/>
-<text class="etiquette" x="1068.0" y="196" text-anchor="middle">2015e</text>
+<text class="etiquette" x="1068.0" y="196" text-anchor="middle">2 015e</text>
 <rect class="structure" x="728" y="136" width="32" height="96"/>
 <rect class="structure" x="856" y="136" width="32" height="96"/>
 <text class="etiquette" x="808" y="196" text-anchor="middle">…</text>
@@ -100,7 +100,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 <line class="structure" x1="92" y1="264" x2="92" y2="456"/>
 <line class="structure" x1="452" y1="320" x2="1188" y2="320"/>
 <line class="structure" x1="92" y1="440" x2="1188" y2="440"/>
-<text class="etiquette" x="820" y="384" text-anchor="middle">Mesuré : <tspan style="font-weight:400">t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">2015</tspan><tspan dy="-8" style="font-weight:400"> − t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">0</tspan><tspan dy="-8"> = 2015 intervalles</tspan></text>
-<text class="etiquette" x="640" y="504" text-anchor="middle">Correct : <tspan style="font-weight:400">t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">2015</tspan><tspan dy="-8" style="font-weight:400"> − t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">−1</tspan><tspan dy="-8"> = 2016 intervalles</tspan></text>
+<text class="etiquette" x="820" y="384" text-anchor="middle">Mesuré : <tspan style="font-weight:400">t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">2015</tspan><tspan dy="-8" style="font-weight:400"> − t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">0</tspan><tspan dy="-8"> = 2 015 intervalles</tspan></text>
+<text class="etiquette" x="640" y="504" text-anchor="middle">Correct : <tspan style="font-weight:400">t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">2015</tspan><tspan dy="-8" style="font-weight:400"> − t</tspan><tspan style="font-size:30px;font-weight:400" dy="8">−1</tspan><tspan dy="-8"> = 2 016 intervalles</tspan></text>
 </g>
 </svg>
