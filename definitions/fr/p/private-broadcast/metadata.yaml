@@ -9,4 +9,6 @@ cross_references:
   - "fd043cb1-d219-4448-a4c8-ebe1de19a3f8"
   - "ea4e33b9-b048-49e3-ae58-43da0cb71446"
   - "1ca8a8c5-3108-4571-8070-ed247de77aa6"
+assets:
+  - filename: "image-1.png"
 version: "1"
