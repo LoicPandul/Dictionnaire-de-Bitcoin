@@ -1,0 +1,71 @@
+# English counterpart of templates/fr/textes.yaml: the words the book generators print themselves.
+# Same keys and same fields between braces as the French file; `check` compares them.
+
+# --- Punctuation, dates, and numbers
+deux_points: ": "
+mois: [January, February, March, April, May, June, July, August, September, October, November, December]
+intervalle: "{premier} to {dernier}"
+
+# --- Title page, copyright page, metadata
+titre_edition: "{titre}, {annee} edition"
+edition: "{annee} edition"
+couverture: "Cover"
+page_de_titre: "Title page"
+mentions_legales: "Copyright"
+version_du: "Version of {date}"
+licence: "Text licensed under {licence}: {url}"
+credits_images: "Third-party logos and images belong to their respective owners; each one is credited below the image."
+email: "Email"
+site_web: "Website"
+sujet: "Dictionaries"
+accessibilite: "Reflowable text, structured headings, table of contents down to each entry, index. Diagrams are images described by their captions; formulas are in MathML."
+
+# --- Front matter, contents, and indexes
+contributeurs: "Contributors and acknowledgments"
+note_auteur: "Author’s note"
+sommaire: "Contents"
+table_des_matieres: "Table of contents"
+reperes: "Landmarks"
+debut: "Start of the dictionary"
+index: "Index"
+index_general: "General index"
+index_general_langues: "General index, English and French"
+index_categories: "Index by category"
+aide_sommaire: "Looking for an acronym or a French term? The general index lists them all in one place, with the page of the entry that defines them."
+aide_sommaire_specs: "Looking for an acronym, a French term, or a BIP you know by its title? The general index lists them all in one place, with the page of the entry that defines them."
+intro_index: "Every term in the book, with its page. An arrow leads from another name (the French equivalent or the full form of an acronym) to the entry that defines it."
+intro_index_specs: "Every term in the book, with its page. An arrow leads from another name (the French equivalent, the full form of an acronym, or the title of a specification) to the entry that defines it."
+intro_index_epub: "Every term in the book. An arrow leads from another name (the French equivalent or the full form of an acronym) to the entry that defines it."
+intro_index_epub_specs: "Every term in the book. An arrow leads from another name (the French equivalent, the full form of an acronym, or the title of a specification) to the entry that defines it."
+intro_categories: "For reading by topic: the entries in each category, marked with the same pictogram as in the book."
+intro_categories_epub: "For reading by topic: the entries in each category."
+
+# --- Entries
+entrees: ["entry", "entries"]
+evenements: ["event", "events"]
+documents: ["document", "documents"]
+terme_anglais: "English"
+terme_francais: "French"
+schema_page: "diagram p."
+schema_alt: "Diagram for the entry “{nom}”, described by its caption"
+voir_aussi: "See also"
+voir: "See"
+cite_par: "Cited by"
+citation_evenement: "Timeline, {annee}"
+# Words that introduce a cross-reference in the text of an entry ("see PACKAGE RELAY")
+annonces_renvoi: ["see", "see also"]
+
+# --- Navigation bars of the EPUB
+lettres: "Letters"
+annees: "Years"
+barre_documents: "Documents"
+lettres_index: "Letters of the index"
+acces_direct: "Jump to"
+
+# --- Specifications: a status or type not listed here is printed as the document writes it. The BOLT
+# statuses are written in French in specifications/fr/bolt.yaml.
+cree_le: "created {date}"
+statuts:
+  actif: "Active"
+  retiré: "Withdrawn"
+types: {}

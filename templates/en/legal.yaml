@@ -1,0 +1,9 @@
+# Legal information of the English books. The author, license, links, and contact details come from
+# templates/fr/legal.yaml; the ISBNs never do.
+
+title: "Bitcoin Dictionary"
+subtitle: "The complete technical vocabulary of Bitcoin"
+
+# ISBN of the 2027 English edition, one per printed book. Left empty, the copyright page prints none.
+isbn_paperback: ""   # complete paperback, 7 × 10 in
+isbn_pocket: ""      # "essentials" pocket book, 5 × 8 in
