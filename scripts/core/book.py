@@ -3,14 +3,17 @@
 Modèle du livre : ce qu'une édition imprime, dans quel ordre, avec quels renvois.
 
 Une édition (templates/editions.yaml) est une suite de sections :
-  - `dictionary` : une partie de definitions/fr (technique, ecosysteme, personnes), en
+  - `dictionary` : une partie de definitions/<langue> (technique, ecosysteme, personnes), en
     version développée (definition.md) ou courte (courte.md) ;
-  - `chronology` : chronologie/fr ;
+  - `chronology` : chronologie/<langue> ;
   - `specs` : une ou plusieurs séries de specifications/ (BIP, BOLT et bLIP), avec ou
     sans le texte développé des entrées du dictionnaire qui leur sont consacrées.
 
 Les générateurs (PDF, EPUB) ne lisent que ce modèle. Un renvoi n'est imprimé que si sa
 cible est présente dans l'édition : chaque cible a une ancre, le slug de son dossier.
+
+Le livre est dans la langue courante (langue.py), et `dictionary` dans la même : la composition de
+l'édition est commune, ses titres et introductions viennent de templates/<langue>/book.yaml.
 """
 
 from collections import OrderedDict
@@ -22,6 +25,7 @@ import yaml
 
 from ..config import TEMPLATES_DIR
 from . import chronology as chronology_mod
+from . import langue
 from . import specs as specs_mod
 from .dictionary import Dictionary, group_by_letter
 from .definition import Definition
@@ -100,7 +104,9 @@ class Book:
         editions = editions if editions is not None else load_editions()
         if edition_id not in editions:
             raise ValueError(f"Édition inconnue : {edition_id} (disponibles : {', '.join(editions)})")
-        cfg = editions[edition_id]
+        translated = langue.livre().get("editions", {}).get(edition_id, {})
+        section_texts = translated.get("sections", {})
+        cfg = {**editions[edition_id], **{k: v for k, v in translated.items() if k != "sections"}}
         self.dictionary = dictionary
         self.taxonomy = dictionary.taxonomy
         self.edition = Edition(
@@ -113,12 +119,17 @@ class Book:
             year=str(cfg.get("year", "") or ""),
             cover=cfg.get("cover", ""),
         )
-        self.warnings: List[str] = []
-        all_series = specs_mod.load_all()
-        events = chronology_mod.load()
+        self.warnings: List[str] = list(dictionary.warnings)
+        all_series = specs_mod.load_all(lang=langue.code())
+        events = chronology_mod.load(lang=langue.code())
+        for serie in all_series.values():   # `definition` : le slug français devient celui du livre
+            for doc in serie.entries:
+                linked = dictionary.get_by_source(doc.definition) if doc.definition else None
+                doc.definition = linked.slug if linked else None
 
         for i, raw in enumerate(cfg.get("sections", [])):
             kind = raw["type"]
+            raw = {**raw, **section_texts.get(raw.get("id", "chronologie" if kind == "chronology" else ""), {})}
             if kind == "dictionary":
                 part = self.taxonomy.part(raw["part"]) if self.taxonomy else None
                 defs = dictionary.by_part(raw["part"])
@@ -205,10 +216,10 @@ class Book:
         return sorted(targets, key=lambda d: d.sort_key)
 
     def related(self, slugs: List[str]) -> List[Definition]:
-        """Entrées du dictionnaire citées par un événement, si elles sont imprimées."""
+        """Entrées citées par un événement ou une spécification (slugs français), si elles sont imprimées."""
         out = []
         for slug in slugs:
-            d = self.dictionary.get_by_slug(slug)
+            d = self.dictionary.get_by_source(slug)
             if d and self.has_anchor(d.slug):
                 out.append(d)
         return out

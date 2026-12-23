@@ -101,11 +101,11 @@ Dictionnaire-de-Bitcoin/
 | `chronologie/<langue>/` | un fichier YAML par année | Le texte des événements se traduit ; les dates, liens et sources sont identiques d'une langue à l'autre. |
 | `specifications/<langue>/` | `bip.yaml`, `bolt.yaml`, `blip.yaml` | Le résumé de chaque spécification est en français : il se traduit comme une définition. Ranger ces fichiers par langue évite un `bip.en.yaml` isolé à côté de `bip.yaml`. |
 | `templates/` | `categories.yaml`, `parts.yaml`, `editions.yaml`, `languages.yaml` | Les catégories sont des identifiants (`PROTOCOLE`) que toutes les langues partagent ; les éditions et les parties décrivent le livre, pas sa langue. Le site lit les commentaires de `categories.yaml` : ce fichier ne bouge pas. |
-| `templates/<langue>/` | note de l'auteur, mentions légales, remerciements, mots exclus, termes en attente | Textes à traduire : un dossier par langue, comme les définitions. |
+| `templates/<langue>/` | note de l'auteur, mentions légales, remerciements, textes imprimés par les générateurs (`textes.yaml`) ; en français, mots exclus et termes en attente ; dans une traduction, noms des parties, catégories et éditions (`book.yaml`) | Textes à traduire : un dossier par langue, comme les définitions. |
 | `assets/` | images du README, pictogrammes, polices, couverture du broché | Tous les fichiers binaires communs au même endroit ; `fonts/` à la racine n'en était qu'un cas particulier. |
 | `docs/` | documentation des contributeurs, dossiers de travail des éditions | La racine reste lisible ; un nouveau contributeur trouve toute la documentation au même endroit. `docs/edition-2027/` garde la mémoire du chantier 2027 sans encombrer la racine. |
 | `scripts/` | outillage Python | Inchangé. `scripts/migrations/` reçoit les scripts de rangement à usage unique, gardés pour mémoire. |
-| `build/` | PDF, EPUB et sources LaTeX générés | Ignoré par git. Le livre anglais sortira dans `build/en/<édition>/` quand le générateur saura le construire. |
+| `build/` | PDF, EPUB et sources LaTeX générés | Ignoré par git. Le livre anglais sort dans `build/en/<édition>/`. |
 | racine | README, PDF, `INDEX.md`, `stats.md`, licences, `CONTRIBUTING.md` | Ce qu'un lecteur ou un contributeur ouvre en premier. GitHub affiche `CONTRIBUTING.md` à l'ouverture d'une pull request. |
 
 ## Ce qui change
@@ -152,9 +152,4 @@ Le reste de ce qu'il lit ne bouge pas (`definitions/`, `chronologie/fr/`, `templ
 
 ## Plus tard
 
-Ces étapes viendront avec le livre anglais, pas avant :
-
-- `templates/en/` : note de l'auteur, mentions légales et remerciements en anglais, et les noms
-  affichés des parties et des catégories (`parts.yaml` garde les identifiants communs).
 - `README.en.md` et un index anglais, générés comme `INDEX.md`.
-- `python3 scripts/main.py build --lang en` et les sorties dans `build/<langue>/<édition>/`.

@@ -4,8 +4,8 @@
 
 \usepackage{fontspec}
 \usepackage{polyglossia}
-\setdefaultlanguage{french}
-\setotherlanguage{english}
+\setdefaultlanguage{@@LANGUE@@}
+\setotherlanguage{@@AUTRE_LANGUE@@}
 
 \usepackage[@@GEOMETRIE@@, includehead]{geometry}
 
@@ -59,7 +59,7 @@
 
 % Liens sans couleur propre : chaque élément porte la couleur que lui donne la charte.
 \usepackage{xurl}
-\usepackage[hidelinks, pdfborder={0 0 0}, unicode, pdflang=fr, pdfdisplaydoctitle=true,
+\usepackage[hidelinks, pdfborder={0 0 0}, unicode, pdflang=@@CODE_LANGUE@@, pdfdisplaydoctitle=true,
   bookmarksopen=false, bookmarksnumbered=false, pdfpagelayout=@@AFFICHAGE@@, pdfpagemode=UseOutlines,
   pdftitle={@@TITRE_PDF@@}, pdfauthor={@@AUTEUR@@},
   pdfsubject={@@SUJET@@}, pdfkeywords={@@MOTS_CLES@@}]{hyperref}
@@ -211,7 +211,7 @@
   \immediate\write\@auxout{\string\gdef\string\passe{\the\numpasse}}}
 \newcommand{\pageduschema}[1]{\ifnum\numpasse<3 \else
     \immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space schemavu:#1\string\endcsname{}}\fi
-  \separemeta\hyperlink{fig:#1}{schéma p.~\pageref*{fig:#1}}}
+  \separemeta\hyperlink{fig:#1}{@@SCHEMA_PAGE@@~\pageref*{fig:#1}}}
 \makeatother
 \newcommand{\metaschema}[3]{#1\ifcsname schemavu:#3\endcsname \pageduschema{#3}%
   \else\ifnum\getpagerefnumber{fig:#3}=\getpagerefnumber{def:#2}\else\pageduschema{#3}\fi\fi}

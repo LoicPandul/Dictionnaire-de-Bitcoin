@@ -1,0 +1,87 @@
+# Textes que les générateurs du livre impriment eux-mêmes (scripts/core/langue.py).
+#
+# Chaque langue a ce fichier, avec les mêmes clés et les mêmes champs entre accolades : `check`
+# le vérifie. Les textes longs (introduction, remerciements) sont dans les fichiers voisins ; les
+# titres des parties et des éditions, dans templates/parts.yaml et templates/editions.yaml.
+
+# --- Ponctuation, dates et nombres
+deux_points: " : "
+mois: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+intervalle: "{premier} à {dernier}"
+
+# --- Page de titre, mentions légales, métadonnées
+titre_edition: "{titre}, édition {annee}"
+edition: "Édition {annee}"
+couverture: "Couverture"
+page_de_titre: "Page de titre"
+mentions_legales: "Mentions légales"
+version_du: "Version du {date}"
+licence: "Texte sous licence {licence} : {url}"
+credits_images: "Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image."
+email: "E-mail"
+site_web: "Site web"
+sujet: "Dictionnaires"
+accessibilite: "Texte adaptable, titres hiérarchisés, table des matières jusqu’à chaque entrée, index. Les schémas sont des images décrites par leur légende ; les formules sont en MathML."
+
+# --- Pages liminaires, sommaire et index
+contributeurs: "Contributeurs et remerciements"
+note_auteur: "Note de l’auteur"
+sommaire: "Sommaire"
+table_des_matieres: "Table des matières"
+reperes: "Repères"
+debut: "Début du dictionnaire"
+index: "Index"
+index_general: "Index général"
+index_general_langues: "Index général, français et anglais"
+index_categories: "Index par catégorie"
+aide_sommaire: "Vous cherchez un terme anglais ou un sigle ? L’index général les range en une seule liste, avec la page de l’entrée qui les définit."
+aide_sommaire_specs: "Vous cherchez un terme anglais, un sigle ou un BIP dont vous connaissez le titre ? L’index général les range en une seule liste, avec la page de l’entrée qui les définit."
+intro_index: "Chaque terme du livre, avec sa page. Une flèche mène d’un autre nom (équivalent anglais ou français, nom développé d’un sigle) à l’entrée qui le définit."
+intro_index_specs: "Chaque terme du livre, avec sa page. Une flèche mène d’un autre nom (équivalent anglais ou français, nom développé d’un sigle, titre d’une spécification) à l’entrée qui le définit."
+intro_index_epub: "Tous les termes du livre. Une flèche mène d’un autre nom (équivalent anglais ou français, nom développé d’un sigle) à l’entrée qui le définit."
+intro_index_epub_specs: "Tous les termes du livre. Une flèche mène d’un autre nom (équivalent anglais ou français, nom développé d’un sigle, titre d’une spécification) à l’entrée qui le définit."
+intro_categories: "Pour lire par thème : les entrées de chaque catégorie, repérées par le même pictogramme que dans le livre."
+intro_categories_epub: "Pour lire par thème : les entrées de chaque catégorie."
+
+# --- Entrées
+entrees: ["entrée", "entrées"]
+evenements: ["événement", "événements"]
+documents: ["document", "documents"]
+terme_anglais: "anglais"
+terme_francais: "français"
+schema_page: "schéma p."
+schema_alt: "Schéma de l’entrée « {nom} », décrit par sa légende"
+voir_aussi: "Voir aussi"
+voir: "Voir"
+cite_par: "Cité par"
+citation_evenement: "Chronologie, {annee}"
+# Mots qui annoncent un renvoi dans le texte d'une entrée (« voir PACKAGE RELAY »)
+annonces_renvoi: ["voir", "voir aussi"]
+
+# --- Barres de navigation de l'EPUB
+lettres: "Lettres"
+annees: "Années"
+barre_documents: "Documents"
+lettres_index: "Lettres de l’index"
+acces_direct: "Accès direct"
+
+# --- Spécifications : statuts et types de l'en-tête des documents
+cree_le: "créé le {date}"
+statuts:
+  draft: "Brouillon"
+  complete: "Complet"
+  deployed: "Déployé"
+  closed: "Clos"
+  final: "Final"
+  active: "Actif"
+  proposed: "Proposé"
+  withdrawn: "Retiré"
+  replaced: "Remplacé"
+  rejected: "Rejeté"
+  obsolete: "Obsolète"
+  deferred: "Reporté"
+types:
+  specification: "Spécification"
+  informational: "Information"
+  process: "Processus"
+  standards track: "Spécification"

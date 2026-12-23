@@ -26,12 +26,12 @@ from pathlib import Path
 from typing import List, Optional
 
 import pymupdf
-import yaml
 
-from ..config import (BASE_DIR, BUILD_DIR, DEFINITIONS_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR, TEXTS_DIR,
+from ..config import (BASE_DIR, BUILD_DIR, DEFINITIONS_ROOT, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR,
                       find_tex_engine)
+from ..core import langue
 from ..core.book import Book, Edition, Section
-from ..core.chronology import MOIS_FR
+from ..core.langue import t
 from . import images, marges, reperes
 from .latex import SCHEMA_RE, bookmark, clean_content, escape, inline, lien, markdown_to_latex, title
 from .typographie import ordinaux
@@ -147,9 +147,8 @@ TAB_COLORS = {"technique": "foret", "ecosysteme": "mandarine", "personnes": "cre
               "chronologie": "canopee", "bip": "mandarine", "bolt": "foret"}
 
 
-def load_legal() -> dict:
-    with open(TEXTS_DIR / "legal.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+# Noms polyglossia des langues du livre : celle du texte, puis celle des passages dans l'autre langue
+POLYGLOSSIA = {"fr": ("french", "english"), "en": ("english", "french")}
 
 
 def _colors(fmt: PdfFormat) -> str:
@@ -181,8 +180,8 @@ def _tabs(fmt: PdfFormat) -> str:
     \fill[mandarine] (\papierl-9.2,\navy-3.1) rectangle (\papierl,\navy+3.1);\fi\fi\fi
   \node[anchor=center] at (\papierl-4.6,\navy) {{\hyperlink{{#3}}{{\makebox[8mm]{{\strut\categoriefont{_fs(size, size)}\color{{encre}}#2}}}}}};}}
 \newcommand{{\dessineonglets}}{{\ifx\navliens\empty\else\dessin{{%
-  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 5}) {{\hyperlink{{sommaire}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}Sommaire}}}};
-  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 9}) {{\hyperlink{{index}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}Index}}}};
+  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 5}) {{\hyperlink{{sommaire}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}{t("sommaire")}}}}};
+  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 9}) {{\hyperlink{{index}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}{t("index")}}}}};
   \navliens}}\fi}}"""
     # Une année ou un numéro de BIP est plus long qu'une lettre : écrit debout, le long de l'onglet,
     # il tient entre la zone que l'imprimeur peut rogner et le texte. Sur une page où commencent
@@ -227,8 +226,10 @@ def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
         "CORPS_FOLIO": _fs(*fmt.folio), "CORPS_MENTION": f"{fmt.body[0] - 1}", "PICTO": fmt.picto, "ECART_ENTREES": fmt.entry_gap,
         "COULEURS": _colors(fmt),
         "AFFICHAGE": "SinglePage" if fmt.screen else "TwoPageRight",
-        "TITRE_PDF": f"{e.title}{f', édition {e.year}' if e.year else ''}", "AUTEUR": legal.get("author", ""),
-        "SUJET": f"{e.title} : {e.subtitle}",
+        "LANGUE": POLYGLOSSIA[langue.code()][0], "AUTRE_LANGUE": POLYGLOSSIA[langue.code()][1],
+        "CODE_LANGUE": langue.code(), "SCHEMA_PAGE": t("schema_page"),
+        "TITRE_PDF": titre_edition(e), "AUTEUR": legal.get("author", ""),
+        "SUJET": f"{e.title}{t('deux_points')}{e.subtitle}",
         "MOTS_CLES": f"Bitcoin, {legal.get('license', '')}" + (f", ISBN {isbn}" if isbn else ""),
         "GOUTTIERE": f"{fmt.gutter}mm",
         "COLONNE": f"{(fmt.text_width - fmt.gutter * (fmt.columns - 1)) / fmt.columns:.2f}mm",
@@ -257,6 +258,8 @@ def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
         text += "\n".join([
             r"\renewcommand{\schema}[3]{\preparebande{#1}{#2}{#3}\par\vspace{5pt}\noindent\usebox{\figbande}\par\vspace{2pt}}",
             r"\renewcommand{\debutlarge}{\par}\renewcommand{\finlarge}{\par}", ""])
+    if langue.code() == "en":  # même espace après un point qu'entre deux mots ; polyglossia ne le règle qu'en français
+        text += "\\let\\nonfrenchspacing\\frenchspacing\n\\AtBeginDocument{\\frenchspacing}\n"
     return text
 
 
@@ -264,8 +267,9 @@ def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
 # Pages liminaires et finales
 # --------------------------------------------------------------------------
 
-def _date_fr(now: datetime) -> str:
-    return f"{'1er' if now.day == 1 else now.day} {MOIS_FR[now.month]} {now.year}"
+def titre_edition(edition: Edition) -> str:
+    """« Dictionnaire de Bitcoin, édition 2027 »."""
+    return t("titre_edition", titre=edition.title, annee=edition.year) if edition.year else edition.title
 
 
 def cover_file(edition: Edition) -> Optional[Path]:
@@ -281,7 +285,7 @@ def _cover_page(book: Book, fmt: PdfFormat) -> str:
     # La couverture est plus haute que les pages : la sienne prend ses proportions.
     w, h = fmt.paper
     return rf"""
-\clearpage\thispagestyle{{partie}}\pdfbookmark[0]{{Couverture}}{{couverture}}
+\clearpage\thispagestyle{{partie}}\pdfbookmark[0]{{{t("couverture")}}}{{couverture}}
 \begingroup\setbox0=\hbox{{\includegraphics[width={w}mm]{{{cover.as_posix()}}}}}%
 \global\paperheight=\ht0\global\pdfpageheight=\ht0\endgroup
 \gdef\decor{{\node[anchor=south west, inner sep=0pt] at (0,0) {{\includegraphics[width={w}mm]{{{cover.as_posix()}}}}};}}
@@ -299,13 +303,13 @@ def _title_page(book: Book, legal: dict, fmt: PdfFormat) -> str:
 \vspace{{4mm}}{{\color{{foret}}\hrule height 2pt}}\vspace{{4mm}}
 {{\raggedright\categoriefont{_fs(12, 15)}{escape(e.subtitle)}\par}}
 \vfill
-{{\categoriefont{_fs(11, 14)}{escape(legal.get('author', ''))}\hfill {f"Édition {e.year}" if e.year else ""}\par}}
+{{\categoriefont{_fs(11, 14)}{escape(legal.get('author', ''))}\hfill {t("edition", annee=e.year) if e.year else ""}\par}}
 \vspace*{{14mm}}
 \clearpage"""
 
 
 def _title_lines(text: str) -> List[str]:
-    """« DICTIONNAIRE DE BITCOIN » sur deux lignes, comme sur la couverture."""
+    """« DICTIONNAIRE DE BITCOIN », « BITCOIN DICTIONARY » sur deux lignes, comme sur la couverture."""
     first, _, rest = text.partition(" ")
     return [escape(x) for x in (first, rest) if x]
 
@@ -314,20 +318,23 @@ def _legal_lines(book: Book, legal: dict, fmt: PdfFormat) -> List[str]:
     e = book.edition
     now = datetime.now()
     isbn = legal.get(fmt.isbn_key, "")
+    colon = t("deux_points")
+    # Seul le titre est en italique : le reste de la formule (« , édition 2027 ») vient de la langue.
+    title_line = t("titre_edition", titre=rf"\textit{{{escape(e.title)}}}", annee=e.year) if e.year else rf"\textit{{{escape(e.title)}}}"
     lines = [
         rf"\textbf{{© {e.year or now.year} {escape(legal.get('author', ''))}}}",
-        rf"\textit{{{escape(e.title)}}}{f', édition {e.year}' if e.year else ''} : {escape(e.subtitle)}",
-        rf"Version du {_date_fr(now)}",
+        f"{title_line}{colon}{escape(e.subtitle)}",
+        t("version_du", date=langue.date(now.year, now.month, now.day)),
         lien(legal.get("github_url", "")),
-        f"Texte sous licence {escape(legal.get('license', ''))} : {lien(legal.get('license_url', ''))}",
-        *(["Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image."] if e.illustrated else []),
-        rf"Lightning : {escape(legal.get('lightning_address', ''))}",
-        rf"E-mail : {escape(legal.get('email', ''))}",
-        f"Site web : {lien(legal.get('website', ''))}",
-        f"GitHub : {lien(legal.get('github_profile', ''))}",
+        t("licence", licence=escape(legal.get('license', '')), url=lien(legal.get('license_url', ''))),
+        *([t("credits_images")] if e.illustrated else []),
+        f"Lightning{colon}{escape(legal.get('lightning_address', ''))}",
+        f"{t('email')}{colon}{escape(legal.get('email', ''))}",
+        f"{t('site_web')}{colon}{lien(legal.get('website', ''))}",
+        f"GitHub{colon}{lien(legal.get('github_profile', ''))}",
     ]
     if isbn and not fmt.screen:
-        lines.append(rf"ISBN : {isbn}")
+        lines.append(f"ISBN{colon}{isbn}")
     return lines
 
 
@@ -347,7 +354,7 @@ def _front_title(text: str, anchor: str = "") -> str:
 
 def _front_text(text: str, anchor: str, template: str, book: Book, two_columns: bool = False,
                 small: bool = False) -> str:
-    path = TEXTS_DIR / template
+    path = langue.dossier() / template
     content = path.read_text(encoding="utf-8") if path.exists() else ""
     latex = markdown_to_latex(clean_content(for_edition(content, book.edition.id, "pdf")))
     if two_columns:
@@ -374,7 +381,7 @@ def for_edition(content: str, *tags: str) -> str:
 
 def _summary(book: Book, fmt: PdfFormat) -> str:
     """Une page : chaque partie, et la page de chacune de ses lettres, années ou centaines."""
-    out = [r"\cleardoublepage", _front_title("Sommaire", "sommaire")]
+    out = [r"\cleardoublepage", _front_title(t("sommaire"), "sommaire")]
 
     def line(anchor, text):
         return (rf"\par\addpenalty{{-100}}\vspace{{9pt}}\noindent\hyperlink{{part-{anchor}}}{{\vedette{{{title(text)}}}}}"
@@ -391,12 +398,10 @@ def _summary(book: Book, fmt: PdfFormat) -> str:
                  rf"\hspace{{1.2mm}}{{{_fs(7.5, 13)}\color{{ecorce}}\pageref*{{nav:{g.id}}}}}}}" for g in groups]
         if len(cells) > 1:
             out.append(r"{\raggedright\noindent " + r"\allowbreak ".join(cells) + r"\par}")
-    out.append(line("index", "INDEX GÉNÉRAL, FRANÇAIS ET ANGLAIS"))
-    out.append(line("categories", "INDEX PAR CATÉGORIE"))
-    specs = any(s.kind == "specs" for s in book.edition.sections)
-    out.append(r"\par\vspace{14pt}{\raggedright\notesize\color{ecorce}Vous cherchez un terme anglais"
-               + (", un sigle ou un BIP dont vous connaissez le titre" if specs else " ou un sigle")
-               + r" ? L’index général les range en une seule liste, avec la page de l’entrée qui les définit.\par}")
+    out.append(line("index", t("index_general_langues").upper()))
+    out.append(line("categories", t("index_categories").upper()))
+    out.append(r"\par\vspace{14pt}{\raggedright\notesize\color{ecorce}"
+               + t("aide_sommaire_specs" if book.edition.has_specs else "aide_sommaire") + r"\par}")
     out.append(r"\clearpage")
     return "\n".join(out)
 
@@ -417,10 +422,8 @@ def _index_title(text: str) -> str:
 
 
 def _index_general(book: Book, fmt: PdfFormat) -> str:
-    out = [_index_open("Index général", "index",
-                       "Chaque terme du livre, avec sa page. Une flèche mène d'un autre nom (équivalent anglais ou "
-                       f"français, nom développé d'un sigle{', titre d’une spécification' if book.edition.has_specs else ''}) "
-                       "à l'entrée qui le définit.".replace("'", "’"), fmt)]
+    out = [_index_open(t("index_general"), "index",
+                       t("intro_index_specs" if book.edition.has_specs else "intro_index"), fmt)]
     letters = reperes.index_general(book)
     number = {k: ord(k) - 64 if k.isalpha() else "" for k, _ in letters}   # onglets comme au dictionnaire
     cells = "".join(rf"\navcase{{{number[k]}}}{{{k}}}{{idx-{k.lower()}}}" for k, _ in letters if k.isalpha())
@@ -441,9 +444,7 @@ def _index_general(book: Book, fmt: PdfFormat) -> str:
 
 
 def _index_categories(book: Book, fmt: PdfFormat) -> str:
-    out = [_index_open("Index par catégorie", "categories",
-                       "Pour lire par thème : les entrées de chaque catégorie, repérées par le même pictogramme "
-                       "que dans le livre.", fmt)]
+    out = [_index_open(t("index_categories"), "categories", t("intro_categories"), fmt)]
     for part, cats in reperes.index_categories(book):
         # Titre donné à multicols : il ne reste pas seul au bas d'une page (\endgraf : \par y est interdit).
         heading = rf"\vspace{{8pt}}\noindent{{\titrefont{_fs(13, 15)}\color{{foret}}{escape(part.title)}\endgraf}}\vspace{{4pt}}"
@@ -497,9 +498,9 @@ def _part_opener(book: Book, section: Section, fmt: PdfFormat, order: int, total
     sun_x = w * (0.26 + 0.48 * progress)
     sun_y = horizon + radius * (0.55 + 1.5 * sin(pi * (0.12 + 0.76 * progress)))
     n = sum(len(g.items) for g in reperes.groupes(section))
-    unit = "événements" if section.kind == "chronology" else "documents" if section.kind == "specs" else "entrées"
+    unit = langue.accorde(n, {"chronology": "evenements", "specs": "documents"}.get(section.kind, "entrees"))
     intro = inline(clean_content(section.intro)) if section.intro else ""
-    count = str(n) if n < 1000 else rf"{n // 1000}\,{n % 1000:03d}"
+    count = langue.milliers(n, r"\,")
     text = section.title.upper()
     longest = max(len(x) for x in text.split())
     size = min(fmt.partie, fmt.text_width / (longest * 0.5) * 2.83)
@@ -540,7 +541,7 @@ def _letter_opener(section: Section, group, fmt: PdfFormat, index: int, total: i
   \fill[crete] ({sun_x:.1f},{sun_y:.1f}) circle[radius={radius:.1f}];
   \fill[canopee] (0,{base:.1f}) rectangle ({w},{base + 2:.1f});
   \node[anchor=base west] at (\xg-0.8,{base + 2:.1f}) {{\couverturefont{_fs(fmt.lettre, fmt.lettre)}\color{{encre}}{group.label}}};
-  \node[anchor=base east] at (\xd,{base + 5.2:.1f}) {{\categoriefont{_fs(8.5, 10)}\color{{encre}}{n} entrée{'s' if n > 1 else ''}}};}}
+  \node[anchor=base east] at (\xd,{base + 5.2:.1f}) {{\categoriefont{_fs(8.5, 10)}\color{{encre}}{langue.compte(n, "entrees")}}};}}
 \hypertarget{{{group.id}}}{{}}\label{{nav:{group.id}}}\pdfbookmark[1]{{{group.titre}}}{{g-{group.id}}}
 \vspace*{{{fmt.bandeau - fmt.top - 9.1 + 4.5:.1f}mm}}"""
 
@@ -559,9 +560,9 @@ def _meta_line(book: Book, d, figure: str = "") -> str:
         icon = rf"\picto{{{picto}}}" if picto and (PICTOGRAMS_DIR / f"{picto}.pdf").exists() else ""
         bits.append(icon + label)
     if d.english_term:
-        bits.append(rf"anglais \textbf{{{title(d.english_term)}}}")
+        bits.append(rf"{t('terme_anglais')} \textbf{{{title(d.english_term)}}}")
     elif d.french_term:
-        bits.append(rf"français \textbf{{{title(d.french_term)}}}")
+        bits.append(rf"{t('terme_francais')} \textbf{{{title(d.french_term)}}}")
     return _meta(bits, d.slug, figure)
 
 
@@ -575,22 +576,22 @@ def _meta(bits: List[str], slug: str = "", figure: str = "") -> str:
     return r"{\raggedright\noindent\metafont " + line + r"\par}\nopagebreak"
 
 
-def _see_also(targets, label: str = "Voir aussi") -> str:
+def _see_also(targets, label: str = "voir_aussi") -> str:
     """Renvois, chacun avec sa page : les parties ont chacune leur alphabet."""
     if not targets:
         return ""
-    def link(t) -> str:
-        latex = rf"\renvoi{{{t.slug}}}{{{title(t.title)}}}"
-        return rf"\mbox{{{latex}}}" if len(t.title) <= 34 else latex
-    links = r"\hspace{2.6mm plus 1mm}".join(link(t) for t in targets)
+    def link(target) -> str:
+        latex = rf"\renvoi{{{target.slug}}}{{{title(target.title)}}}"
+        return rf"\mbox{{{latex}}}" if len(target.title) <= 34 else latex
+    links = r"\hspace{2.6mm plus 1mm}".join(map(link, targets))
     return "\n".join([r"\par\nopagebreak\vspace{1pt}",
                       r"{\raggedright\hyphenpenalty=10000\interlinepenalty=10000\noindent\renvoisize{\color{ecorce}"
-                      + label + r"}\enspace " + links + r"\par}"])
+                      + t(label) + r"}\enspace " + links + r"\par}"])
 
 
 def _md(content: str, fmt: PdfFormat, d, mentions) -> str:
     """Markdown d'une entrée (images, crédits, renvois du texte et largeur de code du format)."""
-    return markdown_to_latex(content, assets_dir=d.path / "assets", code_chars=fmt.code_chars, color=fmt.color,
+    return markdown_to_latex(content, folder=d.path, code_chars=fmt.code_chars, color=fmt.color,
                              credits=d.credits, figure_title=d.title, cmyk=fmt.color and not fmt.screen,
                              slug=d.slug, mentions=mentions)
 
@@ -678,12 +679,12 @@ def _chronology_section(book: Book, section: Section, fmt: PdfFormat) -> str:
         for k, ev in enumerate(g.items):
             if k:
                 out.append(r"\par\addpenalty{-150}\vspace{6pt plus 1pt}")
-            day = re.sub(rf"\s*{g.label}$", "", ev.date_fr()).upper()  # l'année est déjà dans l'intertitre
+            day = ev.day().upper()  # l'année est déjà dans l'intertitre
             day = re.sub(r"^1ER\b", r"1\\textsuperscript{er}", title(day))
             date = rf"\vedette{{{day}}}\enspace " if day else ""
             out.append(rf"{{\raggedright\noindent {date}\textbf{{{inline(clean_content(ev.title))}}}\marque{{{i + 1}}}{{{g.label}}}{{{g.label}}}\par}}\nopagebreak")
             out.append(inline(clean_content(ev.text)))
-            out.append(_see_also(book.related(ev.related), "Voir"))
+            out.append(_see_also(book.related(ev.related), "voir"))
     return _columns(fmt, "\n".join(out))
 
 
@@ -701,7 +702,7 @@ def _specs_section(book: Book, section: Section, fmt: PdfFormat) -> str:
             if doc.title:
                 out.append(rf"{{\raggedright\noindent\textenglish{{\textbf{{{inline(doc.title)}}}}}\par}}\nopagebreak")
             out.append(_meta([ordinaux(escape(x), r"\textsuperscript{{{}}}".format) for x in reperes.meta_spec(doc)]))
-            see_also = _see_also(book.related(doc.related), "Voir")
+            see_also = _see_also(book.related(doc.related), "voir")
             linked = book.definition_for(doc) if section.detail else None
             summary = inline(clean_content(doc.summary)) + r"\par" if doc.summary else ""
             if linked:
@@ -716,14 +717,14 @@ def _specs_section(book: Book, section: Section, fmt: PdfFormat) -> str:
 # --------------------------------------------------------------------------
 
 def build_latex(book: Book, fmt: PdfFormat, legal: Optional[dict] = None) -> str:
-    legal = legal or load_legal()
+    legal = legal or langue.legal()
     book.mentions = reperes.Mentions(book)
     wide = fmt.columns == 2
     s = [_preamble(fmt, legal, book), r"\begin{document}", r"\frontmatter", r"\pagestyle{frontmatter}",
          _cover_page(book, fmt), _title_page(book, legal, fmt), _copyright_page(book, legal, fmt),
          _summary(book, fmt),
-         _front_text("Contributeurs et remerciements", "contributeurs", "contributors.md", book, two_columns=wide, small=True),
-         _front_text("Note de l'auteur", "note", "introduction.md", book, two_columns=wide),
+         _front_text(t("contributeurs"), "contributeurs", "contributors.md", book, two_columns=wide, small=True),
+         _front_text(t("note_auteur"), "note", "introduction.md", book, two_columns=wide),
          r"\cleardoublepage\mainmatter\pagestyle{dictionary}\setcounter{page}{1}"]
     render = {"dictionary": _dictionary_section, "chronology": _chronology_section, "specs": _specs_section}
     sections = book.edition.sections
@@ -821,7 +822,7 @@ def generate(book: Book, output_dir: Optional[Path] = None, variant: str = "impr
     tex_path = workdir / f"{name}.tex"
     pdf = workdir / f"{name}.pdf"
     if base.color:
-        ready = images.prepare(sorted(DEFINITIONS_DIR.glob("*/*/assets/*.svg")))
+        ready = images.prepare(sorted((DEFINITIONS_ROOT / langue.code()).glob("*/*/assets/*.svg")))
         if not images.find_chrome():
             print("  [ATTENTION] Chrome introuvable : schémas en PNG couleur (CHROME_PATH=<chemin> pour le PDF vectoriel).")
         elif ready:

@@ -4,7 +4,7 @@ Classe représentant une définition du dictionnaire.
 """
 
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -13,7 +13,7 @@ import yaml
 
 @dataclass
 class Definition:
-    """Une entrée de definitions/fr/<lettre>/<slug>/."""
+    """Une entrée de definitions/<langue>/<lettre>/<slug>/."""
 
     uuid: str
     title: str
@@ -29,6 +29,8 @@ class Definition:
     assets: List[dict] = field(default_factory=list)
     version: Optional[str] = None
     part: Optional[str] = None    # renseignée par Dictionary à partir de la taxonomie
+    lang: str = "fr"
+    source_slug: str = ""         # slug de l'entrée française, que citent la chronologie et les spécifications
 
     @classmethod
     def load(cls, directory: Path) -> "Definition":
@@ -61,18 +63,34 @@ class Definition:
             cross_references=metadata.get("cross_references") or [],
             assets=metadata.get("assets") or [],
             version=metadata.get("version"),
+            source_slug=metadata.get("slug", ""),
         )
+
+    def translated(self, entry) -> "Definition":
+        """La même entrée dans une autre langue (translations.Entry). Catégorie, renvois et images ne
+        sont écrits que dans l'entrée d'origine ; son titre devient le terme français de la traduction."""
+        title = entry.title or self.title
+        return replace(self, title=title, slug=entry.slug, content=entry.definition, path=entry.path,
+                       short=entry.short.strip() or None, lang=entry.lang, source_slug=self.slug, english_term=None,
+                       french_term=self.title if title != self.title else self.french_term)
 
     @property
     def credits(self) -> Dict[str, str]:
-        """Crédit de chaque image de tiers (champ `credit` de `assets:`), par nom de fichier."""
-        return {a["filename"]: str(a["credit"]).strip() for a in self.assets
-                if isinstance(a, dict) and a.get("filename") and str(a.get("credit") or "").strip()}
+        """Crédit de chaque image de tiers (champ `credit` de `assets:`, `credit_en` en anglais), par nom de fichier."""
+        key = "credit" if self.lang == "fr" else f"credit_{self.lang}"
+        return {a["filename"]: str(a[key]).strip() for a in self.assets
+                if isinstance(a, dict) and a.get("filename") and str(a.get(key) or "").strip()}
 
     @property
     def sort_key(self) -> str:
-        """Clé de tri alphabétique (sans accents, insensible à la casse, « œ » rangé comme « oe »)."""
-        normalized = unicodedata.normalize("NFKD", self.title.replace("Œ", "OE").replace("œ", "oe"))
+        """Clé de tri alphabétique (sans accents, insensible à la casse, « œ » rangé comme « oe »).
+
+        Dans une traduction, un titre qui commence par un nombre se range à ce nombre en toutes lettres,
+        comme son slug : « 51% ATTACK » (fifty-one-percent-attack) est à F, pas seul avant A."""
+        title = self.title
+        if self.lang != "fr" and title[:1].isdigit() and not self.slug[:1].isdigit():
+            title = self.slug.replace("-", " ")
+        normalized = unicodedata.normalize("NFKD", title.replace("Œ", "OE").replace("œ", "oe"))
         return "".join(c for c in normalized if not unicodedata.combining(c)).upper()
 
     @property

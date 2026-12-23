@@ -18,7 +18,6 @@ PICTOGRAMS_DIR = BASE_DIR / "assets" / "pictograms"
 
 SPECIFICATIONS_ROOT = BASE_DIR / "specifications"  # une langue par sous-dossier
 SPECIFICATIONS_DIR = SPECIFICATIONS_ROOT / "fr"
-TEXTS_DIR = TEMPLATES_DIR / "fr"                # textes du livre en français
 FONTS_DIR = BASE_DIR / "assets" / "fonts"
 
 # Sorties de build (ignorées par git) et outils locaux (.tools/, ignoré par git)

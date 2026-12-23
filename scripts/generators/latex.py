@@ -16,10 +16,14 @@ import re
 from pathlib import Path
 from typing import Optional
 
+from ..core import langue
 from . import images
-from .typographie import FINE, INSECABLE, lier_nombres, ordinaux, par_morceaux, titre
+from .typographie import FINE, FORMULE, INSECABLE, guillemets, lier_nombres, ordinaux, par_morceaux, titre
 
 URL_TRAILING = ".,;:!?"
+# Image d'une définition : texte alternatif, dossier relatif, fichier. Une traduction peut reprendre celle
+# du français, quand il n'y a rien à y traduire (« ../../../fr/b/bch-bitcoin-cash/assets/image-1.png »).
+IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(((?:\./|(?:\.\./)+(?:[\w-]+/)+)assets/)([^)\s]+)\)")
 # Un schéma, entre deux commentaires LaTeX : l'assemblage le retrouve pour placer les renvois.
 SCHEMA_RE = re.compile(r"%SCHEMA\n(.*?)\n%FIN\n", re.DOTALL)
 
@@ -42,6 +46,8 @@ def _insecables(latex: str) -> str:
     # Une adresse ou une empreinte citée dans le texte se coupe n'importe où, comme dans le code.
     latex = re.sub(r"(?<!\\)\b(?=\w*\d)[A-Za-z0-9]{24,}\b", lambda m: r"\cb{}".join(m.group(0)), latex)
     latex = re.sub(r"\b((?:BIP|BOLT|bLIP|BLIP|NIP|SLIP|RFC|CVE)-\d+)", r"\\mbox{\1}", latex)
+    if langue.code() == "en":
+        latex = re.sub(r"\bSP (800-\d+)", r"\\mbox{SP \1}", latex)   # publications du NIST
     # Sigles courts à trait d'union : SHA-512, ML-DSA-44.
     return re.sub(r"(?<![\w{\\-])([A-Z][A-Z0-9]{1,3}(?:-[A-Z0-9]{1,4}[a-z]?){1,2})(?![\w}-])", r"\\mbox{\1}", latex)
 
@@ -86,7 +92,7 @@ def clean_content(content: str) -> str:
         text = re.sub(r"[ \u00a0\u202f]+(?=[:;!?»])", " ", text)
         text = re.sub(r"(?<=«)[ \u00a0\u202f]+", " ", text)
         return re.sub(r"[ \t]+", " ", text)
-    return lier_nombres(par_morceaux(content, spaces))
+    return lier_nombres(guillemets(par_morceaux(content, spaces)))
 
 
 def fix_math(content: str) -> str:
@@ -98,7 +104,7 @@ def fix_math(content: str) -> str:
 
 # --- code ---------------------------------------------------------------------
 
-MONTANT_RE = re.compile(r"\d{1,3}(?: \d{3})+(?: \w{1,5})?")
+MONTANT_RE = re.compile(r"\d{1,3}(?:(?: \d{3})+|(?:,\d{3})+(?= ))(?: \w{1,5})?")
 
 
 def inline_code(code: str) -> str:
@@ -201,11 +207,12 @@ def inline(text: str) -> str:
     return markdown_to_latex(text, inline_only=True)
 
 
-def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_chars: tuple = (64, 64),
+def markdown_to_latex(content: str, folder: Optional[Path] = None, code_chars: tuple = (64, 64),
                       inline_only: bool = False, color: bool = True, credits: Optional[dict] = None,
                       figure_title: str = "", cmyk: bool = False, slug: str = "", mentions=None) -> str:
     """Convertit du markdown du dictionnaire en LaTeX.
 
+    `folder` : dossier de l'entrée, d'où partent les chemins de ses images.
     `code_chars` : caractères par ligne de code dans la colonne, puis en pleine largeur.
     `color` : schémas en couleur, ou en noir et blanc (versions « -nb »). `cmyk` : schémas en
     couleur convertis dans les encres du livre imprimé.
@@ -241,16 +248,17 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_char
         return keep(rf"\formule{coupee}{{{source}}}")
 
     content = re.sub(r"\$\$(.+?)\$\$", formule, content, flags=re.DOTALL)
-    content = re.sub(r"(?<!\\)\$([^$\n]+?)\$", lambda m: keep("$" + fix_math(m.group(1)) + "$"), content)
+    content = re.sub(FORMULE, lambda m: keep("$" + fix_math(m.group(1)) + "$"), content)
 
     # 4. Images (avec ou sans texte alternatif)
     def image(m):
-        if assets_dir is None:
+        if folder is None:
             return ""
+        name = m.group(3)
         # Version couleur ou noir et blanc du schéma, vectorielle si possible (images.py).
-        path = images.for_print(assets_dir / m.group(2), color, cmyk).as_posix()
+        path = images.for_print((folder / m.group(2) / name).resolve(), color, cmyk).as_posix()
         caption = _insecables(_emphasis(ordinaux(escape(m.group(1).strip()), r"\textsuperscript{{{}}}".format)))
-        credit = (credits or {}).get(m.group(2))
+        credit = (credits or {}).get(name)
         if credit:
             # Un logo reste dans la colonne, sous le texte qu'il accompagne.
             credit = r"{\creditsize " + _insecables(_emphasis(escape(credit))) + r"\par}"
@@ -258,9 +266,9 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_char
         # La légende est étroite : un identifiant s'y coupe après « _ », un opcode seulement avant VERIFY.
         heading, caption = (re.sub(r"(?<!\bOP)(\\_)(?=\w{8})|(?<=\w{10})(?=VERIFY\b)", r"\1\\cb{}", x)
                             for x in (title(figure_title), caption))
-        key = f"{slug}:{Path(m.group(2)).stem}"
+        key = f"{slug}:{Path(name).stem}"
         return "\n\n" + keep(f"%SCHEMA\n\\schema{{{path}}}{{{heading}}}{{\\ancre{{fig:{key}}}{caption}\\label{{fig:{key}}}}}\n%FIN\n") + "\n\n"
-    content = re.sub(r"!\[([^\]]*)\]\(\./assets/([^)\s]+)\)", image, content)
+    content = IMAGE_RE.sub(image, content)
 
     # 5. Liens markdown : le texte seul
     content = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r"\1", content)

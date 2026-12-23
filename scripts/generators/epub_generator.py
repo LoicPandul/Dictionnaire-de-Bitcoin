@@ -31,16 +31,17 @@ import markdown as md
 from PIL import Image, ImageChops, ImageStat
 from latex2mathml.converter import convert as latex_to_mathml
 
-from ..config import BUILD_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR, TEXTS_DIR
+from ..config import BUILD_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR
+from ..core import langue
 from ..core.book import Book, Section
+from ..core.langue import t
 from . import reperes
-from .latex import MONTANT_RE
-from .pdf_generator import cover_file, for_edition, load_legal
-from .typographie import FINE, INSECABLE, lier_nombres, ordinaux, titre
+from .latex import IMAGE_RE, MONTANT_RE
+from .pdf_generator import cover_file, for_edition, titre_edition
+from .typographie import FINE, FORMULE, INSECABLE, guillemets, lier_nombres, ordinaux, titre
 
 FILE_CHARS = 60_000      # source au plus par fichier : une liseuse à encre ouvre vite un petit fichier
 PICTO_GRAY = "#7C8A83"    # contraste de 3,6 sur blanc et de 5,8 sur noir
-IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(\./assets/([^)\s]+)\)")
 URL_RE = re.compile(r"https?://(?:\\_|[^\s<>()\[\]{}\\\"«»*\u0007])+")
 FONTS = {"ArchivoVedette-Regular.ttf": "font/ttf", "AtkinsonHyperlegibleMono-Regular.ttf": "font/ttf"}
 MIME = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif",
@@ -67,6 +68,8 @@ def _image_legere(path: Path):
 def _text(text: str) -> str:
     """Texte brut composé : apostrophes, espaces insécables. L'espace fine manque à des polices de
     liseuse : l'insécable ordinaire la remplace."""
+    if langue.code() != "fr":
+        return lier_nombres(guillemets(text))
     text = re.sub(r"(?<=\w)'(?=[\w«(*`\u0007])", "’", text)
     text = re.sub(r"[ \u00a0\u202f]+([:;!?»])", INSECABLE + r"\1", text)
     text = re.sub(r"«[ \u00a0\u202f]+", "«" + INSECABLE, text)
@@ -90,9 +93,10 @@ class _Converter:
         self.mentions = mentions
         self.href = href              # ancre → lien, ou "" si l'édition ne contient pas l'entrée
 
-    def __call__(self, content: str, assets_dir: Optional[Path] = None, slug: str = "", name: str = "",
+    def __call__(self, content: str, folder: Optional[Path] = None, slug: str = "", name: str = "",
                  credits: Optional[Dict[str, str]] = None, own: Optional[str] = None) -> str:
-        """`own` : ancre de l'entrée convertie, "" si elle n'en a pas, None hors du dictionnaire
+        """`folder` : dossier de l'entrée, d'où partent les chemins de ses images.
+        `own` : ancre de l'entrée convertie, "" si elle n'en a pas, None hors du dictionnaire
         (aucun renvoi cherché dans le texte)."""
         store: List[str] = []
 
@@ -124,19 +128,19 @@ class _Converter:
             # <math> est un contenu de phrase : même en bloc, il reste valide dans un <p>.
             return keep(f'<span class="math-bloc">{mathml}</span>' if display else mathml)
         content = re.sub(r"\$\$(.+?)\$\$", lambda m: math(m, True), content, flags=re.DOTALL)
-        content = re.sub(r"(?<!\\)\$([^$\n]+?)\$", lambda m: math(m, False), content)
+        content = re.sub(FORMULE, lambda m: math(m, False), content)
 
         def image(m):
-            src = assets_dir / m.group(2) if assets_dir else None
+            src = (folder / m.group(2) / m.group(3)).resolve() if folder else None
             if not src or not src.exists():
                 return ""
-            file = self.images.setdefault(str(src), f"{slug}-{m.group(2)}".replace("/", "-"))
+            file = self.images.setdefault(str(src), f"{slug}-{m.group(3)}".replace("/", "-"))
             legend = ordinaux(_text(E(m.group(1).strip(), quote=False)), "<sup>{}</sup>".format)
-            credit = (credits or {}).get(m.group(2))
+            credit = (credits or {}).get(m.group(3))
             caption = (f"<p>{legend}</p>" if legend else "") + (
                 f'<p class="credit">{_text(E(credit))}</p>' if credit else "")
             # La légende décrit le schéma : le texte de remplacement le nomme sans la répéter.
-            alt = f"Schéma de l’entrée « {name} », décrit par sa légende" if legend else name
+            alt = t("schema_alt", nom=name) if legend else name
             return "\n\n" + keep(f'<figure><img src="../images/{E(file)}" alt="{E(_text(alt))}"/>'
                                  + (f"<figcaption>{caption}</figcaption>" if caption else "") + "</figure>") + "\n\n"
         content = IMAGE_RE.sub(image, content)
@@ -179,7 +183,7 @@ class _Doc:
 def _page(title: str, body: str) -> str:
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n'
             '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" '
-            'xml:lang="fr" lang="fr">\n<head>\n<meta charset="UTF-8"/>\n'
+            f'xml:lang="{langue.code()}" lang="{langue.code()}">\n<head>\n<meta charset="UTF-8"/>\n'
             f'<title>{E(title)}</title>\n<link rel="stylesheet" type="text/css" href="../styles.css"/>\n'
             f'</head>\n<body>\n{body}\n</body>\n</html>\n')
 
@@ -247,7 +251,7 @@ class EpubBuilder:
             anchor, label = item.slug, _title(item.title)
             targets = self.book.cross_references(item) if s.version == "developpee" else []
         elif s.kind == "chronology":
-            anchor, label = self._event_anchor(item), f"Chronologie, {item.year}"
+            anchor, label = self._event_anchor(item), t("citation_evenement", annee=item.year)
             targets = self.book.related(item.related)
         else:
             anchor, label = self.book.spec_anchor(item), item.id
@@ -255,8 +259,8 @@ class EpubBuilder:
             if item.definition:
                 self.anchor_file.setdefault(item.definition, file)
         self.anchor_file[anchor] = file
-        for t in targets:
-            self.cited_by.setdefault(t.slug, []).append((anchor, label))
+        for target in targets:
+            self.cited_by.setdefault(target.slug, []).append((anchor, label))
 
     def _event_anchor(self, ev) -> str:
         if not hasattr(self, "_events"):
@@ -270,16 +274,16 @@ class EpubBuilder:
     def _links(self, label: str, links: List[tuple], css: str = "renvois") -> str:
         if not links:
             return ""
-        items = " ".join(f'<a href="{self._href(a)}">{E(t)}</a>' for a, t in links)
-        return f'<p class="{css}"><span class="titre-renvois">{label}</span> {items}</p>'
+        items = " ".join(f'<a href="{self._href(a)}">{E(text)}</a>' for a, text in links)
+        return f'<p class="{css}"><span class="titre-renvois">{t(label)}</span> {items}</p>'
 
     def _see(self, targets, label: str) -> str:
-        return self._links(label, [(t.slug, _title(t.title)) for t in targets if t.slug in self.anchor_file])
+        return self._links(label, [(d.slug, _title(d.title)) for d in targets if d.slug in self.anchor_file])
 
     def _back(self, slug: str, already) -> str:
         """Textes qui renvoient à l'entrée sans qu'elle renvoie à eux : le chemin du retour."""
-        known = {t.slug for t in already}
-        return self._links("Cité par", [(a, t) for a, t in self.cited_by.get(slug, []) if a not in known], "renvois retour")
+        known = {d.slug for d in already}
+        return self._links("cite_par", [(a, text) for a, text in self.cited_by.get(slug, []) if a not in known], "renvois retour")
 
     # --- entrées -------------------------------------------------------------
 
@@ -299,14 +303,15 @@ class EpubBuilder:
         parts = [f'<section class="entree" id="{d.slug}">', f'<h3 class="vedette">{E(_title(d.title))}</h3>']
         meta = [self._picto(d.category) + E(self.book.taxonomy.display(d.category))] if d.category else []
         if d.english_term:
-            meta.append(f'anglais <b xml:lang="en" lang="en">{E(_title(d.english_term))}</b>')
+            meta.append(f'{t("terme_anglais")} <b xml:lang="en" lang="en">{E(_title(d.english_term))}</b>')
         elif d.french_term:
-            meta.append(f"français <b>{E(_title(d.french_term))}</b>")
+            foreign = ' xml:lang="fr" lang="fr"' if langue.code() != "fr" else ""
+            meta.append(f"{t('terme_francais')} <b{foreign}>{E(_title(d.french_term))}</b>")
         if meta:
             parts.append(f'<p class="meta">{" · ".join(meta)}</p>')
-        parts.append(self.convert(self.book.body(d, s), d.path / "assets", d.slug, _title(d.title), d.credits, d.slug))
+        parts.append(self.convert(self.book.body(d, s), d.path, d.slug, _title(d.title), d.credits, d.slug))
         see_also = self.book.cross_references(d) if s.version == "developpee" else []
-        parts += [self._see(see_also, "Voir aussi"), self._back(d.slug, see_also), "</section>"]
+        parts += [self._see(see_also, "voir_aussi"), self._back(d.slug, see_also), "</section>"]
         return "\n".join(p for p in parts if p)
 
     def _spec(self, s: Section, doc) -> str:
@@ -321,41 +326,41 @@ class EpubBuilder:
             parts.append(self.convert(doc.summary, own=doc.definition or ""))
         linked = self.book.definition_for(doc)
         if s.detail and linked:
-            parts.append(self.convert(linked.content, linked.path / "assets", linked.slug, doc.id, linked.credits, linked.slug))
+            parts.append(self.convert(linked.content, linked.path, linked.slug, doc.id, linked.credits, linked.slug))
         related = self.book.related(doc.related)
-        parts += [self._see(related, "Voir"), self._back(doc.definition, related) if own else "", "</section>"]
+        parts += [self._see(related, "voir"), self._back(doc.definition, related) if own else "", "</section>"]
         return "\n".join(p for p in parts if p)
 
     def _event(self, ev) -> str:
-        day = re.sub(rf"\s*{ev.year}$", "", ev.date_fr())   # l'année est déjà dans l'intertitre
+        day = ev.day()   # l'année est déjà dans l'intertitre
         date = f'<span class="jour">{ordinaux(E(day[:1].upper() + day[1:]), "<sup>{}</sup>".format)}</span> ' if day else ""
         heading = re.sub(r"^<p>|</p>$", "", self.convert(ev.title))
         return "\n".join(p for p in (f'<section class="evenement" id="{self._event_anchor(ev)}">',
                                      f"<h3>{date}{heading}</h3>", self.convert(ev.text, own=""),
-                                     self._see(self.book.related(ev.related), "Voir"), "</section>") if p)
+                                     self._see(self.book.related(ev.related), "voir"), "</section>") if p)
 
     # --- barres et listes de navigation -----------------------------------------
 
-    def _bar(self, groups, current: str = "", label: str = "Lettres", tail: bool = True) -> str:
+    def _bar(self, groups, current: str = "", label: str = "", tail: bool = True) -> str:
         cells = []
         for g in groups:
             name = E(g.label)
             cells.append(f"<li><strong>{name}</strong></li>" if g.id == current
                          else f'<li><a href="{self._href(g.id)}">{name}</a></li>')
         if tail:
-            cells += ['<li><a href="sommaire.xhtml">Sommaire</a></li>', f'<li><a href="{self._href("index")}">Index</a></li>']
-        return f'<nav class="barre" aria-label="{label}"><ul>{"".join(cells)}</ul></nav>'
+            cells += [f'<li><a href="sommaire.xhtml">{t("sommaire")}</a></li>', f'<li><a href="{self._href("index")}">{t("index")}</a></li>']
+        return f'<nav class="barre" aria-label="{label or t("lettres")}"><ul>{"".join(cells)}</ul></nav>'
 
     def _summary(self) -> str:
-        out = ['<h1>Sommaire</h1>']
-        labels = {"dictionary": "Lettres", "chronology": "Années", "specs": "Documents"}
+        out = [f'<h1>{t("sommaire")}</h1>']
+        labels = {"dictionary": t("lettres"), "chronology": t("annees"), "specs": t("barre_documents")}
         for s in self.book.edition.sections:
             groups = reperes.groupes(s)
             out.append(f'<h2 class="ligne"><a href="partie-{s.id}.xhtml">{E(_text(s.title))}</a></h2>')
             if len(groups) > 1:
-                out.append(self._bar(groups, label=f"{labels[s.kind]} : {E(_text(s.title))}", tail=False))
-        out.append(f'<h2 class="ligne"><a href="{self._href("index")}">Index général, français et anglais</a></h2>')
-        out.append(f'<h2 class="ligne"><a href="{self._href("categories")}">Index par catégorie</a></h2>')
+                out.append(self._bar(groups, label=f"{labels[s.kind]}{t('deux_points')}{E(_text(s.title))}", tail=False))
+        out.append(f'<h2 class="ligne"><a href="{self._href("index")}">{t("index_general_langues")}</a></h2>')
+        out.append(f'<h2 class="ligne"><a href="{self._href("categories")}">{t("index_categories")}</a></h2>')
         return "\n".join(out)
 
     def _index_docs(self) -> List[_Doc]:
@@ -374,14 +379,12 @@ class EpubBuilder:
         for n, groups in enumerate(files, 1):
             body, toc = [], []
             if n == 1:
-                body.append('<h1 id="index">Index général</h1>\n<p>Tous les termes du livre. Une flèche mène d’un autre nom '
-                            '(équivalent anglais ou français, nom développé d’un sigle'
-                            f'{", titre d’une spécification" if self.book.edition.has_specs else ""}) '
-                            'à l’entrée qui le définit.</p>')
-                toc.append((1, "Index général", ""))
+                intro = t("intro_index_epub_specs" if self.book.edition.has_specs else "intro_index_epub")
+                body.append(f'<h1 id="index">{t("index_general")}</h1>\n<p>{intro}</p>')
+                toc.append((1, t("index_general"), ""))
             for g in groups:
                 if g is groups[0]:   # une barre par fichier : un groupe court serait noyé entre deux barres
-                    body.append(self._bar(letters, label="Lettres de l’index", tail=False))
+                    body.append(self._bar(letters, label=t("lettres_index"), tail=False))
                 body.append(f'<h2 class="lettre" id="{g.id}">{E(g.label)}</h2>')
                 rows = []
                 for e in g.items:
@@ -392,11 +395,11 @@ class EpubBuilder:
                     rows.append(f'<li><a href="{self._href(e.cible)}">{E(_index_title(e.texte))}{arrow}</a></li>')
                 body.append('<ul class="index">' + "\n".join(rows) + "</ul>")
                 toc.append((2, g.label, g.id))
-            docs.append(_Doc(f"index-{n:02d}.xhtml", "Index général",
-                             f'<section epub:type="index" role="doc-index" aria-label="Index général">{chr(10).join(body)}</section>', toc))
+            docs.append(_Doc(f"index-{n:02d}.xhtml", t("index_general"),
+                             f'<section epub:type="index" role="doc-index" aria-label="{t("index_general")}">{chr(10).join(body)}</section>', toc))
         self.anchor_file["categories"] = "categories.xhtml"
-        body = ['<h1 id="categories">Index par catégorie</h1>\n<p>Pour lire par thème : les entrées de chaque catégorie.</p>']
-        toc, n = [(1, "Index par catégorie", "")], 0
+        body = [f'<h1 id="categories">{t("index_categories")}</h1>\n<p>{t("intro_categories_epub")}</p>']
+        toc, n = [(1, t("index_categories"), "")], 0
         for part, cats in reperes.index_categories(self.book):
             body.append(f'<h2>{E(_text(part.title))}</h2>')
             for cat, defs in cats:
@@ -405,8 +408,8 @@ class EpubBuilder:
                 links = "\n".join(f'<li><a href="{self._href(d.slug)}">{E(_index_title(d.title))}</a></li>' for d in defs)
                 body.append(f'<h3 class="categorie" id="categorie-{n}">{name}</h3>\n<ul class="index">{links}</ul>')
                 toc.append((2, self.book.taxonomy.display(cat), f"categorie-{n}"))
-        docs.append(_Doc("categories.xhtml", "Index par catégorie",
-                         f'<section epub:type="index" role="doc-index" aria-label="Index par catégorie">{chr(10).join(body)}</section>', toc))
+        docs.append(_Doc("categories.xhtml", t("index_categories"),
+                         f'<section epub:type="index" role="doc-index" aria-label="{t("index_categories")}">{chr(10).join(body)}</section>', toc))
         return docs
 
     # --- assemblage -------------------------------------------------------------
@@ -414,24 +417,25 @@ class EpubBuilder:
     def _front(self, legal: dict) -> List[_Doc]:
         e = self.book.edition
         now = datetime.now()
-        year = f"Édition {e.year}" if e.year else ""
+        year = t("edition", annee=e.year) if e.year else ""
+        colon = t("deux_points")
         docs = [_Doc("titre.xhtml", e.title,
                      f'<section class="page-titre" epub:type="titlepage"><h1>{E(e.title)}</h1><p>{E(_text(e.subtitle))}</p>'
-                     f'<p>{E(legal.get("author", ""))}</p><p>{year}</p></section>', [(1, "Page de titre", "")])]
+                     f'<p>{E(legal.get("author", ""))}</p><p>{year}</p></section>', [(1, t("page_de_titre"), "")])]
         lines = [f"© {e.year or now.year} {legal.get('author', '')}",
-                 f"{e.title}{f', édition {e.year}' if e.year else ''} : {e.subtitle}",
-                 f"Version du {reperes.date_fr(now.strftime('%Y-%m-%d'))}",
-                 f"Texte sous licence {legal.get('license', '')} : {legal.get('license_url', '')}",
-                 *(["Les logos et images de tiers restent à leurs titulaires ; leur crédit figure sous chaque image."] if self.book.edition.illustrated else []),
-                 legal.get("github_url", ""), f"Lightning : {legal.get('lightning_address', '')}",
-                 f"Site web : {legal.get('website', '')}"]
+                 f"{titre_edition(e)}{colon}{e.subtitle}",
+                 t("version_du", date=langue.date(now.year, now.month, now.day)),
+                 t("licence", licence=legal.get("license", ""), url=legal.get("license_url", "")),
+                 *([t("credits_images")] if self.book.edition.illustrated else []),
+                 legal.get("github_url", ""), f"Lightning{colon}{legal.get('lightning_address', '')}",
+                 f"{t('site_web')}{colon}{legal.get('website', '')}"]
         body = "\n".join(self.convert(l) for l in lines if l)
-        docs.append(_Doc("mentions.xhtml", "Mentions légales",
-                         f'<section class="mentions" epub:type="copyright-page"><h1>Mentions légales</h1>{body}</section>', [(1, "Mentions légales", "")]))
-        docs.append(_Doc("sommaire.xhtml", "Sommaire", "", [(1, "Sommaire", "")]))   # rempli une fois les ancres connues
-        for file, title, template in [("contributeurs.xhtml", "Contributeurs et remerciements", "contributors.md"),
-                                      ("note.xhtml", "Note de l’auteur", "introduction.md")]:
-            path = TEXTS_DIR / template
+        docs.append(_Doc("mentions.xhtml", t("mentions_legales"),
+                         f'<section class="mentions" epub:type="copyright-page"><h1>{t("mentions_legales")}</h1>{body}</section>', [(1, t("mentions_legales"), "")]))
+        docs.append(_Doc("sommaire.xhtml", t("sommaire"), "", [(1, t("sommaire"), "")]))   # rempli une fois les ancres connues
+        for file, title, template in [("contributeurs.xhtml", t("contributeurs"), "contributors.md"),
+                                      ("note.xhtml", t("note_auteur"), "introduction.md")]:
+            path = langue.dossier() / template
             text = for_edition(path.read_text(encoding="utf-8"), e.id, "epub") if path.exists() else ""
             text = re.sub(r"^# (.+)$", lambda m: "## " + m.group(1)[:1] + m.group(1)[1:].lower(), text, flags=re.MULTILINE)
             text = re.sub(r"^\* (.+?) \((https?://[^)\s]+)\)", r"* [\1](\2)", text, flags=re.MULTILINE).replace(r"\_", "_")
@@ -444,13 +448,13 @@ class EpubBuilder:
         intro = self.convert(" ".join(s.intro.split())) if s.intro else ""
         body = (f'<section class="partie" epub:type="part"><img class="ciel" src="../images/partie-{order + 1}.svg" alt="" role="presentation"/>'
                 f"<h1>{E(_text(s.title))}</h1>\n{intro}\n"
-                f'{self._bar(groups, label="Accès direct") if len(groups) > 1 else ""}</section>')
+                f'{self._bar(groups, label=t("acces_direct")) if len(groups) > 1 else ""}</section>')
         return _Doc(f"partie-{s.id}.xhtml", s.title, body, [(1, s.title, "")])
 
     def build(self) -> List[_Doc]:
         plan = self._plan()
         index = self._index_docs()          # avant les parties, qui portent des liens vers l'index
-        self.docs = self._front(load_legal())
+        self.docs = self._front(langue.legal())
         next(d for d in self.docs if d.file == "sommaire.xhtml").body = self._summary()
         sections = self.book.edition.sections
         opened = set()
@@ -474,9 +478,10 @@ class EpubBuilder:
                         body.append(self._event(item))
                     else:
                         body.append(self._spec(s, item))
-                        toc.append((3, f"{item.id} : {item.title}" if item.title else item.id, self.book.spec_anchor(item)))
+                        toc.append((3, f"{item.id}{t('deux_points')}{item.title}" if item.title else item.id, self.book.spec_anchor(item)))
             names = [g.label for g, _, _ in content]
-            title = f"{s.title} : {names[0]}" + (f" à {names[-1]}" if len(names) > 1 else "")
+            span = t("intervalle", premier=names[0], dernier=names[-1]) if len(names) > 1 else names[0]
+            title = f"{s.title}{t('deux_points')}{span}"
             self.docs.append(_Doc(file, title, "\n".join(body), toc))
         self.docs += index
         return self.docs
@@ -501,47 +506,46 @@ class EpubBuilder:
         points.append("</navPoint>" * depth)
         first = next(d.file for d in self.docs if d.file.startswith("partie-"))
         nav = ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n'
-               '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="fr" lang="fr">\n'
-               '<head><meta charset="UTF-8"/><title>Table des matières</title>'
+               '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" '
+               f'xml:lang="{langue.code()}" lang="{langue.code()}">\n'
+               f'<head><meta charset="UTF-8"/><title>{t("table_des_matieres")}</title>'
                '<link rel="stylesheet" type="text/css" href="styles.css"/></head>\n<body>\n'
-               f'<nav epub:type="toc" role="doc-toc" id="toc"><h1>Table des matières</h1>\n{"".join(items)}\n</nav>\n'
-               '<nav epub:type="landmarks" hidden="hidden"><h2>Repères</h2><ol>'
-               '<li><a epub:type="toc" href="text/sommaire.xhtml">Sommaire</a></li>'
-               f'<li><a epub:type="bodymatter" href="text/{first}">Début du dictionnaire</a></li>'
-               f'<li><a epub:type="index" href="text/{self._href("index")}">Index</a></li>'
+               f'<nav epub:type="toc" role="doc-toc" id="toc"><h1>{t("table_des_matieres")}</h1>\n{"".join(items)}\n</nav>\n'
+               f'<nav epub:type="landmarks" hidden="hidden"><h2>{t("reperes")}</h2><ol>'
+               f'<li><a epub:type="toc" href="text/sommaire.xhtml">{t("sommaire")}</a></li>'
+               f'<li><a epub:type="bodymatter" href="text/{first}">{t("debut")}</a></li>'
+               f'<li><a epub:type="index" href="text/{self._href("index")}">{t("index")}</a></li>'
                '</ol></nav>\n</body>\n</html>\n')
         return nav, "\n".join(points), max(level for level, _, _ in rows)
 
     def _metadata(self, legal: dict, identifier: str, cover: Optional[Path]) -> str:
         e = self.book.edition
-        name = e.title + (f", édition {e.year}" if e.year else "")
         features = ["alternativeText", "MathML", "readingOrder", "structuralNavigation", "tableOfContents", "index",
                     "displayTransformability"]
-        summary = ("Texte adaptable, titres hiérarchisés, table des matières jusqu’à chaque entrée, index. Les schémas sont des "
-                   "images décrites par leur légende ; les formules sont en MathML.")
         return "\n".join([
             f'<dc:identifier id="bookid">{identifier}</dc:identifier>',
-            f"<dc:title>{E(name)}</dc:title>", f"<dc:creator>{E(legal.get('author', ''))}</dc:creator>",
-            "<dc:language>fr</dc:language>",
+            f"<dc:title>{E(titre_edition(e))}</dc:title>", f"<dc:creator>{E(legal.get('author', ''))}</dc:creator>",
+            f"<dc:language>{langue.code()}</dc:language>",
             f"<dc:publisher>{E(legal.get('publisher', legal.get('author', '')))}</dc:publisher>",
             f"<dc:rights>{E(legal.get('license', ''))}</dc:rights>",
             f"<dc:description>{E(_text(e.subtitle))}</dc:description>",
-            "<dc:subject>Bitcoin</dc:subject>", "<dc:subject>Dictionnaires</dc:subject>",
+            "<dc:subject>Bitcoin</dc:subject>", f"<dc:subject>{t('sujet')}</dc:subject>",
             f'<meta property="dcterms:modified">{datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}</meta>',
             '<meta property="schema:accessMode">textual</meta>', '<meta property="schema:accessMode">visual</meta>',
             '<meta property="schema:accessModeSufficient">textual,visual</meta>',
             '<meta property="schema:accessModeSufficient">textual</meta>',
             *(f'<meta property="schema:accessibilityFeature">{f}</meta>' for f in features),
             '<meta property="schema:accessibilityHazard">none</meta>',
-            f'<meta property="schema:accessibilitySummary">{summary}</meta>',
+            f'<meta property="schema:accessibilitySummary">{t("accessibilite")}</meta>',
             *(['<meta name="cover" content="couverture"/>'] if cover else []),
         ])
 
     def write(self, path: Path) -> Path:
         self.build()
-        e, legal, cover = self.book.edition, load_legal(), cover_file(self.book.edition)
+        e, legal, cover = self.book.edition, langue.legal(), cover_file(self.book.edition)
         # Chaque édition annuelle est un livre distinct pour la liseuse, pas une mise à jour du précédent.
-        identifier = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, f'dictionnaire-de-bitcoin/{e.id}/{e.year or 0}')}"
+        lang = "" if langue.code() == langue.ORIGINE else f"/{langue.code()}"   # une traduction est un autre livre
+        identifier = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, f'dictionnaire-de-bitcoin/{e.id}/{e.year or 0}{lang}')}"
         nav, points, depth = self._nav()
 
         files: Dict[str, object] = {f"text/{d.file}": _page(d.title, d.body) for d in self.docs}
@@ -570,12 +574,12 @@ class EpubBuilder:
 
         files["content.opf"] = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="fr">\n'
+            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" ' f'xml:lang="{langue.code()}">\n'
             f'<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n{self._metadata(legal, identifier, cover)}\n</metadata>\n'
             f'<manifest>\n{chr(10).join(manifest)}\n</manifest>\n<spine toc="ncx">\n{chr(10).join(spine)}\n</spine>\n</package>\n')
         files["toc.ncx"] = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="fr">\n'
+            f'<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="{langue.code()}">\n'
             f'<head><meta name="dtb:uid" content="{identifier}"/><meta name="dtb:depth" content="{depth}"/>'
             '<meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head>\n'
             f'<docTitle><text>{E(e.title)}</text></docTitle>\n<navMap>\n{points}\n</navMap>\n</ncx>\n')

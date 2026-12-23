@@ -15,17 +15,9 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
+from ..core import langue
 from ..core.book import Book, Section
-from ..core.chronology import MOIS_FR
-
-STATUTS = {
-    # BIP (BIP-0003 et anciens statuts de BIP-0002), bLIP
-    "draft": "Brouillon", "complete": "Complet", "deployed": "Déployé", "closed": "Clos",
-    "final": "Final", "active": "Actif", "proposed": "Proposé", "withdrawn": "Retiré",
-    "replaced": "Remplacé", "rejected": "Rejeté", "obsolete": "Obsolète", "deferred": "Reporté",
-}
-TYPES = {"specification": "Spécification", "informational": "Information", "process": "Processus",
-         "standards track": "Spécification"}
+from ..core.langue import t
 
 
 @dataclass
@@ -72,7 +64,7 @@ def groupes(section: Section) -> List[Groupe]:
             hundreds.setdefault(doc.sort_key // 100, []).append(doc)
         for docs in hundreds.values():
             first, last = docs[0], docs[-1]
-            title = first.id if first is last else f"{first.id} à {last.id}"
+            title = first.id if first is last else t("intervalle", premier=first.id, dernier=last.id)
             label = f"{max(first.sort_key // 100 * 100, 1):04d}"
             out.append(Groupe(f"{section.id}-{first.sort_key}", label, title, docs, intertitre=False))
     return out
@@ -81,27 +73,26 @@ def groupes(section: Section) -> List[Groupe]:
 # --- spécifications ---------------------------------------------------------
 
 def statut(doc) -> str:
-    return ", ".join(STATUTS.get(s.lower(), s) for s in doc.status)
+    return ", ".join(t("statuts").get(s.lower(), s) for s in doc.status)
 
 
 def type_doc(doc) -> str:
-    return TYPES.get(doc.type.lower(), doc.type)
+    return t("types").get(doc.type.lower(), doc.type)
 
 
-def date_fr(iso: str) -> str:
-    """« 2012-02-11 » → « 11 février 2012 »."""
+def date_longue(iso: str) -> str:
+    """« 2012-02-11 » → « 11 février 2012 », ou « February 11, 2012 »."""
     m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", iso)
     if not m:
         return iso
-    day = int(m.group(3))
-    return f"{'1er' if day == 1 else day} {MOIS_FR[int(m.group(2))]} {m.group(1)}"
+    return langue.date(*map(int, m.groups()))
 
 
 def meta_spec(doc) -> List[str]:
-    """Statut, type et date de création d'un document, en français."""
+    """Statut, type et date de création d'un document."""
     out = [statut(doc), type_doc(doc)]
     if doc.created:
-        out.append(f"créé le {date_fr(doc.created)}")
+        out.append(t("cree_le", date=date_longue(doc.created)))
     return [x for x in out if x]
 
 
@@ -182,7 +173,8 @@ class Mentions:
         titles = sorted(self.slugs, key=len, reverse=True)
         composed = [t for t in titles if " " in t and len(t) >= 8 and len(re.findall(r"[^\W\d_]{3,}", t)) > 1]
         after, anywhere = ("|".join(map(re.escape, ts)) or r"(?!)" for ts in (titles, composed))
-        self.pattern = re.compile(rf"(?:(?<=[Vv]oir )|(?<=[Vv]oir aussi ))(?:{after})(?![\w-])"
+        announced = "|".join(rf"(?<=[{w[0].upper()}{w[0]}]{w[1:]} )" for w in t("annonces_renvoi"))
+        self.pattern = re.compile(rf"(?:{announced})(?:{after})(?![\w-])"
                                   rf"|(?<![\w`-])(?:{anywhere})(?![\w-])")
 
     def lier(self, content: str, own: str, link) -> str:

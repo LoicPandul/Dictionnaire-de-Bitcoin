@@ -1,7 +1,7 @@
 # Scripts et génération
 
 Les scripts Python valident le contenu du dépôt et génèrent le livre, en PDF à imprimer et en
-EPUB, pour deux éditions décrites dans `templates/editions.yaml` :
+EPUB, en français ou en anglais, pour deux éditions décrites dans `templates/editions.yaml` :
 
 | Édition | Contenu | PDF imprimé (Amazon KDP, broché) |
 |---|---|---|
@@ -51,6 +51,27 @@ Dans `templates/<langue>/introduction.md`, un passage placé entre `<!-- pour: �
 `<!-- fin -->` ne sort que dans l'édition (`complete`, `essentiel`) et le support (`pdf`, `epub`)
 nommés ; deux étiquettes séparées par une espace doivent être vraies ensemble.
 
+## Langues
+
+`build --lang en` construit le livre anglais dans `build/en/<édition>/` ; sans l'option, c'est le
+livre français. La mise en page est la même. Changent avec la langue :
+
+- **les textes que les générateurs impriment** (« Voir aussi », « Sommaire », mois, statuts des BIP) :
+  `templates/<langue>/textes.yaml`, mêmes clés et mêmes champs entre accolades dans chaque langue ;
+- **les noms des parties, des catégories et des éditions** : `templates/en/book.yaml`, dont le
+  français est dans `templates/parts.yaml`, `categories.yaml` et `editions.yaml` ;
+- **la note de l'auteur, les remerciements et les mentions légales** : `introduction.md`,
+  `contributors.md` et `legal.yaml` de `templates/<langue>/` ;
+- **le contenu** : `definitions/<langue>/`, `chronologie/<langue>/` et `specifications/<langue>/`.
+  La catégorie, les renvois et les crédits viennent de l'entrée française ;
+- **la typographie** : césure, guillemets, espaces devant la ponctuation, séparateur des milliers,
+  ordre des dates. Les sources anglaises gardent des guillemets et des apostrophes droits, le livre
+  les imprime courbes.
+
+L'index général réunit les titres anglais et leurs équivalents français, dans les deux livres. Une
+entrée sans traduction ne sort pas dans le livre anglais ; `build` les énumère. `check` refuse un
+texte présent dans une langue et absent de l'autre.
+
 ## Prérequis
 
 - Python 3.10 ou plus récent, et les dépendances : `pip install -r scripts/requirements.txt`
@@ -73,6 +94,7 @@ python3 scripts/main.py check                     # tout valider, sans rien modi
 python3 scripts/main.py fix                       # corrections automatiques (listes, renvois invalides)
 python3 scripts/main.py build                     # toutes les éditions, tous les formats
 python3 scripts/main.py build --edition complete --format pdf,ecran,epub
+python3 scripts/main.py build --lang en           # le livre anglais, dans build/en/
 python3 scripts/main.py index                     # INDEX.md
 python3 scripts/main.py stats                     # stats.md et badge du README
 python3 scripts/main.py sync                      # état de la traduction anglaise (voir docs/traduction.md)
@@ -83,8 +105,8 @@ python3 scripts/main.py sync --mark <slug>        # enregistrer qu'une traductio
 Sans argument, `python3 scripts/main.py` ouvre un menu.
 
 `build` lance d'abord `check` et s'arrête en cas d'erreur (`--force` pour passer outre). Les
-fichiers sortent dans `build/<édition>/` (ignoré par git), avec les sources LaTeX dans
-`build/<édition>/tex/` et le rapport d'epubcheck à côté de chaque EPUB.
+fichiers sortent dans `build/<édition>/` (ignoré par git), ou `build/en/<édition>/` pour l'anglais,
+avec les sources LaTeX dans `tex/` et le rapport d'epubcheck à côté de chaque EPUB.
 
 ## Ce que vérifie `check`
 
@@ -107,6 +129,8 @@ fichiers sortent dans `build/<édition>/` (ignoré par git), avec les sources La
   courte, markdown, images ; une traduction dont la source a disparu est une erreur. Une ligne
   `[INFO]` donne l'état de la synchro ; une traduction en retard n'est pas une erreur (`sync
   --strict` pour l'exiger).
+- **Textes du livre dans chaque langue** (`templates/<langue>/`) : mêmes clés, mêmes champs, et un nom
+  pour chaque partie, catégorie et édition.
 
 ## Organisation
 
@@ -118,5 +142,6 @@ fichiers sortent dans `build/<édition>/` (ignoré par git), avec les sources La
 | `generators/typographie.py` | espaces insécables, apostrophes et guillemets, communs au PDF et à l'EPUB |
 | `generators/images.py` | images recadrées, converties et mises en cache pour chaque format |
 | `validators/` | métadonnées, versions courtes, markdown, spécifications, chronologie, nombres et traductions |
+| `core/langue.py` | langue du livre : textes, dates, nombres, mentions légales |
 | `core/translations.py` | empreintes, paires français / anglais, statuts de synchro |
 | `migrations/` | scripts de rangement à usage unique (`structure_bilingue.py`, voir docs/structure.md) |

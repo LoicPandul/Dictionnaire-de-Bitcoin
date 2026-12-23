@@ -15,6 +15,7 @@ from typing import Dict, List, Optional
 import yaml
 
 from ..config import TEMPLATES_DIR
+from . import langue
 
 # Parties construites à partir de definitions/fr (les autres viennent de specifications/
 # et de chronologie/).
@@ -42,8 +43,10 @@ class Taxonomy:
         self._part_of = {cat: p.id for p in parts for cat in p.categories}
 
     @classmethod
-    def load(cls, templates_dir: Optional[Path] = None) -> "Taxonomy":
+    def load(cls, templates_dir: Optional[Path] = None, lang: str = langue.ORIGINE) -> "Taxonomy":
+        """Parties et catégories ; titres, introductions et noms affichés dans la langue `lang`."""
         templates_dir = templates_dir or TEMPLATES_DIR
+        translated = {} if lang == langue.ORIGINE else langue.livre(lang)
         with open(templates_dir / "categories.yaml", encoding="utf-8") as f:
             listed = yaml.safe_load(f).get("categories", [])
         with open(templates_dir / "parts.yaml", encoding="utf-8") as f:
@@ -56,11 +59,12 @@ class Taxonomy:
                 if c.get("pictogram"):
                     pictograms[c["name"]] = c["pictogram"]
                 if c.get("display"):
-                    displays[c["name"]] = c["display"]
+                    displays[c["name"]] = translated.get("categories", {}).get(c["name"], c["display"])
+            texts = {**raw, **translated.get("parts", {}).get(raw["id"], {})}
             parts.append(Part(
                 id=raw["id"],
-                title=raw.get("title", raw["id"]),
-                intro=(raw.get("intro") or "").strip(),
+                title=texts.get("title", raw["id"]),
+                intro=(texts.get("intro") or "").strip(),
                 letter_pages=bool(raw.get("letter_pages", False)),
                 categories=cats,
             ))

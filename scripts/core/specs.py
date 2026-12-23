@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Spécifications numérotées : BIP, BOLT, bLIP (specifications/fr/<série>.yaml).
+Spécifications numérotées : BIP, BOLT, bLIP (specifications/<langue>/<série>.yaml).
 
 Ce ne sont pas des définitions : chaque document a un numéro, un titre, un statut et un
-résumé en français. Quand le dictionnaire a déjà une entrée développée consacrée au
-document, le champ `definition` donne son slug.
+résumé. Quand le dictionnaire a déjà une entrée développée consacrée au document, le champ
+`definition` donne son slug français. Une traduction ne porte que les résumés.
 """
 
 from dataclasses import dataclass, field
@@ -14,6 +14,7 @@ from typing import Dict, List, Optional
 import yaml
 
 from ..config import SPECIFICATIONS_DIR
+from . import langue, yaml_sync
 
 # Ordre des séries dans le livre, et leur nom affiché.
 SERIES = {
@@ -97,10 +98,15 @@ def load_series(series: str, base: Optional[Path] = None) -> Optional[SpecSeries
     )
 
 
-def load_all(base: Optional[Path] = None) -> Dict[str, SpecSeries]:
+def load_all(base: Optional[Path] = None, lang: str = langue.ORIGINE) -> Dict[str, SpecSeries]:
     result = {}
     for series in SERIES:
         loaded = load_series(series, base)
         if loaded:
             result[series] = loaded
+    if lang != langue.ORIGINE:
+        texts = yaml_sync.translated_texts(yaml_sync.SUMMARIES, lang)
+        for series, loaded in result.items():
+            for doc in loaded.entries:
+                doc.summary = str(texts[f"{series}.yaml", doc.id]["summary"]).strip()
     return result

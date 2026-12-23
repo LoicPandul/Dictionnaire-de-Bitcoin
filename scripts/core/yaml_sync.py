@@ -56,7 +56,7 @@ def item_hash(kind: str, raw: dict) -> str:
     return tr.fingerprint(_text(kind, raw), "", "")
 
 
-def _keyed(kind: str, raw_items: list) -> Dict[str, dict]:
+def keyed(kind: str, raw_items: list) -> Dict[str, dict]:
     out, seen = {}, {}
     for raw in raw_items or []:
         if kind == SUMMARIES:
@@ -81,8 +81,8 @@ def items(kind: str, origin: str, target: str) -> List[Item]:
     names = sorted({p.name for lang in (origin, target) for p in (root / lang).glob("*.yaml")})
     result = []
     for name in names:
-        src = _keyed(kind, load_file(root / origin / name).get(list_key))
-        dst = _keyed(kind, load_file(root / target / name).get(list_key))
+        src = keyed(kind, load_file(root / origin / name).get(list_key))
+        dst = keyed(kind, load_file(root / target / name).get(list_key))
         for key in list(src) + [k for k in dst if k not in src]:
             s, t = src.get(key), dst.get(key)
             if s is not None and t is not None:
@@ -93,6 +93,13 @@ def items(kind: str, origin: str, target: str) -> List[Item]:
                 status = tr.ORPHAN
             result.append(Item(kind, key, name, s, t, status))
     return result
+
+
+def translated_texts(kind: str, lang: str) -> Dict[Tuple[str, str], dict]:
+    """Textes traduits d'une langue : (nom du fichier, clé) → élément du fichier traduit."""
+    root, list_key, _, _ = _CONF[kind]
+    return {(path.name, key): raw for path in sorted((root / lang).glob("*.yaml"))
+            for key, raw in keyed(kind, load_file(path).get(list_key)).items()}
 
 
 def status_of(kind: str, source: dict, translation: dict) -> str:
@@ -147,9 +154,9 @@ def mark(selected: List[Item], target: str) -> int:
         root, list_key, _, _ = _CONF[kind]
         path = root / target / name
         data = load_file(path)
-        keyed = _keyed(kind, data.get(list_key))
+        by_key = keyed(kind, data.get(list_key))
         for it in its:
-            raw = keyed[it.key]
+            raw = by_key[it.key]
             raw["source_hash"] = item_hash(kind, it.source)
             raw["translation_hash"] = item_hash(kind, raw)
             it.status = tr.UP_TO_DATE

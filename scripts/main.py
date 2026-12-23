@@ -6,6 +6,7 @@ Dictionnaire de Bitcoin : validation et génération.
     python3 scripts/main.py fix                        # corrections automatiques du markdown et des renvois
     python3 scripts/main.py build                      # toutes les éditions, tous les formats
     python3 scripts/main.py build --edition complete --format pdf,epub
+    python3 scripts/main.py build --lang en            # le livre en anglais, dans build/en/
     python3 scripts/main.py index | stats | info
 
 Sans argument, un menu propose les mêmes commandes.
@@ -23,7 +24,7 @@ from scripts.config import BUILD_DIR, find_epubcheck, find_tex_engine  # noqa: E
 from scripts.core.book import Book, load_editions  # noqa: E402
 from scripts.core.dictionary import Dictionary  # noqa: E402
 from scripts.generators import index_generator, pdf_generator, stats_generator  # noqa: E402
-from scripts.core import translations, yaml_sync  # noqa: E402
+from scripts.core import langue, translations, yaml_sync  # noqa: E402
 from scripts.validators import (  # noqa: E402
     content_validator, markdown_linter, metadata_validator, number_checker, sync_checker, translation_checker)
 
@@ -52,6 +53,7 @@ def cmd_check(dictionary: Dictionary, args=None) -> bool:
     ok &= _report("Chronologie", content_validator.validate_chronology(dictionary))
     ok &= _report("Écriture des nombres", number_checker.check(dictionary))
     ok &= _report("Traductions (structure)", translation_checker.validate(dictionary))
+    ok &= _report("Textes du livre dans chaque langue", langue.problemes(translations.load_languages()["translations"]))
     for lang, (counts, _) in translation_checker.summary(dictionary).items():
         print(f"[INFO] Synchro {translation_checker.describe(lang, counts)} (détail : main.py sync)")
     print("\nValidation réussie." if ok else "\nValidation en échec.")
@@ -84,6 +86,12 @@ def _epubcheck(path: Path) -> bool:
 
 
 def cmd_build(dictionary: Dictionary, args=None) -> bool:
+    lang = (args.lang if args else None) or langue.ORIGINE
+    try:
+        langue.choisir(lang)
+    except ValueError as e:
+        print(f"[ERREUR] {e}")
+        return False
     editions = load_editions()
     wanted_editions = list(editions) if not args or args.edition == "all" else args.edition.split(",")
     wanted_formats = FORMATS if not args or args.format == "all" else tuple(args.format.split(","))
@@ -95,6 +103,10 @@ def cmd_build(dictionary: Dictionary, args=None) -> bool:
         print("[ERREUR] Build interrompu : corrigez les erreurs ou relancez avec --force.")
         return False
 
+    build_dir = BUILD_DIR
+    if lang != langue.ORIGINE:
+        dictionary = dictionary.translate(lang)
+        build_dir = BUILD_DIR / lang
     engine, _ = find_tex_engine()
     print(f"\nMoteur LaTeX : {engine or 'aucun'}")
     ok = True
@@ -105,7 +117,7 @@ def cmd_build(dictionary: Dictionary, args=None) -> bool:
               f"{len(book.edition.sections)} sections ===")
         for w in book.warnings:
             print(f"  [ATTENTION] {w}")
-        out_dir = (Path(args.output_dir) if args and args.output_dir else BUILD_DIR) / edition_id
+        out_dir = (Path(args.output_dir) if args and args.output_dir else build_dir) / edition_id
         out_dir.mkdir(parents=True, exist_ok=True)
         if "pdf" in wanted_formats:
             path = pdf_generator.generate(book, out_dir)
@@ -303,7 +315,8 @@ def main() -> int:
         if name == "build":
             p.add_argument("--edition", default="all", help="éditions de templates/editions.yaml séparées par des virgules (complete, essentiel) ou all (défaut)")
             p.add_argument("--format", default="all", help="pdf (à imprimer), ecran (PDF à lire à l'écran), epub, séparés par des virgules, ou all")
-            p.add_argument("--output-dir", help="dossier de sortie (défaut : build/)")
+            p.add_argument("--lang", default=langue.ORIGINE, help="langue du livre : fr (défaut) ou une langue de templates/languages.yaml")
+            p.add_argument("--output-dir", help="dossier de sortie (défaut : build/, ou build/<langue>/ pour une traduction)")
             p.add_argument("--force", action="store_true", help="générer même si la validation échoue")
         if name == "sync":
             p.add_argument("--lang", help="langue cible (défaut : toutes celles de templates/languages.yaml)")
