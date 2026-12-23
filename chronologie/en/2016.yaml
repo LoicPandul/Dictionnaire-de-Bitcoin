@@ -4,9 +4,9 @@
 events:
   - date: "2016-02-21"
     title: "Hong Kong Roundtable agreement"
-    text: "At Cyberport, miners, companies, and five Bitcoin Core contributors sign a roadmap: SegWit is released, then a hard fork is proposed within the following three months, with about 2 MB of non-witness data and 4 MB at most in total."
+    text: "At Cyberport, miners, companies, and five Bitcoin Core contributors sign a roadmap: the release of SegWit, then a hard fork proposed within the following three months, with about 2 MB of non-witness data and 4 MB at most in total."
     source_hash: "e5507bea6b165af7"
-    translation_hash: "4e7eb9dd0d82a02f"
+    translation_hash: "3ec3713c77ff1824"
   - date: "2016-05-02"
     title: "Craig Wright claims to be Satoshi Nakamoto"
     text: "Australian Craig Wright tells the BBC, The Economist, and GQ that he is Satoshi Nakamoto. The same day, Gavin Andresen writes on his blog that he believes him, after a private demonstration in London."

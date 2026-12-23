@@ -1,1 +1,1 @@
-Soft fork proposal that would activate `OP_TEMPLATEHASH`, `OP_CHECKSIGFROMSTACK`, and `OP_INTERNALKEY` together in Tapscript, to obtain reattachable signatures useful to layer 2 protocols such as LN-Symmetry.
+Soft fork proposal that would activate `OP_TEMPLATEHASH`, `OP_CHECKSIGFROMSTACK`, and `OP_INTERNALKEY` together in Tapscript, to obtain rebindable signatures useful to layer 2 protocols such as LN-Symmetry.

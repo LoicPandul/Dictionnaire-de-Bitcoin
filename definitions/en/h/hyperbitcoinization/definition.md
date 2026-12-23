@@ -2,4 +2,4 @@ Theoretical concept describing a process of massive and irreversible adoption of
 
 Hyperbitcoinization assumes a scenario in which a loss of confidence in fiat currencies (due to inflation, financial control, or monetary instability) pushes individuals and institutions to adopt Bitcoin en masse. It would be a voluntary and decentralized movement, in which each individual freely chooses to migrate to a sounder monetary standard.
 
-The concept is debated within the Bitcoin community itself: some consider it an inevitable long-term outcome, while others see it as a theoretical ideal that is unlikely in its absolute form, since Bitcoin could coexist with other monetary systems, or simply remain a currency used at the margins, only in the counter-economy.
+The concept is debated within the Bitcoin community itself: some consider it an inevitable long-term goal, while others see it as a theoretical ideal that is unlikely in its absolute form, since Bitcoin could coexist with other monetary systems, or simply remain a currency used at the margins, only in the counter-economy.

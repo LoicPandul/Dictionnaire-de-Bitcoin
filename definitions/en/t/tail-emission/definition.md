@@ -1,4 +1,4 @@
-Monetary policy mechanism that keeps a fixed block reward in place indefinitely after the initial issuance schedule of a cryptocurrency has run out. Unlike Bitcoin's model, where the block subsidy shrinks through halvings until it reaches zero, a tail emission guarantees a constant flow of newly created units with every block. Although highly controversial, it is a proposal that occasionally resurfaces in debates around Bitcoin.
+Monetary policy mechanism that keeps a fixed block reward in place indefinitely after the initial issuance schedule of a cryptocurrency has run out. Unlike Bitcoin's model, where the block subsidy gradually shrinks through halvings until it reaches zero, a tail emission guarantees a constant flow of newly created units with every block. Although highly controversial, it is a proposal that occasionally resurfaces in debates around Bitcoin.
 
 Monero is the most notable example of this approach: since June 2022, every block has produced a fixed reward of 0.6 XMR, after the main issuance of about 18.1 million units ran out.
 

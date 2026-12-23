@@ -2,7 +2,7 @@ Signature scheme in which at least $t$ participants out of $n$ must cooperate to
 
 Take a 2-of-3 between Alice, Bob, and Charlie. Key generation, handled by a trusted dealer or a distributed protocol (DKG), gives each of them a share of the private key according to Shamir's secret sharing, along with the common public key. To spend, Alice and Charlie each produce a partial signature with their share, then combine them. The full private key is not reconstructed to sign and, with a DKG, nobody ever knows it.
 
-The difference from a script multisig lies in what the chain shows. A 2-of-3 script fixes the three public keys and the threshold, revealed at spending time and checked by `OP_CHECKMULTISIG` or `OP_CHECKSIGADD`. With a threshold signature, the spend looks like that of a single-key wallet: it weighs less and reveals neither the threshold nor the number of participants. The trade-off is that the signature does not say who took part, and creating the keys requires a joint step that a script multisig does not.
+The difference from a script multisig lies in what the chain shows. A 2-of-3 script sets the three public keys and the threshold, revealed at spending time and checked by `OP_CHECKMULTISIG` or `OP_CHECKSIGADD`. With a threshold signature, the spend looks like that of a single-key wallet: it weighs less and reveals neither the threshold nor the number of participants. The trade-off is that the signature does not say who took part, and creating the keys requires a joint step that a script multisig does not.
 
 ![For the same 2-of-3 signed by Alice and Charlie, a script multisig publishes three keys, the threshold, and two signatures, while a threshold signature publishes a single key and a single signature.](./assets/image-1.png)
 

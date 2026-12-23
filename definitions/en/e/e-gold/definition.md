@@ -1,4 +1,4 @@
-Gold-backed digital money system founded in 1996 by Douglas Jackson and Barry Downey. Users could open accounts denominated in grams of precious metals (gold, silver, platinum, palladium) stored in vaults. Transfers between accounts were instant and irreversible.
+Gold-backed digital money system founded in 1996 by Douglas Jackson and Barry Downey. Users could open accounts denominated in grams of precious metals (gold, silver, platinum, palladium) stored in vaults. Transfers between accounts were instant and irrevocable.
 
 At its peak in 2006, e-gold processed more than $2 billion in transactions per year and had about 3.5 million accounts. The system attracted both legitimate users and illicit activity, because it had no identity verification.
 

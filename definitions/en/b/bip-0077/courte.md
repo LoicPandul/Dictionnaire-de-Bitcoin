@@ -1,1 +1,1 @@
-Proposal that defines an asynchronous version of Payjoin (BIP-0078): the payer drops an encrypted PSBT on a directory server, which the receiver retrieves and cosigns later. Both parties no longer need to be online at the same time.
+Proposal that defines an asynchronous version of Payjoin (BIP-0078): the payer drops an encrypted PSBT on a directory server, and the receiver retrieves and cosigns it later. The two parties no longer need to be online at the same time.
