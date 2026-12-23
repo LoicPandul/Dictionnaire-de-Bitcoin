@@ -1,4 +1,4 @@
-En mathématiques, la préimage d'un élément $y$ par une fonction $f$ est l'ensemble des $x$ tels que $f(x) = y$. C'est l'opération d'inverser la fonction : remonter de la sortie vers l'entrée.
+En mathématiques, une préimage d'un élément $y$ par une fonction $f$ est un élément $x$ tel que $f(x) = y$. Trouver une préimage revient à inverser la fonction : remonter de la sortie vers l'entrée.
 
 En cryptographie, ce concept est à la base de la sécurité des fonctions de hachage : la résistance à la préimage impose qu'étant donné un hash $h$, il soit computationnellement infaisable de trouver $m$ tel que $H(m) = h$. La fonction $H$ agit comme une fonction à sens unique : facile à calculer, quasi impossible à inverser.
 
