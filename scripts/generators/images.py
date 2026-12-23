@@ -80,11 +80,13 @@ for (const [i, forme] of [...document.querySelectorAll('svg :is(rect, circle, el
   decoupe.append(forme.cloneNode());
   decoupe.firstChild.removeAttribute('id');
   const b = forme.getBBox(), r = Math.SQRT1_2;
-  const coins = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]];
-  const us = coins.map(([x, y]) => (x + y) * r), vs = coins.map(([x, y]) => (y - x) * r);
+  const [gauche, haut, droite, bas] = [b.x, b.y, b.x + b.width, b.y + b.height].map((v) => v / r);
   let d = '';
-  for (let k = Math.floor(Math.min(...us) / pas); k * pas <= Math.max(...us); k++)
-    d += `M${k * pas + largeur / 2} ${Math.min(...vs) - 1}V${Math.max(...vs) + 1}`;
+  for (let k = Math.floor((b.x + b.y) * r / pas); k * pas <= (b.x + b.width + b.y + b.height) * r; k++) {
+    // Chaque trait s'arrête au bord de la forme : plus long, il compterait dans les marges du livre.
+    const u = k * pas + largeur / 2, v0 = Math.max(u - droite, haut - u), v1 = Math.min(u - gauche, bas - u);
+    if (v1 > v0) d += `M${u} ${v0 - largeur}V${v1 + largeur}`;
+  }
   const lignes = cree('path', { d, transform: 'rotate(45)', style: `fill:none;stroke:${trait.stroke};stroke-width:${largeur}` });
   const groupe = cree('g', { 'clip-path': `url(#hachures-${i})` });
   groupe.append(lignes);
