@@ -6,6 +6,8 @@ Le portefeuille calcule d'abord le haché étiqueté `TapLeaf` de chaque feuille
 
 Prenons 3 scripts, A, B et C. Alice pense utiliser A le plus souvent : elle le place à la profondeur 1, puis B et C à la profondeur 2, sous un même nœud. Dépenser avec A demande de fournir un seul haché de 32 octets, contre 2 pour B ou C. L'arbre n'a donc pas à être équilibré, et BIP-0341 suggère un arbre de Huffman quand les probabilités sont connues. La profondeur est limitée à 128.
 
+![Dans ce taptree déséquilibré, la preuve du script A, à la profondeur 1, tient en un haché de 32 octets, contre deux hachés, soit 64 octets, pour B et C, à la profondeur 2.](./assets/image-1.png)
+
 La blockchain ne montre que la feuille utilisée et les hachés nécessaires à sa preuve. Le portefeuille doit donc conserver l'arbre, par exemple dans un descripteur `tr()`, pour construire ces preuves. La proposition P2MR (BIP-0360) reprend le même arbre, sans clé interne.
 
 *On écrit aussi TapTree. En français, on parle d'arbre de scripts.*
