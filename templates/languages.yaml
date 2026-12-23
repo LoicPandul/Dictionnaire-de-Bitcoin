@@ -12,6 +12,11 @@ translations:
     name: "English"
     parts:
       - technique
+      - ecosysteme
+      - personnes
+      - specifications
+      - resumes-specifications   # specifications/en/*.yaml
+      - chronologie              # chronologie/en/*.yaml
     # Entrées françaises sans objet dans cette langue (slugs de definitions/fr), avec la raison.
     exclude:
       - crypter      # remarque sur l'usage du français (« crypter » n'existe pas, on dit « chiffrer »)
