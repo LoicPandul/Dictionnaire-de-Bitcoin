@@ -4,4 +4,4 @@ When a channel is opened, each node imposes a channel reserve on its peer, gener
 
 ![In a 1,000,000-sat channel, Alice and Bob each keep a reserve of 10,000 sats, or 1% of the capacity, which they cannot spend.](./assets/image-1.png)
 
-The channel reserve slightly reduces the capacity that can actually be used in a channel. In protocol v1, it can be asymmetric, since each side can impose a different amount. With dual funding (v2), the reserve is fixed at 1% of the total channel balance for both parties and is no longer negotiable.
+The channel reserve slightly reduces the capacity that can actually be used in a channel. In protocol v1, it can be asymmetric, since each side can impose a different amount. With dual funding (v2), the reserve is fixed for both parties at 1% of the total channel balance, or at the dust limit if that is higher, and is no longer negotiable.

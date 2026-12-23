@@ -4,4 +4,4 @@ Lors de l'ouverture d'un canal, chaque nœud impose à son pair une *channel res
 
 ![Dans un canal de 1 000 000 sats, Alice et Bob gardent chacun une réserve de 10 000 sats, soit 1 % de la capacité, qu'ils ne peuvent pas dépenser.](./assets/image-1.png)
 
-La *channel reserve* réduit légèrement la capacité effectivement utilisable d'un canal. Dans le protocole v1, elle peut être asymétrique, chaque côté pouvant imposer un montant différent. Dans le cas du *dual funding* (v2), la réserve est fixée à 1 % du solde total du canal pour les deux parties et n'est plus négociable.
+La *channel reserve* réduit légèrement la capacité effectivement utilisable d'un canal. Dans le protocole v1, elle peut être asymétrique, chaque côté pouvant imposer un montant différent. Dans le cas du *dual funding* (v2), la réserve est fixée pour les deux parties à 1 % du solde total du canal, ou au *dust limit* s'il est plus élevé, et n'est plus négociable.
