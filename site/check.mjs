@@ -181,7 +181,7 @@ for (const p of ['/en/', '/chronologie/', '/en/timeline/', '/specifications/', '
 const enHome = fs.readFileSync(path.join(dist, 'en', 'index.html'), 'utf8');
 (/<html lang="en"/.test(enHome) && /hreflang="fr"/.test(enHome) ? ok : ko)('accueil anglais : lang="en" et liens hreflang');
 
-// Crédits des images de tiers (assets[].credit dans metadata.yaml) : affichés sous l'image, en français et en anglais.
+// Crédits des images de tiers (assets[].credit et credit_en dans metadata.yaml) : affichés sous l'image, chacun dans sa langue.
 const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const credits = [];
 for (const letter of fs.readdirSync(sourceDir).filter((d) => /^[a-z]$/.test(d))) {
@@ -190,16 +190,19 @@ for (const letter of fs.readdirSync(sourceDir).filter((d) => /^[a-z]$/.test(d)))
     if (!fs.existsSync(meta)) continue;
     const txt = fs.readFileSync(meta, 'utf8');
     const slug = txt.match(/^slug:\s*"?([^"\n]+)"?/m)[1];
-    for (const m of txt.matchAll(/^\s{4}credit:\s*"(.*)"\s*$/gm)) credits.push([slug, m[1].replace(/\\"/g, '"')]);
+    const lus = (champ) => [...txt.matchAll(new RegExp(`^\\s{4}${champ}:\\s*"(.*)"\\s*$`, 'gm'))].map((m) => m[1].replace(/\\"/g, '"'));
+    const enAnglais = lus('credit_en');
+    lus('credit').forEach((c, i) => credits.push([slug, { fr: c, en: enAnglais[i] }]));
   }
 }
 // Le site compose les apostrophes typographiques (’) : on compare apostrophes confondues.
 const apos = (x) => x.replace(/['’]/g, '’');
-const slugEn = new Map(en.map((d) => [d.slugs.fr, d.slug]));
-const sansCredit = credits.filter(([slug, c]) => [['', slug], ['en', slugEn.get(slug)]].filter(([, s]) => s).some(([l, s]) => {
+// Une définition encore en français sous /en/ garde le crédit français, comme son texte.
+const enParSlug = new Map(en.map((d) => [d.slugs.fr, d]));
+const sansCredit = credits.filter(([slug, c]) => [['', slug, 'fr'], ['en', enParSlug.get(slug)?.slug, enParSlug.get(slug)?.lang]].filter(([, s]) => s).some(([l, s, langue]) => {
   // Les espaces fines insécables posées au build (« B », 1 000) comptent comme des espaces.
   const html = apos(lire(page(l, s))).replace(/\u202f/g, ' ');
-  return !html.includes(apos(`class="figure-credit">`)) || !html.includes(apos(`<span lang="fr">${esc(c)}</span>`));
+  return !c[langue] || !html.includes(apos(`class="figure-credit">`)) || !html.includes(apos(`<span lang="${langue}">${esc(c[langue])}</span>`));
 }));
 (sansCredit.length === 0 ? ok : ko)(`${credits.length} image(s) créditée(s), crédit affiché sous l'image en français et en anglais${sansCredit.length ? ` ; manquant : ${sansCredit.map(([s]) => s).join(', ')}` : ''}`);
 

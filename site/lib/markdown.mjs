@@ -104,9 +104,12 @@ export function createRenderer({ linker = null, label = (x) => x, base = '', agr
         const dossier = dansDepot ? (rel[0] === 'fr' ? rel[2] : `${rel[0]}/${rel[2]}`) : current?.slugs?.fr || current?.slug;
         const size = fichier ? pngSize(fichier) : null;
         const dims = size ? ` width="${size.width}" height="${size.height}"` : '';
-        // Crédit d'une image de tiers (metadata.yaml, assets[].credit), toujours affiché sous l'image.
+        // Crédit d'une image de tiers (metadata.yaml, assets[].credit), toujours affiché sous l'image,
+        // dans la langue de la page s'il y est traduit (credit_en), sinon en français.
         const asset = dossier === current?.slugs?.fr ? current?.assets?.find((a) => a.filename === local.replace(/^assets\//, '')) : null;
-        const credit = asset?.credit ? `<span class="figure-credit">${escapeHtml(creditLabel)} <span lang="fr">${escapeHtml(asset.credit)}</span></span>` : '';
+        const langue = current?.lang || 'fr';
+        const traduit = asset?.[`credit_${langue}`];
+        const credit = asset?.credit ? `<span class="figure-credit">${escapeHtml(creditLabel)} <span lang="${traduit ? langue : 'fr'}">${escapeHtml(traduit || asset.credit)}</span></span>` : '';
         // Une image créditée est un logo ou une image de tiers, pas un schéma : elle suit la largeur de l'écran.
         const ouvrir = credit ? agrandirImage : agrandir;
         const caption = title || credit ? `<figcaption>${title ? `<span class="figure-legende">${escapeHtml(title)}</span>` : ''}${credit}</figcaption>` : '';

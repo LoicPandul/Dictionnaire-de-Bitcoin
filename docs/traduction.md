@@ -126,5 +126,7 @@ request : une traduction orpheline fait échouer `check`.
   termes de la définition anglaise. Quand le schéma français change, l'anglais change avec lui.
   Une image sans texte à traduire (un logo) réutilise l'image française avec un chemin relatif
   (`../../../fr/b/bch-bitcoin-cash/assets/image-1.png`). Le texte alternatif est toujours traduit.
+  Le crédit d'une image de tiers se traduit dans le `metadata.yaml` français, champ `credit_en`
+  sous `credit` ; `check` signale une image créditée dont l'entrée est traduite sans ce champ.
 - **Version courte** : mêmes règles qu'en français (une ou deux phrases, 45 mots au plus, sans
   liste, lien, image, formule, gras ni titre).
