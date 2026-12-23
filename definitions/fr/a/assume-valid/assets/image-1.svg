@@ -101,10 +101,10 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 
     <!-- accolades -->
     <path class="accolade" d="M32 328 V344 H800 V328 M416 344 V360"/>
-    <text class="etiquette" x="416" y="408" text-anchor="middle">Signatures non vérifiées</text>
+    <text class="etiquette" x="416" y="408" text-anchor="middle">Scripts non vérifiés</text>
     <text class="secondaire" x="416" y="448" text-anchor="middle">le reste est vérifié</text>
     <path class="accolade" d="M832 328 V344 H1248 V328 M1040 344 V360"/>
     <text class="etiquette" x="1040" y="408" text-anchor="middle">Tout est vérifié</text>
-    <text class="secondaire" x="1040" y="448" text-anchor="middle">signatures comprises</text>
+    <text class="secondaire" x="1040" y="448" text-anchor="middle">scripts et signatures compris</text>
   </g>
 </svg>
