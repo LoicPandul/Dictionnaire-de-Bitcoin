@@ -125,6 +125,13 @@ request : une traduction orpheline fait échouer `check`.
 - **Registre** : celui du dictionnaire français (phrase d'attaque sans sujet, voix impersonnelle,
   Alice et Bob), en anglais technique naturel, orthographe américaine. Pas de tiret cadratin ni
   demi-cadratin, pas de gras, guillemets droits doubles, séparateur de milliers en virgule.
+- **Ponctuation et guillemets** : la virgule et le point se placent après le guillemet fermant
+  (`known as the "dust limit".`, `in "Smart Contracts", he…`), comme les deux-points et le
+  point-virgule. Le point reste à l'intérieur quand la citation est une phrase entière
+  (`"Lost coins only make everyone else's coins worth slightly more."`).
+- **Statut d'une spécification** : en code, avec la majuscule de l'en-tête du BIP ou du bLIP
+  (`` has `Draft` status ``, `` its status is `Deployed` ``), jamais en romain, en italique ou entre
+  guillemets. Le titre d'un événement de la chronologie, qui n'a pas de code, l'écrit en romain.
 - **Italique** : il marquait en français les termes anglais (*wallet*, *output*) ; en anglais,
   ces termes s'écrivent en romain. L'italique reste pour la note finale et les mots étrangers.
 - **Note finale** : elle se réécrit pour un lecteur anglophone (synonymes, confusions
