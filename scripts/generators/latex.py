@@ -46,7 +46,8 @@ def _insecables(latex: str) -> str:
     # Une adresse ou une empreinte citée dans le texte se coupe n'importe où, comme dans le code.
     latex = re.sub(r"(?<!\\)\b(?=\w*\d)[A-Za-z0-9]{24,}\b", lambda m: r"\cb{}".join(m.group(0)), latex)
     latex = re.sub(r"\b((?:BIP|BOLT|bLIP|BLIP|NIP|SLIP|RFC|CVE)-\d+)", r"\\mbox{\1}", latex)
-    latex = re.sub(r"\bSP (800-\d+)", r"\\mbox{SP \1}", latex)   # publications du NIST
+    if langue.code() == "en":
+        latex = re.sub(r"\bSP (800-\d+)", r"\\mbox{SP \1}", latex)   # publications du NIST
     # Sigles courts à trait d'union : SHA-512, ML-DSA-44.
     return re.sub(r"(?<![\w{\\-])([A-Z][A-Z0-9]{1,3}(?:-[A-Z0-9]{1,4}[a-z]?){1,2})(?![\w}-])", r"\\mbox{\1}", latex)
 
@@ -131,7 +132,7 @@ def _coupure(word: str, i: int) -> str:
     return r"\penalty3000 " if len(morceau) > 26 else ""
 
 
-def inline_code(code: str) -> str:
+def inline_code(code: str, entier: bool = False) -> str:
     """Code en ligne : un identifiant long se coupe après un séparateur, une empreinte n'importe où."""
     words = []
     for word in code.split(" "):
@@ -145,7 +146,7 @@ def inline_code(code: str) -> str:
             number = ch in ".,:" and word[i - 1:i].isdigit() and word[i + 1:i + 2].isdigit()
             separateur = n > 9 and ch in SEPARATEURS and not number
             if i >= 2 and left >= 3 and (separateur or n > 26):
-                tient = 26 < n < 36 and langue.code() == "en"   # il tient sur une ligne : mieux vaut couper avant lui
+                tient = 26 < n < 36 and entier   # il tient sur une ligne : mieux vaut couper avant lui
                 out.append((r"\penalty500 " if tient else r"\cb{}") if separateur else _coupure(word, i))
         words.append("".join(out))
     montant = MONTANT_RE.fullmatch(code) or re.fullmatch(r"\d[\d.,]* [\w/]{1,6}", code)
@@ -263,13 +264,14 @@ def markdown_to_latex(content: str, folder: Optional[Path] = None, code_chars: t
                          lambda m: keep(code_block(m.group(2).rstrip("\n"), *code_chars)), content, flags=re.DOTALL)
 
     # 2. Code inline. Avant un identifiant long, la ligne peut finir court plutôt que s'étirer.
-    if langue.code() == "en":   # y compris dans les résumés de BIP
+    entier = langue.code() == "en"   # résumés de BIP compris
+    if entier:
         content = re.sub(r"(?<=[\w:,;)])[ \u00a0](\(?)(?=`[^`\s]{27,}`)", lambda m: keep(r"\lignetrescourte ") + m.group(1), content)
     if not inline_only:
         # Une puce ou un numéro de liste suivi d'un code reste tel quel : c'est du balisage, pas du texte.
         content = re.sub(r"(?m)(^[ \t]*(?:[*+-]|\d+\.)[ \t]+)|(?<=[^\s|])[ \u00a0](\(?)(?=`[^`\n]{9,}`)",
                          lambda m: m.group(1) or keep(r"\lignecourte ") + m.group(2), content)
-    content = re.sub(r"`([^`\n]+)`", lambda m: keep(inline_code(m.group(1))), content)
+    content = re.sub(r"`([^`\n]+)`", lambda m: keep(inline_code(m.group(1), entier)), content)
 
     # 3. Formules (bloc puis inline)
     def formule(m):
