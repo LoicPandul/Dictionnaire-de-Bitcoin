@@ -2,7 +2,7 @@ Opcode proposed for Tapscript by BIP-0443, which checks that a Taproot input or 
 
 It relies on a simple construction. The contract is described by an x-only public key and a taptree. To attach data to it, the key is first tweaked with a hash of this key and the data, which yields the internal key, then the usual Taproot tweak is applied with the tree. The output thus carries a state without being any larger.
 
-The opcode consumes five items: the data, the index of the targeted input or output, the key, the tree root, and a mode. The value `-1` makes it possible to reuse the internal key or the tree of the current input. The mode indicates whether an input or an output must be examined and, for an output, how to treat the amount: assign to it everything that remains of the input, deduct part of it, or ignore it.
+The opcode consumes five items: the data, the index of the targeted input or output, the key, the tree root, and a mode. The value `-1` makes it possible to reuse the internal key or the tree of the current input. The mode indicates whether an input or an output must be examined and, for an output, how to treat the amount: assign to the output everything that remains of the input, deduct only a part from that remainder, or ignore the amount.
 
 ![OP_CCV computes the expected key from a key, data, and a tree root, then checks that it is identical to that of the targeted input or output, here output 0.](./assets/image-1.png)
 
