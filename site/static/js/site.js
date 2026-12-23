@@ -334,7 +334,9 @@
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
   // Chaque caractère non alphanumérique devient une espace. Seules les ligatures changent la longueur (voir `dansTitre`).
   const plat = (s) => norm(s).replace(/[^a-z0-9]/g, ' ');
-  const simple = (s) => plat(s).replace(/ +/g, ' ').trim();
+  // « 2 016 blocs » et « 2016 blocs » se cherchent pareil.
+  const milliers = (s) => s.replace(/\b\d{1,3}(?:[ \u00a0\u202f]\d{3})+\b/g, (n) => n.replace(/\D/g, ''));
+  const simple = (s) => plat(milliers(s)).replace(/ +/g, ' ').trim();
   const compact = (s) => plat(s).replace(/ +/g, '');
   // Singulier et pluriel ramenés à la même forme, en français et en anglais : « clés » et « clé », « canaux » et « canal », « addresses » et « address ».
   const racine = (m) => {
@@ -393,7 +395,7 @@
   let description = null;
   const decrire = () => {
     description ||= charger().then(() => lireJson(index.resumes)).then((l) => {
-      index.forEach((t, i) => { t.desc = l[i] || ''; t.pd = plat(t.desc); });
+      index.forEach((t, i) => { t.desc = l[i] || ''; t.pd = plat(milliers(t.desc)); });
       index.decrit = true;
       return index;
     }).catch((e) => { description = null; throw e; });
