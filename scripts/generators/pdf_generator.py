@@ -78,6 +78,7 @@ class PdfFormat:
     legende: tuple
     index: tuple
     index_columns: int
+    index_gutter: float      # blanc entre les colonnes de l'index (mm)
     guide: tuple
     folio: tuple
     intertitre: tuple        # lettre, année ou série dans la colonne
@@ -114,15 +115,15 @@ FORMATS = {
         trim=(177.8, 254.0), inner=20, outer=14.5, top=9.5, bottom=12, columns=2, gutter=6,
         code_chars=(40, 84), body=(9, 11.8), code_inline=8, code_block=(7.4, 9.6), vedette=(11, 12.6),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8.2, 10.4), table=(7.5, 9.5), legende=(7.4, 9.4),
-        index=(7.5, 9.2), index_columns=2, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=124,
+        index=(7.5, 9.2), index_columns=2, index_gutter=6, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=124,
         bandeau=50, partie=58, entry_gap="8.5pt", schema=(105, 92), picto="2.7mm",
     ),
     "poche": PdfFormat(
         id="poche", label="5 × 8 po, noir et blanc", color=False, isbn_key="",
-        trim=(127.0, 203.2), inner=16.2, outer=14.8, top=8.7, bottom=10.5, columns=1, gutter=4,
+        trim=(127.0, 203.2), inner=16.2, outer=14.8, top=8.7, bottom=10.5, columns=1, gutter=5,
         code_chars=(58, 58), body=(9, 11.5), code_inline=8, code_block=(7.4, 9.6), vedette=(10.5, 12),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8, 10), table=(7.5, 9.5), legende=(7.4, 9.4),
-        index=(7.5, 9.1), index_columns=2, guide=(8.5, 10), folio=(9, 11), intertitre=(24, 25), lettre=91,
+        index=(7.5, 9.1), index_columns=2, index_gutter=4, guide=(8.5, 10), folio=(9, 11), intertitre=(24, 25), lettre=91,
         bandeau=40, partie=42, entry_gap="8.5pt", schema=(95, 85), picto="2.7mm",
     ),
 }
@@ -399,11 +400,11 @@ def _summary(book: Book, fmt: PdfFormat) -> str:
     return "\n".join(out)
 
 
-def _index_open(text: str, anchor: str, intro: str) -> str:
+def _index_open(text: str, anchor: str, intro: str, fmt: PdfFormat) -> str:
     return rf"""
 \cleardoublepage\gdef\navliens{{}}\pagestyle{{dictionary}}\thispagestyle{{ouverture}}\markboth{{}}{{}}
 \hypertarget{{part-{anchor}}}{{}}{_front_title(text, anchor)}
-{{{_fs(8.5, 11)}{intro}\par}}\vspace{{8pt}}"""
+{{{_fs(8.5, 11)}{intro}\par}}\vspace{{8pt}}\setlength{{\columnsep}}{{{fmt.index_gutter}mm}}"""
 
 
 def _index_title(text: str) -> str:
@@ -417,7 +418,7 @@ def _index_title(text: str) -> str:
 def _index_general(book: Book, fmt: PdfFormat) -> str:
     out = [_index_open("Index général", "index",
                        "Chaque terme du livre, avec sa page. Une flèche mène d'un autre nom (équivalent anglais ou "
-                       "français, nom développé d'un sigle, titre d'une spécification) à l'entrée qui le définit.".replace("'", "’"))]
+                       "français, nom développé d'un sigle, titre d'une spécification) à l'entrée qui le définit.".replace("'", "’"), fmt)]
     letters = reperes.index_general(book)
     number = {k: ord(k) - 64 if k.isalpha() else "" for k, _ in letters}   # onglets comme au dictionnaire
     cells = "".join(rf"\navcase{{{number[k]}}}{{{k}}}{{idx-{k.lower()}}}" for k, _ in letters if k.isalpha())
@@ -440,7 +441,7 @@ def _index_general(book: Book, fmt: PdfFormat) -> str:
 def _index_categories(book: Book, fmt: PdfFormat) -> str:
     out = [_index_open("Index par catégorie", "categories",
                        "Pour lire par thème : les entrées de chaque catégorie, repérées par le même pictogramme "
-                       "que dans le livre.")]
+                       "que dans le livre.", fmt)]
     for part, cats in reperes.index_categories(book):
         # Titre donné à multicols : il ne reste pas seul au bas d'une page (\endgraf : \par y est interdit).
         heading = rf"\vspace{{8pt}}\noindent{{\titrefont{_fs(13, 15)}\color{{foret}}{escape(part.title)}\endgraf}}\vspace{{4pt}}"
