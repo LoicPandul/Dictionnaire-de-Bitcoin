@@ -6,6 +6,8 @@ Un script génère la couverture des deux livres imprimés et de leurs ebooks. L
 |---|---|---|---|---|
 | `complet` | 7 × 10 po | couleur standard | Tout le vocabulaire technique de Bitcoin | `quatrieme-complet.md` |
 | `essentiel` | 5 × 8 po | blanc, intérieur noir | L'essentiel en définitions courtes | `quatrieme-essentiel.md` |
+| `complet`, en anglais | 7 × 10 po | couleur standard | The complete technical vocabulary of Bitcoin | `quatrieme-complet-en.md` |
+| `essentiel`, en anglais | 5 × 8 po | blanc, intérieur noir | The essentials in short definitions | `quatrieme-essentiel-en.md` |
 
 ## Régénérer
 
@@ -13,12 +15,16 @@ Un script génère la couverture des deux livres imprimés et de leurs ebooks. L
 python3 scripts/main.py build --edition complete --format pdf
 python3 scripts/main.py build --edition essentiel --format pdf
 uv run design/couverture/build.py
+
+python3 scripts/main.py build --lang en --format pdf
+uv run design/couverture/build.py --lang en
 ```
 
 Le nombre de pages fixe la largeur de la tranche. Le script le lit dans les livres construits (`build/`) et l'arrondit au nombre pair supérieur, comme KDP. À relancer après chaque construction qui change le nombre de pages.
 
 - `--pages-complet`, `--pages-essentiel` : nombre de pages donné à la main.
-- `--sortie DOSSIER` : dossier de sortie (par défaut `export/`).
+- `--lang fr|en` : langue des textes (`TEXTES` dans `build.py`, et `quatrieme-*.md`). Le dessin ne change pas : le titre anglais garde le corps du titre français, et sa chasse s'élargit pour occuper la même largeur, sur la première comme sur la tranche du complet.
+- `--sortie DOSSIER` : dossier de sortie (par défaut `export/`, ou `export/en/` pour l'anglais).
 - `--arbre allee|grandidieri|digitata|d|a|b|c|merkle` : l'arbre de la première. `allee` est celui de l'édition 2027 ; les autres sont des essais.
 
 Dépendances : [uv](https://docs.astral.sh/uv/) (il installe `uharfbuzz`, `pillow` et `numpy` à la volée), `pdftoppm` et `pdfinfo` (poppler). Aucune police installée n'est nécessaire : les textes sont convertis en tracés depuis `assets/fonts/Archivo-*.ttf`. Le hasard de l'arbre est initialisé avec l'empreinte du bloc de genèse : la même commande redonne exactement la même couverture.
@@ -54,6 +60,7 @@ La page d'aide sur le [manuscrit](https://kdp.amazon.com/en_US/help/topic/G20185
 | `favicon.svg`, `favicon-32.png`, `-180.png`, `-512.png` | Favicon du site : le baobab en silhouette Encre sur un carré Mandarine |
 | `apercus/` | Première, vignette de 160 px, tranche, et quatrième avec un faux code-barres |
 | `dimensions.json` | Dimensions et paramètres de chaque fichier |
+| `en/` | Les mêmes fichiers pour les livres anglais, nommés `couverture-2027-en-<livre>…`, sans l'image de partage ni le favicon |
 
 ## Avant de publier chez KDP
 
@@ -72,7 +79,7 @@ La page d'aide sur le [manuscrit](https://kdp.amazon.com/en_US/help/topic/G20185
 - `typeset.py` : composition des textes en tracés avec HarfBuzz.
 - `pdfwriter.py` : écriture du PDF en RVB ou en CMJN, taille de page exacte, tracés de détourage, images (le portrait, en CMJN dans le PDF d'impression).
 - `auteur.jpg` : portrait de l'auteur (1 024 px). Le script le recadre en carré sur le visage (819 px : 678 ppp sur le complet, 878 ppp sur le poche). Il garde les vraies couleurs de la photo et ne remplace que le fond bleu, détouré, par un aplat Forêt. Près du fond, en haut des cheveux et sur le t-shirt, les pixels plus bleus que rouges reprennent le brun des cheveux, ou un gris neutre s'ils sont clairs, à luminosité égale : les reflets bleus du fond d'origine disparaissent, le visage et les yeux ne changent pas. Dans le PDF d'impression, le portrait passe en CMJN avec le profil FOGRA39, limité à 240 % d'encre.
-- `quatrieme-complet.md`, `quatrieme-essentiel.md` : texte des quatrièmes de couverture.
+- `quatrieme-complet.md`, `quatrieme-essentiel.md`, et les mêmes en `-en.md` : texte des quatrièmes de couverture.
 
 ## Syntaxe des quatrièmes
 
@@ -85,4 +92,4 @@ La page d'aide sur le [manuscrit](https://kdp.amazon.com/en_US/help/topic/G20185
 | `- …` | Puce |
 | `![](auteur.jpg) …` | Bloc auteur : portrait carré, texte à sa droite, puis pandul.fr |
 | paragraphe contenant « GitHub » | Suivi de l'adresse du dépôt en gras |
-| dernier paragraphe | Pied, à gauche du code-barres : la licence, puis l'adresse du site (`SITE` dans `build.py`) et celle du dépôt (coupée sur ses « / » si besoin) |
+| dernier paragraphe | Pied, à gauche du code-barres : la licence, puis l'adresse du site (`site` dans `TEXTES`, `build.py`) et celle du dépôt (coupée sur ses « / » si besoin) |

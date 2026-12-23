@@ -10,7 +10,10 @@ Décline la même couverture pour les deux livres imprimés chez KDP : le broch�
 leur quatrième, leur tranche et leur fond perdu ; puis la première de chaque ebook, l'image
 de partage du site et des aperçus.
 
-    uv run design/couverture/build.py
+    uv run design/couverture/build.py              # livres français
+    uv run design/couverture/build.py --lang en    # livres anglais, dans export/en/
+
+Le dessin est le même dans chaque langue ; les textes sont dans TEXTES et dans quatrieme-*.md.
 
 Le nombre de pages, qui fixe la tranche, est lu dans les livres construits (build/) ;
 --pages-complet et --pages-essentiel le donnent à la main.
@@ -23,6 +26,8 @@ Sorties dans design/couverture/export/, pour <livre> = complet ou essentiel :
   couverture-2027-<livre>-kindle.jpg   première de l'ebook (1 600 × 2 560)
   couverture-2027-partage.png (1 200 × 630), favicon.svg et favicon-32/180/512.png,
   apercus/, dimensions.json
+Une traduction a les mêmes fichiers, nommés couverture-2027-<langue>-…, sans l'image de partage
+ni le favicon, qui sont ceux du site.
 
 Dépendances système : pdftoppm et pdfinfo (poppler).  Aucune police installée
 n'est nécessaire : les textes sont convertis en tracés depuis assets/fonts/.
@@ -60,26 +65,50 @@ CMJN = {MANDARINE: (0, 0.75, 1, 0), FORET: (0.90, 0, 0.70, 0.65), CANOPEE: (0.80
         BLANC: (0, 0, 0, 0), CRETE: (0.15, 0, 0.80, 0), ENCRE: (0, 0, 0, 1)}
 TEXTE = ENCRE   # les textes posés sur la Mandarine (5,09 : 1)
 
-TITLE = ("DICTIONNAIRE", "DE", "BITCOIN")
 AUTHOR = "Loïc Morel"
 YEAR = "2027"
 URLS = ("github.com/LoicPandul/Dictionnaire-de-Bitcoin", "pandul.fr")
-SITE = "dictionnaire-bitcoin.com"
 
-# Les deux livres imprimés.  Le sous-titre est celui de templates/editions.yaml.
+# Les deux livres imprimés, les mêmes dans chaque langue
 LIVRES = {
-    "complet": {"coupe": (7.0, 10.0), "papier": "couleur standard", "quatrieme": "quatrieme-complet.md",
-                "sous_titre": "Tout le vocabulaire technique de Bitcoin",
-                "pdf": "build/complete/dictionnaire-de-bitcoin.pdf"},
-    "essentiel": {"coupe": (5.0, 8.0), "papier": "blanc", "quatrieme": "quatrieme-essentiel.md",
-                  "sous_titre": "L'essentiel en définitions courtes",
-                  "pdf": "build/essentiel/dictionnaire-de-bitcoin-essentiel.pdf"},
+    "complet": {"coupe": (7.0, 10.0), "papier": "couleur standard"},
+    "essentiel": {"coupe": (5.0, 8.0), "papier": "blanc"},
 }
+# Ce que la couverture écrit, par langue.  `titre` : les mots de chacune des deux lignes.  Les
+# sous-titres sont ceux de templates/editions.yaml et de templates/<langue>/book.yaml.
+# `licence_ouverte` : la formule du pied de la quatrième (quatrieme-*.md), et sa variante.
+TEXTES = {
+    "fr": {
+        "titre": (("DICTIONNAIRE",), ("DE", "BITCOIN")),
+        "edition": f"Édition {YEAR}",
+        "document": f"Dictionnaire de Bitcoin, édition {YEAR} : couverture",
+        "site": "dictionnaire-bitcoin.com",
+        "licence_ouverte": ("Un projet ouvert sous licence", "Un projet sous licence ouverte"),
+        "complet": {"sous_titre": "Tout le vocabulaire technique de Bitcoin", "quatrieme": "quatrieme-complet.md",
+                    "pdf": "build/complete/dictionnaire-de-bitcoin.pdf"},
+        "essentiel": {"sous_titre": "L'essentiel en définitions courtes", "quatrieme": "quatrieme-essentiel.md",
+                      "pdf": "build/essentiel/dictionnaire-de-bitcoin-essentiel.pdf"},
+    },
+    "en": {
+        "titre": (("BITCOIN",), ("DICTIONARY",)),
+        "edition": f"{YEAR} edition",
+        "document": f"Bitcoin Dictionary, {YEAR} edition: cover",
+        "site": "dictionnaire-bitcoin.com/en",
+        "licence_ouverte": ("An open project under the CC\u00a0BY-NC-SA\u00a04.0 license:",
+                            "A project under an open license, CC\u00a0BY-NC-SA\u00a04.0:"),
+        "complet": {"sous_titre": "The complete technical vocabulary of Bitcoin", "quatrieme": "quatrieme-complet-en.md",
+                    "pdf": "build/en/complete/bitcoin-dictionary.pdf"},
+        "essentiel": {"sous_titre": "The essentials in short definitions", "quatrieme": "quatrieme-essentiel-en.md",
+                      "pdf": "build/en/essentiel/bitcoin-dictionary-essentials.pdf"},
+    },
+}
+LANGUE = "fr"
+# Le titre français fixe le corps et la chasse du titre ; une traduction garde le corps, dont dépend
+# le dessin de l'arbre, et élargit la chasse jusqu'à la même largeur.
+TITRE_REPERE, CHASSE_TITRE = TEXTES["fr"]["titre"][0][0], 62
 # Épaisseur d'une page, en pouces : https://kdp.amazon.com/en_US/help/topic/G201953020, confirmée par
 # https://kdp.amazon.com/cover-calculator (1,351 po pour 600 pages en couleur standard).
 EPAISSEUR = {"blanc": 0.002252, "creme": 0.0025, "couleur standard": 0.002252, "couleur premium": 0.002347}
-# Pied de la quatrième : la formule de quatrieme-*.md, et sa variante
-LICENCE_OUVERTE = ("Un projet ouvert sous licence", "Un projet sous licence ouverte")
 
 MERKLE_NODES = True     # disques aux fourches (les nœuds de l'arbre de Merkle)
 ARBRE = "allee"          # allee, grandidieri, digitata (baobab.py) ; d (banian_reel.py), a, b, c (arbres.py), merkle (version 1)
@@ -92,6 +121,29 @@ def face(wdth=100, wght=400, italic=False):
     if key not in _faces:
         _faces[key] = Face(ARCHIVO_IT if italic else ARCHIVO, wdth=wdth, wght=wght)
     return _faces[key]
+
+
+def textes():
+    return TEXTES[LANGUE]
+
+
+def chasse(texte, size, largeur, wght, mini, maxi=125, tracking=0.0):
+    """Chasse d'Archivo, entre `mini` et `maxi`, qui donne à `texte` la largeur voulue."""
+    for _ in range(20):
+        milieu = (mini + maxi) / 2
+        if Face(ARCHIVO, wdth=milieu, wght=wght).width(texte, size, tracking) > largeur:
+            maxi = milieu
+        else:
+            mini = milieu
+    return mini
+
+
+def chasse_titre(size, tw, tracking):
+    """Chasse du titre de la première : sa plus longue ligne prend la largeur `tw`."""
+    if LANGUE == "fr":
+        return CHASSE_TITRE
+    ligne = max((" ".join(mots) for mots in textes()["titre"]), key=len)
+    return chasse(ligne, size, tw, 900, CHASSE_TITRE, tracking=tracking)
 
 
 def op(paths, fill=TEXTE, transform=None):
@@ -135,14 +187,14 @@ class Layout:
     guides: list            # (type, géométrie) pour le gabarit de contrôle
     info: dict
     title_ratio: float = 1.0  # largeur du titre / largeur de la zone de texte
-    subtitle: str = LIVRES["complet"]["sous_titre"]
+    subtitle: str = ""
     back_text_md: str = ""    # texte de la quatrième, dans la syntaxe de quatrieme-*.md
 
 
 # --------------------------------------------------------------------------- formats
 
 def paperback(name, pages, licence_ouverte=False):
-    livre = LIVRES[name]
+    livre, mots = LIVRES[name], textes()[name]
     b, (tw, th), paper = 0.125, livre["coupe"], livre["papier"]
     pages += pages % 2                    # KDP arrondit au nombre pair supérieur
     s = pages * EPAISSEUR[paper]
@@ -159,13 +211,13 @@ def paperback(name, pages, licence_ouverte=False):
               ("safe", spine.inset(0.0625 * IN, q, 0.0625 * IN, q)), ("barcode", barcode)]
     info = {"format": "KDP broché", "coupe_po": [tw, th], "fond_perdu_po": b, "pages": pages, "papier": paper,
             "tranche_po": round(s, 4), "taille_fichier_po": [round(W / IN, 4), round(H / IN, 4)]}
-    text = (HERE / livre["quatrieme"]).read_text(encoding="utf-8")
+    text = (HERE / mots["quatrieme"]).read_text(encoding="utf-8")
     if licence_ouverte:
-        assert LICENCE_OUVERTE[0] in text, f"pied de la quatrième à relire : {livre['quatrieme']}"
-        text = text.replace(*LICENCE_OUVERTE)
+        assert textes()["licence_ouverte"][0] in text, f"pied de la quatrième à relire : {mots['quatrieme']}"
+        text = text.replace(*textes()["licence_ouverte"])
     return Layout(name, W, H, back, back.inset(m, m, m, m), spine, spine.inset(q, m, q, m),
                   front, front.inset(mi, m, m, m), barcode, guides, info,
-                  subtitle=typo(livre["sous_titre"]), back_text_md=text)
+                  subtitle=typo(mots["sous_titre"]), back_text_md=text)
 
 
 def kindle(name):
@@ -174,7 +226,7 @@ def kindle(name):
     front = Box(0, 0, W, H)
     m = 0.42 * IN
     return Layout(f"{name}-kindle", W, H, None, None, None, None, front, front.inset(m, m, m, m), None, [],
-                  {"format": "Kindle", "pixels": [1600, 2560]}, subtitle=typo(LIVRES[name]["sous_titre"]))
+                  {"format": "Kindle", "pixels": [1600, 2560]}, subtitle=typo(textes()[name]["sous_titre"]))
 
 
 def share():
@@ -182,7 +234,7 @@ def share():
     W, H = 600.0, 315.0
     front = Box(0, 0, W, H)
     return Layout("partage", W, H, None, None, None, None, front, front.inset(150, 24, 150, 26), None, [],
-                  {"format": "Open Graph", "pixels": [1200, 630]})
+                  {"format": "Open Graph", "pixels": [1200, 630]}, subtitle=typo(textes()["complet"]["sous_titre"]))
 
 
 # --------------------------------------------------------------------------- première
@@ -190,10 +242,10 @@ def share():
 def compose_front(L):
     """Titre, année, sous-titre, auteur.  Renvoie (ops, piliers, sol des piliers, zones libres, info)."""
     T = L.front_text
-    ft = face(62, 900)
     tr = -0.005
     tw = T.w * L.title_ratio
-    size = tw / ft.width(TITLE[0], 1, tr)
+    size = tw / face(CHASSE_TITRE, 900).width(TITRE_REPERE, 1, tr)
+    ft = face(chasse_titre(size, tw, tr), 900)
     sub_f, au_f = face(75, 620), face(75, 800)
     sub_size = min(size * 0.36, tw / sub_f.width(L.subtitle, 1))
     au_size = size * 0.5                   # l'auteur dans la police du titre, lisible en vignette
@@ -202,15 +254,19 @@ def compose_front(L):
     base2 = base_sub - size * 0.58
     base1 = base2 - size * 0.86
     x_end = T.x0 + tw
-    g1 = ft.glyphs(TITLE[0], size, T.x0, base1, tr)
-    # « DE » et « BITCOIN » avec un espace élargi d'un tiers
+    # les mots d'une ligne (« DE BITCOIN ») sont séparés d'un espace élargi d'un tiers
     gap = ft.width(" ", size) * 1.35
-    g2 = ft.glyphs(TITLE[1], size, T.x0, base2, tr)
-    x_b = T.x0 + ft.width(TITLE[1], size, tr) + gap
-    g3 = ft.glyphs(TITLE[2], size, x_b, base2, tr)
+    lignes = []
+    for mots, base in zip(textes()["titre"], (base1, base2)):
+        x, ligne = T.x0, []
+        for mot in mots:
+            ligne += ft.glyphs(mot, size, x, base, tr)
+            x += ft.width(mot, size, tr) + gap
+        lignes.append(ligne)
+    g1, g2 = lignes
     # l'édition, sur la ligne de l'auteur, calée à droite du titre
     y_size = au_size * 0.62
-    ed = f"Édition {YEAR}"
+    ed = textes()["edition"]
     year = au_f.path(ed, y_size, x_end - au_f.width(ed, y_size), base_au)
 
     prof = Profile([p for g in g1 for p in g[4]])
@@ -225,14 +281,15 @@ def compose_front(L):
     def ink_left(f, text, s):                 # bord gauche de l'encre de la première lettre
         return min(p[0] for poly in f.glyphs(text[0], s, 0, 0)[0][4] for p in poly)
 
-    # sous-titre et auteur alignés à l'œil sur l'encre du D, pas sur la chasse
-    x0 = T.x0 + ink_left(ft, TITLE[0], size)
+    # sous-titre et auteur alignés à l'œil sur l'encre de la première lettre du titre, pas sur la chasse
+    x0 = T.x0 + ink_left(ft, textes()["titre"][0][0], size)
     x_sub, x_au = x0 - ink_left(sub_f, L.subtitle, sub_size), x0 - ink_left(au_f, AUTHOR, au_size)
-    ops = [op([" ".join(g[3] for g in g1 + g2 + g3)]), op([year]),
+    ops = [op([" ".join(g[3] for g in g1 + g2)]), op([year]),
            op([sub_f.path(L.subtitle, sub_size, x_sub, base_sub)]),
            op([au_f.path(AUTHOR, au_size, x_au, base_au)])]
     clear = [Box(T.x0 - 6, prof.min - 2, x_end + 6, L.H)]
-    return ops, pillars, prof.min, clear, {"titre_corps_pt": round(size, 1), "annee_corps_pt": round(y_size, 1)}
+    elargi = {} if LANGUE == "fr" else {"titre_chasse": round(chasse_titre(size, tw, tr), 1)}
+    return ops, pillars, prof.min, clear, {"titre_corps_pt": round(size, 1), **elargi, "annee_corps_pt": round(y_size, 1)}
 
 
 # --------------------------------------------------------------------------- quatrième
@@ -524,7 +581,7 @@ def compose_foot(L, text, bs, leading, body, u_f, us):
     fw = L.barcode.x0 - 0.3 * IN - T.x0
     words = words_with_style(typo(text))
     lines = wrap_no_widow(words, fw, lambda w: sum(body[it].width(t, bs) for t, it in w), body[False].width(" ", bs))
-    url, parts = [SITE], URLS[0].split("/")
+    url, parts = [textes()["site"]], URLS[0].split("/")
     cur = parts[0]
     for p in parts[1:]:
         if u_f.width(cur + "/" + p, us) <= fw:
@@ -581,7 +638,7 @@ def compose_spine(L, unit, start):
     S, sw = L.spine_text, L.spine.w
     f = face(75, 800)
     y_start = max(S.y0, start)
-    title = " ".join(TITLE)
+    title = " ".join(mot for ligne in textes()["titre"] for mot in ligne)
     two = sw >= 0.95 * IN
     cx = (L.spine.x0 + L.spine.x1) / 2
     icon, icon_ops = [], []
@@ -610,7 +667,8 @@ def compose_spine(L, unit, start):
         cap, cap2 = f.cap_height(size), f.cap_height(size * ratio)
         v0 = -(cap + gap * size + cap2) / 2 + cap
         v1 = v0 + gap * size + cap2
-        paths = [f.path(title, size, (length - f.width(title, size)) / 2, v0),
+        ft = f if LANGUE == "fr" else face(chasse(title, size, length, 800, 75), 800)   # le titre occupe la tranche
+        paths = [ft.path(title, size, (length - ft.width(title, size)) / 2, v0),
                  f.path(AUTHOR, size * ratio, 0, v1),
                  f.path(YEAR, size * ratio, length - f.width(YEAR, size * ratio), v1)]
     else:
@@ -832,7 +890,7 @@ def page_count(name, given):
     """Pages du livre : celles données à la main, sinon celles du PDF construit."""
     if given:
         return given
-    pdf = ROOT / LIVRES[name]["pdf"]
+    pdf = ROOT / textes()[name]["pdf"]
     if not pdf.exists():
         sys.exit(f"{pdf.relative_to(ROOT)} absent : construire le livre, ou donner --pages-{name}.")
     out = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
@@ -840,18 +898,19 @@ def page_count(name, given):
 
 
 def build(args):
-    out = Path(args.sortie)
+    out = Path(args.sortie) if args.sortie else HERE / "export" / ("" if LANGUE == "fr" else LANGUE)
+    prefixe = f"couverture-{YEAR}-" + ("" if LANGUE == "fr" else f"{LANGUE}-")
     prev = out / "apercus"
     prev.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
     manifest = {"arbre": ARBRE}
-    title = "Dictionnaire de Bitcoin, édition 2027 : couverture"
+    title = textes()["document"]
     pages = {"complet": args.pages_complet, "essentiel": args.pages_essentiel}
     for name in LIVRES:
         L = paperback(name, page_count(name, pages[name]))
         ops, info = compose(L)
         manifest[name] = {**L.info, **info}
-        stem = f"couverture-2027-{name}"
+        stem = f"{prefixe}{name}"
         pdf = out / f"{stem}.pdf"
         write_pdf(pdf, L.W, L.H, ops, title=title, author=AUTHOR)
         write_pdf(out / f"{stem}-cmjn.pdf", L.W, L.H, ops, cmyk_map=CMJN)   # sans métadonnées : KDP n'en veut pas
@@ -871,19 +930,21 @@ def build(args):
         write_pdf(out / f"{stem}-licence-ouverte-cmjn.pdf", V.W, V.H, ops, cmyk_map=CMJN)
         write_pdf(tmp / f"{name}-licence.pdf", V.W, V.H, ops)
         rasterize(tmp / f"{name}-licence.pdf", out / f"{stem}-licence-ouverte", dpi=150)
-    for L in (kindle("complet"), kindle("essentiel"), share()):
+    ecran = [kindle("complet"), kindle("essentiel")] + ([share()] if LANGUE == "fr" else [])
+    for L in ecran:
         ops, info = compose(L)
         manifest[L.name] = {**L.info, **info}
         pdf = tmp / f"{L.name}.pdf"
         write_pdf(pdf, L.W, L.H, ops, title=title, author=AUTHOR)
         if L.name == "partage":
-            rasterize(pdf, out / "couverture-2027-partage", scale_to=L.info["pixels"])
+            rasterize(pdf, out / f"{prefixe}partage", scale_to=L.info["pixels"])
         else:
             from PIL import Image
             png = rasterize(pdf, tmp / L.name, scale_to=L.info["pixels"])
-            Image.open(png).convert("RGB").save(out / f"couverture-2027-{L.name}.jpg", quality=92, dpi=(300, 300))
+            Image.open(png).convert("RGB").save(out / f"{prefixe}{L.name}.jpg", quality=92, dpi=(300, 300))
         print(f"{L.name} : {manifest[L.name]}")
-    favicon(out, tmp)
+    if LANGUE == "fr":
+        favicon(out, tmp)
     (out / "dimensions.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -891,11 +952,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pages-complet", type=int, help="pages du broché complet (défaut : celles du PDF construit)")
     ap.add_argument("--pages-essentiel", type=int, help="pages du poche (défaut : celles du PDF construit)")
-    ap.add_argument("--sortie", default=str(HERE / "export"), help="dossier de sortie")
+    ap.add_argument("--lang", choices=list(TEXTES), default="fr", help="langue de la couverture (défaut : fr)")
+    ap.add_argument("--sortie", help="dossier de sortie (défaut : export/, ou export/<langue>/)")
     ap.add_argument("--arbre", choices=[*baobab.VARIANTS, "d", "a", "b", "c", "merkle"], default=ARBRE,
                     help="arbre de la première : allee l'Allée des baobabs (défaut), grandidieri un baobab de "
                          "Grandidier seul, digitata un baobab africain ; d, a, b, c les banians des versions "
                          "précédentes, merkle les trois troncs de la version 1")
     args = ap.parse_args()
-    ARBRE = args.arbre
+    ARBRE, LANGUE = args.arbre, args.lang
     build(args)
