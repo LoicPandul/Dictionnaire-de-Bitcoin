@@ -1,0 +1,7 @@
+Revenue that a miner can expect from a given amount of computing power over a given period. It is expressed in bitcoin or in dollars, for example per PH/s per day, one PH/s being $10^{15}$ hashes per second.
+
+The company Luxor, which publishes an index of this measure, states that it coined the term in 2019. In bitcoin terms, the hashprice depends on three pieces of data: the block subsidy, transaction fees, and difficulty. It rises with fees, falls when difficulty increases and, with fees unchanged, drops at each halving. In dollar terms, it also follows the price of bitcoin.
+
+Take a calculation in bitcoin. Suppose a network of 1,000 EH/s that finds 144 blocks per day, with a subsidy of 3.125 BTC and 0.025 BTC of fees on average per block. Miners then share $144 \times 3.15 = 453.6$ BTC per day. One PH/s represents one millionth of this network and can therefore expect 0.0004536 BTC, that is, 45,360 sats per day. A 200 TH/s machine, one fifth of a PH/s, can expect 9,072. With a subsidy of 1.5625 BTC and everything else unchanged, the hashprice would fall to 22,860 sats per PH/s per day.
+
+This figure is an expected value. A solo miner receives either a whole reward or nothing, whereas an FPPS pool pays them an amount computed from this expected value, whether or not it finds a block. The hashprice says nothing about costs: profitability is judged by comparing it with the electricity and hardware expense needed to provide this power.

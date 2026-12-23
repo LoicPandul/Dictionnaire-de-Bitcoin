@@ -1,0 +1,1 @@
+Family of protocols through which several parties compute a joint result while keeping their own inputs secret. In bitcoin custody, it is used to sign with a key held in shares, without ever reassembling it.

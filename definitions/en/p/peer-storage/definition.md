@@ -1,0 +1,7 @@
+Lightning protocol service by which a node keeps a small blob of encrypted data for a peer and returns it at each reconnection. It is mainly used to recover what is needed to get channel funds back after data loss.
+
+A node that offers this service announces it with `option_provide_storage`. Suppose Alice has a channel with Bob. She encrypts her backup and entrusts it to him in a `peer_storage` message. This blob is limited to 65,531 bytes, and the specification recommends padding it to that size so that Bob can infer nothing from its length. Bob keeps the latest version received and sends it back in a `peer_storage_retrieval` message after each reconnection. If Alice has lost her disk, she restores her node from her seed, retrieves the blob, decrypts it, and knows which channels to have closed.
+
+Bob cannot read the data, and the encryption makes any modification detectable. He can, however, delete it or return an outdated version, so Alice must not count on receiving the most recent one. The specification recommends that Bob wait at least 2,016 blocks after the closing of his channels with Alice before deleting the blob.
+
+The mechanism was added to BOLT-01 in January 2025. Core Lightning uses it to distribute its static channel backup (SCB) and has offered this storage by default since version 25.05. LDK also supports it, with a cap of 1,024 bytes per peer, as does Eclair, which does not enable it by default.

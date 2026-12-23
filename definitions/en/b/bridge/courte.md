@@ -1,0 +1,1 @@
+Mechanism that locks bitcoin on the main chain and issues an equivalent asset on a different network. Its security depends on who can release the funds: a custodian, a federation, or a challengeable protocol such as BitVM.
