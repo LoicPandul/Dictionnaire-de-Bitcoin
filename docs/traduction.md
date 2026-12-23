@@ -1,7 +1,7 @@
 # Traduction et synchro français / anglais
 
-Le dictionnaire est écrit en français ; la version anglaise traduit d'abord le dictionnaire
-technique (périmètre fixé dans `templates/languages.yaml`). Ce document explique comment une
+Le dictionnaire est écrit en français ; la version anglaise traduit toutes les parties, la
+chronologie et les résumés de spécifications (périmètre fixé dans `templates/languages.yaml`). Ce document explique comment une
 traduction garde la trace de sa source, comment le script repère ce qui est à refaire, et ce
 que fait un contributeur qui modifie l'une ou l'autre langue. La règle courte est aussi dans
 [CONTRIBUTING.md](../CONTRIBUTING.md).
@@ -29,6 +29,14 @@ de ligne ignorés). Elle ne dépend pas de git : elle survit aux rebases, aux fu
 Tout ce qui ne se traduit pas reste dans la version d'origine : catégorie, renvois, images
 déclarées. Une traduction n'a donc rien à mettre à jour quand on change une catégorie ou un
 renvoi en français.
+
+La chronologie et les résumés de spécifications vivent dans des fichiers YAML par langue
+(`chronologie/<langue>/`, `specifications/<langue>/`). Le fichier anglais ne garde que ce qui se
+traduit : la date, le titre et le texte d'un événement, l'identifiant et le résumé d'une
+spécification. Le reste (renvois, sources, statuts) se lit dans le fichier français. Chaque élément
+porte son `source_hash` et son `translation_hash`, et `sync` le suit comme une entrée ; on le marque
+par sa date ou son identifiant (`sync --mark BIP-0032`, ou le libellé complet
+`sync --mark "chronologie/2009.yaml 2009-01-03"`).
 
 ## Les statuts
 

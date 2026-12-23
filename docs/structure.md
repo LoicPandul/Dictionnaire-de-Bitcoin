@@ -51,7 +51,7 @@ Dictionnaire-de-Bitcoin/
 │           ├── definition.md
 │           └── courte.md
 │
-├── chronologie/fr/                 # Chronologie, un fichier par année (en/ plus tard)
+├── chronologie/fr/                 # Chronologie, un fichier par année (en/ : titres et textes)
 ├── specifications/fr/              # BIP, BOLT et bLIP : numéro, titre, statut, résumé
 │
 ├── templates/                      # Configuration du livre, commune aux langues
@@ -156,7 +156,5 @@ Ces étapes viendront avec le livre anglais, pas avant :
 
 - `templates/en/` : note de l'auteur, mentions légales et remerciements en anglais, et les noms
   affichés des parties et des catégories (`parts.yaml` garde les identifiants communs).
-- `specifications/en/`, `chronologie/en/` : résumés et événements traduits, suivis par le même
-  mécanisme que les définitions.
 - `README.en.md` et un index anglais, générés comme `INDEX.md`.
 - `python3 scripts/main.py build --lang en` et les sorties dans `build/<langue>/<édition>/`.

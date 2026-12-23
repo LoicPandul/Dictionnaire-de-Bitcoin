@@ -122,7 +122,7 @@ Il n'y a pas de limite de taille pour les définitions. Je préfère avoir une d
 
 La traduction anglaise du dictionnaire technique est en cours dans [definitions/en/](./definitions/en/). Chaque entrée anglaise garde l'empreinte de la version française qu'elle traduit, et `python3 scripts/main.py sync` signale les traductions manquantes, en retard ou à reporter en français. Si vous modifiez une définition qui existe dans les deux langues, suivez la règle de [CONTRIBUTING.md](./CONTRIBUTING.md) ; le détail est dans [docs/traduction.md](./docs/traduction.md).
 
-*The English translation of the technical dictionary is in progress in [definitions/en/](./definitions/en/). See [CONTRIBUTING.md](./CONTRIBUTING.md#contributing-to-the-bitcoin-dictionary) to keep French and English in sync.*
+*The English version of the dictionary is in [definitions/en/](./definitions/en/). See [CONTRIBUTING.md](./CONTRIBUTING.md#contributing-to-the-bitcoin-dictionary) to keep French and English in sync.*
 
 ## Structure du dépôt
 
