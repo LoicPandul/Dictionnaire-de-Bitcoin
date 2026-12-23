@@ -82,8 +82,8 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="etiquette" x="792" y="84" text-anchor="middle">Contract C</text>
     <text class="secondaire" x="792" y="126" text-anchor="middle">bundle</text>
     <rect class="structure" x="960" y="32" width="272" height="120"/>
-    <text class="etiquette" x="1096" y="84" text-anchor="middle">Random leaf</text>
-    <text class="secondaire" x="1096" y="126" text-anchor="middle">empty</text>
+    <text class="etiquette" x="1096" y="84" text-anchor="middle">Empty leaf</text>
+    <text class="secondaire" x="1096" y="126" text-anchor="middle">random</text>
 
     <!-- Liens feuilles vers nœuds -->
     <path class="lien" d="M184 152 L296 230"/>

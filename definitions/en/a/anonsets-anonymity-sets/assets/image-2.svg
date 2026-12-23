@@ -274,7 +274,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <text class="annotation" x="32.0" y="832.0" text-anchor="start">each Tx0 UTXO:</text>
     <text class="annotation" x="32.0" y="868.0" text-anchor="start">one possible source</text>
     <path class="fleche-note" d="M232 804 C 252 770, 348.0 780, 388.0 732"/>
-    <text class="annotation" x="1248.0" y="832.0" text-anchor="end">of the output</text>
+    <text class="annotation" x="1248.0" y="832.0" text-anchor="end">from the output</text>
     <text class="annotation" x="1248.0" y="868.0" text-anchor="end">back to its sources</text>
     <path class="fleche-note" d="M1208 800 C 1238 700, 1208 590, 1089.3333333333335 518"/>
   </g>
