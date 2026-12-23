@@ -19,7 +19,7 @@ The book has two parts, followed by two indexes:
 The book is made up of the following parts, in this order:
 * The technical dictionary: the terms of Bitcoin and of the protocols that build on it, in alphabetical order, each with a full definition.
 * Companies, applications, and software: the companies, associations, software, wallets, hardware, and services that make up the ecosystem. The mechanisms they implement are defined in the technical dictionary.
-* People: the historical figures of Bitcoin and of the cypherpunk movement, along with the main personalities of the ecosystem.
+* People: the historical figures of Bitcoin and of the cypherpunk movement, along with the leading figures of the ecosystem.
 * Timeline: the major events in the history of Bitcoin, of the cypherpunk movement, and of the cryptography that Bitcoin relies on, in the order in which they happened. Each date is cross-checked against at least 2 sources.
 * BIPs, then BOLTs and bLIPs: the Bitcoin Improvement Proposals (BIPs) and the documents of the Lightning Network (BOLTs and bLIPs). Each entry gives a summary and a status, and the full definition follows the summary when there is one.
 <!-- fin -->
@@ -62,14 +62,14 @@ The first sentence of the definition says what the term is. The paragraphs that 
 
 The entries of the other parts read the same way. The entry for a person or a company begins with the role of the person or company it describes. The entry for a BIP, a BOLT, or a bLIP gives its identifier, its title, its status, and its summary. The status of a BIP is the one written in the BIP itself: Draft, Complete, Deployed, or Closed. A timeline event has a date, a short title, and a short text.
 
-To get the most out of the book, follow the "See also" terms: they link the concepts together, and you move forward from definition to definition.
+To get the most out of the book, follow the "See also" terms: they link the concepts together and lead you from one definition to the next.
 <!-- fin -->
 
 # EDITORIAL PRINCIPLES
 
-Publishing a dictionary means choosing the terms it contains. I include a term as soon as it has a link with Bitcoin or its ecosystem, because the ambition of this book is to cover the vocabulary of Bitcoin as exhaustively as possible, in the spirit of the professional dictionaries of other fields. In practice, the question is this one: "*Could a beginner studying Bitcoin come across this term in their research and want to understand what it means?*"
+Publishing a dictionary means choosing the terms it contains. I include any term connected to Bitcoin or its ecosystem, because the ambition of this book is to cover the vocabulary of Bitcoin as exhaustively as possible, in the spirit of the professional dictionaries of other fields. In practice, the question is: "*Could a beginner studying Bitcoin come across this term in their research and want to understand what it means?*"
 
-If the answer is yes, the term goes in, whether it is a technical concept, a piece of software, an algorithm, or a protocol related to Bitcoin, directly or not, including the protocols that build on it (Lightning, RGB, Liquid, Ark, etc.). More general terms from computer science or cryptography go in only if readers may come across them and Bitcoin cannot be understood without them. Nostr is covered only for its links with Bitcoin: the book defines the protocol itself and the uses that serve to pay or to trade bitcoins (zap, nutzap, *Nostr Wallet Connect*, Mostro), but not its specifications, the NIPs.
+If the answer is yes, the term goes in, whether it is a technical concept, a piece of software, an algorithm, or a protocol related to Bitcoin, directly or not, including the protocols that build on it (Lightning, RGB, Liquid, Ark, etc.). More general terms from computer science or cryptography go in only if readers may come across them and Bitcoin cannot be understood without them. Nostr is covered only for its links with Bitcoin: the book defines the protocol itself and the ways it is used to pay with or trade bitcoin (zap, nutzap, *Nostr Wallet Connect*, Mostro), but not its specifications, the NIPs.
 
 <!-- pour: complete -->
 I set no length limit for the definitions. I prefer a long and accurate definition to a short and vague one.
@@ -78,12 +78,12 @@ I set no length limit for the definitions. I prefer a long and accurate definiti
 I check the facts at the source (BIPs, Bitcoin Core code, project documentation), and I date those that may change. The dictionary describes: it does not recommend any product.
 
 <!-- pour: essentiel -->
-An organization (company, brand, project, association) has its own entry when I consider it major, and the same rule applies to software and hardware. The ecosystem is hard to divide up, since concepts are carried by software, which is itself tied to organizations, and knowing these organizations helps in understanding the whole.
+An organization (company, brand, project, association) has its own entry when I consider it major, and the same rule applies to software and hardware. The ecosystem is hard to divide up, since concepts are carried by software, which is itself tied to organizations, and knowing these organizations helps you understand the whole picture.
 <!-- fin -->
 <!-- pour: complete -->
 For proper names, I follow these rules:
-* A person has their own entry when they are among the historical figures of Bitcoin or of the cypherpunk movement (Satoshi Nakamoto, Hal Finney, or Wei Dai, for example), or among the main personalities of the ecosystem. The others are mentioned, when useful, in the definition of their contribution.
-* An organization (company, brand, project, association) has its own entry when I consider it major, and the same rule applies to software and hardware. The ecosystem is hard to divide up, since concepts are carried by software, which is itself tied to organizations, and knowing these organizations helps in understanding the whole.
+* A person has their own entry when they are among the historical figures of Bitcoin or of the cypherpunk movement (Satoshi Nakamoto, Hal Finney, or Wei Dai, for example), or among the leading figures of the ecosystem. The others are mentioned, when useful, in the definition of their contribution.
+* An organization (company, brand, project, association) has its own entry when I consider it major, and the same rule applies to software and hardware. The ecosystem is hard to divide up, since concepts are carried by software, which is itself tied to organizations, and knowing these organizations helps you understand the whole picture.
 * The timeline is limited to major events. An event whose date could not be cross-checked against 2 sources is left out.
 <!-- fin -->
 

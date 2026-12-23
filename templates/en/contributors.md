@@ -42,7 +42,7 @@ Thank you also to everyone who helped me write my other content, on which the *B
 
 Thank you as well to everyone who contributed to my various projects and chose to remain anonymous.
 
-Thank you, too, to everyone who creates educational content about Bitcoin and its ecosystem. I do not cite their work one by one, but what I have read, watched, and listened to over the years has fed my knowledge and inevitably influenced this dictionary. A special thank you to those I read or listen to regularly:
+Thank you, too, to everyone who creates educational content about Bitcoin and its ecosystem. I do not cite their work one by one, but what I have read, watched, and listened to over the years has deepened my knowledge and inevitably influenced this dictionary. A special thank you to those I read or listen to regularly:
 * Andreas Antonopoulos (https://x.com/aantonop)
 * Sjors Provoost (https://x.com/provoost)
 * Eric Voskuil (https://x.com/evoskuil)
