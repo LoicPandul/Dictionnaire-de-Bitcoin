@@ -1,0 +1,65 @@
+{
+  "broche": {
+    "titre_corps_pt": 63.9,
+    "annee_corps_pt": 19.8,
+    "quatrieme_haut_pt": 52.9,
+    "texte_corps_pt": 10.56,
+    "tranche_titre_pt": 41.2,
+    "tranche_deux_lignes": true,
+    "format": "KDP broché",
+    "coupe_po": [
+      5.5,
+      8.5
+    ],
+    "fond_perdu_po": 0.125,
+    "pages": 680,
+    "papier": "blanc",
+    "tranche_po": 1.5314,
+    "taille_fichier_po": [
+      12.7814,
+      8.75
+    ]
+  },
+  "relie": {
+    "titre_corps_pt": 84.8,
+    "annee_corps_pt": 26.3,
+    "quatrieme_haut_pt": 88.2,
+    "texte_corps_pt": 13.97,
+    "tranche_titre_pt": 54.5,
+    "tranche_deux_lignes": true,
+    "format": "KDP relié",
+    "coupe_po": [
+      7.0,
+      10.0
+    ],
+    "rabat_po": 0.51,
+    "zone_sure_po": 0.635,
+    "charniere_po": 0.4,
+    "pages": 520,
+    "tranche_po": 1.361,
+    "tranche_calculee": true,
+    "taille_fichier_po": [
+      16.936,
+      11.417
+    ]
+  },
+  "kindle": {
+    "titre_corps_pt": 63.3,
+    "annee_corps_pt": 19.6,
+    "format": "Kindle",
+    "pixels": [
+      1600,
+      2560
+    ]
+  },
+  "partage": {
+    "titre_corps_pt": 56.6,
+    "annee_corps_pt": 17.5,
+    "format": "Open Graph",
+    "pixels": [
+      1200,
+      630
+    ]
+  },
+  "arbre": "allee"
+}
