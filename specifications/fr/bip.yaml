@@ -646,7 +646,7 @@ entries:
       - "Gavin Andresen"
       - "Mike Hearn"
     created: "2013-07-29"
-    summary: "Protocole de paiement entre un commerçant et son client, en 3 messages : `PaymentRequest`, signé avec le certificat X.509 du commerçant, puis `Payment` et `PaymentACK`. Le portefeuille affiche un nom vérifié plutôt qu'une adresse, le client garde une preuve de paiement en cas de litige et l'échange résiste aux attaques de l'homme du milieu."
+    summary: "Protocole de paiement entre un commerçant et son client, en 3 messages : `PaymentRequest`, que le commerçant peut signer avec son certificat X.509, puis `Payment` et `PaymentACK`. Avec une demande signée, le portefeuille affiche un nom vérifié plutôt qu'une adresse, le client garde une preuve de paiement en cas de litige et l'échange résiste aux attaques de l'homme du milieu."
     definition: "bip-0070"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0070.mediawiki"
   - number: 71
