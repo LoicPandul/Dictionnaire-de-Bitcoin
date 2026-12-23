@@ -1,0 +1,1 @@
+Proposal that extends the WIF (Wallet Import Format) so that its final byte also indicates the script type associated with the private key, which would avoid errors when importing a key into another wallet.

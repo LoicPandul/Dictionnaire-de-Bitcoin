@@ -1,0 +1,1 @@
+Open-source C library from Blockstream that provides low-level Bitcoin primitives: key management, transaction construction, address encoding, and PSBTs. Core Lightning and the Blockstream App (formerly Green) depend on it.

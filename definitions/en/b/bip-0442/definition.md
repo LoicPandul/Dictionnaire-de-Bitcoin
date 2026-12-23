@@ -1,0 +1,5 @@
+Soft fork proposal that adds the `OP_PAIRCOMMIT` opcode to Tapscript, in place of `OP_SUCCESS205` (`0xcd`). It removes the top 2 elements of the stack and pushes their `PairCommit` tagged hash, computed over each element preceded by its length. A script can thus commit to several pieces of data with a single hash, without the general-purpose concatenation of `OP_CAT`.
+
+One of the intended uses is LN-Symmetry, where the latest state of a channel can replace an old state published on-chain. This requires reconstructing the script of that old state. The channel script requires a signature over the pair formed by the state and the reconstruction data: if Alice publishes a stale state, she must therefore reveal this data in the witness, and Bob only needs to keep the latest state.
+
+The opcode is part of the LNHANCE bundle, along with `OP_CHECKTEMPLATEVERIFY` (BIP-0119), `OP_CHECKSIGFROMSTACK` (BIP-0348), and `OP_INTERNALKEY` (BIP-0349). Proposed by moonsettler and Brandon Black, BIP-0442 has Draft status as of December 2026, with no activation parameters.

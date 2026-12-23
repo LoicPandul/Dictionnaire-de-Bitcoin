@@ -1,0 +1,5 @@
+Proposal by Jameson Lopp and 5 coauthors that sets a timeline, through successive soft forks, for moving away from ECDSA and Schnorr signatures in response to the threat of a quantum computer. It assumes that another BIP first defines a post-quantum signature and output type.
+
+Phase A, 160,000 blocks (about 3 years) after activation, would forbid any sending to a vulnerable address. Phase B, 2 years later, would restrict ECDSA and Schnorr spends by subjecting them to a quantum-safe rescue protocol, which the text does not define. For P2PK outputs, for which no rescue of this kind is known, the authors support an Hourglass-type rule.
+
+Their aim is to give every holder a personal interest in migrating before a known deadline. Restricting spends that are valid today nonetheless raises the question of confiscation, which the text considers slight at most if the rescue covers the majority of bitcoin. BIP-0361, an Informational BIP, has `Draft` status as of December 2026, with no activation decided.

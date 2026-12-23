@@ -1,0 +1,1 @@
+Hardware wallet from the Swiss company Shift Crypto, whose BitBox02 and BitBox02 Nova models come in a multi-crypto edition and a Bitcoin-only edition, limited to Bitcoin to reduce the attack surface.

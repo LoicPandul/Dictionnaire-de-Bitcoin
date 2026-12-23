@@ -1,0 +1,1 @@
+Family of Coinkite hardware wallets, for Bitcoin only, that can sign without being connected to a computer, via microSD card, NFC, or QR code. A seed generation flaw, patched in 2026, allowed bitcoin to be stolen.

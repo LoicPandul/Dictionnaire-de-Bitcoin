@@ -1,0 +1,1 @@
+Range of hardware wallets from the American company Foundation Devices. The Passport Core, dedicated to Bitcoin and fully air-gapped, signs transactions by exchanging QR codes with wallet software; the touchscreen Passport Prime also communicates over Bluetooth, NFC, and USB-C.

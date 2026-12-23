@@ -1,0 +1,1 @@
+Proposal for normalized txids, computed without signature data, to obtain stable transaction identifiers and fix malleability. It was rejected, by which time SegWit had already solved this problem another way.

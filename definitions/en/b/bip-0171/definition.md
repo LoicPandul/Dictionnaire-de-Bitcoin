@@ -1,0 +1,1 @@
+Definition of a standard API format for Bitcoin exchange rate data, letting applications query different price providers in a uniform and interoperable way. BIP-0171 specified four HTTP `GET` requests and the JSON format of their responses, aiming to standardize access to market data. This proposal was rejected in 2020 for lack of activity.

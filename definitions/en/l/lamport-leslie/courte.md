@@ -1,0 +1,1 @@
+American computer scientist, 2013 Turing Award winner. Around 1975 he devised the one-time Lamport signature, and in 1982 he coauthored the paper on the Byzantine Generals Problem, to which Satoshi Nakamoto presented the proof-of-work chain as a solution in 2008.

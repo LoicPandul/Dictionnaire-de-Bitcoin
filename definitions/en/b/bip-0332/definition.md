@@ -1,0 +1,5 @@
+Proposal for an optional peer-to-peer message, `staletip`, through which a node tells its peers about recent stale chain tips, meaning the last header of a branch of valid headers that stayed outside its active chain. These branches provide information about block propagation: an increase in their number can reveal a congested network, a partition, or selfish mining.
+
+Take 2 blocks found at the same height, of which Alice's node keeps the first. She sends Bob the hash of the block from which the discarded branch starts, the headers of that branch, and a flag indicating whether she can provide the block. Each header omits the hash of the previous one, which Bob reconstructs, and takes up 48 bytes instead of 80. Bob verifies these headers and can download the block, which would speed up a reorganization to that branch.
+
+Support is negotiated with BIP-0434. The text recommends at most 20 headers per message and a maximum depth of 1,000 blocks. Written by Anthony Towns, w0xlt, and Ram, BIP-0332 is in `Draft` status as of December 2026, and Bitcoin Core does not implement it.

@@ -1,0 +1,1 @@
+Point-of-sale solution, renamed sattle.me in November 2026, that lets merchants accept bitcoin payments, on-chain or over Lightning, without running a node. Since that change, each payment arrives directly in the merchant's wallet.

@@ -1,0 +1,5 @@
+Specification of the FROST threshold signature protocol adapted to BIP-0340 keys and Schnorr signatures, written by Sivaram Dhakshinamoorthy. RFC 9591, which specifies FROST, produces signatures that are incompatible with BIP-0340 and does not cover key tweaking.
+
+The BIP adopts the FROST3 variant, in 2 rounds. At least $t$ of the $n$ participants each send a public nonce to a coordinator, which aggregates them. Each then returns a partial signature, and combining these gives an ordinary Schnorr signature. A malicious coordinator can make the session fail, but cannot forge a signature. An honest coordinator can identify the author of an invalid contribution. The supported tweaks make it possible to derive non-hardened keys according to BIP-0032 and to create Taproot outputs with scripts. The number of participants is limited to 128, and a secret nonce must never be used twice.
+
+Key generation remains outside the scope of the document: trusted dealer or distributed key generation (DKG). As of December 2026, BIP-0445 has Draft status.

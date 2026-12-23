@@ -1,0 +1,1 @@
+Specification that encrypts descriptors and other wallet data missing from the mnemonic phrase, so they can be stored on an untrusted medium. A single one of the descriptor's public keys is enough to decrypt the backup.

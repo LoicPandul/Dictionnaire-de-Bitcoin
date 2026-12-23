@@ -1,0 +1,1 @@
+Nonprofit organization dedicated to funding free and open-source projects related to Bitcoin. Recognized in 2021 as a charity in the United States (501(c)(3) status), OpenSats distributes grants to developers and projects that contribute to the Bitcoin ecosystem and its adjacent technologies.

@@ -1,0 +1,3 @@
+Canadian company founded in 2012, specializing in the manufacture of security hardware for Bitcoin. Coinkite is best known for the Coldcard, a hardware wallet designed specifically for secure key storage. The Coldcard stands out for its minimalist approach focused exclusively on Bitcoin, its air-gapped operation (disconnected from any network), and its many advanced security features. In July 2026, Coinkite disclosed a vulnerability in how Coldcards generated seeds, present since March 2021, which allowed bitcoin to be stolen.
+
+Coinkite also develops other products such as the Blockclock, a clock that displays the bitcoin price and the block height, as well as the SatsCard and the TapSigner, NFC cards used, respectively, to store bitcoin and to sign transactions.

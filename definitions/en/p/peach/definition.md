@@ -1,0 +1,3 @@
+Mobile app for peer-to-peer (P2P) bitcoin trading, founded in Switzerland in 2022. Peach Bitcoin, often simply called "Peach", lets users buy and sell bitcoin directly with each other without going through a centralized exchange.
+
+The app uses an escrow system (2-of-2 multisig) to secure trades and supports many payment methods, such as SEPA transfers, Revolut, PayPal, or cash payments at in-person meetups. Since September 2026, following a decision by the Swiss regulator that Peach contests, some trades take place without this escrow: the seller alone keeps control of the bitcoin, and must have verified their identity or have a long history on the platform.

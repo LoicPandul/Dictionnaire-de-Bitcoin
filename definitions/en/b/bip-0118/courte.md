@@ -1,0 +1,1 @@
+Proposal that adds the SIGHASH modifiers `SIGHASH_ANYPREVOUT` and `SIGHASH_ANYPREVOUTANYSCRIPT`, whose signatures do not commit to the spent UTXO and can therefore be reused across several transactions. It would notably enable Eltoo on Lightning.

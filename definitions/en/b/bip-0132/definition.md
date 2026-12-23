@@ -1,0 +1,1 @@
+Proposal to create committees, representing software developers, miners, merchants, and users, in charge of deciding whether or not to accept BIPs through a structured voting process. BIP-0132 was withdrawn in August 2016, a year after its publication, without having been adopted.

@@ -1,0 +1,1 @@
+Proposal that introduces the `wpkh(KEY)` (Pay-to-Witness-PubKey-Hash) and `wsh(SCRIPT)` (Pay-to-Witness-Script-Hash) functions for descriptors. These functions standardize how SegWit script types are described in descriptors. BIP-0382 was implemented, along with the other BIPs from BIP-0380 through BIP-0385, in Bitcoin Core version 0.17.

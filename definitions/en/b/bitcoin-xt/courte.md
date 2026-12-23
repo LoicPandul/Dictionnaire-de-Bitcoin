@@ -1,0 +1,1 @@
+Bitcoin fork launched in December 2014 by Mike Hearn, which adopted BIP-0101 in August 2015 to raise the block size limit from 1 MB to 8 MB and then double it every two years, without winning enough support.

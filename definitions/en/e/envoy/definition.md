@@ -1,0 +1,1 @@
+Mobile app developed by Foundation Devices. Envoy serves both as a standalone Bitcoin wallet and as the companion interface for Passport hardware wallets: it can set up the device, update its firmware, and sign transactions, through QR codes exchanged with the Passport Core, which operates air-gapped, or over Bluetooth with the Passport Prime.

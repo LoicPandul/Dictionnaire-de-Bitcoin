@@ -1,0 +1,3 @@
+Minority node software derived from Bitcoin Core, developed and maintained by Luke Dashjr. Bitcoin Knots was long an alternative to the reference software Bitcoin Core, offering a few different rules and features while remaining compatible with other nodes. In May 2026, it adopted BIP-0110, which separated the nodes enforcing it from the main chain at block 961,632, in August. Since version 29.4.1, from September 2026, it has followed its own chain through a hard fork, with a proof of work based on BLAKE2b, and is no longer compatible with Bitcoin Core.
+
+![Bitcoin Knots logo, software derived from Bitcoin Core, maintained by Luke Dashjr.](../../../fr/b/bitcoin-knots/assets/image-1.png)

@@ -1,0 +1,5 @@
+Specification that defines a compact encryption of the wallet data that the mnemonic phrase does not contain, first and foremost descriptors and BIP-0388 wallet policies, but also labels. For a multisig, the keys alone are not enough to reconstruct the scripts. This encryption makes it possible to distribute copies of the descriptor, including in the cloud, without revealing the addresses, the scripts, or the number of cosigners.
+
+The encryption key is derived from the public keys of the descriptor, and the holder of just one of them can decrypt, without a password. If Alice and Bob share a multisig, each of them opens the backup with their own `xpub`. The encryption uses ChaCha20-Poly1305, and the content must not include any private key. Keys that would appear as is on the blockchain are left out, but an `xpub` already known to a third party, for example to the server of a software application, gives that party access to the backup.
+
+Written by Pyth, this BIP is in `Draft` status as of December 2026. Liana has written its encrypted descriptor backups in this format since version 16.0.

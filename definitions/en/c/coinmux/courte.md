@@ -1,0 +1,1 @@
+Experimental coinjoin implementation developed from 2014, designed to pool the bitcoin of several users into a transaction with outputs of identical amounts, with no trusted third party or central party. It is no longer used.

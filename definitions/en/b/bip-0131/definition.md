@@ -1,0 +1,1 @@
+Proposal for so-called "coalescing" transactions, introducing wildcard inputs able to automatically consume all the UTXOs associated with a single address in one operation. BIP-0131 aimed to simplify UTXO consolidation, but required a hard fork and was rejected in 2020 for lack of activity.

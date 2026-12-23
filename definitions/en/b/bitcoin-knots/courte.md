@@ -1,0 +1,1 @@
+Minority node software derived from Bitcoin Core, maintained by Luke Dashjr and long compatible with other nodes. Since version 29.4.1, from September 2026, it has followed its own chain through a hard fork, with a proof of work based on BLAKE2b.

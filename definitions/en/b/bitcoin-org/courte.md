@@ -1,0 +1,1 @@
+Information website about Bitcoin, online since the early days of the project, whose domain was registered in August 2008. It hosted the white paper from its publication and remains a project separate from the Bitcoin Core website.

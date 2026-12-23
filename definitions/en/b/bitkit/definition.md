@@ -1,0 +1,1 @@
+Self-custodial mobile Bitcoin wallet developed by Synonym, combining on-chain and Lightning Network payments in a single app. Bitkit offers two accounts: "Savings" (on-chain) and "Spending" (Lightning, through the Spark protocol since version 3.2, released in December 2026), as well as coin control and gift card purchases through Bitrefill. The software is open source.

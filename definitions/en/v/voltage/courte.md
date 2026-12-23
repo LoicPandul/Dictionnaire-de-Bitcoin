@@ -1,0 +1,1 @@
+Cloud-based Lightning infrastructure platform that lets businesses send and receive payments without administering the infrastructure. Its self-service LND node offering, open to developers, was discontinued in August 2026.

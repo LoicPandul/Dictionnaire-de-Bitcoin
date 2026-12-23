@@ -1,0 +1,1 @@
+Proposal that fixes the size of the P2P `version` message and makes the `relay` field mandatory in it, so that the message stays simple to read and verify. It was closed because BIP-0037 had already broken compatibility between versions.
