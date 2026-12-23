@@ -44,6 +44,7 @@ KDP_GUTTER_MM = ((150, 9.6), (300, 12.7), (500, 15.9), (700, 19.1), (828, 22.3))
 KDP_MIN_PAGES, KDP_MAX_PAGES = 24, 828
 BLEED = 3.175
 SAFE = 9.6               # rien d'utile plus près de la coupe (mm) ; vérifié sur le PDF par marges.py
+MENU = 13.0              # variante écran : largeur de la colonne du menu, au bord droit (mm)
 
 VARIANTS = ("impression", "ecran")
 MAX_PASSES = 9           # passes LaTeX au plus, pour stabiliser les numéros de page des renvois
@@ -94,6 +95,11 @@ class PdfFormat:
     @property
     def bleed(self) -> float:
         return 0.0 if self.screen else BLEED
+
+    @property
+    def menu(self) -> float:
+        """Colonne du menu, au bord droit de la variante écran (mm)."""
+        return MENU if self.screen else 0.0
 
     @property
     def paper(self) -> tuple:
@@ -171,17 +177,21 @@ def _fs(size, leading) -> str:
 
 def _tabs(fmt: PdfFormat) -> str:
     """Onglets. Imprimé : une barre au bord extérieur, jusque dans le fond perdu, à la hauteur de
-    la lettre, et la lettre à côté, dans la zone sûre. Écran : tout l'alphabet, cliquable."""
+    la lettre, et la lettre à côté, dans la zone sûre. Écran : tout l'alphabet, cliquable, dans une
+    colonne unie sur toute la hauteur, où les bandeaux de lettre s'arrêtent."""
     top, bottom = fmt.paper[1] - fmt.bleed - 22, fmt.bleed + 14
     if fmt.screen:
         size = 7.5
+        left, middle = rf"\papierl-{fmt.menu}", rf"\papierl-{fmt.menu / 2}"
         return rf"""\newcommand{{\navcase}}[3]{{\pgfmathsetmacro{{\navy}}{{{top}-(#1-0.5)*min(({top - bottom})/\navnombre,8.4)}}%
   \ifx\ongletno\empty\else\ifnum#1<\ongletno\else\ifnum#1>\ongletfin\else
-    \fill[mandarine] (\papierl-9.2,\navy-3.1) rectangle (\papierl,\navy+3.1);\fi\fi\fi
-  \node[anchor=center] at (\papierl-4.6,\navy) {{\hyperlink{{#3}}{{\makebox[8mm]{{\strut\categoriefont{_fs(size, size)}\color{{encre}}#2}}}}}};}}
+    \fill[mandarine] ({left}+1.5,\navy-3.1) rectangle (\papierl-1.5,\navy+3.1);\fi\fi\fi
+  \node[anchor=center] at ({middle},\navy) {{\hyperlink{{#3}}{{\makebox[8mm]{{\strut\categoriefont{_fs(size, size)}\color{{encre}}#2}}}}}};}}
+\newcommand{{\navpage}}[3]{{\node[anchor=center] at ({middle},#1) {{\hyperlink{{#2}}{{\strut\vedettefont{_fs(7, 7)}\color{{encre}}#3}}}};}}
 \newcommand{{\dessineonglets}}{{\ifx\navliens\empty\else\dessin{{%
-  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 5}) {{\hyperlink{{sommaire}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}{t("sommaire")}}}}};
-  \node[anchor=east] at (\papierl-3,{fmt.paper[1] - 9}) {{\hyperlink{{index}}{{\strut\categoriefont{_fs(size, size)}\color{{encre}}{t("index")}}}}};
+  \fill[codebg] ({left},0) rectangle (\papierl,\papierh);
+  \navpage{{{fmt.paper[1] - 6}}}{{sommaire}}{{{t("sommaire")}}}
+  \navpage{{{fmt.paper[1] - 10.5}}}{{index}}{{{t("index")}}}
   \navliens}}\fi}}"""
     # Une année ou un numéro de BIP est plus long qu'une lettre : écrit debout, le long de l'onglet,
     # il tient entre la zone que l'imprimeur peut rogner et le texte. Sur une page où commencent
@@ -445,6 +455,8 @@ def _index_general(book: Book, fmt: PdfFormat) -> str:
 
 def _index_categories(book: Book, fmt: PdfFormat) -> str:
     out = [_index_open(t("index_categories"), "categories", t("intro_categories"), fmt)]
+    if fmt.screen:   # pas d'alphabet ici : la colonne garde le sommaire et l'index
+        out.append(r"\gdef\navliens{\relax}")
     for part, cats in reperes.index_categories(book):
         # Titre donné à multicols : il ne reste pas seul au bas d'une page (\endgraf : \par y est interdit).
         heading = rf"\vspace{{8pt}}\noindent{{\titrefont{_fs(13, 15)}\color{{foret}}{escape(part.title)}\endgraf}}\vspace{{4pt}}"
@@ -534,12 +546,13 @@ def _letter_opener(section: Section, group, fmt: PdfFormat, index: int, total: i
     sun_x = x0 + (x1 - x0) * t
     sun_y = base + low + (high - low) * sin(pi * t)
     n = len(group.items)
+    right = w - fmt.menu
     return rf"""
 \clearpage\thispagestyle{{ouverture}}
 \gdef\decor{{{_MARGES}
-  \fill[mandarine] (0,{base:.1f}) rectangle ({w},{h});
+  \fill[mandarine] (0,{base:.1f}) rectangle ({right},{h});
   \fill[crete] ({sun_x:.1f},{sun_y:.1f}) circle[radius={radius:.1f}];
-  \fill[canopee] (0,{base:.1f}) rectangle ({w},{base + 2:.1f});
+  \fill[canopee] (0,{base:.1f}) rectangle ({right},{base + 2:.1f});
   \node[anchor=base west] at (\xg-0.8,{base + 2:.1f}) {{\couverturefont{_fs(fmt.lettre, fmt.lettre)}\color{{encre}}{group.label}}};
   \node[anchor=base east] at (\xd,{base + 5.2:.1f}) {{\categoriefont{_fs(8.5, 10)}\color{{encre}}{langue.compte(n, "entrees")}}};}}
 \hypertarget{{{group.id}}}{{}}\label{{nav:{group.id}}}\pdfbookmark[1]{{{group.titre}}}{{g-{group.id}}}

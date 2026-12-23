@@ -34,11 +34,14 @@ Merci aussi à celles et ceux qui m'ont aidé à rédiger mes autres contenus, s
 * Marc VALLEE (https://x.com/marcvallee13) ;
 * Meyga Vox (https://x.com/meygavox) ;
 * Mill3sim3 (https://x.com/Mill3sim3) ;
+* Kevin Loaec (https://x.com/KLoaec) ;
 * Jean-Luc et Marco de Bitcoin.fr (https://bitcoin.fr/) ;
 * L'équipe de Découvre Bitcoin (https://decouvrebitcoin.fr/) ;
 * L'équipe de Plan ₿ Academy (https://planb.academy/) ;
 * L'équipe de Bitstack (https://www.bitstack-app.com/) ;
-* L'équipe de Parlons Bitcoin (https://x.com/parlonsbitcoin).
+* L'équipe de Parlons Bitcoin (https://x.com/parlonsbitcoin) ;
+* L'équipe de Wizardsardine (https://wizardsardine.com/) ;
+* L'équipe de Second (https://second.tech/).
 
 Merci également à celles et ceux qui ont contribué à mes différents projets et ont choisi de rester anonymes.
 
