@@ -630,7 +630,7 @@ def _tied(body: str) -> str:
         head, _, block = body.rpartition(r"\begin{codeblock}")
         return head + r"\liersuite\begin{codeblock}" + block
     head, sep, last = body.rpartition("\n")
-    return head + sep + r"\liersuite" + last if last.startswith(r"\formule{") else body
+    return head + sep + r"\liersuite" + last if last.startswith(r"\formule") else body
 
 
 def _head(anchor: str, text: str, tab: int, tab_label: str, first: bool) -> str:

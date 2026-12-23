@@ -137,8 +137,8 @@ def code_block(code: str, column_chars: int, wide_chars: int) -> str:
     size = ""
     wide = False
     limit = column_chars
-    if longest > column_chars and longest <= column_chars * 1.12:
-        limit, size = longest, r"\small\fontsize{6.6}{9.4}\selectfont "  # à peine trop long : un peu plus petit
+    if longest > column_chars and longest <= int(column_chars * 1.05):
+        limit, size = longest, r"\fontsize{7.05}{9.4}\selectfont "  # à peine trop long : 7 pt, le minimum de KDP
     elif structured and wide_chars > column_chars:
         wide, limit = True, wide_chars
     lines = []
@@ -230,7 +230,14 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_char
     content = re.sub(r"`([^`\n]+)`", lambda m: keep(inline_code(m.group(1))), content)
 
     # 3. Formules (bloc puis inline)
-    content = re.sub(r"\$\$(.+?)\$\$", lambda m: keep(r"\formule{" + fix_math(m.group(1).strip()) + "}"), content, flags=re.DOTALL)
+    def formule(m):
+        source = fix_math(m.group(1).strip())
+        # Version sur deux lignes, coupée avant le signe égal, pour une formule bien plus large que la colonne.
+        gauche, egal, droite = source.partition(" = ")
+        coupee = rf"[{{\begin{{array}}{{@{{}}l@{{}}}}{gauche}\\\quad{{}}={droite}\end{{array}}}}]" if egal else ""
+        return keep(rf"\formule{coupee}{{{source}}}")
+
+    content = re.sub(r"\$\$(.+?)\$\$", formule, content, flags=re.DOTALL)
     content = re.sub(r"(?<!\\)\$([^$\n]+?)\$", lambda m: keep("$" + fix_math(m.group(1)) + "$"), content)
 
     # 4. Images (avec ou sans texte alternatif)

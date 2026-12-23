@@ -362,9 +362,11 @@
 \newcommand{\debutlarge}{\end{multicols}\vspace{3pt}\noindent\begin{minipage}{\textwidth}}
 \newcommand{\finlarge}{\end{minipage}\par\vspace{3pt}\begin{multicols}{2}}
 
-% Formule hors texte : centrée, réduite à la largeur de la colonne si elle dépasse
+% Formule hors texte : centrée, réduite à la largeur de la colonne si elle dépasse. Si la réduction la
+% faisait passer sous 7 pt, on prend sa version sur deux lignes (argument facultatif, voir latex.py).
 \newsavebox{\formulebox}
-\newcommand{\formule}[1]{\par\vspace{1.5pt}\sbox{\formulebox}{$\displaystyle #1$}%
+\newcommand{\formule}[2][]{\par\vspace{1.5pt}\sbox{\formulebox}{$\displaystyle #2$}%
+  \if\relax\detokenize{#1}\relax\else\ifdim\wd\formulebox>1.27\linewidth\sbox{\formulebox}{$#1$}\fi\fi
   {\centering\ifdim\wd\formulebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\formulebox}}\else\usebox{\formulebox}\fi\par}\blancapres{1.5pt}}
 
 % --- Repères au bord des pages, bandeaux des lettres et ouvertures de partie ----------------
