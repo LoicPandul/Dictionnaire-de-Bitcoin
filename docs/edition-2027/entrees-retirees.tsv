@@ -16,6 +16,7 @@ gift-wrap	gift-wrap	GIFT WRAP	NOSTR	nostr
 gossip-client-nostr		CLIENT GOSSIP	APPLICATION NOSTR	nostr
 identifiant-nip-05	nip-05-identifier	IDENTIFIANT NIP-05	NOSTR	nostr
 kind-nostr	nostr-kind	KIND NOSTR	NOSTR	nostr
+magic-network		MAGIC NETWORK	RÉSEAU	network-magic
 message-prive-nostr	nostr-private-direct-message	MESSAGE PRIVÉ NOSTR	NOSTR	nostr
 modele-outbox	outbox-model	MODÈLE OUTBOX	NOSTR	nostr
 naddr	naddr	NADDR	NOSTR	nostr
