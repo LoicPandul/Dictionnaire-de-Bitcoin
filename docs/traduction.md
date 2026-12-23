@@ -124,7 +124,9 @@ request : une traduction orpheline fait échouer `check`.
   (`fifty-one-percent-attack`). Le dossier de lettre est la première lettre du slug.
 - **Registre** : celui du dictionnaire français (phrase d'attaque sans sujet, voix impersonnelle,
   Alice et Bob), en anglais technique naturel, orthographe américaine. Pas de tiret cadratin ni
-  demi-cadratin, pas de gras, guillemets droits doubles, séparateur de milliers en virgule.
+  demi-cadratin, pas de gras, guillemets droits doubles, séparateur de milliers en virgule dès
+  quatre chiffres, hauteurs de bloc comprises (`block 709,632`). Pas de virgule dans une année, un
+  numéro (BIP, RFC, port, version), une valeur entre accents graves, du code ou une formule.
 - **Ponctuation et guillemets** : la virgule et le point se placent après le guillemet fermant
   (`known as the "dust limit".`, `in "Smart Contracts", he…`), comme les deux-points et le
   point-virgule. Le point reste à l'intérieur quand la citation est une phrase entière
