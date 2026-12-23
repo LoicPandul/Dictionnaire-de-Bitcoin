@@ -4,6 +4,8 @@ Prenons un nœud d'Alice qui se connecte à celui de Bob. Alice envoie un messag
 
 Certaines fonctionnalités se négocient entre ces deux messages. `wtxidrelay` annonce que les transactions seront désignées par leur wtxid, et `sendaddrv2` que le nœud comprend le format d'adresses `addrv2`. Le BIP-0434 ajoute un message générique, `feature`, destiné aux nouveautés à venir, que Bitcoin Core gère depuis la version 32.1. Avec le transport chiffré P2P v2, un échange de clés précède tous ces messages.
 
+![Pendant le handshake, Alice et Bob échangent leurs messages version, puis chacun annonce ses options avant d'envoyer son propre verack.](./assets/image-1.png)
+
 Sur Lightning, le terme désigne l'ouverture de la connexion chiffrée décrite par le BOLT-08. Fondée sur le protocole Noise, elle se déroule en 3 actes, après quoi les deux nœuds s'envoient un message `init` qui annonce les fonctionnalités prises en charge.
 
 *En français, on parle de « poignée de main ».*
