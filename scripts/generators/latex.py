@@ -255,8 +255,9 @@ def markdown_to_latex(content: str, assets_dir: Optional[Path] = None, code_char
             # Un logo reste dans la colonne, sous le texte qu'il accompagne.
             credit = r"{\creditsize " + _insecables(_emphasis(escape(credit))) + r"\par}"
             return "\n\n" + keep(f"%SCHEMA\n\\logo{{{path}}}{{{caption}}}{{{credit}}}\n%FIN\n") + "\n\n"
-        # La légende est étroite : un identifiant (OP_CHECKTEMPLATEVERIFY) s'y coupe après « _ ».
-        heading, caption = (re.sub(r"(\\_)(?=\w{8})", r"\1\\cb{}", x) for x in (title(figure_title), caption))
+        # La légende est étroite : un identifiant s'y coupe après « _ », un opcode seulement avant VERIFY.
+        heading, caption = (re.sub(r"(?<!\bOP)(\\_)(?=\w{8})|(?<=\w{10})(?=VERIFY\b)", r"\1\\cb{}", x)
+                            for x in (title(figure_title), caption))
         key = f"{slug}:{Path(m.group(2)).stem}"
         return "\n\n" + keep(f"%SCHEMA\n\\schema{{{path}}}{{{heading}}}{{\\ancre{{fig:{key}}}{caption}\\label{{fig:{key}}}}}\n%FIN\n") + "\n\n"
     content = re.sub(r"!\[([^\]]*)\]\(\./assets/([^)\s]+)\)", image, content)
