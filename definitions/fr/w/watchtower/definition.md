@@ -2,7 +2,7 @@ Service externe qui surveille la blockchain Bitcoin à la place d'un nœud Light
 
 Le mécanisme est conçu pour préserver la confidentialité du nœud : à chaque mise à jour d'un canal, le nœud chiffre la transaction de pénalité pré-signée avec le TXID de la transaction d'engagement concernée, puis transmet à la watchtower ce blob chiffré accompagné d'un indice tiré du TXID : la moitié du TXID avec The Eye of Satoshi, la moitié de son hash avec LND. La watchtower ne peut déchiffrer la transaction que si elle observe sur la blockchain un TXID qui correspond à cet indice, c'est-à-dire en cas de triche effective. Elle n'a donc aucune visibilité sur l'identité des pairs, les soldes ou la structure des canaux en fonctionnement normal. Elle apprendra ces informations uniquement en cas de triche.
 
-![Le nœud confie à la watchtower un blob chiffré accompagné du début du TXID de la transaction d'engagement, et elle ne peut l'ouvrir que si cette transaction apparaît dans un bloc.](./assets/image-1.png)
+![Le nœud confie à la watchtower un blob chiffré accompagné d'un indice tiré du TXID de la transaction d'engagement, et elle ne peut l'ouvrir que si cette transaction apparaît dans un bloc.](./assets/image-1.png)
 
 La watchtower constitue un tiers de confiance minimal : elle ne peut ni modifier ni détourner les fonds, puisque la transaction de justice est déjà signée avec des sorties figées en faveur du propriétaire du canal. Le seul risque pour le nœud consiste à s'appuyer sur une watchtower qui ne remplirait pas son rôle au moment où elle est réellement nécessaire. C'est pourquoi un nœud peut en configurer plusieurs, afin de s'assurer qu'au moins l'une d'entre elles agira correctement en cas de besoin.
 

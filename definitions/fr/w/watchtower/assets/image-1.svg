@@ -63,7 +63,9 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 .tete        { fill: var(--encre); }
 .tete-note   { fill: none; stroke: var(--note); stroke-width: 2; }
 .hachure     { stroke: var(--encre); stroke-width: 2; }
-</style>
+
+/* styles propres au schéma */
+@page { size: 1280px 640px; margin: 0 } body { margin: 0 }</style>
   <defs>
     <marker id="tete-flux" viewBox="0 0 18 14" refX="17" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L18 7 L0 14 Z"/></marker>
     <marker id="tete-lien" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tete" d="M0 0 L12 5 L0 10 Z"/></marker>
@@ -81,14 +83,14 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
     <rect class="sujet" x="440" y="96" width="400" height="96"/>
     <text class="nom-sujet" x="640" y="157" text-anchor="middle">Blob chiffré</text>
     <rect class="structure" x="440" y="192" width="400" height="56"/>
-    <text class="mono" x="464" y="230">a1b2c3d4…</text>
-    <text class="annotation" x="424" y="232" text-anchor="end">début du TXID</text>
+    <text class="mono" x="464" y="230">7e91c04b…</text>
+    <text class="annotation" x="424" y="232" text-anchor="end">indice tiré du TXID</text>
     <!-- Watchtower -->
     <circle class="acteur" cx="1048" cy="144" r="104"/>
     <text class="etiquette" x="1048" y="155" text-anchor="middle">Watchtower</text>
     <!-- correspondance -->
     <path class="lien" d="M640 424 V252"/>
-    <text class="annotation" x="620" y="300" text-anchor="end">même début :</text>
+    <text class="annotation" x="620" y="300" text-anchor="end">même indice :</text>
     <text class="annotation" x="620" y="340" text-anchor="end">le TXID ouvre le blob</text>
     <!-- bloc on-chain -->
     <rect class="structure" x="408" y="368" width="464" height="240"/>
