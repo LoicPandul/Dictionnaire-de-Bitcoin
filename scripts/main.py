@@ -25,7 +25,7 @@ from scripts.core.dictionary import Dictionary  # noqa: E402
 from scripts.generators import index_generator, pdf_generator, stats_generator  # noqa: E402
 from scripts.core import translations, yaml_sync  # noqa: E402
 from scripts.validators import (  # noqa: E402
-    content_validator, markdown_linter, metadata_validator, sync_checker, translation_checker)
+    content_validator, markdown_linter, metadata_validator, number_checker, sync_checker, translation_checker)
 
 FORMATS = ("pdf", "ecran", "epub")   # PDF à imprimer, PDF à lire à l'écran, EPUB
 
@@ -50,6 +50,7 @@ def cmd_check(dictionary: Dictionary, args=None) -> bool:
     ok &= _report("Markdown", markdown_linter.check(dictionary))
     ok &= _report("Spécifications (BIP, BOLT, bLIP)", content_validator.validate_specs(dictionary))
     ok &= _report("Chronologie", content_validator.validate_chronology(dictionary))
+    ok &= _report("Écriture des nombres", number_checker.check(dictionary))
     ok &= _report("Traductions (structure)", translation_checker.validate(dictionary))
     for lang, (counts, _) in translation_checker.summary(dictionary).items():
         print(f"[INFO] Synchro {translation_checker.describe(lang, counts)} (détail : main.py sync)")

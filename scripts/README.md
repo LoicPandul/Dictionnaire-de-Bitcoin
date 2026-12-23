@@ -100,7 +100,9 @@ fichiers sortent dans `build/<édition>/` (ignoré par git), avec les sources La
   liens vers des entrées existantes.
 - **Chronologie** (`chronologie/fr/*.yaml`) : dates ISO, au moins deux sources par événement,
   renvois existants, un fichier par année.
-
+- **Écriture des nombres** (textes français, schémas compris) : une espace avant `%`, et une espace
+  des milliers devant une unité (« 2 016 blocs »). Un nombre collé sans unité n'est pas signalé :
+  rien ne le distingue d'une année ou d'un numéro.
 - **Traductions** (`definitions/en/`) : métadonnées et trace de la source (`source_*`), version
   courte, markdown, images ; une traduction dont la source a disparu est une erreur. Une ligne
   `[INFO]` donne l'état de la synchro ; une traduction en retard n'est pas une erreur (`sync
@@ -115,6 +117,6 @@ fichiers sortent dans `build/<édition>/` (ignoré par git), avec les sources La
 | `generators/reperes.py` | ce qui sert à s'y retrouver, commun au PDF et à l'EPUB : onglets, entrées d'index, renvois inverses, dates |
 | `generators/typographie.py` | espaces insécables, apostrophes et guillemets, communs au PDF et à l'EPUB |
 | `generators/images.py` | images recadrées, converties et mises en cache pour chaque format |
-| `validators/` | métadonnées, versions courtes, markdown, spécifications, chronologie et traductions |
+| `validators/` | métadonnées, versions courtes, markdown, spécifications, chronologie, nombres et traductions |
 | `core/translations.py` | empreintes, paires français / anglais, statuts de synchro |
 | `migrations/` | scripts de rangement à usage unique (`structure_bilingue.py`, voir docs/structure.md) |

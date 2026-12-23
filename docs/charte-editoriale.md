@@ -9,6 +9,14 @@ Guide de style a destination des contributeurs.
 | Apostrophe         | Droite (U+0027)                                                    |
 | Guillemets         | Toujours français `« texte »` avec espaces insécables              |
 | Espaces insecables | Avant `:`, `;`, `!`, `?`, et à l'intérieur des guillemets français |
+| Milliers           | Espace dès quatre chiffres : `2 016 blocs`, `210 000 blocs`        |
+| Pourcentage        | Espace avant `%`, titres compris : `95 %`, `ATTAQUE DES 51 %`      |
+
+Une espace simple suffit dans les fichiers des définitions, de la chronologie et des spécifications : le livre et le site la rendent insécable (fine pour les milliers). Dans le texte d'un schéma SVG, écrivez directement l'espace fine insécable (U+202F).
+
+Aucune espace dans une année, une date, un numéro (BIP, RFC, port, page, version, index), une clé, une adresse, une valeur entre accents graves, du code ou une formule.
+
+`python3 scripts/main.py check` signale un `%` collé à son nombre et un nombre de quatre chiffres ou plus collé devant une unité (blocs, octets, sats, dollars…).
 
 ## 2. Mise en forme du texte
 
