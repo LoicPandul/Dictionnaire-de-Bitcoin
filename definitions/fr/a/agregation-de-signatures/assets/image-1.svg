@@ -143,8 +143,8 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
 <text class="etiquette" x="528" y="622" text-anchor="middle">r</text>
 <text class="etiquette" x="528" y="678" text-anchor="middle">r</text>
 <text class="etiquette" x="648" y="678" text-anchor="middle">s</text>
-<text class="annotation" x="616" y="498" text-anchor="start">les 10 s fondus</text>
-<text class="annotation" x="616" y="536" text-anchor="start">en un seul</text>
+<text class="annotation" x="616" y="498" text-anchor="start">les 10 valeurs s</text>
+<text class="annotation" x="616" y="536" text-anchor="start">fondues en une</text>
 <path class="fleche-note" d="M676 554 C676 588 650 592 648 630"/>
 <rect class="sujet" x="924" y="640" width="240" height="56" rx="8"/>
 <path style="stroke:var(--sujet-texte);stroke-width:2;fill:none" d="M1044 638 V698"/>

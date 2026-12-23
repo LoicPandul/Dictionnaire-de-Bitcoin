@@ -118,7 +118,7 @@ svg text { font-family: "Archivo Schema", sans-serif; fill: var(--encre); }
         <rect class="structure" x="64" y="544" width="288" height="72"/>
     <text class="etiquette" x="208" y="591" text-anchor="middle">Mode</text>
     <path class="flux" d="M352 580 H776 V702"/>
-    <text class="annotation" x="376" y="560">assign, deduct, or ignore</text>
+    <text class="annotation" x="376" y="560">amount: assign, deduct, or ignore</text>
 
         <rect class="structure" x="64" y="704" width="288" height="72"/>
     <text class="etiquette" x="208" y="751" text-anchor="middle">Index: 0</text>
