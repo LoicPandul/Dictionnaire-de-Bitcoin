@@ -123,16 +123,16 @@ Objectif : environ un visuel toutes les 3 ou 4 définitions, là où il aide.
 
 ## Budget de pages
 
-Retour de Loïc du 27/10 : deux livres imprimés, plus de relié ni de tomes ; le complet sous 750 pages pour garder une marge. Limites lues sur l'aide KDP (https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) : couleur premium, papier blanc, 24 à 828 pages jusqu'à 8 × 10 po ; couleur standard, 72 à 600 pages.
+Deux livres imprimés, sans relié ni tomes. Le complet reste à 600 pages au plus, le plafond de KDP en couleur standard, papier blanc ([formats et pages](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6)).
 
-Build du 2026-10-27 (1 536 entrées : 1 060 techniques, 208 écosystème, 48 personnes, 220 spécifications ; 160 événements ; plus de NIP) :
+Fichiers du 23 décembre 2026 (1 580 entrées : 1 092 techniques, 200 écosystème, 48 personnes, 248 spécifications ; 163 événements) :
 
 | Livre | Format | Impression | Pages | EPUB (epubcheck) |
 |---|---|---|---|---|
-| complete | 7 × 10 po, Archivo 9/11,5 pt, une colonne, schémas couleur vectoriels (252) | couleur premium | 736 | 0 erreur |
-| essentiel (poche) | 5 × 8 po, 9/11,5 pt, définitions courtes techniques et écosystème seulement | noir et blanc | 302 | 0 erreur |
+| complete | 7 × 10 po, schémas couleur vectoriels | couleur standard | 571 | 0 erreur |
+| essentiel (poche) | 5 × 8 po, définitions courtes techniques et écosystème seulement | noir et blanc | 276 | 0 erreur |
 
-Après fusion de `feat/schemas-2027` (140 nouveaux schémas) le complet passait à 790 pages en 9,5/12 pt ; corps ramené à 9/11,5 pt (broché de la charte) et schémas limités à 80 % de la ligne et 90 mm de haut : 736 pages. Coût d'impression du complet en couleur premium, grand format : 0,75 € + 0,0715 € par page, soit environ 53,40 € par exemplaire (détail et prix dans `docs/edition-2027/kdp/fiche.md`). Passer sous 600 pages permettrait la couleur standard, moins chère.
+Coûts d'impression et prix : `docs/edition-2027/kdp/fiche.md`.
 
 ## Limite éditoriale : qui entre dans le dictionnaire des personnes
 
@@ -162,7 +162,7 @@ Le site (`feat/site-dictionnaire`) lit `definitions/fr` avec un parseur YAML min
 
 - Fiche de Mara van der Laan : pronom à choisir (aujourd'hui sans pronom).
 - Points « à trancher » des lots de corrections et de fiches : listés dans les journaux `~/.local/share/dico-2027/ed2027/corrections/C*-journal.md` et les rapports `verification-*.md` (dates à source unique, positions éditoriales comme BIP-0148).
-- Le titre du poche `essentiel` et son ISBN (aujourd'hui : même titre, sous-titre « L'essentiel en définitions courtes », sans ISBN) ; nouvel ISBN du complet en 7 × 10 po.
+- ISBN 2027 du complet et du poche ; prix des deux livres et des deux ebooks ; pied de quatrième, « Un projet ouvert sous licence » (actuel) ou « Un projet sous licence ouverte » (variante prête).
 - Fiches et événements retirés à repêcher éventuellement : `docs/edition-2027/personnes-retirees.md`, `docs/edition-2027/chronologie-retiree.md`.
 
 ## Journal
@@ -172,4 +172,4 @@ Le site (`feat/site-dictionnaire`) lit `definitions/fr` avec un parseur YAML min
 - 2026-10-27 : deux limites d'usage, tâches relancées. Schémas A4 à A8 et R1 à R4, 152 fiches de personnes, 18 termes candidats, corrections C10 et C11, `pending_terms.yaml`. Charte passée au baobab sur `feat/couverture-2027` (`8ea661ec`) : section 6 des schémas inchangée, copie du skill mise à jour.
 - 2026-10-27 (retour de Loïc) : NIP retirés ; personnes de 155 à 48 et chronologie de 696 à 160 événements (listes dans `docs/edition-2027/`) ; note de l'auteur et introductions réécrites ; mise en page couleur à la charte ; un broché couleur 7 × 10 po de 730 pages et un poche « essentiel » de 302 pages ; relié et tomes supprimés ; logos de tiers crédités.
 - 2026-10-27 (fusion) : `feat/schemas-2027` (PDF couleur vectoriels des 112 schémas, 140 nouveaux) et `feat/english-2027` (`definitions/en/`, synchro FR/EN) fusionnées ; aucune traduction orpheline ; complet 736 pages, poche 302 pages.
-- 2026-12-23 : Nostr réduit aux cinq entrées liées à Bitcoin (`nostr`, `zap`, `nutzap`, `nwc-nostr-wallet-connect`, `mostro`) ; 39 entrées retirées, listées dans `docs/edition-2027/entrees-retirees.tsv`, dont les adresses redirigent vers `nostr` sur le site. Doutes de la relecture corrigés, renvois vers les nouvelles entrées posés.
+- 2026-12-23 : Nostr réduit aux cinq entrées liées à Bitcoin (`nostr`, `zap`, `nutzap`, `nwc-nostr-wallet-connect`, `mostro`) ; 39 entrées retirées, listées dans `docs/edition-2027/entrees-retirees.tsv`, dont les adresses redirigent vers `nostr` sur le site. Doutes de la relecture corrigés, renvois vers les nouvelles entrées posés. Couverture déclinée pour les deux livres et leurs ebooks (`design/couverture/`) ; règles KDP relues et appliquées (corps de 7 pt au moins, PDF sans signet ni métadonnée, images à 300 ppp) ; complet 571 pages, poche 276.
