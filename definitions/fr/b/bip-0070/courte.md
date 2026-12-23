@@ -1,1 +1,1 @@
-Proposition qui définit un protocole de paiement interactif : le commerçant envoie une demande de paiement, qu'il peut signer avec son certificat SSL, et le portefeuille du client la remplit automatiquement. Elle n'a jamais été largement adoptée.
+Proposition qui définit un protocole de paiement interactif : le commerçant envoie une demande de paiement, qu'il peut signer avec son certificat SSL, et le portefeuille du client remplit automatiquement la transaction avec les détails de cette demande. Elle n'a jamais été largement adoptée.
