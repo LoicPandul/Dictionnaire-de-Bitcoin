@@ -1,47 +1,65 @@
-# Couverture de l'édition 2027
+# Couvertures de l'édition 2027
 
-La couverture est générée par un script : sur fond Mandarine, l'Allée des baobabs au couchant, dessinée d'après photos en style plat. Devant, un grand baobab de Grandidier (*Adansonia grandidieri*) : un fût lisse en colonne avec sa face éclairée, et une couronne plate de branches en candélabre portant des touffes plates. Derrière lui, trois baobabs plus petits en Forêt et un soleil Crête ; titre et textes en Encre. Charte et justification dans [`../charte-2027.md`](../charte-2027.md).
+Un script génère la couverture des deux livres imprimés et de leurs ebooks. Le dessin est le même partout : sur fond Mandarine, l'Allée des baobabs au couchant, dessinée d'après photos en style plat. Devant, un grand baobab de Grandidier (*Adansonia grandidieri*) : un fût lisse en colonne avec sa face éclairée, et une couronne plate de branches en candélabre portant des touffes plates. Derrière lui, trois baobabs plus petits et un soleil Crête ; titre et textes en Encre. Seuls changent le format, le sous-titre, la quatrième et la tranche.
+
+| Livre | Format | Papier | Sous-titre | Quatrième |
+|---|---|---|---|---|
+| `complet` | 7 × 10 po | couleur standard | Tout le vocabulaire technique de Bitcoin | `quatrieme-complet.md` |
+| `essentiel` | 5 × 8 po | blanc, intérieur noir | L'essentiel en définitions courtes | `quatrieme-essentiel.md` |
 
 ## Régénérer
 
 ```bash
-uv run design/couverture/build.py --pages-broche 680 --pages-relie 520
+python3 scripts/main.py build --edition complete --format pdf
+python3 scripts/main.py build --edition essentiel --format pdf
+uv run design/couverture/build.py
 ```
 
-- `--pages-broche`, `--pages-relie` : nombre de pages de chaque édition, qui fixe la largeur de tranche. À mettre à jour dès que les PDF intérieurs 2027 existent.
-- `--papier blanc|creme` : papier du broché (0,002252 ou 0,0025 po par page).
-- `--tranche-relie 1.36` : largeur de tranche du relié en pouces, lue dans le calculateur de couverture KDP ; elle remplace l'estimation (pages × 0,002252 + 0,19 po).
-- `--sortie DOSSIER` : dossier de sortie (par défaut `export/`).
-- `--arbre allee|grandidieri|digitata|d|a|b|c|merkle` : l'arbre de la première.
-  - `allee` (défaut) : l'Allée des baobabs ;
-  - `grandidieri` : un baobab de Grandidier seul sur une butte ;
-  - `digitata` : le baobab africain, au fût en bouteille et aux branches nues ;
-  - `d` : le banian d'après photos du tour précédent ;
-  - `a`, `b`, `c` : les premiers banians ;
-  - `merkle` : les trois troncs de la première version.
+Le nombre de pages fixe la largeur de la tranche. Le script le lit dans les livres construits (`build/`) et l'arrondit au nombre pair supérieur, comme KDP. À relancer après chaque construction qui change le nombre de pages.
 
-Dépendances : [uv](https://docs.astral.sh/uv/) (il installe `uharfbuzz`, `pillow` et `numpy` à la volée) et `pdftoppm` (poppler) pour les PNG. Aucune police installée n'est nécessaire : les textes sont convertis en tracés depuis `assets/fonts/Archivo-*.ttf`. Le hasard de l'arbre est initialisé avec l'empreinte du bloc de genèse : la même commande redonne exactement la même couverture.
+- `--pages-complet`, `--pages-essentiel` : nombre de pages donné à la main.
+- `--sortie DOSSIER` : dossier de sortie (par défaut `export/`).
+- `--arbre allee|grandidieri|digitata|d|a|b|c|merkle` : l'arbre de la première. `allee` est celui de l'édition 2027 ; les autres sont des essais.
+
+Dépendances : [uv](https://docs.astral.sh/uv/) (il installe `uharfbuzz`, `pillow` et `numpy` à la volée), `pdftoppm` et `pdfinfo` (poppler). Aucune police installée n'est nécessaire : les textes sont convertis en tracés depuis `assets/fonts/Archivo-*.ttf`. Le hasard de l'arbre est initialisé avec l'empreinte du bloc de genèse : la même commande redonne exactement la même couverture.
+
+## Règles KDP appliquées
+
+Lues le 23 décembre 2026 sur la page [Create a Paperback Cover](https://kdp.amazon.com/en_US/help/topic/G201953020) et dans le [calculateur de couverture](https://kdp.amazon.com/cover-calculator).
+
+| Règle | Valeur |
+|---|---|
+| Taille du fichier | fond perdu + quatrième + tranche + première + fond perdu ; 0,125 po de fond perdu sur les quatre côtés |
+| Tranche | pages × 0,002252 po, en couleur standard comme en noir sur papier blanc (0,002347 en couleur premium, 0,0025 sur papier crème) |
+| Texte de la première et de la quatrième | à 0,125 po au moins de la coupe et du pli ; ici 0,38 po au moins |
+| Texte de la tranche | à partir de 79 pages, à 0,0625 po au moins de chaque pli |
+| Code-barres | posé par KDP en bas à droite de la quatrième, 2 × 1,2 po, à 0,25 po de la coupe et du pli : la place reste vide |
+| Image | 300 ppp au moins, CMJN, sans profil de couleur |
+| Fichier | un seul PDF d'une page, sans transparence, repère de coupe ni métadonnée |
+
+La page d'aide sur le [manuscrit](https://kdp.amazon.com/en_US/help/topic/G201857950) donne 0,002347 po par page pour tout le papier couleur. Le calculateur tranche : 1,351 po pour 600 pages en couleur standard, soit 0,002252.
 
 ## Sorties (`export/`)
 
+`<livre>` vaut `complet` ou `essentiel`.
+
 | Fichier | Usage |
 |---|---|
-| `couverture-2027-broche-cmjn.pdf` | À déposer chez KDP pour le broché (CMJN, recettes exactes de la charte) |
-| `couverture-2027-relie-cmjn.pdf` | À déposer chez KDP pour le relié |
-| `couverture-2027-broche.pdf`, `-relie.pdf` | Mêmes fichiers en RVB, pour l'écran |
-| `couverture-2027-broche.png`, `-relie.png` | Aperçus à 150 ppp |
-| `couverture-2027-broche-gabarit.png`, `-relie-gabarit.png` | Contrôle : coupe et plis (cyan), zones sûres (jaune), zones de texte (vert), code-barres (blanc) |
-| `couverture-2027-kindle.jpg` | Couverture ebook Kindle, 1 600 × 2 560 px (le PNG est le même visuel) |
+| `couverture-2027-<livre>-cmjn.pdf` | À déposer chez KDP (CMJN, recettes exactes de la charte) |
+| `couverture-2027-<livre>-licence-ouverte-cmjn.pdf`, `.png` | Variante : « Un projet sous licence ouverte » au lieu de « Un projet ouvert sous licence », au pied de la quatrième |
+| `couverture-2027-<livre>.pdf`, `.png` | Même couverture en RVB, et son aperçu à 150 ppp |
+| `couverture-2027-<livre>-gabarit.png` | Contrôle : coupe et plis (cyan), zones sûres (jaune), zones de texte (vert), code-barres (blanc) |
+| `couverture-2027-<livre>-kindle.jpg` | Première de l'EPUB, du PDF à lire à l'écran et de l'ebook Kindle, 1 600 × 2 560 px |
 | `couverture-2027-partage.png` | Image de partage du site (Open Graph), 1 200 × 630 px |
 | `favicon.svg`, `favicon-32.png`, `-180.png`, `-512.png` | Favicon du site : le baobab en silhouette Encre sur un carré Mandarine |
-| `apercus/` | Première, quatrième et tranche en grand, vignettes de 160 et 100 px ; `*-dos-isbn.png` : quatrième avec un faux code-barres, pour juger la mise en page ; `variante-{allee,grandidieri,digitata}-*.png` : la première avec chacun des baobabs, pour comparer |
+| `apercus/` | Première, vignette de 160 px, tranche, et quatrième avec un faux code-barres |
 | `dimensions.json` | Dimensions et paramètres de chaque fichier |
 
 ## Avant de publier chez KDP
 
-1. Relancer le script avec les vrais nombres de pages ; pour le relié, passer `--tranche-relie` avec la valeur du calculateur KDP.
-2. Comparer la taille de `dimensions.json` (`taille_fichier_po`) avec le gabarit téléchargé chez KDP. Le relié reprend les dimensions du gabarit 2026 (16,8 × 11,417 po pour 7 × 10 po) : c'est la valeur à vérifier en premier.
-3. Déposer le PDF CMJN, finition brillante, et commander une épreuve : le fond est un grand aplat à 35 % de noir.
+1. Relancer le script après la dernière construction des livres.
+2. Comparer la taille de `dimensions.json` (`taille_fichier_po`) avec celle du calculateur de KDP.
+3. Déposer le PDF CMJN, finition brillante, et commander une épreuve : la Mandarine de l'écran sort de la gamme CMJN, l'écart se juge sur le papier.
 
 ## Fichiers
 
@@ -53,10 +71,10 @@ Dépendances : [uv](https://docs.astral.sh/uv/) (il installe `uharfbuzz`, `pillo
 - `banyan.py` : outils de dessin partagés (bruit lisse, branche effilée, feuille) et graine du bloc de genèse.
 - `typeset.py` : composition des textes en tracés avec HarfBuzz.
 - `pdfwriter.py` : écriture du PDF en RVB ou en CMJN, taille de page exacte, tracés de détourage, images (le portrait, en CMJN dans le PDF d'impression).
-- `auteur.jpg` : portrait de l'auteur (1 024 px). Le script le recadre en carré sur le visage (819 px : 798 ppp sur le broché, 603 ppp sur le relié). Il garde les vraies couleurs de la photo et ne remplace que le fond bleu, détouré, par un aplat Forêt. Près du fond, en haut des cheveux et sur le t-shirt, les pixels plus bleus que rouges reprennent le brun des cheveux, ou un gris neutre s'ils sont clairs, à luminosité égale : les reflets bleus du fond d'origine disparaissent, le visage et les yeux ne changent pas. Dans le PDF d'impression, le portrait passe en CMJN avec le profil FOGRA39, limité à 240 % d'encre.
-- `quatrieme.md` : texte de la quatrième de couverture.
+- `auteur.jpg` : portrait de l'auteur (1 024 px). Le script le recadre en carré sur le visage (819 px : 678 ppp sur le complet, 878 ppp sur le poche). Il garde les vraies couleurs de la photo et ne remplace que le fond bleu, détouré, par un aplat Forêt. Près du fond, en haut des cheveux et sur le t-shirt, les pixels plus bleus que rouges reprennent le brun des cheveux, ou un gris neutre s'ils sont clairs, à luminosité égale : les reflets bleus du fond d'origine disparaissent, le visage et les yeux ne changent pas. Dans le PDF d'impression, le portrait passe en CMJN avec le profil FOGRA39, limité à 240 % d'encre.
+- `quatrieme-complet.md`, `quatrieme-essentiel.md` : texte des quatrièmes de couverture.
 
-## Syntaxe de `quatrieme.md`
+## Syntaxe des quatrièmes
 
 | Ligne | Rôle |
 |---|---|

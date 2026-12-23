@@ -3,24 +3,28 @@
 # requires-python = ">=3.10"
 # dependencies = ["uharfbuzz>=0.40", "pillow>=10", "numpy>=1.26"]
 # ///
-"""Couverture de l'édition 2027 du Dictionnaire de Bitcoin.
+"""Couvertures de l'édition 2027 du Dictionnaire de Bitcoin.
 
-Génère, à partir du nombre de pages, les couvertures KDP broché et relié
-(quatrième, tranche, première, fond perdu), la couverture ebook Kindle, l'image
+Décline la même couverture pour les deux livres imprimés chez KDP : le broché complet
+(7 × 10 po, couleur standard) et le poche « essentiel » (5 × 8 po, noir et blanc), avec
+leur quatrième, leur tranche et leur fond perdu ; puis la première de chaque ebook, l'image
 de partage du site et des aperçus.
 
-    uv run design/couverture/build.py --pages-broche 680 --pages-relie 520
+    uv run design/couverture/build.py
 
-Sorties dans design/couverture/export/ :
-  couverture-2027-broche-cmjn.pdf     à déposer chez KDP (CMJN, recettes de la charte)
-  couverture-2027-broche.pdf          même fichier en RVB, pour l'écran
-  couverture-2027-broche.png          aperçu à 150 ppp
-  couverture-2027-broche-gabarit.png  coupe, plis, zones sûres, code-barres
-  (idem pour le relié), couverture-2027-kindle.jpg (1 600 × 2 560),
+Le nombre de pages, qui fixe la tranche, est lu dans les livres construits (build/) ;
+--pages-complet et --pages-essentiel le donnent à la main.
+
+Sorties dans design/couverture/export/, pour <livre> = complet ou essentiel :
+  couverture-2027-<livre>-cmjn.pdf     à déposer chez KDP (CMJN, recettes de la charte)
+  couverture-2027-<livre>.pdf, .png    même couverture en RVB, et son aperçu à 150 ppp
+  couverture-2027-<livre>-licence-ouverte-cmjn.pdf, .png   variante du pied de quatrième
+  couverture-2027-<livre>-gabarit.png  coupe, plis, zones sûres, code-barres
+  couverture-2027-<livre>-kindle.jpg   première de l'ebook (1 600 × 2 560)
   couverture-2027-partage.png (1 200 × 630), favicon.svg et favicon-32/180/512.png,
   apercus/, dimensions.json
 
-Dépendances système : pdftoppm (poppler) pour les PNG.  Aucune police installée
+Dépendances système : pdftoppm et pdfinfo (poppler).  Aucune police installée
 n'est nécessaire : les textes sont convertis en tracés depuis assets/fonts/.
 """
 import argparse
@@ -57,12 +61,25 @@ CMJN = {MANDARINE: (0, 0.75, 1, 0), FORET: (0.90, 0, 0.70, 0.65), CANOPEE: (0.80
 TEXTE = ENCRE   # les textes posés sur la Mandarine (5,09 : 1)
 
 TITLE = ("DICTIONNAIRE", "DE", "BITCOIN")
-# Sous-titre officiel, repris de 2026 ; le nombre de définitions passe en accroche de la quatrième.
-SUBTITLE = "Tout le vocabulaire technique de Bitcoin"
 AUTHOR = "Loïc Morel"
 YEAR = "2027"
 URLS = ("github.com/LoicPandul/Dictionnaire-de-Bitcoin", "pandul.fr")
 SITE = "dictionnaire-bitcoin.com"
+
+# Les deux livres imprimés.  Le sous-titre est celui de templates/editions.yaml.
+LIVRES = {
+    "complet": {"coupe": (7.0, 10.0), "papier": "couleur standard", "quatrieme": "quatrieme-complet.md",
+                "sous_titre": "Tout le vocabulaire technique de Bitcoin",
+                "pdf": "build/complete/dictionnaire-de-bitcoin.pdf"},
+    "essentiel": {"coupe": (5.0, 8.0), "papier": "blanc", "quatrieme": "quatrieme-essentiel.md",
+                  "sous_titre": "L'essentiel en définitions courtes",
+                  "pdf": "build/essentiel/dictionnaire-de-bitcoin-essentiel.pdf"},
+}
+# Épaisseur d'une page, en pouces : https://kdp.amazon.com/en_US/help/topic/G201953020, confirmée par
+# https://kdp.amazon.com/cover-calculator (1,351 po pour 600 pages en couleur standard).
+EPAISSEUR = {"blanc": 0.002252, "creme": 0.0025, "couleur standard": 0.002252, "couleur premium": 0.002347}
+# Pied de la quatrième : la formule de quatrieme-*.md, et sa variante
+LICENCE_OUVERTE = ("Un projet ouvert sous licence", "Un projet sous licence ouverte")
 
 MERKLE_NODES = True     # disques aux fourches (les nœuds de l'arbre de Merkle)
 ARBRE = "allee"          # allee, grandidieri, digitata (baobab.py) ; d (banian_reel.py), a, b, c (arbres.py), merkle (version 1)
@@ -118,18 +135,23 @@ class Layout:
     guides: list            # (type, géométrie) pour le gabarit de contrôle
     info: dict
     title_ratio: float = 1.0  # largeur du titre / largeur de la zone de texte
+    subtitle: str = LIVRES["complet"]["sous_titre"]
+    back_text_md: str = ""    # texte de la quatrième, dans la syntaxe de quatrieme-*.md
 
 
 # --------------------------------------------------------------------------- formats
 
-def paperback(pages, paper):
-    b, tw, th = 0.125, 5.5, 8.5
-    s = pages * {"blanc": 0.002252, "creme": 0.0025}[paper]
+def paperback(name, pages, licence_ouverte=False):
+    livre = LIVRES[name]
+    b, (tw, th), paper = 0.125, livre["coupe"], livre["papier"]
+    pages += pages % 2                    # KDP arrondit au nombre pair supérieur
+    s = pages * EPAISSEUR[paper]
     W, H = (2 * b + 2 * tw + s) * IN, (th + 2 * b) * IN
     xb0, xs0, xs1, xf1 = b * IN, (b + tw) * IN, (b + tw + s) * IN, (b + 2 * tw + s) * IN
     y0, y1 = b * IN, (b + th) * IN
     back, spine, front = Box(xb0, y0, xs0, y1), Box(xs0, y0, xs1, y1), Box(xs1, y0, xf1, y1)
-    m, mi = 0.42 * IN, 0.375 * IN
+    e = tw / 5.5                          # marges à l'échelle du format ; 0,39 po au moins
+    m, mi = max(0.42 * e, 0.39) * IN, max(0.375 * e, 0.39) * IN
     barcode = Box(xs0 - 2.25 * IN, y1 - 1.45 * IN, xs0 - 0.25 * IN, y1 - 0.25 * IN)
     q = 0.125 * IN
     guides = [("trim", Box(xb0, y0, xf1, y1)), ("fold", xs0), ("fold", xs1),
@@ -137,44 +159,22 @@ def paperback(pages, paper):
               ("safe", spine.inset(0.0625 * IN, q, 0.0625 * IN, q)), ("barcode", barcode)]
     info = {"format": "KDP broché", "coupe_po": [tw, th], "fond_perdu_po": b, "pages": pages, "papier": paper,
             "tranche_po": round(s, 4), "taille_fichier_po": [round(W / IN, 4), round(H / IN, 4)]}
-    return Layout("broche", W, H, back, back.inset(m, m, m, m), spine, spine.inset(q, m, q, m),
-                  front, front.inset(mi, m, m, m), barcode, guides, info)
+    text = (HERE / livre["quatrieme"]).read_text(encoding="utf-8")
+    if licence_ouverte:
+        assert LICENCE_OUVERTE[0] in text, f"pied de la quatrième à relire : {livre['quatrieme']}"
+        text = text.replace(*LICENCE_OUVERTE)
+    return Layout(name, W, H, back, back.inset(m, m, m, m), spine, spine.inset(q, m, q, m),
+                  front, front.inset(mi, m, m, m), barcode, guides, info,
+                  subtitle=typo(livre["sous_titre"]), back_text_md=text)
 
 
-def hardcover(pages, spine_override=None):
-    # Gabarit KDP relié : rabat de 0,51 po, zone sûre à 0,635 po du bord du fichier,
-    # 0,4 po de charnière entre la tranche et la zone sûre.  Dimensions totales du
-    # gabarit KDP 2026 (16,8 × 11,417 po en 7 × 10 po) et de l'exemple KDP 6 × 9 :
-    # largeur = 2 × coupe + tranche + 1,575 po ; hauteur = coupe + 1,417 po.
-    tw, th, wrap, safe, hinge = 7.0, 10.0, 0.51, 0.635, 0.4
-    s = spine_override if spine_override else pages * 0.002252 + 0.19
-    W, H = (2 * tw + s + 1.575) * IN, (th + 1.417) * IN
-    xs0, xs1 = (W - s * IN) / 2, (W + s * IN) / 2
-    back, spine = Box(wrap * IN, wrap * IN, xs0, H - wrap * IN), Box(xs0, wrap * IN, xs1, H - wrap * IN)
-    front = Box(xs1, wrap * IN, W - wrap * IN, H - wrap * IN)
-    back_safe = Box(safe * IN, safe * IN, xs0 - hinge * IN, H - safe * IN)
-    front_safe = Box(xs1 + hinge * IN, safe * IN, W - safe * IN, H - safe * IN)
-    e = 0.30 * IN  # marge visuelle au-delà de la zone sûre
-    barcode = Box(back_safe.x1 - 2.0 * IN, back_safe.y1 - 1.2 * IN, back_safe.x1, back_safe.y1)
-    spine_safe = Box(xs0 + 0.125 * IN, safe * IN, xs1 - 0.125 * IN, H - safe * IN)
-    guides = [("trim", Box(wrap * IN, wrap * IN, W - wrap * IN, H - wrap * IN)), ("fold", xs0), ("fold", xs1),
-              ("safe", back_safe), ("safe", front_safe), ("hinge", xs0 - hinge * IN), ("hinge", xs1 + hinge * IN),
-              ("safe", spine_safe), ("barcode", barcode)]
-    info = {"format": "KDP relié", "coupe_po": [tw, th], "rabat_po": wrap, "zone_sure_po": safe,
-            "charniere_po": hinge, "pages": pages, "tranche_po": round(s, 4),
-            "tranche_calculee": spine_override is None,
-            "taille_fichier_po": [round(W / IN, 4), round(H / IN, 4)]}
-    return Layout("relie", W, H, back, back_safe.inset(e, e, e * 0.3, e), spine, spine_safe.inset(0, e, 0, e),
-                  front, front_safe.inset(e * 0.7, e, e, e), barcode, guides, info)
-
-
-def kindle():
-    # 1 600 × 2 560 px : même largeur physique que l'avant du broché, rapport 1,6.
+def kindle(name):
+    # 1 600 × 2 560 px, rapport 1,6.
     W, H = 5.5 * IN, 5.5 * 1.6 * IN
     front = Box(0, 0, W, H)
     m = 0.42 * IN
-    return Layout("kindle", W, H, None, None, None, None, front, front.inset(m, m, m, m), None, [],
-                  {"format": "Kindle", "pixels": [1600, 2560]})
+    return Layout(f"{name}-kindle", W, H, None, None, None, None, front, front.inset(m, m, m, m), None, [],
+                  {"format": "Kindle", "pixels": [1600, 2560]}, subtitle=typo(LIVRES[name]["sous_titre"]))
 
 
 def share():
@@ -195,7 +195,7 @@ def compose_front(L):
     tw = T.w * L.title_ratio
     size = tw / ft.width(TITLE[0], 1, tr)
     sub_f, au_f = face(75, 620), face(75, 800)
-    sub_size = min(size * 0.36, tw / sub_f.width(SUBTITLE, 1))
+    sub_size = min(size * 0.36, tw / sub_f.width(L.subtitle, 1))
     au_size = size * 0.5                   # l'auteur dans la police du titre, lisible en vignette
     base_au = T.y1
     base_sub = base_au - size * 0.74
@@ -227,9 +227,9 @@ def compose_front(L):
 
     # sous-titre et auteur alignés à l'œil sur l'encre du D, pas sur la chasse
     x0 = T.x0 + ink_left(ft, TITLE[0], size)
-    x_sub, x_au = x0 - ink_left(sub_f, SUBTITLE, sub_size), x0 - ink_left(au_f, AUTHOR, au_size)
+    x_sub, x_au = x0 - ink_left(sub_f, L.subtitle, sub_size), x0 - ink_left(au_f, AUTHOR, au_size)
     ops = [op([" ".join(g[3] for g in g1 + g2 + g3)]), op([year]),
-           op([sub_f.path(SUBTITLE, sub_size, x_sub, base_sub)]),
+           op([sub_f.path(L.subtitle, sub_size, x_sub, base_sub)]),
            op([au_f.path(AUTHOR, au_size, x_au, base_au)])]
     clear = [Box(T.x0 - 6, prof.min - 2, x_end + 6, L.H)]
     return ops, pillars, prof.min, clear, {"titre_corps_pt": round(size, 1), "annee_corps_pt": round(y_size, 1)}
@@ -237,13 +237,13 @@ def compose_front(L):
 
 # --------------------------------------------------------------------------- quatrième
 
-def parse_back(path):
-    """Blocs de quatrieme.md : « # » accroche, « ## » intertitre, « - » liste,
+def parse_back(text):
+    """Blocs de quatrieme-*.md : « # » accroche, « ## » intertitre, « - » liste,
     « > tête | catégorie » puis « >> » version courte et « > » extrait de la
     version développée, « ![](photo) texte » portrait et texte sur l'auteur.  Le
     dernier paragraphe (la licence et l'adresse du dépôt) va en pied de page."""
     blocks = []
-    for chunk in path.read_text(encoding="utf-8").strip().split("\n\n"):
+    for chunk in text.strip().split("\n\n"):
         lines = chunk.strip().split("\n")
         if lines[0].startswith("> ## "):            # carte Crête : un intertitre et sa liste
             blocks.append(("carte", (lines[0][5:].strip(), [ln[4:] for ln in lines[1:] if ln.startswith("> - ")])))
@@ -320,9 +320,9 @@ def typo(text):
 
 
 def compose_back(L, unit):
-    """Quatrième de couverture, depuis quatrieme.md : accroche, une vraie entrée du
-    dictionnaire sur une carte Crête, la liste des nouveautés, l'adresse du dépôt, et
-    en pied, à gauche du code-barres, quelques mots sur l'auteur."""
+    """Quatrième de couverture, depuis quatrieme-*.md : accroche, liste sur une carte
+    Crête, quelques mots sur l'auteur, et en pied, à gauche du code-barres, la licence et
+    l'adresse du site et du dépôt."""
     T = L.back_text
     lead_f = h_f = face(75, 800)
     body = {False: face(100, 470), True: face(100, 470, italic=True)}
@@ -340,7 +340,7 @@ def compose_back(L, unit):
 
     indent = bs * 1.15
     u_f, us = face(100, 600), bs * 0.95
-    blocks = parse_back(HERE / "quatrieme.md")
+    blocks = parse_back(L.back_text_md)
     foot_text = blocks.pop()[1] if blocks and blocks[-1][0] == "p" else None
     # chaque bloc : (type, contenu, hauteur visible, blanc imposé après ou None)
     items = []
@@ -671,7 +671,8 @@ def compose(L):
         return ym + (yb - ym) * sh + 7 * k * n_bot(x) * sh
 
     if bk:
-        b_ops, b_clear, binfo = compose_back(L, unit)
+        # la quatrième suit la hauteur quand elle manque (7 × 10 po, plus trapu que 5,5 × 8,5)
+        b_ops, b_clear, binfo = compose_back(L, min(unit, bk.h / (8.5 * IN) * 66.0))
         s_ops, s_clear, sinfo = compose_spine(L, unit, L.spine_text.y0)
         text_ops += b_ops + s_ops
         clear += b_clear + s_clear
@@ -827,70 +828,69 @@ def favicon(out, tmp):
 
 # --------------------------------------------------------------------------- main
 
+def page_count(name, given):
+    """Pages du livre : celles données à la main, sinon celles du PDF construit."""
+    if given:
+        return given
+    pdf = ROOT / LIVRES[name]["pdf"]
+    if not pdf.exists():
+        sys.exit(f"{pdf.relative_to(ROOT)} absent : construire le livre, ou donner --pages-{name}.")
+    out = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return int(re.search(r"^Pages:\s+(\d+)", out, flags=re.MULTILINE).group(1))
+
+
 def build(args):
     out = Path(args.sortie)
     prev = out / "apercus"
     prev.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
-    manifest = {}
+    manifest = {"arbre": ARBRE}
     title = "Dictionnaire de Bitcoin, édition 2027 : couverture"
-    jobs = [paperback(args.pages_broche, args.papier), hardcover(args.pages_relie, args.tranche_relie), kindle(), share()]
-    for L in jobs:
+    pages = {"complet": args.pages_complet, "essentiel": args.pages_essentiel}
+    for name in LIVRES:
+        L = paperback(name, page_count(name, pages[name]))
         ops, info = compose(L)
-        info.update(L.info)
-        manifest[L.name] = info
-        if L.name in ("kindle", "partage"):
-            pdf = tmp / f"{L.name}.pdf"
-            write_pdf(pdf, L.W, L.H, ops, title=title, author=AUTHOR)
-            px = L.info["pixels"]
-            png = rasterize(pdf, out / f"couverture-2027-{L.name}", scale_to=px)
-            if L.name == "kindle":
-                from PIL import Image
-                Image.open(png).convert("RGB").save(out / "couverture-2027-kindle.jpg", quality=92)
-                crop(png, L.front, px[0] / L.W * IN, prev / "kindle-vignette-160.png", (160, 400))
-            print(f"{L.name} : {png.name}  {info}")
-            continue
-        pdf = out / f"couverture-2027-{L.name}.pdf"
+        manifest[name] = {**L.info, **info}
+        stem = f"couverture-2027-{name}"
+        pdf = out / f"{stem}.pdf"
         write_pdf(pdf, L.W, L.H, ops, title=title, author=AUTHOR)
-        write_pdf(out / f"couverture-2027-{L.name}-cmjn.pdf", L.W, L.H, ops, cmyk_map=CMJN, title=title, author=AUTHOR)
-        rasterize(pdf, out / f"couverture-2027-{L.name}", dpi=150)
-        gpdf = tmp / f"{L.name}-gabarit.pdf"
+        write_pdf(out / f"{stem}-cmjn.pdf", L.W, L.H, ops, cmyk_map=CMJN)   # sans métadonnées : KDP n'en veut pas
+        rasterize(pdf, out / stem, dpi=150)
+        gpdf = tmp / f"{name}-gabarit.pdf"
         write_pdf(gpdf, L.W, L.H, ops + guide_ops(L), title="gabarit")
-        rasterize(gpdf, out / f"couverture-2027-{L.name}-gabarit", dpi=100)
-        big = rasterize(pdf, tmp / f"{L.name}-200", dpi=200)
-        crop(big, L.front, 200, prev / f"{L.name}-avant.png")
-        crop(big, L.back, 200, prev / f"{L.name}-dos.png")
-        with_isbn(big, L, 200, prev / f"{L.name}-dos-isbn.png")
-        crop(big, Box(L.spine.x0 - 6, L.spine.y0, L.spine.x1 + 6, L.spine.y1), 200, prev / f"{L.name}-tranche.png")
-        crop(big, L.front, 200, prev / f"{L.name}-avant-vignette-160.png", (160, 400))
-        crop(big, L.front, 200, prev / f"{L.name}-avant-vignette-100.png", (100, 300))
-        crop(big, L.back, 200, prev / f"{L.name}-dos-vignette-160.png", (160, 400))
-        print(f"{L.name} : {pdf.name}  {info}")
-    # les trois baobabs côte à côte, pour choisir (première du broché)
-    global ARBRE
-    chosen = ARBRE
-    for v in baobab.VARIANTS:
-        ARBRE = v
-        L = paperback(args.pages_broche, args.papier)
-        ops, _ = compose(L)
-        pdf = tmp / f"variante-{v}.pdf"
-        write_pdf(pdf, L.W, L.H, ops)
-        big = rasterize(pdf, tmp / f"variante-{v}", dpi=200)
-        crop(big, L.front, 200, prev / f"variante-{v}-avant.png", (550, 850))
-        crop(big, L.front, 200, prev / f"variante-{v}-vignette-100.png", (100, 300))
-    ARBRE = chosen
+        rasterize(gpdf, out / f"{stem}-gabarit", dpi=100)
+        big = rasterize(pdf, tmp / f"{name}-200", dpi=200)
+        crop(big, L.front, 200, prev / f"{name}-avant.png")
+        crop(big, L.front, 200, prev / f"{name}-avant-vignette-160.png", (160, 400))
+        with_isbn(big, L, 200, prev / f"{name}-dos-isbn.png")
+        crop(big, Box(L.spine.x0 - 6, L.spine.y0, L.spine.x1 + 6, L.spine.y1), 200, prev / f"{name}-tranche.png")
+        print(f"{name} : {pdf.name}  {manifest[name]}")
+        # variante du pied de la quatrième
+        V = paperback(name, page_count(name, pages[name]), licence_ouverte=True)
+        ops, _ = compose(V)
+        write_pdf(out / f"{stem}-licence-ouverte-cmjn.pdf", V.W, V.H, ops, cmyk_map=CMJN)
+        write_pdf(tmp / f"{name}-licence.pdf", V.W, V.H, ops)
+        rasterize(tmp / f"{name}-licence.pdf", out / f"{stem}-licence-ouverte", dpi=150)
+    for L in (kindle("complet"), kindle("essentiel"), share()):
+        ops, info = compose(L)
+        manifest[L.name] = {**L.info, **info}
+        pdf = tmp / f"{L.name}.pdf"
+        write_pdf(pdf, L.W, L.H, ops, title=title, author=AUTHOR)
+        if L.name == "partage":
+            rasterize(pdf, out / "couverture-2027-partage", scale_to=L.info["pixels"])
+        else:
+            from PIL import Image
+            png = rasterize(pdf, tmp / L.name, scale_to=L.info["pixels"])
+            Image.open(png).convert("RGB").save(out / f"couverture-2027-{L.name}.jpg", quality=92, dpi=(300, 300))
+        print(f"{L.name} : {manifest[L.name]}")
     favicon(out, tmp)
-    manifest["arbre"] = chosen
     (out / "dimensions.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--pages-broche", type=int, default=680, help="nombre de pages du broché (défaut 680)")
-    ap.add_argument("--pages-relie", type=int, default=520, help="nombre de pages du relié (défaut 520)")
-    ap.add_argument("--papier", choices=["blanc", "creme"], default="blanc", help="papier du broché")
-    ap.add_argument("--tranche-relie", type=float, default=None,
-                    help="largeur de tranche du relié en pouces, lue dans le gabarit KDP (remplace le calcul)")
+    ap.add_argument("--pages-complet", type=int, help="pages du broché complet (défaut : celles du PDF construit)")
+    ap.add_argument("--pages-essentiel", type=int, help="pages du poche (défaut : celles du PDF construit)")
     ap.add_argument("--sortie", default=str(HERE / "export"), help="dossier de sortie")
     ap.add_argument("--arbre", choices=[*baobab.VARIANTS, "d", "a", "b", "c", "merkle"], default=ARBRE,
                     help="arbre de la première : allee l'Allée des baobabs (défaut), grandidieri un baobab de "

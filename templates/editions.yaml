@@ -21,7 +21,7 @@ editions:
     year: 2027
     subtitle: "Tout le vocabulaire technique de Bitcoin"
     file: "dictionnaire-de-bitcoin"
-    cover: "design/couverture/export/couverture-2027-kindle.jpg"
+    cover: "design/couverture/export/couverture-2027-complet-kindle.jpg"
     sections:
       - type: dictionary
         part: technique
@@ -64,7 +64,7 @@ editions:
     year: 2027
     subtitle: "L'essentiel en définitions courtes"
     file: "dictionnaire-de-bitcoin-essentiel"
-    cover: ""   # à renseigner avec la couverture propre à cette édition (son sous-titre diffère)
+    cover: "design/couverture/export/couverture-2027-essentiel-kindle.jpg"
     format: poche
     sections:
       - type: dictionary

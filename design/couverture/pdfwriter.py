@@ -1,5 +1,6 @@
 """Écrit un PDF vectoriel d'une page à partir de tracés SVG simples (M, L, Q, C, A, Z),
 en RVB pour l'écran ou en CMJN pour l'impression, avec la taille de page exacte.
+Sans titre ni auteur, le fichier ne porte aucune métadonnée.
 
 Les opérations sont des dictionnaires : {"fill": "#RRGGBB", "paths": [d, ...],
 "transform": (a, b, c, d, e, f) ou None, "clip": d facultatif}, dans le repère SVG
@@ -168,7 +169,7 @@ def write_pdf(path, W, H, ops, cmyk_map=None, title="", author=""):
         f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {W:.4f} {H:.4f}] /CropBox [0 0 {W:.4f} {H:.4f}] "
         f"/Resources << /XObject << {xobj} >> >> /Contents 4 0 R >>",
         None,
-        f"<< /Title {pdfstr(title)} /Author {pdfstr(author)} /Producer (design/couverture/build.py) >>",
+        f"<< /Title {pdfstr(title)} /Author {pdfstr(author)} >>" if title or author else "<< >>",
     ]
     streams = {4: stream}
     for i, im in enumerate(images):
@@ -194,6 +195,6 @@ def write_pdf(path, W, H, ops, cmyk_map=None, title="", author=""):
     out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
     for off in offsets:
         out += f"{off:010d} 00000 n \n".encode()
-    out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R{' /Info 5 0 R' if title or author else ''} >>\nstartxref\n{xref}\n%%EOF\n".encode()
     with open(path, "wb") as fh:
         fh.write(out)
