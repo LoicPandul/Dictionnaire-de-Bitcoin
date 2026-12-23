@@ -10,8 +10,8 @@ $$B\ =\ B_{scan}\ \Vert\ B_{spend}$$
 These keys are derived from the following paths:
 
 ```text
-scan : m / 352' / 0' / 0' / 1' / 0
-spend : m / 352' / 0' / 0' / 0' / 0
+scan: m / 352' / 0' / 0' / 1' / 0
+spend: m / 352' / 0' / 0' / 0' / 0
 ```
 
 Bob publishes this static address. Alice retrieves it to make a Silent Payment to Bob. She computes Bob's payment address $P_0$ as follows:
