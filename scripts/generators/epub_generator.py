@@ -8,17 +8,19 @@ Génération de l'EPUB 3 d'une édition (livre numérique, Amazon Kindle compris
     cité dans le texte (« voir PACKAGE RELAY ») est un lien.
   - Aucune couleur de texte ni de fond imposée : le livre suit le mode clair, sépia ou sombre et la
     taille de police de la liseuse. Seuls les filets portent la mandarine de la charte.
-  - Formules en MathML (latex2mathml) avec leur source en texte de remplacement, images copiées
-    dans OEBPS/images/, fichiers XHTML limités à quelques dizaines de Ko.
+  - Formules en MathML (latex2mathml) avec leur source en texte de remplacement, images en
+    256 couleurs dans OEBPS/images/, fichiers XHTML limités à quelques dizaines de Ko.
 
 Le fichier produit doit passer epubcheck sans erreur (`python3 scripts/main.py build --format epub`).
 """
 
 import html
+import io
 import re
 import shutil
 import uuid
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from math import pi, sin
@@ -26,6 +28,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 import markdown as md
+from PIL import Image, ImageChops, ImageStat
 from latex2mathml.converter import convert as latex_to_mathml
 
 from ..config import BUILD_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR, TEXTS_DIR
@@ -43,6 +46,22 @@ FONTS = {"ArchivoVedette-Regular.ttf": "font/ttf", "AtkinsonHyperlegibleMono-Reg
 MIME = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif",
         "svg": "image/svg+xml", "webp": "image/webp"}
 E = html.escape          # texte et attributs XHTML
+
+
+def _image_legere(path: Path):
+    """PNG ramené à 256 couleurs, trois fois plus léger pour un schéma en aplats : Amazon déduit des frais de
+    livraison au Mo. L'image d'origine reste si elle est transparente, déjà légère, ou si l'écart se verrait."""
+    if path.suffix.lower() != ".png":
+        return path
+    with Image.open(path) as im:
+        if im.mode != "RGB":
+            return path
+        light = im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        if max(ImageStat.Stat(ImageChops.difference(im, light.convert("RGB"))).rms) > 2:
+            return path
+        out = io.BytesIO()
+        light.save(out, "PNG", optimize=True)
+    return out.getvalue() if out.tell() < path.stat().st_size else path
 
 
 def _text(text: str) -> str:
@@ -529,7 +548,9 @@ class EpubBuilder:
         for font in FONTS:
             files[f"fonts/{font}"] = FONTS_DIR / "static" / font
         files.update({f"images/{name}": svg for name, svg in self.drawings.items()})
-        files.update({f"images/{name}": Path(src) for src, name in self.images.items()})
+        with ThreadPoolExecutor() as pool:
+            light = pool.map(_image_legere, map(Path, self.images))
+            files.update({f"images/{name}": data for name, data in zip(self.images.values(), light)})
         if cover:
             files[f"images/couverture{cover.suffix}"] = cover
 
