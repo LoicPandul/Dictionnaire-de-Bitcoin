@@ -54,15 +54,18 @@ def lier_nombres(content: str) -> str:
     return par_morceaux(content, _lier)
 
 
-def guillemets(content: str) -> str:
-    """Guillemets et apostrophes droits du texte anglais → courbes. Le français n'est pas touché : ses
-    guillemets sont déjà écrits, et chaque générateur pose ses apostrophes.
+def guillemets(content: str, anglais: bool = False) -> str:
+    """Guillemets et apostrophes droits du texte anglais → courbes ; `anglais` pour un titre de BIP, qui
+    l'est dans tous les livres. Le texte français écrit déjà ses guillemets et chaque générateur pose ses
+    apostrophes : n'y restent que ceux d'une citation anglaise (« the notion of "spam" »).
 
     Un guillemet ouvre au début du texte, après une espace, un tiret, une barre ou une parenthèse, sans
     compter les astérisques de l'italique ; il ferme partout ailleurs. Une apostrophe devant un chiffre
     (« '82 ») remplace le siècle : elle ne s'ouvre pas."""
-    if langue.code() == "fr" or not ('"' in content or "'" in content):
+    if not ('"' in content or "'" in content):
         return content
+    if langue.code() == "fr" and not anglais:
+        return par_morceaux(content, lambda text: re.sub(r'"([^"\n]+)"', "“\\1”", text))
     protege = [m.span() for m in _PROTEGE.finditer(content)]
     out, suivant = [], 0
     for i, ch in enumerate(content):

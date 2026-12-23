@@ -270,6 +270,8 @@ def _preamble(fmt: PdfFormat, legal: dict, book: Book) -> str:
             r"\renewcommand{\debutlarge}{\par}\renewcommand{\finlarge}{\par}", ""])
     if langue.code() == "en":  # même espace après un point qu'entre deux mots ; polyglossia ne le règle qu'en français
         text += "\\let\\nonfrenchspacing\\frenchspacing\n\\AtBeginDocument{\\frenchspacing}\n"
+        # Une adresse se coupe après une barre, et au milieu d'un mot en dernier recours seulement.
+        text += "\\mathchardef\\UrlBreakPenalty=3000\n\\def\\UrlBigBreaks{\\do\\/}\n"
     return text
 
 
@@ -713,7 +715,7 @@ def _specs_section(book: Book, section: Section, fmt: PdfFormat) -> str:
             if doc.definition:
                 out.append(rf"\ancre{{{doc.definition}}}\label{{def:{doc.definition}}}\nopagebreak")
             if doc.title:
-                out.append(rf"{{\raggedright\noindent\textenglish{{\textbf{{{inline(guillemets(doc.title))}}}}}\par}}\nopagebreak")
+                out.append(rf"{{\raggedright\noindent\textenglish{{\textbf{{{inline(guillemets(doc.title, anglais=True))}}}}}\par}}\nopagebreak")
             out.append(_meta([ordinaux(escape(x), r"\textsuperscript{{{}}}".format) for x in reperes.meta_spec(doc)]))
             see_also = _see_also(book.related(doc.related), "voir")
             linked = book.definition_for(doc) if section.detail else None

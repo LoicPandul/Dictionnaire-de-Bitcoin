@@ -46,8 +46,7 @@ def _insecables(latex: str) -> str:
     # Une adresse ou une empreinte citée dans le texte se coupe n'importe où, comme dans le code.
     latex = re.sub(r"(?<!\\)\b(?=\w*\d)[A-Za-z0-9]{24,}\b", lambda m: r"\cb{}".join(m.group(0)), latex)
     latex = re.sub(r"\b((?:BIP|BOLT|bLIP|BLIP|NIP|SLIP|RFC|CVE)-\d+)", r"\\mbox{\1}", latex)
-    if langue.code() == "en":
-        latex = re.sub(r"\bSP (800-\d+)", r"\\mbox{SP \1}", latex)   # publications du NIST
+    latex = re.sub(r"\bSP (800-\d+)", r"\\mbox{SP \1}", latex)   # publications du NIST
     # Sigles courts à trait d'union : SHA-512, ML-DSA-44.
     return re.sub(r"(?<![\w{\\-])([A-Z][A-Z0-9]{1,3}(?:-[A-Z0-9]{1,4}[a-z]?){1,2})(?![\w}-])", r"\\mbox{\1}", latex)
 
@@ -107,12 +106,26 @@ def fix_math(content: str) -> str:
 MONTANT_RE = re.compile(r"\d{1,3}(?:(?: \d{3})+|(?:,\d{3})+(?= ))(?: \w{1,5})?")
 
 
-def _coupure_en(word: str, i: int) -> str:
-    """Coupure d'un long identifiant anglais après son i-ième caractère : libre entre deux mots collés
-    (« TemplateVerify ») ou dans une empreinte, en dernier recours au milieu d'un mot."""
-    morceau = max(re.split(r"[_/.:=,-]", word), key=len)
-    empreinte = len(morceau) > 19 and any(c.isdigit() for c in morceau)
-    return r"\cb{}" if empreinte or (word[i].islower() and word[i + 1].isupper()) else r"\penalty3000 "
+SEPARATEURS = "_/.:-=,"
+
+
+def _morceau(word: str, i: int) -> str:
+    """Suite de lettres et de chiffres qui contient le i-ième caractère de `word`."""
+    return re.search(r"[^\W_]*$", word[:i]).group(0) + re.match(r"[^\W_]*", word[i:]).group(0)
+
+
+def _empreinte(morceau: str) -> bool:
+    """Adresse, clé ou empreinte : rien à y lire, elle se coupe n'importe où."""
+    return len(morceau) > 19 and any(c.isdigit() for c in morceau)
+
+
+def _coupure(word: str, i: int) -> str:
+    """Coupure d'un long identifiant après son i-ième caractère, hors séparateur : libre entre deux mots
+    collés (« TemplateVerify ») ou dans une empreinte, jamais au milieu d'un mot qui tient sur une ligne."""
+    morceau = _morceau(word, i)
+    if _empreinte(morceau) or (word[i].islower() and word[i + 1].isupper()):
+        return r"\cb{}"
+    return r"\penalty3000 " if len(morceau) > 26 else ""
 
 
 def inline_code(code: str) -> str:
@@ -127,11 +140,11 @@ def inline_code(code: str) -> str:
             out.append(_SPECIAUX.get(ch) or _ABSENTS.get(ch) or ch)
             left = n - i - 1
             number = ch in ".,:" and word[i - 1:i].isdigit() and word[i + 1:i + 2].isdigit()
-            separateur = n > 9 and ch in "_/.:-=," and not number
+            separateur = n > 9 and ch in SEPARATEURS and not number
             if i >= 2 and left >= 3 and (separateur or n > 26):
-                out.append(r"\cb{}" if separateur or langue.code() == "fr" else _coupure_en(word, i))
+                out.append(r"\cb{}" if separateur else _coupure(word, i))
         words.append("".join(out))
-    montant = MONTANT_RE.fullmatch(code) or (langue.code() == "en" and re.fullmatch(r"\d[\d.,]* [\w/]{1,6}", code))
+    montant = MONTANT_RE.fullmatch(code) or re.fullmatch(r"\d[\d.,]* [\w/]{1,6}", code)
     space = "~" if montant else " "   # « 15 000 sats » tient sur une ligne
     return rf"\code{{{space.join(words)}}}"
 
@@ -163,7 +176,10 @@ def code_block(code: str, column_chars: int, wide_chars: int) -> str:
         while len(line) > (limit if first else limit - 2):
             cut = limit if first else limit - 2
             space = line.rfind(" ", int(cut * 0.6), cut + 1) if structured else -1
-            cut = space if space > 0 else cut
+            if space > 0:
+                cut = space
+            elif line[cut - 1:cut + 1].isalnum() and not _empreinte(_morceau(line, cut)):   # « output_index » : après « _ »
+                cut = next((i for i in range(cut, int(cut * 0.6), -1) if line[i - 1] in SEPARATEURS + "()‖"), cut)
             lines.append(("" if first else r"\ \ ") + _code_line(line[:cut]))
             line, first = line[cut:].lstrip(" "), False
         lines.append((("" if first else r"\ \ ") + _code_line(line)) if line else r"\mbox{}")

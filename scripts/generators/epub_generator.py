@@ -70,7 +70,7 @@ def _text(text: str) -> str:
     liseuse : l'insécable ordinaire la remplace."""
     if langue.code() != "fr":
         return lier_nombres(guillemets(text))
-    text = re.sub(r"(?<=\w)'(?=[\w«(*`\u0007])", "’", text)
+    text = re.sub(r"(?<=\w)'(?=[\w«(*`\u0007])", "’", guillemets(text))
     text = re.sub(r"[ \u00a0\u202f]+([:;!?»])", INSECABLE + r"\1", text)
     text = re.sub(r"«[ \u00a0\u202f]+", "«" + INSECABLE, text)
     return lier_nombres(text).replace(FINE, INSECABLE)
@@ -320,7 +320,7 @@ class EpubBuilder:
         own = doc.definition and self.anchor_file.get(doc.definition) == self.anchor_file[anchor]
         parts.append(f'<h3 class="vedette"{f" id={chr(34)}{doc.definition}{chr(34)}" if own else ""}>{E(doc.id)}</h3>')
         if doc.title:
-            parts.append(f'<p class="titre-doc" xml:lang="en" lang="en">{E(guillemets(doc.title))}</p>')
+            parts.append(f'<p class="titre-doc" xml:lang="en" lang="en">{E(guillemets(doc.title, anglais=True))}</p>')
         parts.append(f'<p class="meta">{" · ".join(ordinaux(E(x), "<sup>{}</sup>".format) for x in reperes.meta_spec(doc))}</p>')
         if doc.summary:
             parts.append(self.convert(doc.summary, own=doc.definition or ""))
