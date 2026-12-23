@@ -18,6 +18,7 @@ github_profile: "https://github.com/LoicPandul/"
 lightning_address: "sats@pandul.fr"
 email: "loic@pandul.fr"
 
-# ISBN
-isbn_paperback: "9798250570664"
-isbn_hardcover: "9798251996579"
+# ISBN de l'édition 2027, un par livre imprimé. Vide, la page légale n'en imprime pas.
+# Ceux de l'édition 2026 (9798250570664 broché, 9798251996579 relié) ne resservent pas.
+isbn_paperback: ""   # broché complet, 7 × 10 po
+isbn_pocket: ""      # poche « essentiel », 5 × 8 po

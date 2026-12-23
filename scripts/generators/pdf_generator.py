@@ -25,6 +25,7 @@ from math import pi, sin
 from pathlib import Path
 from typing import List, Optional
 
+import pymupdf
 import yaml
 
 from ..config import (BASE_DIR, BUILD_DIR, DEFINITIONS_DIR, FONTS_DIR, PICTOGRAMS_DIR, TEMPLATES_DIR, TEXTS_DIR,
@@ -116,10 +117,10 @@ FORMATS = {
         code_chars=(40, 84), body=(9, 11.8), code_inline=8, code_block=(7.4, 9.6), vedette=(11, 12.6),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8.2, 10.4), table=(7.5, 9.5), legende=(7.4, 9.4),
         index=(7.5, 9.2), index_columns=2, index_gutter=6, guide=(9, 11), folio=(10, 12), intertitre=(26, 27), lettre=124,
-        bandeau=50, partie=58, entry_gap="8.5pt", schema=(105, 92), picto="2.7mm",
+        bandeau=50, partie=58, entry_gap="8.5pt", schema=(105.4, 92), picto="2.7mm",
     ),
     "poche": PdfFormat(
-        id="poche", label="5 × 8 po, noir et blanc", color=False, isbn_key="",
+        id="poche", label="5 × 8 po, noir et blanc", color=False, isbn_key="isbn_pocket",
         trim=(127.0, 203.2), inner=16.2, outer=14.8, top=8.7, bottom=10.5, columns=1, gutter=5,
         code_chars=(58, 58), body=(9, 11.5), code_inline=8, code_block=(7.4, 9.6), vedette=(10.5, 12),
         meta=(7.5, 9.6), renvoi=(7.5, 10), note=(8, 10), table=(7.5, 9.5), legende=(7.4, 9.4),
@@ -325,7 +326,7 @@ def _legal_lines(book: Book, legal: dict, fmt: PdfFormat) -> List[str]:
         f"Site web : {lien(legal.get('website', ''))}",
         f"GitHub : {lien(legal.get('github_profile', ''))}",
     ]
-    if isbn and e.id == "complete" and not fmt.screen:
+    if isbn and not fmt.screen:
         lines.append(rf"ISBN : {isbn}")
     return lines
 
@@ -769,6 +770,20 @@ def _page_count(pdf: Path) -> int:
     return int(m.group(1)) if m else 0
 
 
+def _pour_imprimeur(pdf: Path) -> None:
+    """Retire du livre à imprimer ce que KDP refuse dans un fichier : signets, liens, métadonnées.
+    Les pages ne changent pas."""
+    with pymupdf.open(pdf) as doc:
+        for page in doc:
+            doc.xref_set_key(page.xref, "Annots", "null")
+        for key in ("Outlines", "Names", "Dests", "PageMode", "OpenAction"):
+            doc.xref_set_key(doc.pdf_catalog(), key, "null")
+        doc.set_metadata({})
+        clean = pdf.with_suffix(".imprimeur.pdf")
+        doc.save(clean, garbage=3, deflate=True, use_objstms=1)
+    clean.replace(pdf)
+
+
 def _log_problems(log: Path) -> List[str]:
     """Défauts que LaTeX tait : caractère absent d'une police, texte qui déborde de la colonne."""
     if not log.exists():
@@ -845,6 +860,8 @@ def generate(book: Book, output_dir: Optional[Path] = None, variant: str = "impr
     if not marges.rapport(pdf, None if screen else fmt.trim):
         print(f"[ERREUR] PDF non livré ; à examiner ici : {pdf}")
         return None
+    if not screen:
+        _pour_imprimeur(pdf)
     final = output_dir / f"{name}.pdf"
     shutil.move(str(pdf), final)
     print(f"[OK] PDF : {final} ({pages} pages, {fmt.label})")

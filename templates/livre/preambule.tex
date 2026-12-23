@@ -29,7 +29,8 @@
 \newcommand{\inlinecodesize}{@@CORPS_CODE@@}
 \newcommand{\codeblocksize}{@@CORPS_BLOC@@}
 \newcommand{\notesize}{@@CORPS_NOTE@@}
-\newcommand{\creditsize}{\fontsize{6.5}{7.8}\selectfont}
+% 7 pt : le plus petit corps que KDP accepte
+\newcommand{\creditsize}{\fontsize{7}{8.2}\selectfont}
 \newcommand{\legendesize}{@@CORPS_LEGENDE@@}
 \newcommand{\tablesize}{@@CORPS_TABLE@@\addfontfeature{Numbers=Tabular}}
 \newcommand{\indexsize}{@@CORPS_INDEX@@\addfontfeature{Numbers=Tabular}}
@@ -230,7 +231,7 @@
   \hyphenpenalty=10000 \exhyphenpenalty=200 \linepenalty=1000  % d'abord le moins de lignes possible
   \lineskiplimit=-\maxdimen}  % lignes à pas constant, à la même hauteur d'une colonne à l'autre
 % Deux points par retrait : ils tombent à l'aplomb les uns des autres, même sur une deuxième ligne.
-\newcommand{\pointindex}{\hbox to 0.5\indexretrait{\hss\fontsize{4.5}{4.5}\selectfont.\hss}}
+\newcommand{\pointindex}{\hbox to 0.5\indexretrait{\hss\vrule width0.6pt height0.6pt\hss}}
 \newcommand{\pointsindex}{\ifdim\linewidth>55mm \hskip 0.4em minus 0.4em
   {\color{ecorce}\nobreak\leaders\hbox{\pointindex\pointindex}\hfill}\else\hfill\fi}
 \newcommand{\pageindex}[1]{\nobreak\pointsindex\nobreak\hbox to \indexpage{\hfil
@@ -283,12 +284,21 @@
   \ifdim\wd\guidebox>#1\resizebox{#1}{\height}{\usebox{\guidebox}}\else\usebox{\guidebox}\fi}
 \newcommand{\guidefont}{\vedettefont@@CORPS_GUIDE@@}
 \newcommand{\foliofont}{\categoriefont@@CORPS_FOLIO@@}
-\newlength{\guidelarg}
-\setlength{\guidelarg}{\dimexpr0.5\textwidth-0.5\columnsep-9mm\relax}
+% Chaque titre a la moitié de la ligne ; un titre plus court laisse le reste à l'autre, qui n'est
+% resserré que s'il dépasse encore.
+\newlength{\guidelarg}\newlength{\guideun}\newlength{\guidedeux}
 \newcommand{\titrecourant}{\leavevmode\hbox to \dimexpr\textwidth-9mm\relax{\onglet
   \edef\premier{\rightmark}\edef\dernier{\leftmark}%
-  \guide{\guidelarg}{\premierepage}\hfill
-  \ifx\premier\dernier\else\guide{\guidelarg}{\dernierepage}\fi}}
+  \setlength{\guidelarg}{\dimexpr\textwidth-9mm\relax}%
+  \ifx\premier\dernier \guide{\guidelarg}{\premierepage}\hfill\else
+    \addtolength{\guidelarg}{-6mm}%
+    \sbox{\guidebox}{\guidefont\premierepage}\setlength{\guideun}{\wd\guidebox}%
+    \sbox{\guidebox}{\guidefont\dernierepage}\setlength{\guidedeux}{\wd\guidebox}%
+    \ifdim\guideun>0.5\guidelarg
+      \ifdim\guidedeux>0.5\guidelarg \setlength{\guideun}{0.5\guidelarg}\setlength{\guidedeux}{0.5\guidelarg}%
+      \else \setlength{\guideun}{\dimexpr\guidelarg-\guidedeux\relax}\fi
+    \else \setlength{\guidedeux}{\dimexpr\guidelarg-\guideun\relax}\fi
+    \guide{\guideun}{\premierepage}\hfill\guide{\guidedeux}{\dernierepage}\fi}}
 \fancypagestyle{dictionary}{\fancyhf{}%
   \fancyhead[LE]{\makebox[9mm][l]{\foliofont\thepage}}
   \fancyhead[RO]{\makebox[9mm][r]{\foliofont\thepage}}
@@ -336,7 +346,7 @@
     \begingroup\color{galet}\hrule height 0.4pt\endgroup\vskip 2.4mm
     \noindent\hbox to \textwidth{\raisebox{-\height}{\usebox{\figimg}}\hfil
       \parbox[t]{\leglarg}{\vspace{0pt}\raggedright\hyphenpenalty=400\legendesize
-        \renewcommand{\inlinecodesize}{\fontsize{6.6}{\baselineskip}\selectfont}%
+        \renewcommand{\inlinecodesize}{\fontsize{7}{\baselineskip}\selectfont}%
         {\vedettefont\color{foret}#2\par}\vspace{1.5pt}{\color{ecorce}#3\par}}}%
     \vskip 2.4mm\begingroup\color{galet}\hrule height 0.4pt\endgroup}}
 \newcommand{\bandeici}{\end{multicols}\vspace{5pt}\noindent\usebox{\figbande}\par\vspace{2pt}\begin{multicols}{2}}

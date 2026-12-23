@@ -27,7 +27,8 @@ couleurs, intervalles, en-têtes) sont dans `templates/livre/preambule.tex` pour
 - **Trouver un terme** : les mots vedettes de la page en titre courant, un onglet au bord de chaque
   page (lettre, année ou numéro de BIP), un sommaire d'une page en tête, un index général et un
   index par catégorie en fin de volume. Les titres anglais des définitions entrent dans l'index
-  général, les renvois « Voir aussi » donnent la page. Les PDF ont des signets jusqu'à l'entrée.
+  général, les renvois « Voir aussi » donnent la page. Le PDF à lire à l'écran a des signets
+  jusqu'à l'entrée ; celui à imprimer n'a ni signet, ni lien, ni métadonnée, que KDP refuse.
 - **EPUB** : la même matière sans numéros de page. La table des matières descend jusqu'à l'entrée,
   chaque lettre s'ouvre sur une barre alphabétique et une ligne « Cité par » donne les renvois
   inverses. La feuille de style n'impose ni couleur de texte ni fond : la liseuse garde les siens.
