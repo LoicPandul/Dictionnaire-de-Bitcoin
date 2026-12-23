@@ -4,4 +4,4 @@ With an ordinary offer, the recipient must be online to answer the invoice reque
 
 This way of working has a cost: Alice knows the preimage from the start, and she obtains no proof of payment.
 
-In December 2026, the static invoice is not in the merged BOLTs: it belongs to a proposal open since March 2024 (PR 1149 of the BOLTs repository). LDK has implemented it since version 0.2, of December 2025, and announced at the time that it was the only one able to pay it. Other BOLT-12 payers are supposed to be able to use the same offer when Bob is online, since he then replies to them with an ordinary invoice.
+In December 2026, the static invoice is not in the merged BOLTs: it belongs to a proposal open since March 2024 (PR 1149 of the BOLTs repository). LDK has implemented it since version 0.2, released in December 2025, and announced at the time that it was the only one able to pay it. Other BOLT-12 payers are supposed to be able to use the same offer when Bob is online, since he then replies to them with an ordinary invoice.

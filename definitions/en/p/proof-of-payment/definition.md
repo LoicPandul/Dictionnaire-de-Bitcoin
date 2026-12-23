@@ -1,6 +1,6 @@
 Data that makes it possible to demonstrate to a third party that a payment took place. On Lightning, its ordinary form is the preimage, presented with the signed invoice that contains its hash.
 
-Suppose Bob sells an item to Alice. He draws a preimage at random, computes the payment hash from it with `SHA256`, and signs an invoice carrying this hash, with his node's key. Alice obtains the preimage only when the payment succeeds. She can then show the invoice and this secret: anyone verifies Bob's signature, then that the hash of the preimage is indeed the one in the invoice.
+Suppose Bob sells an item to Alice. He draws a preimage at random, computes the payment hash from it with `SHA256`, and signs an invoice carrying this hash, with his node's key. Alice obtains the preimage only when the payment succeeds. She can then show the invoice and this secret: anyone can verify Bob's signature, then that the hash of the preimage is indeed the one in the invoice.
 
 This pair establishes that a given invoice has been paid, without saying by whom. The intermediate nodes of the route also learn the preimage, and anyone to whom it is disclosed can claim to have paid. With a spontaneous payment (keysend), the sender chooses the preimage themselves and no invoice is signed: this proof does not exist.
 

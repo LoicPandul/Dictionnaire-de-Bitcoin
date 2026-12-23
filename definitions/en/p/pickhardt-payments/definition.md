@@ -2,7 +2,7 @@ Pathfinding method on Lightning that chooses how to split a payment and through 
 
 The payer knows the capacity of a public channel, but not how it is divided between the two peers. The method starts from the idea that all distributions are equally likely. In a channel of 1,000,000 sats, a payment of 100,000 sats then goes through with about a 90% chance, and a payment of 900,000 sats with about 10%. Along a route, the probabilities of the successive channels multiply: two channels at 90% give 81%.
 
-For a multi-part payment (MPP), the authors show that the most probable split can be computed as a minimum-cost flow, a classic network optimization problem, where loading a channel further costs more and more. Alice sends her parts, observes which ones fail, narrows her estimates of the balances, then recomputes the distribution of the rest.
+For a multi-path payment (MPP), the authors show that the most probable split can be computed as a minimum-cost flow, a classic network optimization problem, where loading a channel further costs more and more. Alice sends her shards, observes which ones fail, narrows her estimates of the balances, then recomputes the distribution of the rest.
 
 Adding fees to the objective complicates the problem: with the base fee, finding the cheapest payment is NP-hard, and the authors propose removing it.
 

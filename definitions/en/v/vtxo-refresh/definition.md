@@ -2,7 +2,7 @@ Operation by which a user exchanges VTXOs for new VTXOs included in a round, bef
 
 It serves first of all to push back the deadline beyond which the server can take back the funds. When the user signs the new tree themselves, it also restores the trust model of a VTXO received out of round, which no longer rests on the absence of collusion between the sender and the server. Finally, it shortens the chain of transactions of a unilateral exit, when out-of-round payments have lengthened it.
 
-Alice announces the VTXOs she wants to replace, signs with the server her branch of the new transaction tree, then a forfeit transaction for each old VTXO. The exchange is atomic, thanks to hash locks in bark and to connectors in Arkade. The server advances the new funds and may charge for this service.
+Alice announces the VTXOs she wants to replace, signs with the server her branch of the new transaction tree, then a forfeit transaction for each old VTXO. The exchange is atomic, thanks to hashlocks in bark and to connectors in Arkade. The server advances the new funds and may charge for this service.
 
 In practice, the wallet takes care of it. In December 2026, bark starts a refresh by default on mainnet when 216 blocks remain, about 36 hours, and the Arkade SDK three days before the deadline, as long as the application is running.
 

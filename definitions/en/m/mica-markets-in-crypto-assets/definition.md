@@ -1,6 +1,6 @@
 Acronym for *Markets in Crypto-Assets*. Regulation (EU) 2023/1114 of May 31, 2023, which governs in the European Union the issuance of crypto-assets and the services provided on these assets. It applies directly in each Member State.
 
-It distinguishes three categories: e-money tokens, stabilized on a single official currency; asset-referenced tokens, stabilized otherwise; and other crypto-assets. The rules specific to the first two have applied since June 30, 2024, and the rest since December 30, 2024.
+It distinguishes three categories: e-money tokens, stabilized by reference to a single official currency; asset-referenced tokens, stabilized otherwise; and other crypto-assets. The rules specific to the first two have applied since June 30, 2024, and the rest since December 30, 2024.
 
 A company that holds crypto-assets for clients, exchanges them, transfers them, or operates a trading platform must be authorized as a crypto-asset service provider (CASP), unless it is an already regulated financial institution that the text permits to do so after notification. The authorization is valid throughout the Union. Providers already active before December 30, 2024 could benefit from a transitional period, until July 1, 2026 at the latest; in France, PSANs (French digital asset service providers) had this full period.
 

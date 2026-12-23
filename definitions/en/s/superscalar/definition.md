@@ -8,4 +8,4 @@ The third, laddering, consists in the LSP running several of these factories wit
 
 In the first version, the LSP could take everything back at expiry. In October 2024, ZmnSCPxj proposed the opposite: a transaction signed from the outset then hands the clients their funds and the LSP's unsold liquidity, so the LSP must act beforehand.
 
-SuperScalar remains a proposal. An implementation presented in July 2026 by the pseudonymous developer 8144225309 has been tested on regtest and signet; in December 2026, lacking an external audit, its use on mainnet is discouraged.
+SuperScalar remains a proposal. An implementation presented in July 2026 by the pseudonymous developer 8144225309 has been tested on regtest and signet; in December 2026, without an external audit, it is not recommended for use on mainnet.

@@ -4,6 +4,6 @@ This deadline meets a cash flow need. During a refresh, the server advances bitc
 
 An out-of-round payment does not push the date back. If Alice pays Bob fifteen days before her VTXO expires, Bob receives a VTXO that expires in fifteen days. When an arkd payment spends several VTXOs, the nearest deadline prevails. Bob must therefore refresh in time, or exit early enough for all his transactions to be confirmed before the deadline.
 
-After expiry, recovery depends on the server and no longer on Bitcoin. A cooperative bark server still accepts to refresh the VTXO, to offboard it on-chain, or to spend it on Lightning, but not to transfer it on Ark. Arkade allows it to be recovered through a new batch swap.
+After expiry, recovery depends on the server and no longer on Bitcoin. A cooperative bark server still agrees to refresh the VTXO, offboard it on-chain, or spend it on Lightning, but not to transfer it on Ark. Arkade allows it to be recovered through a new batch swap.
 
 The duration is an operator parameter. In December 2026, Second's server grants 28 days to VTXOs resulting from a refresh and one to three days to those received over Lightning, and the batches of Ark Labs' main server last about 30 days.

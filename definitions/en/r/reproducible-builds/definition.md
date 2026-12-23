@@ -1,6 +1,6 @@
 Builds that, from the same source code, the same environment, and the same instructions, give anyone bit-for-bit identical files. They make it possible to verify that a distributed binary does correspond to the published code, without having to trust the machine that produced it.
 
-Without this verification, a modified compiler or a compromised developer could slip into an executable code that is absent from the sources. For two builds to match, everything that varies from one machine to another must be pinned down, such as tool versions or the dates written into files.
+Without this verification, a modified compiler or a compromised developer could slip code that is absent from the sources into an executable. For two builds to match, everything that varies from one machine to another must be pinned down, such as tool versions or the dates written into files.
 
 Bitcoin Core integrated build instructions for the Gitian tool as early as 2011, then for Guix in 2019. The official binaries have been produced with Guix since version 22.0, in September 2021. Guix also makes it possible to audit and rebuild the build toolchain itself.
 

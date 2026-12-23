@@ -1,4 +1,4 @@
-Acronym for *Virtual Hash Time Lock Contract*. HTLC carried by a VTXO: the funds go to the recipient against the preimage of a hash, or return to the payer after a deadline. It connects Ark to the Lightning Network and is used for atomic swaps, without publishing anything on-chain as long as the participants cooperate.
+Acronym for *Virtual Hash Time Lock Contract*. HTLC carried by a VTXO: the funds go to the recipient in exchange for the preimage of a hash, or return to the payer after a deadline. It connects Ark to the Lightning Network and is used for atomic swaps, without publishing anything on-chain as long as the participants cooperate.
 
 Like an ordinary HTLC, it provides one outcome through the preimage and another through a refund. Cooperative paths, cosigned by the Ark server, are executed off-chain, without waiting for the delay of an on-chain exit. Unilateral paths, subject to timelocks, are used after an on-chain exit, when cooperation fails.
 
