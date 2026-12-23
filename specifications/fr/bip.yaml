@@ -2407,7 +2407,7 @@ entries:
       - "Pieter Wuille"
       - "Ava Chow"
     created: "2021-06-27"
-    summary: "Spécifie les *descriptors* `pk()`, `pkh()` et `sh()`, qui décrivent les trois formats de scripts standard d'avant SegWit : P2PK, P2PKH et P2SH."
+    summary: "Spécifie les *descriptors* `pk()`, `pkh()` et `sh()`, qui décrivent les trois principaux formats de scripts standard d'avant SegWit : P2PK, P2PKH et P2SH."
     definition: "bip-0381"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0381.mediawiki"
   - number: 382
