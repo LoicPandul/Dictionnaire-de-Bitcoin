@@ -16,6 +16,8 @@ Une espace simple suffit dans les fichiers des définitions, de la chronologie e
 
 Aucune espace dans une année, une date, un numéro (BIP, RFC, port, page, version, index), une clé, une adresse, une valeur entre accents graves, du code ou une formule.
 
+Une hauteur de bloc suit la règle des milliers : `bloc 840 000`, `hauteur 91 842`.
+
 `python3 scripts/main.py check` signale un `%` collé à son nombre et un nombre de quatre chiffres ou plus collé devant une unité (blocs, octets, sats, dollars…).
 
 ## 2. Mise en forme du texte

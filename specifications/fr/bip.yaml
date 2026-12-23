@@ -257,7 +257,7 @@ entries:
     authors:
       - "Pieter Wuille"
     created: "2012-02-22"
-    summary: "Règle de consensus qui interdit à un bloc de contenir une transaction dont l'identifiant est celui d'une transaction antérieure encore partiellement non dépensée. Pieter Wuille corrige ainsi une attaque fondée sur des coinbases dupliquées. La règle s'applique depuis le 15 mars 2012, puis à tous les blocs sauf les 2 cas historiques des hauteurs 91842 et 91880."
+    summary: "Règle de consensus qui interdit à un bloc de contenir une transaction dont l'identifiant est celui d'une transaction antérieure encore partiellement non dépensée. Pieter Wuille corrige ainsi une attaque fondée sur des coinbases dupliquées. La règle s'applique depuis le 15 mars 2012, puis à tous les blocs sauf les 2 cas historiques des hauteurs 91 842 et 91 880."
     definition: "bip-0030"
     url: "https://github.com/bitcoin/bips/blob/master/bip-0030.mediawiki"
   - number: 31
