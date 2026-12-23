@@ -1,6 +1,6 @@
 Public Bitcoin test network, specified by BIP-0095 and intended to replace testnet4. As on other testnets, its bitcoin has no value. It has its own genesis block, so a transaction cannot be replayed from one network to the other, although the address formats are identical.
 
-Its reason for being is an exception in testnet4: a block can be mined there at minimum difficulty when more than 20 minutes have passed since the previous one, unless it opens a difficulty adjustment period. Miners exploited this rule systematically, which caused frequent small reorganizations. Testnet5 removes it, and raises the minimum difficulty to about 1,000,000, compared with 1 on testnet4. This threshold curbs burst mining right after launch, while remaining within reach of a single ASIC.
+It exists because of an exception in testnet4: a block can be mined there at minimum difficulty when more than 20 minutes have passed since the previous one, unless it opens a difficulty adjustment period. Miners exploited this rule systematically, which caused frequent small reorganizations. Testnet5 removes it, and raises the minimum difficulty to about 1,000,000, compared with 1 on testnet4. This threshold curbs burst mining right after launch, while remaining within reach of a single ASIC.
 
 Testnet5 also enforces, from the first block, the rules of BIP-0054 (consensus cleanup), a proposed soft fork that is not active on mainnet in December 2026. Miners can thus check that their software complies with them.
 

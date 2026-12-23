@@ -8,4 +8,4 @@ It comes in two forms, specified for BIP-0340 public keys. Half-aggregation (BIP
 
 Applied to the inputs of a single transaction, aggregation goes by the name of CISA. On Bitcoin, it requires a soft fork. BIP-0460 proposes one, with a new SegWit witness version, 2, for Taproot-like key path spends. It offers both forms and lets an input opt out, which is needed by some protocols based on adaptor signatures, which must see a specific signature on the chain.
 
-As of December 2026, these three BIPs, published in November, are drafts, and Bitcoin does not aggregate the signatures of its inputs. The batch verification described in BIP-0340 is a different technique: it checks several signatures together to save time, without reducing their size.
+As of December 2026, these three BIPs, published in November, have `Draft` status, and Bitcoin does not aggregate the signatures of its inputs. The batch verification described in BIP-0340 is a different technique: it checks several signatures together to save time, without reducing their size.
